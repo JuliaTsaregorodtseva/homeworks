@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>will / won't · Optimist or pessimist? — Elina</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#1E2A44; --ink:#1C2536; --sun:#FFC93C; --orange:#F07F2E; --storm:#4A6FA5;
+  --green:#3BA776; --red:#D9534F; --sky:#DCE6F2; --paper:#F2F6FB; --white:#fff; --muted:#6B7891;
+  --radius:16px; --shadow:0 4px 16px rgba(28,37,54,.08);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:Nunito,system-ui,sans-serif;color:var(--ink);background:var(--paper);font-size:17px;line-height:1.45}
+h1,h2,h3{font-family:Unbounded,Nunito,sans-serif;line-height:1.2;margin:0}
+button{font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px}
+.ru{color:var(--muted);font-size:.93em}
+.ru-block{display:block;color:var(--muted);font-size:.92em;margin-top:2px}
+
+/* header */
+header.hero{background:var(--navy);color:#fff;padding:26px 0 22px;position:relative;overflow:hidden}
+header.hero::before{content:"";position:absolute;width:220px;height:220px;border-radius:50%;background:var(--sun);right:-50px;top:-70px;opacity:.95}
+header.hero::after{content:"";position:absolute;width:150px;height:150px;border-radius:50%;background:var(--storm);right:70px;top:60px;border:6px solid var(--navy)}
+.hero .wrap{position:relative;z-index:1}
+.hero .kicker{color:var(--sun);font-weight:800;letter-spacing:.12em;font-size:.78rem;text-transform:uppercase}
+.hero h1{font-size:clamp(1.45rem,5vw,2.2rem);margin:8px 0 6px;max-width:70%}
+.hero p{margin:4px 0;max-width:68%;color:#DCE6F2}
+.namebox{margin-top:12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.namebox input{border:0;border-radius:10px;padding:8px 12px;font:inherit;width:180px}
+.hero .icons{position:absolute;right:28px;top:14px;font-size:44px;z-index:2}
+.hero .icons2{position:absolute;right:112px;top:104px;font-size:40px;z-index:2}
+
+/* sticky bar */
+.bar{position:sticky;top:0;z-index:20;background:rgba(242,246,251,.96);backdrop-filter:blur(6px);border-bottom:1px solid #d6e0ee}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:10px 0 8px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;border:0;background:var(--white);border-radius:999px;padding:9px 14px;font-weight:700;color:var(--navy);box-shadow:var(--shadow);min-height:44px;white-space:nowrap}
+.tab.active{background:var(--navy);color:#fff}
+.tab .sc{font-size:.8em;opacity:.8;margin-left:4px}
+.prog{display:flex;align-items:center;gap:10px;padding-bottom:10px;font-size:.88rem;font-weight:700}
+.track{flex:1;height:10px;background:#d6e0ee;border-radius:99px;overflow:hidden}
+.fill{height:100%;width:0;background:linear-gradient(90deg,var(--orange),var(--sun));transition:width .4s}
+
+main{padding:18px 0 60px}
+.panel{display:none}
+.panel.active{display:block}
+.card{background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;margin:14px 0}
+.rule{border-left:0;background:var(--white)}
+.rule h2{font-size:1.2rem;margin-bottom:6px}
+.tag{display:inline-block;font-weight:800;font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--orange);margin-bottom:6px}
+table.form{width:100%;border-collapse:separate;border-spacing:0 6px;margin:8px 0}
+table.form td{background:var(--paper);padding:10px 12px;vertical-align:middle}
+table.form td:first-child{border-radius:10px 0 0 10px;width:44px;text-align:center;font-weight:800;font-size:1.2rem}
+table.form td:last-child{border-radius:0 10px 10px 0}
+.k{color:var(--orange);font-weight:800}
+.ks{color:var(--storm);font-weight:800}
+.ex-line{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px dashed #e1e8f2}
+.ex-line:last-child{border-bottom:0}
+.say{border:0;background:var(--sky);border-radius:50%;width:36px;height:36px;flex:0 0 36px;font-size:16px;display:inline-flex;align-items:center;justify-content:center}
+.wrongright{display:grid;gap:8px;margin-top:8px}
+.wr{background:var(--paper);border-radius:12px;padding:10px 12px}
+.wr .x{color:var(--red);text-decoration:line-through}
+.wr .v{color:var(--green);font-weight:800}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:620px){.grid2{grid-template-columns:1fr}}
+.box{border-radius:14px;padding:14px}
+.box.sun{background:#FFF4D6}
+.box.storm{background:#E3EBF6}
+.note{background:#FFF4D6;border-radius:12px;padding:10px 14px;margin-top:10px}
+
+/* demo machine */
+.machine{background:var(--navy);color:#fff;border-radius:var(--radius);padding:18px;margin:14px 0}
+.machine .screen{background:#fff;color:var(--ink);border-radius:12px;padding:16px;font-size:1.35rem;font-weight:800;min-height:64px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.machine .screen span{transition:all .35s}
+.machine .screen .hl{color:var(--orange)}
+.machine .btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.machine .btns button{border:0;border-radius:12px;padding:10px 14px;font-weight:800;min-height:44px;background:var(--sun);color:var(--navy)}
+.machine .btns button.alt{background:#fff}
+.machine .expl{margin-top:10px;color:#DCE6F2;font-size:.95rem}
+.pop{animation:pop .35s ease}
+@keyframes pop{0%{transform:scale(.85);opacity:.2}100%{transform:scale(1);opacity:1}}
+
+/* exercises */
+.ex{background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;margin:18px 0}
+.ex-head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.ex-head h3{font-size:1.05rem}
+.ex-score{font-weight:800;color:var(--navy);background:var(--sky);border-radius:999px;padding:4px 10px;font-size:.85rem;white-space:nowrap}
+.instr{margin:6px 0 10px}
+.item{border-top:1px solid #e9eef5;padding:12px 0}
+.item:first-of-type{border-top:0}
+.q{font-weight:700}
+.qn{display:inline-flex;width:28px;height:28px;border-radius:50%;background:var(--orange);color:#fff;font-size:.85rem;align-items:center;justify-content:center;margin-right:8px;flex:0 0 28px}
+.qrow{display:flex;align-items:flex-start}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.opt{border:2px solid #d6e0ee;background:#fff;border-radius:12px;padding:9px 14px;min-height:44px;font-weight:700;color:var(--ink);text-align:left}
+.opt.right{border-color:var(--green);background:#E5F5EC}
+.opt.wrong{border-color:var(--red);background:#FBE9E8}
+.opt[disabled]{cursor:default}
+.inrow{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.inrow input{flex:1 1 220px;min-width:0;border:2px solid #d6e0ee;border-radius:12px;padding:10px 12px;font:inherit;min-height:46px}
+.inrow input.ok{border-color:var(--green);background:#E5F5EC}
+.inrow input.bad{border-color:var(--red);background:#FBE9E8}
+.btn{border:0;border-radius:12px;padding:10px 16px;font-weight:800;min-height:44px;background:var(--navy);color:#fff}
+.btn.sun{background:var(--sun);color:var(--navy)}
+.btn.ghost{background:var(--sky);color:var(--navy)}
+.btn.green{background:var(--green)}
+.fb{margin-top:8px;border-radius:12px;padding:10px 12px;font-size:.95rem;display:none}
+.fb.show{display:block}
+.fb.good{background:#E5F5EC}
+.fb.bad{background:#FBE9E8}
+.fb.hint{background:#FFF4D6}
+.fb .why{display:block;margin-top:4px;color:var(--ink)}
+.tiles{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.tile{border:0;border-radius:10px;padding:8px 12px;min-height:44px;font-weight:800;background:var(--sky);color:var(--navy)}
+.tile.used{opacity:.25}
+.built{min-height:52px;border:2px dashed #c4d1e4;border-radius:12px;padding:6px;display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;align-items:center}
+.built .tile{background:var(--sun)}
+.gaptext{line-height:2.4;font-size:1.02rem}
+.gaptext .who{display:inline-block;font-weight:800;border-radius:8px;padding:0 8px;color:#fff;margin-right:6px;line-height:1.6}
+.gaptext .olly{background:var(--orange)}
+.gaptext .pete{background:var(--storm)}
+.gap{border:2px solid #d6e0ee;border-radius:10px;padding:4px 8px;font:inherit;line-height:1.3;height:40px;width:140px;max-width:100%;vertical-align:middle}
+.gap.ok{border-color:var(--green);background:#E5F5EC}
+.gap.bad{border-color:var(--red);background:#FBE9E8}
+.gaphint{font-size:.85rem;color:var(--muted)}
+textarea{width:100%;min-height:130px;border:2px solid #d6e0ee;border-radius:12px;padding:12px;font:inherit;resize:vertical}
+.wc{font-size:.85rem;color:var(--muted);margin-top:4px}
+.next{display:flex;justify-content:flex-end;margin-top:10px}
+
+/* results */
+.big{font-family:Unbounded,sans-serif;font-size:2.4rem;color:var(--navy)}
+.rlist{list-style:none;padding:0;margin:0}
+.rlist li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #e9eef5}
+.mist{background:var(--paper);border-radius:12px;padding:10px 12px;margin:8px 0;font-size:.95rem}
+.send{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.send a,.send button{text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.confirm{display:none;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.confirm.show{display:flex}
+.email{user-select:all;font-weight:800}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:20px 0 40px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-width:600px){.hero h1,.hero p{max-width:100%}.hero .icons,.hero .icons2,header.hero::after{display:none}header.hero::before{width:110px;height:110px;right:-45px;top:-45px}.hero .kicker{max-width:80%}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker">Pre-Intermediate · Grammar · Домашнее задание</div>
+    <h1>Optimist or pessimist? <br>will / won't</h1>
+    <p>Predictions about the future · Предсказания о будущем</p>
+    <p class="ru">Work in order: 1 → 2 → 3 → Mix → Your turn → Results. Answers are saved automatically.<br>Делай по порядку: 1 → 2 → 3 → Микс → Твоя очередь → Результаты. Ответы сохраняются автоматически.</p>
+    <div class="namebox"><label for="sname">Name · Имя:</label><input id="sname" value="Elina" autocomplete="off"></div>
+  </div>
+  <div class="icons" aria-hidden="true">☀️</div><div class="icons2" aria-hidden="true">🌧️</div>
+</header>
+
+<div class="bar"><div class="wrap">
+  <nav class="tabs" id="tabs" aria-label="Sections"></nav>
+  <div class="prog"><div class="track"><div class="fill" id="fill"></div></div><span id="ptext">0 / 0</span></div>
+</div></div>
+
+<main class="wrap" id="main"></main>
+<footer>Made for Elina · Good luck! Удачи! ☀️</footer>
+
+<script>
+/* ===================== DATA ===================== */
+const TEACHER = "ulchik2211@gmail.com";
+const TITLE = "will / won't — Optimist or pessimist?";
+const KEY = "elina-will-wont-v1";
+
+const TABS = [
+  {id:"start", en:"Start", ru:"Старт"},
+  {id:"s1", en:"1 · will / won't", ru:"Форма"},
+  {id:"s2", en:"2 · I think / I'm sure", ru:"Я думаю"},
+  {id:"s3", en:"3 · will or going to?", ru:"will или going to"},
+  {id:"mix", en:"4 · Mix", ru:"Микс"},
+  {id:"write", en:"5 · Your turn", ru:"Твоя очередь"},
+  {id:"results", en:"Results", ru:"Результаты"},
+];
+
+/* Exercises. type: choice | type | order | text | translate | write */
+const EX = [
+ /* ---------- STEP 1 ---------- */
+ {id:"e1", step:"s1", type:"choice",
+  en:"1. Choose the correct form", ru:"Выбери правильную форму",
+  items:[
+   {q:"She ___ late. She's always late!", opts:["will be","will to be","wills be"], a:0, why:"will + глагол без to: will be. · После will — глагол без to и без -s."},
+   {q:"I think it ___ tomorrow.", opts:["will rains","will rain","rain will"], a:1, why:"will + rain (без -s). · will одинаковый для всех лиц."},
+   {q:"Don't worry. You ___ the exam.", opts:["'ll pass","'ll to pass","will passing"], a:0, why:"'ll = will. You'll pass. · Сокращение 'll = will."},
+   {q:"The film's in French. We ___ anything.", opts:["don't will understand","won't understand","will not to understand"], a:1, why:"won't = will not + глагол. · Отрицание всегда won't, без do/don't."},
+   {q:"___ she like the present?", opts:["Does","Will","Is"], a:1, why:"Вопрос: Will + подлежащее + глагол? · Will she like…?"},
+   {q:"“Will you come with us?” “Yes, I ___.”", opts:["'ll","will","do"], a:1, why:"В кратком ответе нет сокращения: Yes, I will. · Yes, I'll ✗"},
+   {q:"“Will it be cold?” “No, it ___.”", opts:["won't","doesn't","isn't will"], a:0, why:"Краткий отрицательный ответ: No, it won't."},
+   {q:"They ___ happy to see us.", opts:["will are","will be","are will"], a:1, why:"will + be (не are/is). · Они будут рады — They will be happy."},
+  ]},
+ {id:"e2", step:"s1", type:"type",
+  en:"2. 'll or won't? Complete the sentences", ru:"Вставь 'll или won't + глагол в скобках",
+  items:[
+   {q:"Don't worry. You ______ (pass) – you studied a lot!", accept:["'ll pass","will pass"], model:"'ll pass", hint:"Хорошее предсказание (+) → 'll + глагол.", why:"Она много занималась → positive: you'll pass."},
+   {q:"Take an umbrella. I think it ______ (rain) later.", accept:["'ll rain","will rain"], model:"'ll rain", hint:"I think + 'll …", why:"I think it'll rain — будет дождь."},
+   {q:"He never studies. He ______ (pass) the test.", accept:["won't pass","will not pass"], model:"won't pass", hint:"Он не учится → отрицание: won't + глагол.", why:"Negative prediction: won't pass."},
+   {q:"It's a really funny film. I'm sure you ______ (like) it.", accept:["'ll like","will like"], model:"'ll like", hint:"I'm sure + 'll …", why:"I'm sure you'll like it."},
+   {q:"The shop closes at six and it's 5:55. We ______ (get) there in time.", accept:["won't get","will not get"], model:"won't get", hint:"Осталось 5 минут → не успеем.", why:"Negative: we won't get there."},
+   {q:"Don't invite Sam. He ______ (have) a good time – he hates parties.", accept:["won't have","will not have"], model:"won't have", hint:"Он ненавидит вечеринки → won't …", why:"He won't have a good time."},
+   {q:"Our team is the best. We ______ (win) the cup this year!", accept:["'ll win","will win"], model:"'ll win", hint:"Лучшая команда → 'll …", why:"We'll win."},
+   {q:"Keep looking. You ______ (find) your keys, I'm sure.", accept:["'ll find","will find"], model:"'ll find", hint:"I'm sure → positive.", why:"You'll find your keys."},
+  ]},
+ {id:"e3", step:"s1", type:"type",
+  en:"3. Be a pessimist! Make the sentences negative", ru:"Пит — пессимист. Сделай предложения отрицательными",
+  items:[
+   {q:"Olly: “She'll call you back.” → Pete: …", accept:["she won't call you back","she will not call you back"], model:"She won't call you back.", hint:"'ll → won't", why:"'ll call → won't call."},
+   {q:"Olly: “We'll have a great time.” → Pete: …", accept:["we won't have a great time","we will not have a great time"], model:"We won't have a great time.", hint:"'ll → won't", why:"won't + have."},
+   {q:"Olly: “The bus will be on time.” → Pete: …", accept:["the bus won't be on time","the bus will not be on time"], model:"The bus won't be on time.", hint:"will be → won't be", why:"will → won't."},
+   {q:"Olly: “You'll love the food.” → Pete: …", accept:["you won't love the food","you will not love the food"], model:"You won't love the food.", hint:"'ll → won't", why:"won't + love."},
+   {q:"Olly: “They'll be happy to see us.” → Pete: …", accept:["they won't be happy to see us","they will not be happy to see us"], model:"They won't be happy to see us.", hint:"'ll be → won't be", why:"won't be."},
+   {q:"Olly: “It'll be easy.” → Pete: …", accept:["it won't be easy","it will not be easy"], model:"It won't be easy.", hint:"'ll → won't", why:"It won't be easy."},
+  ]},
+ {id:"e4", step:"s1", type:"type",
+  en:"4. Write the questions with will", ru:"Составь вопросы с will",
+  items:[
+   {q:"it / rain / tomorrow ?", accept:["will it rain tomorrow"], model:"Will it rain tomorrow?", hint:"Will + it + rain …?", why:"Порядок слов: Will + подлежащее + глагол."},
+   {q:"you / pass / the exam ?", accept:["will you pass the exam"], model:"Will you pass the exam?", hint:"Начни с Will.", why:"Will you pass…?"},
+   {q:"they / win / the match ?", accept:["will they win the match"], model:"Will they win the match?", hint:"Will + they …", why:"Will they win…?"},
+   {q:"she / be / late ?", accept:["will she be late"], model:"Will she be late?", hint:"Will + she + be …", why:"Will she be late? (не Is she will…)"},
+   {q:"we / find / a taxi ?", accept:["will we find a taxi"], model:"Will we find a taxi?", hint:"Will + we …", why:"Will we find…?"},
+   {q:"he / like / the present ?", accept:["will he like the present"], model:"Will he like the present?", hint:"Will + he + like (без -s)", why:"После will — like, не likes."},
+  ]},
+ {id:"e5", step:"s1", type:"choice",
+  en:"5. Choose the correct short answer", ru:"Выбери правильный краткий ответ",
+  items:[
+   {q:"“Will it rain tomorrow?” (✗)", opts:["No, it won't.","No, it doesn't.","No, it willn't."], a:0, why:"No, it won't."},
+   {q:"“Will you pass the exam?” (✓)", opts:["Yes, I'll.","Yes, I will.","Yes, I do."], a:1, why:"Без сокращения: Yes, I will."},
+   {q:"“Will they win the match?” (✓)", opts:["Yes, they win.","Yes, they'll.","Yes, they will."], a:2, why:"Yes, they will."},
+   {q:"“Will she be late?” (✗)", opts:["No, she won't.","No, she isn't.","No, she won't be late will."], a:0, why:"No, she won't."},
+   {q:"“Will we find a taxi?” (✓)", opts:["Yes, we will.","Yes, we do.","Yes, we'll."], a:0, why:"Yes, we will."},
+   {q:"“Will he like the present?” (✗)", opts:["No, he doesn't.","No, he won't.","No, he not will."], a:1, why:"No, he won't."},
+  ]},
+
+ /* ---------- STEP 2 ---------- */
+ {id:"e6", step:"s2", type:"choice",
+  en:"6. Which sentence is correct?", ru:"Какое предложение правильное?",
+  items:[
+   {q:"Pete thinks Olly will fail the exam.", opts:["I think he won't pass the exam.","I don't think he'll pass the exam."], a:1, why:"Отрицание ставим в think: I don't think he'll… · «Я думаю, он не сдаст» = I don't think he'll pass."},
+   {q:"Elina believes the weather will be bad.", opts:["I don't think it'll be sunny.","I think it won't be sunny."], a:0, why:"I don't think + will."},
+   {q:"You are 100% certain.", opts:["I'm sure you'll love it.","I sure you'll love it."], a:0, why:"I'm sure (I am sure) — нужен am."},
+   {q:"Where does probably go? (+)", opts:["She probably will be late.","She'll probably be late."], a:1, why:"В утверждении: will + probably + глагол."},
+   {q:"Where does probably go? (–)", opts:["She probably won't come.","She won't probably come."], a:0, why:"В отрицании: probably + won't."},
+   {q:"You don't believe they will win.", opts:["I don't think they'll win.","I think they don't will win."], a:0, why:"I don't think they'll win."},
+  ]},
+ {id:"e7", step:"s2", type:"type",
+  en:"7. Rewrite the sentences. Start with the words in brackets", ru:"Перепиши предложения, начиная со слов в скобках",
+  items:[
+   {q:"She won't come to the party. (I don't think)", accept:["i don't think she'll come to the party","i don't think she will come to the party"], model:"I don't think she'll come to the party.", hint:"I don't think + she'll … (без won't!)", why:"Отрицание уходит в think: I don't think she'll come."},
+   {q:"It'll be cold tonight. (I think)", accept:["i think it'll be cold tonight","i think it will be cold tonight"], model:"I think it'll be cold tonight.", hint:"I think + it'll …", why:"I think it'll be cold."},
+   {q:"They won't win. (I don't think)", accept:["i don't think they'll win","i don't think they will win"], model:"I don't think they'll win.", hint:"I don't think they'll …", why:"Не I think they won't win."},
+   {q:"You'll get the job. (I'm sure)", accept:["i'm sure you'll get the job","i'm sure you will get the job"], model:"I'm sure you'll get the job.", hint:"I'm sure + you'll …", why:"I'm sure you'll get the job."},
+   {q:"The film won't be good. (I don't think)", accept:["i don't think the film'll be good","i don't think the film will be good"], model:"I don't think the film will be good.", hint:"I don't think the film will …", why:"I don't think the film will be good."},
+   {q:"We'll be late. (I think)", accept:["i think we'll be late","i think we will be late"], model:"I think we'll be late.", hint:"I think + we'll …", why:"I think we'll be late."},
+  ]},
+ {id:"e8", step:"s2", type:"order",
+  en:"8. Put the words in order", ru:"Расставь слова в правильном порядке",
+  items:[
+   {words:["think","I","rain.","it'll","don't"], accept:["i don't think it'll rain"], model:"I don't think it'll rain.", why:"I don't think + it'll rain."},
+   {words:["sure","pass.","I'm","you'll"], accept:["i'm sure you'll pass"], model:"I'm sure you'll pass.", why:"I'm sure + you'll …"},
+   {words:["be","Will","late?","she"], accept:["will she be late"], model:"Will she be late?", why:"Вопрос: Will + she + be …?"},
+   {words:["probably","We'll","win."], accept:["we'll probably win"], model:"We'll probably win.", why:"will + probably + глагол."},
+   {words:["won't","They","us.","believe"], accept:["they won't believe us"], model:"They won't believe us.", why:"They won't believe us."},
+   {words:["like","He","it.","won't","probably"], accept:["he probably won't like it"], model:"He probably won't like it.", why:"probably + won't."},
+  ]},
+ {id:"e9", step:"s2", type:"type",
+  en:"9. Find and correct the mistake. Write the correct sentence", ru:"Найди ошибку и напиши правильное предложение",
+  items:[
+   {q:"I think he won't come.", accept:["i don't think he'll come","i don't think he will come"], model:"I don't think he'll come.", hint:"Отрицание переносим в think.", why:"I don't think + will."},
+   {q:"She'll to be late.", accept:["she'll be late","she will be late"], model:"She'll be late.", hint:"После will нет to.", why:"will + be (без to)."},
+   {q:"They willn't win.", accept:["they won't win","they will not win"], model:"They won't win.", hint:"Такого слова, как willn't, нет.", why:"will not = won't."},
+   {q:"“Will you pass?” “Yes, I'll.”", accept:["yes, i will","yes i will"], model:"Yes, I will.", hint:"Краткий ответ без сокращения.", why:"Yes, I will."},
+   {q:"We not will have time.", accept:["we won't have time","we will not have time"], model:"We won't have time.", hint:"not стоит после will: will not = won't.", why:"We won't have time."},
+   {q:"He will passes the test.", accept:["he will pass the test","he'll pass the test"], model:"He will pass the test.", hint:"После will — глагол без -s.", why:"will pass (не passes)."},
+  ]},
+
+ /* ---------- STEP 3 ---------- */
+ {id:"e10", step:"s3", type:"choice",
+  en:"10. will or be going to?", ru:"will или be going to? Видно ли это сейчас или это мнение?",
+  items:[
+   {q:"Look at those black clouds! It ___.", opts:["'ll rain","'s going to rain"], a:1, why:"Мы ВИДИМ тучи сейчас → be going to."},
+   {q:"I think robots ___ all the housework one day.", opts:["will do","are going to do"], a:0, why:"I think … — это мнение → will."},
+   {q:"Be careful! You ___!", opts:["'ll fall","'re going to fall"], a:1, why:"Видно прямо сейчас, что ты падаешь → going to."},
+   {q:"I'm sure you ___ my sister. She's lovely.", opts:["'ll like","'re going to like"], a:0, why:"I'm sure — мнение → will."},
+   {q:"Look how fast he's driving! He ___!", opts:["'ll crash","'s going to crash"], a:1, why:"Видим, как он едет → going to."},
+   {q:"Maybe people ___ on Mars in 100 years.", opts:["will live","are going to live"], a:0, why:"Maybe … — догадка о будущем → will."},
+   {q:"She's very pale. Look! She ___ sick.", opts:["'ll be","'s going to be"], a:1, why:"Видим признаки сейчас → going to."},
+   {q:"Don't worry. I don't think the test ___ difficult.", opts:["will be","is going to be"], a:0, why:"I don't think … — мнение → will."},
+  ]},
+ {id:"e11", step:"s3", type:"choice",
+  en:"11. Optimist or pessimist?", ru:"Кто это сказал: оптимист или пессимист?",
+  items:[
+   {q:"“I'm sure I'll get the job.”", opts:["☀️ Optimist","🌧️ Pessimist"], a:0, why:"Хорошее предсказание."},
+   {q:"“Nobody will come to my party.”", opts:["☀️ Optimist","🌧️ Pessimist"], a:1, why:"Плохое предсказание."},
+   {q:"“It'll be sunny tomorrow.”", opts:["☀️ Optimist","🌧️ Pessimist"], a:0, why:"Хорошая погода — оптимист."},
+   {q:"“My new phone will break in a week.”", opts:["☀️ Optimist","🌧️ Pessimist"], a:1, why:"Ждёт плохого."},
+   {q:"“I don't think the test will be easy.”", opts:["☀️ Optimist","🌧️ Pessimist"], a:1, why:"Ждёт трудностей."},
+   {q:"“You'll find a better flat soon.”", opts:["☀️ Optimist","🌧️ Pessimist"], a:0, why:"Хорошее предсказание."},
+  ]},
+
+ /* ---------- MIX ---------- */
+ {id:"e12", step:"mix", type:"text",
+  en:"12. A day at the beach — complete the dialogue", ru:"Дополни диалог: will / 'll / won't + глагол в скобках",
+  parts:[
+   {who:"olly"},"The forecast says sun. It ",{accept:["'ll be","will be"],base:"be"}," a great weekend!",
+   {br:1},{who:"pete"},"I don't think it ",{accept:["'ll be","will be"],base:"be"}," sunny. It ",{accept:["'ll rain","will rain"],base:"rain"},", you'll see.",
+   {br:1},{who:"olly"},"Come on! We ",{accept:["'ll have","will have"],base:"have"}," fun.",
+   {br:1},{who:"pete"},"The beach will be full of people. We ",{accept:["won't find","will not find"],base:"not / find"}," a place to sit.",
+   {br:1},{who:"olly"},"I'm sure we ",{accept:["'ll find","will find"],base:"find"}," a nice place.",
+   {br:1},{who:"pete"},"The water ",{accept:["won't be","will not be"],base:"not / be"}," warm. It's only May!",
+   {br:1},{who:"olly"},"So… ",{accept:["will you come"],base:"you / come"}," with us or not?",
+   {br:1},{who:"pete"},"Yes, I ",{accept:["will"],base:"short answer"},". But I'm sure I ",{accept:["'ll get","will get"],base:"get"}," sunburnt.",
+  ]},
+ {id:"e13", step:"mix", type:"translate",
+  en:"13. Translate into English", ru:"Переведи на английский",
+  items:[
+   {ru:"Я думаю, завтра будет дождь.", accept:["i think it'll rain tomorrow","i think it will rain tomorrow"], model:"I think it'll rain tomorrow."},
+   {ru:"Я не думаю, что он придёт.", accept:["i don't think he'll come","i don't think he will come"], model:"I don't think he'll come."},
+   {ru:"Я уверена, что ты сдашь экзамен.", accept:["i'm sure you'll pass the exam","i'm sure you will pass the exam","i'm sure you'll pass your exam","i'm sure you will pass your exam"], model:"I'm sure you'll pass the exam."},
+   {ru:"Она, наверное, опоздает.", accept:["she'll probably be late","she will probably be late"], model:"She'll probably be late."},
+   {ru:"Они не выиграют.", accept:["they won't win","they will not win"], model:"They won't win."},
+   {ru:"— Тебе понравится фильм? — Да.", accept:["will you like the film? yes, i will","will you like the film yes i will","will you like the movie? yes, i will","will you like the movie yes i will"], model:"Will you like the film? – Yes, I will."},
+   {ru:"Смотри на эти тучи! Сейчас пойдёт дождь.", accept:["look at those clouds! it's going to rain","look at these clouds! it's going to rain","look at those clouds it's going to rain","look at these clouds it's going to rain"], model:"Look at those clouds! It's going to rain."},
+  ]},
+
+ /* ---------- YOUR TURN ---------- */
+ {id:"w1", step:"write", type:"write",
+  en:"14. Writing · Письмо",
+  ru:"Напиши ответы. Они не проверяются автоматически — их увидит учитель.",
+  items:[
+   {q:"My predictions for next year: write 6 sentences about your life next year. Use I think…, I don't think…, I'm sure… and probably.", ru:"Мои предсказания на следующий год: 6 предложений с I think / I don't think / I'm sure / probably.", min:40},
+   {q:"Your friend has a job interview tomorrow. Write 2 optimistic and 2 pessimistic predictions.", ru:"У друга завтра собеседование. Напиши 2 оптимистичных и 2 пессимистичных предсказания.", min:25},
+   {q:"The world in 2050: will people live on Mars? Will cars fly? Write 4–5 sentences with your opinion.", ru:"Мир в 2050 году: напиши 4–5 предложений со своим мнением.", min:30},
+  ]},
+];
+
+/* ===================== STATE ===================== */
+let mem = {};
+function load(){ try{ const s = localStorage.getItem(KEY); if(s) mem = JSON.parse(s)||{}; }catch(e){} }
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(mem)); }catch(e){} }
+load();
+mem.items = mem.items || {};
+mem.write = mem.write || {};
+if(mem.name) document.getElementById("sname").value = mem.name;
+document.getElementById("sname").addEventListener("input", e=>{ mem.name = e.target.value; save(); });
+
+/* ===================== HELPERS ===================== */
+const $ = (s,el=document)=>el.querySelector(s);
+function esc(s){ return String(s).replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+function norm(s){
+  let t = String(s).toLowerCase().replace(/[‘’`´]/g,"'").replace(/[“”]/g,'"').replace(/[–—-]/g," ");
+  t = t.replace(/\bwon't\b/g,"will not").replace(/\bcan't\b/g,"cannot").replace(/\bshan't\b/g,"shall not")
+       .replace(/n't\b/g," not").replace(/'ll\b/g," will").replace(/\bi'm\b/g,"i am").replace(/'re\b/g," are")
+       .replace(/\b(he|she|it|that|there|what|who|where)'s\b/g,"$1 is").replace(/'ve\b/g," have").replace(/'d\b/g," would");
+  t = t.replace(/[.,!?;:"]/g," ").replace(/\s+/g," ").trim();
+  return t;
+}
+function matches(ans, accept){ const n = norm(ans); return accept.some(a=>norm(a)===n); }
+let voice=null;
+function pickVoice(){ if(!("speechSynthesis" in window)) return; const v = speechSynthesis.getVoices(); voice = v.find(x=>/en-GB/i.test(x.lang)) || v.find(x=>/^en/i.test(x.lang)) || null; }
+if("speechSynthesis" in window){ pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+function say(text){ if(!("speechSynthesis" in window)) return; try{ speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text.replace(/___+/g,"")); u.lang="en-GB"; if(voice) u.voice=voice; u.rate=.88; speechSynthesis.speak(u);}catch(e){} }
+function sayBtn(text){ return `<button class="say" type="button" aria-label="Listen" data-say="${esc(text)}">🔊</button>`; }
+const PRAISE = ["Correct! · Верно!","Well done! · Отлично!","Great! · Супер!","Perfect! · Идеально!","Yes! · Да!"];
+const OOPS = ["Not quite. · Не совсем.","Almost! · Почти!","Try again. · Попробуй ещё раз."];
+const rnd = a => a[Math.floor(Math.random()*a.length)];
+
+/* ===================== SCORING ===================== */
+function itemKey(ex,i){ return ex.id+"-"+i; }
+function exItems(ex){ return ex.type==="text" ? ex.parts.filter(p=>p.accept) : (ex.items||[]); }
+function exTotal(ex){ return ex.type==="write" ? 0 : exItems(ex).length; }
+function exScore(ex){ let s=0,d=0; exItems(ex).forEach((_,i)=>{ const st = mem.items[itemKey(ex,i)]; if(st&&st.done){ d++; s+=st.pts||0; } }); return {s,d}; }
+function totals(){ let s=0,t=0,d=0; EX.forEach(ex=>{ if(ex.type==="write") return; const r=exScore(ex); s+=r.s; d+=r.d; t+=exTotal(ex); }); return {s,t,d}; }
+function fmt(n){ return Number.isInteger(n)? String(n) : n.toFixed(1); }
+function refresh(){
+  const {s,t,d} = totals();
+  $("#fill").style.width = (t? d/t*100:0)+"%";
+  $("#ptext").textContent = `Done ${d}/${t} · Score ${fmt(s)}`;
+  EX.forEach(ex=>{ const b = document.getElementById("sc-"+ex.id); if(b){ const r=exScore(ex); b.textContent = `${fmt(r.s)} / ${exTotal(ex)}`; } });
+  TABS.forEach(tb=>{ const el = document.getElementById("tsc-"+tb.id); if(!el) return; const exs = EX.filter(e=>e.step===tb.id && e.type!=="write"); if(!exs.length) return; let s=0,t=0,d=0; exs.forEach(e=>{const r=exScore(e); s+=r.s; d+=r.d; t+=exTotal(e);}); el.textContent = d===t && t ? `✓ ${fmt(s)}/${t}` : ""; });
+}
+
+/* ===================== RENDER: TABS & RULES ===================== */
+const RULES = {
+ start: `
+  <div class="card"><span class="tag">Hello, Elina! · Привет, Элина!</span>
+   <h2>Are you an optimist or a pessimist?</h2>
+   <p>An <b class="k">optimist</b> ☀️ thinks good things <b>will</b> happen. A <b class="ks">pessimist</b> 🌧️ thinks bad things will happen.<span class="ru-block">Оптимист думает, что всё будет хорошо, а пессимист — что всё будет плохо. Чтобы говорить о будущем так, мы используем <b>will / won't</b>.</span></p>
+   <div class="grid2" style="margin-top:10px">
+    <div class="box sun"><b>☀️ Olly the optimist</b><div class="ex-line">${sayBtn("It'll be a great weekend!")} It<span class="k">'ll be</span> a great weekend!</div><div class="ex-line">${sayBtn("I'm sure we'll find a nice place.")} I'm sure we<span class="k">'ll find</span> a nice place.</div></div>
+    <div class="box storm"><b>🌧️ Pete the pessimist</b><div class="ex-line">${sayBtn("It'll rain, you'll see.")} It<span class="k">'ll rain</span>, you'll see.</div><div class="ex-line">${sayBtn("We won't find a place to sit.")} We <span class="k">won't find</span> a place to sit.</div></div>
+   </div>
+  </div>
+  <div class="card"><h2 style="font-size:1.05rem">How to work · Как работать</h2>
+   <ol style="margin:8px 0 0;padding-left:20px">
+    <li>Read the rule card in each step and listen to the examples 🔊.<span class="ru-block">Прочитай правило в каждом шаге и послушай примеры.</span></li>
+    <li>Do the exercises. After each answer you'll see <b>why</b>.<span class="ru-block">Делай упражнения. После ответа появится объяснение.</span></li>
+    <li>Typed answers: you have 2 tries. Choice answers: the first click counts!<span class="ru-block">В письменных ответах 2 попытки. В выборе считается первый клик!</span></li>
+    <li>At the end, open <b>Results</b> and send them to your teacher.<span class="ru-block">В конце открой «Результаты» и отправь их учителю.</span></li>
+   </ol>
+   <div class="next"><button class="btn sun" data-go="s1">Start · Начать →</button></div>
+  </div>`,
+ s1: `
+  <div class="card rule"><span class="tag">Step 1 · Шаг 1 · Rule</span>
+   <h2>will / won't for predictions</h2>
+   <p>We use <b>will / won't + verb</b> to say what we <b>think, guess or know</b> about the future.<span class="ru-block">will / won't + глагол — когда мы <b>предсказываем</b> будущее: думаем, предполагаем, уверены. По-русски: «будет», «сдаст», «опоздает».</span></p>
+   <table class="form">
+    <tr><td style="color:var(--orange)">+</td><td>I / You / He / She / It / We / They <span class="k">'ll be</span> late.<span class="ru-block">'ll = will</span></td></tr>
+    <tr><td style="color:var(--storm)">–</td><td>I / You / He / She / It / We / They <span class="ks">won't be</span> late.<span class="ru-block">won't = will not</span></td></tr>
+    <tr><td>?</td><td><span class="k">Will</span> I / you / he / she / it / we / they <b>be</b> late?</td></tr>
+    <tr><td style="color:var(--green)">✓✗</td><td><span class="k">Yes,</span> I <span class="k">will</span>. · <span class="ks">No,</span> I <span class="ks">won't</span>.<span class="ru-block">В кратком ответе НЕ сокращаем: Yes, I will (не Yes, I'll).</span></td></tr>
+   </table>
+   <div class="note"><b>Important · Важно:</b> will is the same for all persons, and the verb after it has <b>no to</b> and <b>no -s</b>.<span class="ru-block">will одинаковый для всех (I, he, they…). После will — глагол без to и без -s: <i>He will pass</i>, а не <i>He will passes / will to pass</i>. В отрицании не нужен don't/doesn't: <i>He won't come</i>.</span></div>
+   <div style="margin-top:10px">
+    <div class="ex-line">${sayBtn("She'll be late. She's always late!")} She<span class="k">'ll be</span> late. She's always late!</div>
+    <div class="ex-line">${sayBtn("The film's in French. We won't understand anything.")} The film's in French. We <span class="ks">won't understand</span> anything.</div>
+    <div class="ex-line">${sayBtn("Will it be sunny tomorrow? No, it won't.")} <span class="k">Will</span> it be sunny tomorrow? – No, it <span class="ks">won't</span>.</div>
+   </div>
+  </div>
+  <div class="machine" id="machine">
+   <span class="tag" style="color:var(--sun)">Prediction machine · Машина предсказаний</span>
+   <div class="screen" id="mscreen" aria-live="polite"></div>
+   <div class="btns">
+    <button data-m="pos">+ positive</button><button data-m="neg">– negative</button><button data-m="q">? question</button><button data-m="yes" class="alt">✓ yes</button><button data-m="no" class="alt">✗ no</button><button data-m="next" class="alt">↻ new sentence</button>
+   </div>
+   <div class="expl" id="mexpl"></div>
+  </div>`,
+ s2: `
+  <div class="card rule"><span class="tag">Step 2 · Шаг 2 · Rule</span>
+   <h2>I think / I don't think / I'm sure + will</h2>
+   <p>We often start a prediction with <b>I think</b>, <b>I don't think</b> or <b>I'm sure</b>.<span class="ru-block">Предсказания часто начинаются с «я думаю / я не думаю / я уверена».</span></p>
+   <div class="ex-line">${sayBtn("I think it'll rain tomorrow.")} <b>I think</b> it<span class="k">'ll rain</span> tomorrow.</div>
+   <div class="ex-line">${sayBtn("I'm sure you'll like it. It's a great book.")} <b>I'm sure</b> you<span class="k">'ll like</span> it. It's a great book.</div>
+   <div class="ex-line">${sayBtn("I don't think he'll pass the exam.")} <b>I don't think</b> he<span class="k">'ll pass</span> the exam.</div>
+   <div class="note"><b>⚠ Typical mistake · Типичная ошибка</b><span class="ru-block">По-русски мы говорим «Я думаю, он <u>не</u> сдаст». В английском отрицание переходит в <b>think</b>:</span>
+    <div class="wrongright"><div class="wr"><span class="x">I think he won't pass the exam.</span></div><div class="wr"><span class="v">✓ I don't think he'll pass the exam.</span></div></div></div>
+   <h2 style="font-size:1.05rem;margin-top:14px">probably · наверное</h2>
+   <div class="grid2" style="margin-top:6px">
+    <div class="box sun"><b>+</b> will + <b>probably</b> + verb<div class="ex-line">${sayBtn("She'll probably be late.")} She'll <b>probably</b> be late.</div></div>
+    <div class="box storm"><b>–</b> <b>probably</b> + won't + verb<div class="ex-line">${sayBtn("She probably won't come.")} She <b>probably</b> won't come.</div></div>
+   </div>
+  </div>`,
+ s3: `
+  <div class="card rule"><span class="tag">Step 3 · Шаг 3 · Rule</span>
+   <h2>will or be going to?</h2>
+   <p>Both talk about the future, but:<span class="ru-block">Оба говорят о будущем и по-русски переводятся одинаково («будет»). Разница в том, <b>откуда</b> мы знаем:</span></p>
+   <div class="grid2">
+    <div class="box sun"><b>💭 will</b> = what you <b>think or believe</b><span class="ru-block">мнение, догадка (часто после I think, I'm sure, maybe)</span>
+     <div class="ex-line">${sayBtn("I think it'll rain tomorrow.")} I think it'll rain tomorrow.</div>
+     <div class="ex-line">${sayBtn("They'll win. They're the best team!")} They'll win. They're the best team!</div></div>
+    <div class="box storm"><b>👀 be going to</b> = you can <b>see</b> it now<span class="ru-block">есть признаки прямо сейчас (Look! / Be careful!)</span>
+     <div class="ex-line">${sayBtn("Look at the clouds. It's going to rain.")} Look at the clouds. It's going to rain.</div>
+     <div class="ex-line">${sayBtn("They're playing very well. They're going to win.")} They're playing very well. They're going to win.</div></div>
+   </div>
+  </div>`,
+ mix: `<div class="card"><span class="tag">Step 4 · Шаг 4</span><h2>Mix · Микс</h2><p>Everything together. Remember: will + verb, I don't think + will, going to when you can see it.<span class="ru-block">Всё вместе. Помни: will + глагол; I don't think + will; going to — когда видно сейчас.</span></p></div>`,
+ write: `<div class="card"><span class="tag">Step 5 · Шаг 5</span><h2>Your turn · Твоя очередь ✍️</h2><p>Be an optimist, a pessimist — or both!<span class="ru-block">Будь оптимисткой, пессимисткой — или и той, и другой!</span></p></div>`,
+};
+
+function buildTabs(){
+  const nav = $("#tabs");
+  nav.innerHTML = TABS.map(t=>`<button class="tab" type="button" data-tab="${t.id}" id="tab-${t.id}">${t.en}<span class="ru"> · ${t.ru}</span><span class="sc" id="tsc-${t.id}"></span></button>`).join("");
+  const main = $("#main");
+  main.innerHTML = TABS.map(t=>`<section class="panel" id="p-${t.id}" aria-labelledby="tab-${t.id}"></section>`).join("");
+  TABS.forEach(t=>{
+    const p = document.getElementById("p-"+t.id);
+    if(t.id==="results"){ return; }
+    let html = RULES[t.id]||"";
+    EX.filter(e=>e.step===t.id).forEach(e=>{ html += `<div class="ex" id="ex-${e.id}"></div>`; });
+    const idx = TABS.findIndex(x=>x.id===t.id);
+    if(t.id!=="start" && idx < TABS.length-1) html += `<div class="next"><button class="btn sun" data-go="${TABS[idx+1].id}">Next · Дальше →</button></div>`;
+    p.innerHTML = html;
+  });
+  EX.forEach(renderEx);
+  initMachine();
+}
+function showTab(id, noScroll){
+  document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active", b.dataset.tab===id));
+  document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("active", p.id==="p-"+id));
+  if(id==="results") renderResults();
+  mem.tab = id; save();
+  if(!noScroll) window.scrollTo({top: document.querySelector(".bar").offsetTop, behavior:"smooth"});
+  const b = document.getElementById("tab-"+id); if(b && b.scrollIntoView) b.scrollIntoView({inline:"center",block:"nearest"});
+}
+
+/* ===================== RENDER: EXERCISES ===================== */
+function exHead(ex){ return `<div class="ex-head"><div><h3>${ex.en}</h3><div class="ru">${ex.ru}</div></div>${ex.type!=="write"?`<span class="ex-score" id="sc-${ex.id}"></span>`:""}</div>`; }
+function renderEx(ex){
+  const box = document.getElementById("ex-"+ex.id);
+  if(ex.type==="text"){ box.innerHTML = exHead(ex) + renderText(ex); bindText(ex); return; }
+  let html = exHead(ex);
+  ex.items.forEach((it,i)=>{ html += `<div class="item" id="it-${ex.id}-${i}"></div>`; });
+  box.innerHTML = html;
+  ex.items.forEach((it,i)=>renderItem(ex,i));
+}
+function renderItem(ex,i){
+  const it = ex.items[i], k = itemKey(ex,i), st = mem.items[k] || {};
+  const el = document.getElementById(`it-${ex.id}-${i}`);
+  const num = `<span class="qn">${i+1}</span>`;
+  if(ex.type==="choice"){
+    el.innerHTML = `<div class="qrow">${num}<div class="q">${esc(it.q)}</div></div><div class="opts">${it.opts.map((o,j)=>`<button type="button" class="opt" data-j="${j}">${esc(o)}</button>`).join("")}</div><div class="fb"></div>`;
+    const btns = el.querySelectorAll(".opt");
+    const finish = (chosen, silent)=>{
+      btns.forEach((b,j)=>{ b.disabled=true; if(j===it.a) b.classList.add("right"); if(j===chosen && j!==it.a) b.classList.add("wrong"); });
+      const ok = chosen===it.a, fb = el.querySelector(".fb");
+      fb.className = "fb show "+(ok?"good":"bad");
+      fb.innerHTML = `<b>${ok? rnd(PRAISE) : rnd(OOPS)+" → "+esc(it.opts[it.a])}</b><span class="why">💡 ${esc(it.why)}</span>`;
+      if(ok && !silent && ex.id!=="e11") say(it.q.replace(/___/, it.opts[it.a]).replace(/[“”]/g,""));
+    };
+    if(st.done) finish(st.choice, true);
+    btns.forEach(b=>b.addEventListener("click",()=>{
+      if(mem.items[k] && mem.items[k].done) return;
+      const j = +b.dataset.j;
+      mem.items[k] = {done:true, choice:j, pts: j===it.a?1:0, answer: it.opts[j], correct: it.opts[it.a], q: it.q};
+      save(); finish(j,false); refresh();
+    }));
+    return;
+  }
+  if(ex.type==="type" || ex.type==="translate"){
+    const qtxt = ex.type==="translate" ? `🇷🇺 ${esc(it.ru)}` : esc(it.q);
+    el.innerHTML = `<div class="qrow">${num}<div class="q">${qtxt}</div></div><div class="inrow"><input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Answer ${i+1}"><button class="btn" type="button">Check · Проверить</button></div><div class="fb"></div>`;
+    const inp = el.querySelector("input"), btn = el.querySelector(".btn"), fb = el.querySelector(".fb");
+    const lock = (state)=>{
+      inp.value = state.answer||""; inp.disabled = true; btn.style.display="none";
+      inp.classList.add(state.pts>0?"ok":"bad");
+      const why = it.why ? `<span class="why">💡 ${esc(it.why)}</span>` : "";
+      if(state.pts===1 && !state.self){ fb.className="fb show good"; fb.innerHTML=`<b>${rnd(PRAISE)}</b> ${sayBtn(it.model)} ${esc(it.model)}${why}`; }
+      else if(state.pts===0.5){ fb.className="fb show good"; fb.innerHTML=`<b>Correct with a hint · Верно с подсказкой</b> ${sayBtn(it.model)} ${esc(it.model)}${why}`; }
+      else if(state.self){ fb.className="fb show good"; fb.innerHTML=`<b>Marked as correct · Отмечено как верное ✓</b><span class="why">Model · Образец: ${esc(it.model)}</span>`; }
+      else { fb.className="fb show bad"; fb.innerHTML=`<b>Correct answer · Правильный ответ:</b> ${sayBtn(it.model)} ${esc(it.model)}${why}`;
+        if(ex.type==="translate" && !state.selfOffered){ /* handled below */ } }
+    };
+    if(st.done){ lock(st); if(ex.type==="translate" && st.pts===0) addSelf(ex,i,el,inp,fb,lock); return; }
+    if(st.tries===1){ fb.className="fb show hint"; fb.innerHTML = `<b>${rnd(OOPS)}</b> ${esc(it.hint||"Check the rule · Проверь правило.")} <span class="why">Try again · Попробуй ещё раз.</span>`; inp.value = st.last||""; }
+    const check = ()=>{
+      const v = inp.value.trim(); if(!v) { inp.focus(); return; }
+      const cur = mem.items[k] || {tries:0};
+      const ok = matches(v, it.accept);
+      let note = "";
+      if(ok && ex.type!=="translate" && /\?\s*$/.test(it.model) && !/\?\s*$/.test(v)) note = " (Don't forget “?” · Не забудь знак вопроса)";
+      if(ok){
+        const pts = cur.tries>=1 && ex.type!=="translate" ? 0.5 : 1;
+        mem.items[k] = {done:true, pts, answer:v, correct:it.model, q: it.q||it.ru, tries:(cur.tries||0)+1};
+        save(); lock(mem.items[k]); if(note) fb.innerHTML += `<span class="why">${note}</span>`; say(it.model); refresh(); return;
+      }
+      if(ex.type==="translate"){
+        mem.items[k] = {done:true, pts:0, answer:v, correct:it.model, q:it.ru, tries:1};
+        save(); lock(mem.items[k]); addSelf(ex,i,el,inp,fb,lock); refresh(); return;
+      }
+      if(!cur.tries){
+        mem.items[k] = {tries:1, last:v}; save();
+        inp.classList.add("bad"); setTimeout(()=>inp.classList.remove("bad"),700);
+        fb.className="fb show hint"; fb.innerHTML = `<b>${rnd(OOPS)}</b> ${esc(it.hint||"")} <span class="why">Try again · Попробуй ещё раз.</span>`;
+      } else {
+        mem.items[k] = {done:true, pts:0, answer:v, correct:it.model, q:it.q, tries:2}; save(); lock(mem.items[k]); refresh();
+      }
+    };
+    btn.addEventListener("click",check);
+    inp.addEventListener("keydown",e=>{ if(e.key==="Enter") check(); });
+    return;
+  }
+  if(ex.type==="order"){
+    el.innerHTML = `<div class="qrow">${num}<div class="q ru">Tap the words · Нажимай на слова по порядку</div></div><div class="built" aria-label="Your sentence"></div><div class="tiles"></div><div class="inrow"><button class="btn ghost" type="button" data-r>↺ Clear · Сбросить</button><button class="btn" type="button" data-c>Check · Проверить</button></div><div class="fb"></div>`;
+    const built = el.querySelector(".built"), tiles = el.querySelector(".tiles"), fb = el.querySelector(".fb");
+    const order = shuffleStable(it.words, ex.id+i);
+    let picked = [];
+    const draw = ()=>{
+      tiles.innerHTML = order.map((w,j)=>`<button class="tile ${picked.includes(j)?"used":""}" type="button" data-j="${j}" ${picked.includes(j)?"disabled":""}>${esc(w)}</button>`).join("");
+      built.innerHTML = picked.map((j,n)=>`<button class="tile" type="button" data-n="${n}">${esc(order[j])}</button>`).join("");
+    };
+    const lock = (state)=>{
+      tiles.innerHTML=""; built.innerHTML = `<span style="padding:6px 8px;font-weight:800">${esc(state.answer)}</span>`;
+      el.querySelector("[data-r]").style.display="none"; el.querySelector("[data-c]").style.display="none";
+      const why = `<span class="why">💡 ${esc(it.why)}</span>`;
+      fb.className = "fb show "+(state.pts>0?"good":"bad");
+      fb.innerHTML = state.pts>0 ? `<b>${state.pts===1?rnd(PRAISE):"Correct with a hint · Верно со второй попытки"}</b> ${sayBtn(it.model)} ${esc(it.model)}${why}` : `<b>Correct answer · Правильный ответ:</b> ${sayBtn(it.model)} ${esc(it.model)}${why}`;
+    };
+    if(st.done){ lock(st); return; }
+    draw();
+    tiles.addEventListener("click",e=>{ const b=e.target.closest(".tile"); if(!b) return; picked.push(+b.dataset.j); draw(); });
+    built.addEventListener("click",e=>{ const b=e.target.closest(".tile"); if(!b) return; picked.splice(+b.dataset.n,1); draw(); });
+    el.querySelector("[data-r]").addEventListener("click",()=>{ picked=[]; draw(); });
+    el.querySelector("[data-c]").addEventListener("click",()=>{
+      if(picked.length<order.length){ fb.className="fb show hint"; fb.innerHTML="Use all the words · Используй все слова."; return; }
+      const v = picked.map(j=>order[j]).join(" ");
+      const cur = mem.items[k] || {tries:0};
+      if(matches(v, it.accept)){ mem.items[k]={done:true, pts: cur.tries?0.5:1, answer:v, correct:it.model, q:it.words.join(" / ")}; save(); lock(mem.items[k]); say(it.model); refresh(); return; }
+      if(!cur.tries){ mem.items[k]={tries:1}; save(); fb.className="fb show hint"; fb.innerHTML=`<b>${rnd(OOPS)}</b> ${esc(it.why)} <span class="why">Try again · Попробуй ещё раз.</span>`; picked=[]; draw(); }
+      else { mem.items[k]={done:true, pts:0, answer:v, correct:it.model, q:it.words.join(" / ")}; save(); lock(mem.items[k]); refresh(); }
+    });
+    return;
+  }
+  if(ex.type==="write"){
+    const val = mem.write[k] || "";
+    el.innerHTML = `<div class="qrow">${num}<div><div class="q">${esc(it.q)}</div><div class="ru">${esc(it.ru)}</div></div></div><textarea aria-label="Writing ${i+1}" placeholder="Write here · Пиши здесь…">${esc(val)}</textarea><div class="wc"></div>`;
+    const ta = el.querySelector("textarea"), wc = el.querySelector(".wc");
+    const upd = ()=>{ const n = (ta.value.trim().match(/\S+/g)||[]).length; wc.textContent = `${n} words · слов (aim for ${it.min}+ · постарайся ${it.min}+)`; };
+    upd(); ta.addEventListener("input",()=>{ mem.write[k]=ta.value; save(); upd(); });
+  }
+}
+function addSelf(ex,i,el,inp,fb,lock){
+  const k = itemKey(ex,i);
+  const b = document.createElement("button"); b.type="button"; b.className="btn green"; b.style.marginTop="8px";
+  b.textContent = "My answer is also correct ✓ · Мой ответ тоже верный";
+  b.addEventListener("click",()=>{ const st = mem.items[k]; st.pts=1; st.self=true; save(); lock(st); b.remove(); refresh(); });
+  fb.appendChild(document.createElement("br")); fb.appendChild(b);
+}
+function shuffleStable(arr, seed){
+  let h=0; for(const c of seed) h=(h*31+c.charCodeAt(0))>>>0;
+  const a = arr.slice(); for(let i=a.length-1;i>0;i--){ h=(h*1103515245+12345)>>>0; const j=h%(i+1); [a[i],a[j]]=[a[j],a[i]]; }
+  if(a.join(" ")===arr.join(" ") && a.length>1) [a[0],a[1]]=[a[1],a[0]];
+  return a;
+}
+
+/* gap text */
+function renderText(ex){
+  let g=0, html = `<div class="gaptext">`;
+  ex.parts.forEach(p=>{
+    if(typeof p==="string") html += esc(p);
+    else if(p.br) html += "<br>";
+    else if(p.who) html += `<span class="who ${p.who}">${p.who==="olly"?"Olly":"Pete"}</span>`;
+    else { html += `<input class="gap" data-g="${g}" aria-label="Gap ${g+1}" autocomplete="off" autocapitalize="off" spellcheck="false"> <span class="gaphint">(${esc(p.base)})</span>`; g++; }
+  });
+  html += `</div><div class="inrow"><button class="btn" type="button" data-tc>Check · Проверить</button></div><div class="fb"></div>`;
+  return html;
+}
+function bindText(ex){
+  const box = document.getElementById("ex-"+ex.id), gaps = exItems(ex), fb = box.querySelector(".fb");
+  const inputs = box.querySelectorAll(".gap");
+  const paint = ()=>{
+    let allDone = true;
+    inputs.forEach((inp,i)=>{
+      const st = mem.items[itemKey(ex,i)] || {};
+      if(st.done){ inp.value = st.pts>0 ? st.answer : gaps[i].accept[0]; inp.disabled=true; inp.classList.add(st.pts>0?"ok":"bad"); if(st.pts===0) inp.title="Your answer: "+st.answer; }
+      else { allDone=false; if(st.last!=null && !inp.value) inp.value = st.last; }
+    });
+    if(allDone){ box.querySelector("[data-tc]").style.display="none"; fb.className="fb show good"; fb.innerHTML = `<b>Done! · Готово!</b> Red gaps show the correct answer. · В красных пропусках — правильный ответ. <button class="say" data-say="${esc(fullText(ex))}" aria-label="Listen to the dialogue">🔊</button>`; }
+  };
+  paint();
+  box.querySelector("[data-tc]").addEventListener("click",()=>{
+    let wrong=0, empty=0;
+    inputs.forEach((inp,i)=>{
+      const k = itemKey(ex,i), st = mem.items[k] || {tries:0}; if(st.done) return;
+      const v = inp.value.trim(); if(!v){ empty++; return; }
+      if(matches(v, gaps[i].accept)) mem.items[k] = {done:true, pts: st.tries?0.5:1, answer:v, correct:gaps[i].accept[0], q:"Dialogue gap "+(i+1)+" ("+gaps[i].base+")"};
+      else if(!st.tries){ mem.items[k] = {tries:1, last:v}; wrong++; inp.classList.add("bad"); }
+      else mem.items[k] = {done:true, pts:0, answer:v, correct:gaps[i].accept[0], q:"Dialogue gap "+(i+1)+" ("+gaps[i].base+")"};
+    });
+    save(); paint(); refresh();
+    if(empty && !wrong){ fb.className="fb show hint"; fb.innerHTML="Fill in all the gaps · Заполни все пропуски."; }
+    else if(wrong){ fb.className="fb show hint"; fb.innerHTML=`<b>${wrong} gap(s) to fix · Исправь пропуски, отмеченные красным.</b> Remember: positive 'll + verb, negative won't + verb, short answer without 'll. · Помни: 'll / won't + глагол, в кратком ответе — will.`; }
+  });
+}
+function fullText(ex){ return ex.parts.map(p=> typeof p==="string"? p : p.br? " " : p.who? "" : p.accept[0]).join("").replace(/ '/g,"'"); }
+
+/* demo machine */
+const MSENT = [
+ {s:"It", v:"rain", rest:"tomorrow", ru:"Завтра будет дождь."},
+ {s:"She", v:"be", rest:"late", ru:"Она опоздает."},
+ {s:"They", v:"win", rest:"the match", ru:"Они выиграют матч."},
+ {s:"You", v:"like", rest:"the film", ru:"Тебе понравится фильм."},
+];
+let mi=0, mmode="pos";
+function initMachine(){
+  const draw = ()=>{
+    const x = MSENT[mi], sc = $("#mscreen"), ex = $("#mexpl");
+    let parts, expl, text;
+    const subj = x.s, low = x.s==="It"?"it":x.s==="She"?"she":x.s==="They"?"they":"you";
+    if(mmode==="pos"){ parts=[subj,`<span class="hl">will</span>`,x.v,x.rest+"."]; text=`${subj} will ${x.v} ${x.rest}.`; expl=`+ will + ${x.v}. Short: ${subj}'ll ${x.v}. · ${x.ru}`; }
+    if(mmode==="neg"){ parts=[subj,`<span class="hl">won't</span>`,x.v,x.rest+"."]; text=`${subj} won't ${x.v} ${x.rest}.`; expl=`– won't = will not. No don't / doesn't! · Отрицание: won't + глагол.`; }
+    if(mmode==="q"){ parts=[`<span class="hl">Will</span>`,low,x.v,x.rest+"?"]; text=`Will ${low} ${x.v} ${x.rest}?`; expl=`? Will goes first. · Will ставим в начало.`; }
+    if(mmode==="yes"){ parts=[`Yes,`,low==="you"?"I":low,`<span class="hl">will</span>.`]; text=`Yes, ${low==="you"?"I":low} will.`; expl=`✓ No contraction: Yes, I will (not Yes, I'll). · Без сокращения.`; }
+    if(mmode==="no"){ parts=[`No,`,low==="you"?"I":low,`<span class="hl">won't</span>.`]; text=`No, ${low==="you"?"I":low} won't.`; expl=`✗ No, … won't.`; }
+    sc.innerHTML = parts.map(p=>`<span class="pop">${p}</span>`).join(" ") + ` ${sayBtn(text)}`;
+    ex.textContent = expl;
+  };
+  document.querySelectorAll("[data-m]").forEach(b=>b.addEventListener("click",()=>{ const m=b.dataset.m; if(m==="next"){ mi=(mi+1)%MSENT.length; mmode="pos"; } else mmode=m; draw(); }));
+  draw();
+}
+
+/* ===================== RESULTS & REPORT ===================== */
+function studentName(){ return ($("#sname").value||"Elina").trim(); }
+function band(p){
+  if(p>=90) return ["☀️ Brilliant! You're a will / won't expert.","Блестяще! Ты отлично знаешь will / won't."];
+  if(p>=75) return ["🌤️ Very good! Just a few small mistakes.","Очень хорошо! Всего несколько небольших ошибок."];
+  if(p>=50) return ["⛅ Good work! Look at your mistakes and the rules again.","Хорошая работа! Посмотри ещё раз на ошибки и правила."];
+  return ["🌧️ Don't worry – it'll get easier! Read the rules again and try once more.","Не переживай — дальше будет легче! Перечитай правила и попробуй ещё раз."];
+}
+function mistakes(){
+  const out=[]; EX.forEach(ex=>{ if(ex.type==="write") return; exItems(ex).forEach((_,i)=>{ const st=mem.items[itemKey(ex,i)]; if(st&&st.done&&st.pts<1) out.push({ex:ex.en, q:st.q, a:st.answer, c:st.correct, half:st.pts===0.5}); }); });
+  return out;
+}
+function report(){
+  const {s,t,d} = totals(), pct = t? Math.round(s/t*100):0, L=[];
+  L.push(`HOMEWORK: ${TITLE}`); L.push(`Student: ${studentName()}`); L.push(`Date: ${new Date().toLocaleString("en-GB")}`);
+  L.push(`Score: ${fmt(s)} / ${t} (${pct}%) · answered ${d}/${t}`); L.push("");
+  L.push("BY EXERCISE:"); EX.forEach(ex=>{ if(ex.type==="write") return; const r=exScore(ex); L.push(`- ${ex.en}: ${fmt(r.s)}/${exTotal(ex)}${r.d<exTotal(ex)?` (not finished: ${r.d}/${exTotal(ex)})`:""}`); });
+  const m = mistakes(); L.push(""); L.push(`MISTAKES (${m.length}):`);
+  m.forEach(x=>L.push(`• ${x.q}\n   answer: ${x.a}${x.half?" (2nd try)":""}\n   correct: ${x.c}`));
+  const selfs=[]; EX.forEach(ex=>exItems(ex).forEach((_,i)=>{ const st=mem.items[itemKey(ex,i)]; if(st&&st.self) selfs.push(`• ${st.q} → ${st.answer} (model: ${st.correct})`); }));
+  if(selfs.length){ L.push(""); L.push("SELF-MARKED AS CORRECT (please check):"); L.push(...selfs); }
+  L.push(""); L.push("WRITING:");
+  EX.filter(e=>e.type==="write").forEach(ex=>ex.items.forEach((it,i)=>{ L.push(`${i+1}. ${it.q}`); L.push((mem.write[itemKey(ex,i)]||"(empty)").trim()); L.push(""); }));
+  L.push("ALL ANSWERS:");
+  EX.forEach(ex=>{ if(ex.type==="write") return; L.push(ex.en); exItems(ex).forEach((_,i)=>{ const st=mem.items[itemKey(ex,i)]; L.push(`  ${i+1}. ${st&&st.done? st.answer+(st.pts===1?" ✓":st.pts===0.5?" ½":" ✗") : "—"}`); }); });
+  return L.join("\n");
+}
+function renderResults(){
+  const p = $("#p-results"), {s,t,d} = totals(), pct = t? Math.round(s/t*100):0, [en,ru]=band(pct), m = mistakes();
+  const subj = `${TITLE} — ${studentName()} — ${fmt(s)}/${t}`;
+  const full = report();
+  const short = full.length>1500 ? full.slice(0,1500)+"\n…\n(Full report: use “Copy text” · Полный отчёт — кнопка «Скопировать»)" : full;
+  const enc = encodeURIComponent;
+  p.innerHTML = `
+   <div class="card"><span class="tag">Results · Результаты</span>
+    <div class="big">${fmt(s)} / ${t} <span style="font-size:1.2rem">· ${pct}%</span></div>
+    <p><b>${en}</b><span class="ru-block">${ru}</span></p>
+    <p class="ru">Answered · Отвечено: ${d}/${t}${d<t?" — some exercises are not finished · некоторые упражнения не закончены":""}</p>
+    <ul class="rlist">${EX.filter(e=>e.type!=="write").map(ex=>{const r=exScore(ex); return `<li><span>${ex.en}</span><b>${fmt(r.s)}/${exTotal(ex)}</b></li>`;}).join("")}</ul>
+   </div>
+   <div class="card"><h2 style="font-size:1.05rem">Mistakes to review · Ошибки (${m.length})</h2>
+    ${m.length? m.map(x=>`<div class="mist"><b>${esc(x.q)}</b><br>✗ ${esc(x.a)}${x.half?" <span class='ru'>(2nd try · со 2-й попытки)</span>":""}<br>✓ <b style="color:var(--green)">${esc(x.c)}</b></div>`).join("") : "<p>No mistakes! · Ошибок нет! 🎉</p>"}
+   </div>
+   <div class="card"><h2 style="font-size:1.05rem">Send to your teacher · Отправь учителю</h2>
+    <p class="ru">Choose one way · Выбери один способ. Teacher's email: <span class="email">${TEACHER}</span></p>
+    <div class="send">
+     ${navigator.share?`<button class="btn sun" type="button" id="bshare">📤 Share · Поделиться</button>`:""}
+     <a class="btn" target="_blank" rel="noopener" href="https://mail.google.com/mail/?view=cm&fs=1&to=${enc(TEACHER)}&su=${enc(subj)}&body=${enc(short)}">Gmail</a>
+     <a class="btn" target="_blank" rel="noopener" href="https://t.me/share/url?url=${enc(subj)}&text=${enc(short)}">Telegram</a>
+     <a class="btn" target="_blank" rel="noopener" href="https://wa.me/?text=${enc(subj+"\n\n"+short)}">WhatsApp</a>
+     <a class="btn" href="mailto:${TEACHER}?subject=${enc(subj)}&body=${enc(short)}">Email app · Почта</a>
+     <button class="btn ghost" type="button" id="bcopy">📋 Copy text · Скопировать</button>
+    </div>
+    <div class="fb" id="copyfb"></div>
+   </div>
+   <div class="card"><h2 style="font-size:1.05rem">Start again · Начать заново</h2>
+    <button class="btn ghost" type="button" id="breset">🗑 Delete all answers · Удалить все ответы</button>
+    <div class="confirm" id="confirm"><span>Delete all answers? · Удалить все ответы?</span><button class="btn" type="button" id="ryes" style="background:var(--red)">Yes · Да</button><button class="btn ghost" type="button" id="rno">No · Нет</button></div>
+   </div>`;
+  const sb = $("#bshare"); if(sb) sb.addEventListener("click",()=>{ navigator.share({title:subj, text:full}).catch(()=>{}); });
+  $("#bcopy").addEventListener("click",()=>copyText(full));
+  $("#breset").addEventListener("click",()=>$("#confirm").classList.add("show"));
+  $("#rno").addEventListener("click",()=>$("#confirm").classList.remove("show"));
+  $("#ryes").addEventListener("click",()=>{ const nm = mem.name; mem = {items:{}, write:{}, name:nm}; save(); buildTabs(); bindGlobal(); refresh(); showTab("start"); });
+}
+function copyText(t){
+  const fb = $("#copyfb");
+  const done = ()=>{ fb.className="fb show good"; fb.textContent="Copied! Paste it into a message to your teacher. · Скопировано! Вставь в сообщение учителю."; };
+  const fallback = ()=>{ const ta=document.createElement("textarea"); ta.value=t; ta.style.position="fixed"; ta.style.opacity="0"; document.body.appendChild(ta); ta.select(); try{ document.execCommand("copy"); done(); }catch(e){ fb.className="fb show hint"; fb.textContent="Select and copy the text manually. · Выдели и скопируй текст вручную."; } ta.remove(); };
+  if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done, fallback); else fallback();
+}
+
+/* ===================== GLOBAL EVENTS ===================== */
+let bound=false;
+function bindGlobal(){
+  if(bound) return; bound=true;
+  document.addEventListener("click",e=>{
+    const t = e.target.closest("[data-tab]"); if(t){ showTab(t.dataset.tab); return; }
+    const g = e.target.closest("[data-go]"); if(g){ showTab(g.dataset.go); return; }
+    const s = e.target.closest("[data-say]"); if(s){ say(s.dataset.say); }
+  });
+}
+buildTabs(); bindGlobal(); refresh();
+showTab(mem.tab && TABS.some(t=>t.id===mem.tab) ? mem.tab : "start", true);
+</script>
+</body>
+</html>
