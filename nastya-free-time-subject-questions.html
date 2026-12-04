@@ -1,0 +1,1291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nastya · How the world spends its free time · subject questions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600;700;800&family=Unbounded:wght@500;700&display=swap&subset=cyrillic" rel="stylesheet">
+<style>
+
+:root{
+  --ink:#22223B; --ink2:#5B5A72; --bg:#F6F4FB; --card:#FFFFFF; --line:#E4E0F0; --tint:#F3F0FA;
+  --coral:#E85D4A; --coral-soft:#FCE4DF; --teal:#1B998B; --teal-soft:#DDF3F0;
+  --sun:#FFC857; --sun-soft:#FFF4D6; --violet:#7D6BC9; --violet-soft:#ECE8FA;
+  --ok:#22865A; --ok-soft:#DFF3E8; --bad:#C8402A; --bad-soft:#FBE2DC;
+  --radius:18px; --shadow:0 2px 12px rgba(34,34,59,.08);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);font-size:17px;line-height:1.55}
+h1,h2,h3{font-family:"Prata",Georgia,serif;font-weight:400;line-height:1.2;margin:0}
+button{font-family:inherit;font-size:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px}
+.ru{color:var(--ink2);font-size:.92em}
+.small{font-size:.88em}
+.muted{color:var(--ink2)}
+
+/* header */
+header.top{background:var(--ink);color:#fff;padding:24px 0 26px;position:relative;overflow:hidden}
+.top .kicker{display:inline-block;background:var(--coral);color:#fff;border-radius:999px;padding:3px 12px;font-weight:800;font-size:.78em;letter-spacing:.06em}
+.top h1{font-size:2.1em;margin:12px 0 4px;color:#fff}
+.top .sub{color:var(--sun);margin:0 0 4px;font-weight:700}
+.top .sub2{color:#D9D5EA;margin:0}
+.bubbles{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 4px}
+.bub{position:relative;border-radius:16px;padding:8px 14px;font-weight:700;font-size:.92em;max-width:300px}
+.bub::after{content:"";position:absolute;bottom:-8px;left:20px;border:8px solid transparent;border-bottom:0;border-top-color:inherit}
+.bub.c{background:var(--coral);color:#fff;border-color:var(--coral)}
+.bub.s{background:var(--sun);color:var(--ink);border-color:var(--sun)}
+.bub.t{background:var(--teal);color:#fff;border-color:var(--teal)}
+.feather{position:absolute;right:-10px;top:8px;font-size:5.5em;opacity:.18;transform:rotate(-25deg);pointer-events:none}
+.order{background:rgba(255,255,255,.08);border-radius:14px;padding:10px 12px;margin:14px 0 0;font-size:.93em}
+.order .ru{color:#CFCBE3}
+.namebox{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px}
+.namebox input{border:0;border-radius:10px;padding:8px 12px;font:inherit;width:170px;min-height:44px}
+
+/* sticky bar */
+.sticky{position:sticky;top:0;z-index:20;background:var(--bg);box-shadow:0 2px 8px rgba(34,34,59,.08)}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:10px 16px 6px;max-width:900px;margin:0 auto;scrollbar-width:thin}
+.tab{flex:0 0 auto;border:2px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;min-height:44px;font-weight:700;font-size:.88em;white-space:nowrap;line-height:1.15;text-align:center}
+.tab .ru{display:block;font-size:.8em;font-weight:600}
+.tab.active{background:var(--ink);border-color:var(--ink);color:#fff}
+.tab.active .ru{color:#CFCBE3}
+.tab .badge{display:inline-block;margin-left:6px;background:var(--sun);color:var(--ink);border-radius:999px;padding:0 7px;font-size:.78em}
+.progress{max-width:900px;margin:0 auto;padding:0 16px 10px;display:flex;align-items:center;gap:10px;font-size:.88em;font-weight:700}
+.bar{flex:1;height:10px;background:#fff;border-radius:999px;overflow:hidden;border:1px solid var(--line)}
+.bar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--sun),var(--coral));transition:width .4s}
+
+main{padding:18px 0 60px}
+.panel{display:none}
+.panel.active{display:block}
+.card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;margin:0 0 18px;border:1px solid var(--line)}
+.card h2{font-size:1.45em;margin-bottom:4px}
+.card h3{font-size:1.15em;margin:16px 0 6px}
+.head-ru{color:var(--ink2);font-size:.95em;margin:0 0 12px}
+.say{border:0;background:var(--violet-soft);border-radius:999px;min-width:36px;min-height:36px;padding:0 8px;font-size:.95em;line-height:1;vertical-align:middle}
+.say:hover{background:#ddd6f6}
+
+/* words */
+.words{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.w{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:10px;background:#fff}
+.w .em{font-size:1.8em;width:44px;text-align:center;flex:0 0 44px}
+.w .t{flex:1;min-width:0}
+.w b{font-size:1.04em}
+.w .ipa{color:var(--ink2);font-size:.85em}
+.w .exs{font-size:.85em;color:var(--ink2);font-style:italic}
+.careful{background:var(--sun-soft);border:2px dashed var(--sun)}
+.careful ul{margin:6px 0 0;padding-left:20px}
+.careful li{margin:7px 0}
+
+/* flashcards */
+.fc-tools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.btn{border:2px solid var(--ink);background:#fff;border-radius:12px;padding:8px 14px;min-height:44px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn.primary{background:var(--ink);color:#fff}
+.btn.good{background:var(--ok);border-color:var(--ok);color:#fff}
+.btn.warn{background:var(--sun);border-color:var(--sun);color:var(--ink)}
+.btn.ghost{border-color:var(--line)}
+.btn.on{background:var(--violet);border-color:var(--violet);color:#fff}
+.btn:disabled{opacity:.45;cursor:default}
+a.btn{text-decoration:none;color:var(--ink)}
+.scene{perspective:1200px;max-width:460px;margin:0 auto}
+.flash{position:relative;height:300px;transition:transform .55s;transform-style:preserve-3d;cursor:pointer}
+.flash.flipped{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:22px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center;box-shadow:0 6px 20px rgba(34,34,59,.15)}
+.front{background:#fff;border:3px solid var(--violet)}
+.back{background:var(--ink);color:#fff;transform:rotateY(180deg)}
+.face .big{font-size:3.4em;line-height:1.1}
+.face .word{font-family:"Prata",serif;font-size:1.8em;margin:8px 0 2px}
+.back .word{color:var(--sun)}
+.face .ex{font-size:.95em;color:#D9D5EA;margin-top:10px}
+.face .hint{position:absolute;bottom:10px;font-size:.8em;opacity:.65}
+.back .say{background:rgba(255,255,255,.15);color:#fff}
+.fc-nav{display:flex;justify-content:center;gap:10px;margin:14px 0 6px}
+.fc-know{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.fc-count{text-align:center;font-weight:700;margin:6px 0}
+.known-bar{max-width:460px;margin:8px auto 0}
+
+/* exercises */
+.ex{border-top:4px solid var(--violet)}
+.ex .num{display:inline-block;background:var(--violet);color:#fff;border-radius:999px;padding:1px 10px;font-weight:800;font-size:.8em;margin-bottom:6px}
+.ex .score{float:right;font-weight:800;color:var(--violet)}
+.item{border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0;background:#fff}
+.item .q{font-weight:700;margin-bottom:8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.item .direct{display:inline-block;background:var(--coral-soft);color:#8b2a1a;border-radius:12px;padding:3px 10px;font-weight:700}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts.col{flex-direction:column;align-items:stretch}
+.opt{border:2px solid var(--line);background:#fff;border-radius:12px;padding:8px 14px;min-height:44px;font-weight:700;text-align:left}
+.opt:hover:not(:disabled){border-color:var(--violet)}
+.opt.right{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.opt.wrong{background:var(--bad-soft);border-color:var(--bad);color:var(--bad);text-decoration:line-through}
+.opt:disabled{cursor:default}
+.fb{margin-top:8px;border-radius:10px;padding:8px 10px;font-size:.93em}
+.fb.ok{background:var(--ok-soft);color:#155c3c}
+.fb.no{background:var(--bad-soft);color:#8b2a1a}
+.fb.info{background:var(--sun-soft);color:#6d4808}
+.gap{display:inline-block;min-width:60px;border-bottom:2px solid var(--ink2);text-align:center;font-weight:800;color:var(--coral)}
+.listen-btn{font-size:1.4em;min-width:64px;min-height:52px;border-radius:14px;border:0;background:var(--violet);color:#fff}
+
+/* match */
+.match{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.match .col{display:flex;flex-direction:column;gap:8px}
+.mbtn{border:2px solid var(--line);background:#fff;border-radius:12px;padding:8px 10px;min-height:48px;font-weight:700;text-align:center}
+.mbtn.sel{border-color:var(--sun);background:var(--sun-soft)}
+.mbtn.done{background:var(--ok-soft);border-color:var(--ok);color:var(--ok);cursor:default}
+.mbtn.shake{animation:shake .35s;border-color:var(--bad);background:var(--bad-soft)}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.round-title{font-weight:800;margin:14px 0 6px}
+
+/* tiles */
+.built{min-height:52px;border:2px dashed var(--line);border-radius:12px;padding:6px;display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;background:#FBFAFE}
+.pool{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.tile{border:2px solid var(--teal);background:#fff;color:#0f6b61;border-radius:10px;padding:6px 12px;min-height:44px;font-weight:700}
+.built .tile{background:var(--teal);color:#fff}
+.tile:disabled{opacity:.6;cursor:default}
+
+/* typed */
+.typed{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.typed .pre{font-weight:700}
+.typed input{flex:1 1 220px;min-height:46px;border:2px solid var(--line);border-radius:12px;padding:8px 12px;font:inherit;min-width:0}
+.typed input.okk{border-color:var(--ok);background:var(--ok-soft)}
+.typed input.bad{border-color:var(--bad)}
+textarea{width:100%;min-height:140px;border:2px solid var(--line);border-radius:12px;padding:10px;font:inherit;resize:vertical}
+
+/* rules */
+.rule{border-top:4px solid var(--coral)}
+.rule .step{display:inline-block;background:var(--coral);color:#fff;border-radius:999px;padding:1px 10px;font-weight:800;font-size:.8em;margin-bottom:6px}
+.rule p{margin:8px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.box{border-radius:14px;padding:12px;background:var(--teal-soft)}
+.box.c{background:var(--coral-soft)}
+.box.v{background:var(--violet-soft)}
+.box h4{margin:0 0 6px;font-size:1.05em}
+.ex-line{margin:6px 0}
+table.g{width:100%;border-collapse:separate;border-spacing:0 6px;font-size:.95em}
+table.g th{text-align:left;font-size:.85em;color:var(--ink2);padding:0 8px}
+table.g td{background:#F8F7FC;padding:8px;vertical-align:top}
+table.g td:first-child{border-radius:10px 0 0 10px}
+table.g td:last-child{border-radius:0 10px 10px 0}
+.k{color:var(--coral);font-weight:800}
+.pn{color:var(--violet);font-weight:800}
+.mist{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;margin-top:6px}
+.mist .x{color:var(--bad);text-decoration:line-through}
+.mist .v{color:var(--ok);font-weight:700}
+.ruvs{background:var(--sun-soft);border-radius:12px;padding:10px 12px;margin:10px 0}
+
+/* gossip machine */
+.machine{background:linear-gradient(160deg,#2E2E52,#22223B);color:#fff;border-radius:18px;padding:16px}
+.machine .ru{color:#CFCBE3}
+.machine .pick{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.machine .pick button{border:2px solid rgba(255,255,255,.25);background:transparent;color:#fff;border-radius:999px;padding:6px 12px;min-height:44px;font-weight:700}
+.machine .pick button.on{background:var(--sun);border-color:var(--sun);color:var(--ink)}
+.machine .stage{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;margin-top:8px}
+.machine .say-d,.machine .say-r{border-radius:16px;padding:12px;font-weight:700;min-height:70px}
+.machine .say-d{background:var(--coral)}
+.machine .say-r{background:#fff;color:var(--ink);opacity:.35;transition:opacity .4s, transform .4s;transform:translateX(-6px)}
+.machine .say-r.show{opacity:1;transform:none}
+.machine .arrow{font-size:1.6em;color:var(--sun)}
+.machine .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;min-height:32px}
+.machine .chip{background:rgba(255,200,87,.18);border:1px solid var(--sun);color:var(--sun);border-radius:999px;padding:2px 10px;font-size:.85em;font-weight:700}
+.machine .say{background:rgba(255,255,255,.15);color:inherit}
+.machine .say-r .say{background:var(--violet-soft)}
+
+/* story */
+.story{background:var(--tint);border-radius:16px;padding:16px 18px;font-size:1.02em}
+.story p{margin:0 0 12px}
+.story .lead{font-family:"Prata",serif;color:var(--teal);font-size:1.1em}
+.gl{border:0;background:transparent;padding:0;font:inherit;color:var(--violet);font-weight:800;border-bottom:2px dotted var(--violet);min-height:0;cursor:pointer}
+.glt{display:none;background:var(--violet);color:#fff;border-radius:8px;padding:1px 7px;font-size:.82em;margin-left:4px;font-weight:700}
+.glt.show{display:inline}
+
+/* results */
+.big-score{font-family:"Prata",serif;font-size:2.6em;color:var(--violet)}
+.res-row{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed var(--line);padding:6px 0}
+.send{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.mistake{border-left:4px solid var(--bad);background:#FFF7F5;padding:8px 10px;border-radius:0 10px 10px 0;margin:6px 0;font-size:.93em}
+.confirm{display:none;background:var(--bad-soft);border-radius:12px;padding:10px;margin-top:10px}
+.confirm.show{display:block}
+.email{user-select:all;font-weight:800;background:#fff;border:1px dashed var(--line);border-radius:8px;padding:2px 8px;word-break:break-all}
+footer{text-align:center;color:var(--ink2);font-size:.85em;padding:20px 0 40px}
+
+@media (max-width:600px){
+  body{font-size:16px}
+  .top h1{font-size:1.6em}
+  .two,.mist{grid-template-columns:1fr}
+  .machine .stage{grid-template-columns:1fr}
+  .machine .arrow{transform:rotate(90deg);justify-self:center}
+  .flash{height:290px}
+  .card{padding:14px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+}
+
+/* ---------- shop theme overrides ---------- */
+:root{
+  --ink:#1B1D4E; --ink2:#5A5C7E; --bg:#F4F5FF; --line:#E1E3F7; --tint:#EEF0FF;
+  --violet:#5B5CE6; --violet-soft:#E6E7FF;
+  --coral:#E8685E; --coral-soft:#FDE5E2; --sun:#F2C94C; --sun-soft:#FFF5D6;
+  --teal:#2BA37F; --teal-soft:#DDF4EC;
+}
+body{font-family:"Golos Text",system-ui,-apple-system,"Segoe UI",sans-serif}
+h1,h2,h3{font-family:"Unbounded","Golos Text",sans-serif;font-weight:700;letter-spacing:-.01em}
+.card h2{font-size:1.25em}
+.card h3{font-size:1.02em}
+header.top{background:linear-gradient(135deg,#3D3FC4 0%,#5B5CE6 55%,#7B7CF0 100%)}
+.top .kicker{background:#fff;color:var(--violet)}
+.top h1{font-size:1.75em;line-height:1.25}
+.top .sub{color:var(--sun)}
+.shopbar{display:flex;align-items:center;gap:10px;background:#fff;border-radius:999px;padding:8px 14px;color:var(--ink2);margin:14px 0 0;max-width:520px;font-size:.92em}
+.shopbar .cart{margin-left:auto;background:var(--coral);color:#fff;border-radius:999px;padding:2px 10px;font-weight:800}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.ptag{background:var(--sun);color:var(--ink);font-weight:800;border-radius:6px 999px 999px 6px;padding:4px 14px 4px 10px;font-size:.85em;position:relative}
+.ptag::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#fff;margin-right:7px;vertical-align:middle}
+.order{background:rgba(255,255,255,.12)}
+.order .ru{color:#E3E4FF}
+.top .sub2{color:#E3E4FF}
+.bar>i{background:linear-gradient(90deg,var(--violet),var(--coral))}
+.tab.active{background:var(--violet);border-color:var(--violet)}
+.tab.active .ru{color:#E3E4FF}
+.btn.primary{background:var(--violet);border-color:var(--violet)}
+.ex{border-top-color:var(--coral)}
+.ex .num{background:var(--coral)}
+.ex .score{color:var(--coral)}
+.rule{border-top-color:var(--violet)}
+.rule .step{background:var(--violet)}
+.item .q .emoji{font-size:2.2em;line-height:1}
+.item .direct{background:var(--violet-soft);color:var(--ink)}
+.cat-title{display:flex;align-items:center;gap:8px}
+.w .em{background:var(--tint);border-radius:12px;height:48px;display:flex;align-items:center;justify-content:center}
+.big-score{font-family:"Unbounded",sans-serif;color:var(--violet)}
+.face .word{font-family:"Unbounded",sans-serif;font-size:1.45em}
+.front{border-color:var(--violet)}
+.story .lead{font-family:"Unbounded",sans-serif;color:var(--violet);font-size:.95em}
+.who-card{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.who-card .box h4{margin:0 0 4px}
+@media (max-width:600px){ .who-card{grid-template-columns:1fr} .top h1{font-size:1.4em} }
+/* ---------- Nastya: how the world spends its free time ---------- */
+:root{
+  --ink:#17303A; --ink2:#55707A; --bg:#F2F7F6; --line:#D9E6E3; --tint:#E8F3F1;
+  --violet:#0F6168; --violet-soft:#DCEFEE;
+  --coral:#EE7F22; --coral-soft:#FDEBD8; --sun:#F6C445; --sun-soft:#FFF4D4;
+  --teal:#2A9D8F; --teal-soft:#DDF2EE;
+}
+header.top{background:linear-gradient(160deg,#0D4F56 0%,#0F6168 45%,#1A8580 100%)}
+.top .kicker{background:var(--coral);color:#fff}
+.top .sub{color:var(--sun)}
+.top .sub2{color:#fff;font-weight:600}
+.order{background:rgba(255,255,255,.12)}
+.order .ru{color:#D3ECE9}
+.globe{position:absolute;right:-30px;top:-10px;font-size:9em;opacity:.13;pointer-events:none;transform:rotate(-12deg)}
+.stamps{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 2px}
+.stamp{background:#FFFBF2;color:var(--ink);padding:8px 12px 9px;font-weight:800;font-size:.84em;line-height:1.2;min-width:96px;text-align:center;border-radius:4px;outline:2px dashed rgba(255,255,255,.75);outline-offset:3px;box-shadow:0 4px 10px rgba(0,0,0,.18);transform:rotate(var(--r,0deg))}
+.stamp .fl{display:block;font-size:1.6em;line-height:1.1}
+.stamp small{display:block;font-weight:600;color:var(--ink2);font-size:.92em}
+.stamp.pts{background:var(--sun)}
+.bar>i{background:linear-gradient(90deg,var(--teal),var(--sun),var(--coral))}
+.tab.active{background:var(--violet);border-color:var(--violet)}
+.tab.active .ru{color:#D3ECE9}
+.btn.primary{background:var(--violet);border-color:var(--violet)}
+.ex{border-top-color:var(--coral)}
+.ex .num{background:var(--coral)}
+.ex .score{color:var(--coral)}
+.rule{border-top-color:var(--violet)}
+.rule .step{background:var(--violet)}
+.k{color:var(--coral)}
+.pn{color:var(--violet);font-weight:800}
+.mist{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;margin-top:8px}
+.mist .x{color:var(--bad);text-decoration:line-through}
+.mist .v{color:#1F7A4D;font-weight:700}
+.machine{background:linear-gradient(160deg,#134B52,#17303A)}
+.machine .say-d{background:rgba(255,255,255,.12)}
+.machine .say-d u{text-decoration-color:var(--sun);text-decoration-thickness:3px;text-underline-offset:3px}
+.gl{display:inline;border:0;background:var(--sun-soft);border-bottom:2px dotted var(--coral);border-radius:4px;padding:0 3px;font:inherit;font-weight:700;color:var(--ink);cursor:pointer;min-height:0}
+.gl.open::after{content:" = " attr(data-g);font-weight:600;color:var(--violet);font-size:.9em}
+.article{display:grid;gap:10px}
+.fact{background:var(--tint);border-radius:14px;padding:10px 14px;border-left:5px solid var(--teal)}
+.fact:nth-child(even){border-left-color:var(--coral)}
+.fact h4{margin:0 0 4px;font-size:1em;display:flex;align-items:center;gap:8px}
+.fact h4 .n{background:var(--violet);color:#fff;border-radius:50%;width:24px;height:24px;display:grid;place-items:center;font-size:.8em;flex:0 0 24px}
+.fact p{margin:0}
+.test{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0}
+.qbox{border-radius:14px;padding:12px}
+.qbox.s{background:var(--teal-soft)}
+.qbox.o{background:var(--coral-soft)}
+.qbox h4{margin:0 0 6px}
+.qbox p{margin:4px 0}
+.ans{display:inline-block;background:#fff;border-radius:6px;padding:0 6px;font-weight:800}
+@media (max-width:600px){ .mist,.test{grid-template-columns:1fr} .globe{font-size:6em} .stamp{min-width:84px} }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="globe" aria-hidden="true">🌍</div>
+  <div class="wrap">
+    <span class="kicker">PRE-INTERMEDIATE · READING · VOCABULARY + GRAMMAR</span>
+    <h1>How the world spends its free time</h1>
+    <p class="sub">Places to visit · be + adjective + preposition · subject questions · <span id="forName">for Nastya</span></p>
+    <p class="sub2">Места для отдыха · be afraid of / famous for / proud of · вопросы к подлежащему</p>
+    <div class="stamps" aria-hidden="true">
+      <div class="stamp" style="--r:-3deg"><span class="fl">🇨🇦</span>online<small>43.5 h / week</small></div>
+      <div class="stamp" style="--r:2deg"><span class="fl">🇳🇿</span>outdoors<small>hiking</small></div>
+      <div class="stamp" style="--r:-2deg"><span class="fl">🇪🇸</span>bars<small>6 per 1,000</small></div>
+      <div class="stamp" style="--r:3deg"><span class="fl">🇹🇭</span>TV<small>22.4 h / week</small></div>
+      <div class="stamp" style="--r:-1deg"><span class="fl">🇧🇷</span>carnival<small>parties</small></div>
+      <div class="stamp pts" style="--r:2deg"><span class="fl">🧭</span>your points<small><b id="cartCount">0</b></small></div>
+    </div>
+    <div class="order">
+      <div><b>Work in this order:</b> Words → Flashcards → Reading → Vocabulary → Grammar (rule, then exercises) → Mixed → Your turn → Results.</div>
+      <div class="ru">Порядок: Слова → Карточки → Текст → Практика слов → Грамматика (правило, потом упражнения) → Всё вместе → Твоя очередь → Итог. Ответы сохраняются автоматически.</div>
+      <div class="namebox"><label for="nameInput"><b>Name · Имя:</b></label><input id="nameInput" type="text" autocomplete="off"></div>
+    </div>
+  </div>
+</header>
+
+<div class="sticky">
+  <nav class="tabs" id="tabs" role="tablist" aria-label="Sections"></nav>
+  <div class="progress"><div class="bar" aria-hidden="true"><i id="barFill"></i></div><span id="scoreText">0 / 0</span></div>
+</div>
+
+<main class="wrap" id="main"></main>
+<footer>Made for Nastya · How the world spends its free time 🌍</footer>
+
+<script>
+/* =========================================================
+   DATA — words, exercises (edit here)
+   ========================================================= */
+const TEACHER_EMAIL = "ulchik2211@gmail.com";
+const TOPIC = "Free time around the world: places to visit, be + adjective + preposition, subject questions";
+const STORE_KEY = "nastya-free-time-subject-questions-v1";
+const STUDENT = "Nastya";
+
+// group, en, ru, emoji, ipa, example
+const WORDS = [
+  ["places","a concert hall","концертный зал","🎻","/ˈkɒnsət hɔːl/","We heard a great orchestra at the concert hall."],
+  ["places","the countryside","сельская местность, природа за городом","🌾","/ˈkʌntrisaɪd/","At the weekend we often go to the countryside."],
+  ["places","a sports field","спортивное поле, площадка","⚽","/fiːld/","The boys play football on the sports field."],
+  ["places","a nightclub","ночной клуб","🪩","/ˈnaɪtklʌb/","Ibiza has some of the most famous nightclubs in the world."],
+  ["places","a street market","уличный рынок","🧺","/ˈmɑːkɪt/","I buy fresh fruit at the street market on Sundays."],
+  ["places","a shopping mall","торговый центр","🛍️","/mɔːl/","The shopping mall is always busy on Saturdays."],
+  ["places","a nature trail","экологическая (природная) тропа","🥾","/ˈneɪtʃə treɪl/","There’s a beautiful nature trail through the forest."],
+  ["places","the waterfront","набережная","🌊","/ˈwɔːtəfrʌnt/","Let’s walk along the waterfront and watch the boats."],
+  ["places","an art gallery","художественная галерея","🖼️","/ˈɡæləri/","The National Gallery is a famous art gallery in London."],
+  ["places","an ice rink","каток","⛸️","/aɪs rɪŋk/","In winter we go skating at the ice rink."],
+  ["places","a bowling alley","боулинг (зал)","🎳","/ˈbəʊlɪŋ ˌæli/","We had a birthday party at the bowling alley."],
+  ["places","a water park","аквапарк","💦","","The kids loved the slides at the water park."],
+  ["free","free time","свободное время","⏰","","How do you spend your free time?"],
+  ["free","a recreational place","место для отдыха","🎡","/ˌrekriˈeɪʃənl/","What are your favourite recreational places?"],
+  ["free","on average","в среднем","📊","/ˈævərɪdʒ/","On average, Canadians spend 43.5 hours a week online."],
+  ["free","an inhabitant","житель","🏘️","/ɪnˈhæbɪtənt/","Spain has six bars per 1,000 inhabitants."],
+  ["free","go hiking","ходить в поход, гулять пешком по природе","🎒","/ˈhaɪkɪŋ/","New Zealanders love to go hiking."],
+  ["free","mountain climbing","альпинизм, восхождение в горы","🧗","/ˈklaɪmɪŋ/","Mountain climbing is popular in New Zealand."],
+  ["free","water sports","водные виды спорта","🏄","","Surfing and sailing are water sports."],
+  ["free","exercise regularly","регулярно заниматься спортом","🏃","/ˈreɡjələli/","Over 80% of people in Greece exercise regularly."],
+  ["free","a soap opera","мыльная опера, сериал","📺","/ˈsəʊp ˌɒprə/","My grandma watches a soap opera every evening."],
+  ["free","a carnival","карнавал","🎭","/ˈkɑːnɪvl/","Brazil is famous for its carnival."],
+  ["free","a meeting place","место встречи","☕","","In Spain, a bar is a meeting place for families."],
+  ["adj","be afraid of","бояться (кого-то / чего-то)","😱","/əˈfreɪd/","What are you afraid of? — I’m afraid of spiders."],
+  ["adj","be scared of","бояться (кого-то / чего-то)","👻","/skeəd/","My little brother is scared of the dark."],
+  ["adj","be famous for","быть известным (чем-то)","⭐","/ˈfeɪməs/","What is Russia famous for? — Ballet and literature."],
+  ["adj","be proud of","гордиться (кем-то / чем-то)","🏅","/praʊd/","I’m proud of my family."],
+].map(([group,en,ru,emoji,ipa,ex])=>({group,en,ru,emoji,ipa,ex,key:en}));
+const GROUPS = [["places","Places to visit","Места для отдыха","📍"],["free","Free time words (from the article)","Слова из статьи о свободном времени","🌍"],["adj","be + adjective + preposition","be + прилагательное + предлог","⭐"]];
+const speakForm = (w)=>w.replace(/\s*\(.*?\)/g,"").replace(" / "," or ");
+
+const CAREFUL = [
+  "be afraid <b>of</b>, be scared <b>of</b>, be proud <b>of</b> — но be famous <b>for</b>. ✗ <s>proud for</s>, ✗ <s>afraid from</s>.",
+  "Это прилагательные, поэтому нужен <b>be</b>: <i>I <b>am</b> afraid of spiders.</i> ✗ <s>I afraid of spiders</s>. В вопросе тоже be: <i>What <b>is</b> Russia famous for?</i> ✗ <s>What does Russia famous for?</s>",
+  "В вопросе предлог стоит <b>в конце</b>: <i>What are you afraid <b>of</b>? What is Kazan famous <b>for</b>?</i> (по-русски предлог в начале: «<b>Чем</b> известна Казань?»).",
+  "<b>go</b> + <b>-ing</b> без <b>to</b>: go hiking, go climbing, go bowling, go skating. ✗ <s>go to hiking</s>.",
+  "<b>on</b> average — в среднем. ✗ <s>in average</s>.",
+  "<b>climbing</b> — буква <b>b</b> не читается: /ˈklaɪmɪŋ/.",
+  "<b>countryside</b> — это не «сторона страны», а сельская местность. <b>waterfront</b> — набережная, «фронт» тут ни при чём.",
+  "<b>a shopping mall</b> — в Британии чаще говорят <b>a shopping centre</b>. Оба варианта верны.",
+];
+
+/* Exercise types: match | choice | tiles | typed | write */
+const IO = ["Indoors · В помещении","Outdoors · На улице"];
+const PREP = ["of","for","at"];
+const EXERCISES = [
+  /* ---------- reading ---------- */
+  { id:"r1", tab:"reading", type:"choice", en:"Reading quiz: who? which?", ru:"Вопросы к тексту: кто? какая страна?",
+    ins:["Read the article again and choose the answer.","Перечитай статью и выбери ответ."],
+    items:[
+      {q:"Who spends the most time online?", opts:["Americans","Canadians","The British"], a:1, why:"On average, Canadians spend 43.5 hours a week online.", say:"Canadians spend the most time online."},
+      {q:"Which sport is number two in the world?", opts:["rugby","tennis","cricket"], a:2, why:"Football is number one, cricket is number two — it’s very popular in India.", say:"Cricket is number two."},
+      {q:"Who spends the most time outdoors?", opts:["New Zealanders","Spanish people","Thai people"], a:0, why:"New Zealanders: hiking, mountain climbing, water sports.", say:"New Zealanders spend the most time outdoors."},
+      {q:"Which country has the most bars per person?", opts:["Brazil","Spain","Greece"], a:1, why:"Spain has six bars per 1,000 inhabitants.", say:"Spain has the most bars per person."},
+      {q:"Which country has six of the 20 most visited museums and galleries?", opts:["the UK","Canada","Egypt"], a:0, why:"The British Museum, Tate Modern, the National Gallery…", say:"The UK has six of the twenty most visited museums and galleries."},
+      {q:"Which nation watches the most TV?", opts:["Egypt","the Philippines","Thailand"], a:2, why:"Thai people watch about 22 hours of TV a week.", say:"Thailand watches the most TV."},
+      {q:"What is Brazil famous for?", opts:["its carnival","its soap operas","ice cricket"], a:0, why:"Brazil’s carnival makes it the party country.", say:"Brazil is famous for its carnival."},
+      {q:"Where do people play cricket on ice?", opts:["in India","in New Zealand","in Estonia"], a:2, why:"Estonia has a very special game: ice cricket!", say:"People play cricket on ice in Estonia."},
+    ]},
+
+  /* ---------- vocabulary ---------- */
+  { id:"v1", tab:"vocab", type:"match", en:"Places and free time: match", ru:"Места и свободное время: соедини",
+    ins:["Tap an English word, then its meaning.","Нажми на английское слово, потом на перевод."],
+    rounds:[
+      {title:["Places 1","Места 1"], pairs:[["a concert hall","концертный зал"],["the countryside","сельская местность"],["a sports field","спортивное поле"],["a nightclub","ночной клуб"],["a street market","уличный рынок"],["a shopping mall","торговый центр"]]},
+      {title:["Places 2","Места 2"], pairs:[["a nature trail","природная тропа"],["the waterfront","набережная"],["an art gallery","художественная галерея"],["an ice rink","каток"],["a bowling alley","боулинг"],["a water park","аквапарк"]]},
+      {title:["From the article","Из статьи"], pairs:[["on average","в среднем"],["an inhabitant","житель"],["mountain climbing","альпинизм"],["water sports","водные виды спорта"],["a soap opera","мыльная опера"],["a carnival","карнавал"]]},
+    ]},
+  { id:"v2", tab:"vocab", type:"choice", en:"Indoors or outdoors?", ru:"В помещении или на улице?",
+    ins:["Where is this place usually?","Где обычно находится это место?"],
+    items:[
+      {q:"a concert hall", opts:IO, a:0, why:"A concert hall is a building."},
+      {q:"the countryside", opts:IO, a:1, why:"Fields, forests, villages — outdoors."},
+      {q:"a sports field", opts:IO, a:1, why:"A field is outside."},
+      {q:"a nightclub", opts:IO, a:0, why:"A nightclub is inside a building."},
+      {q:"a street market", opts:IO, a:1, why:"It’s in the street — outdoors."},
+      {q:"a shopping mall", opts:IO, a:0, why:"A big building with lots of shops."},
+      {q:"a nature trail", opts:IO, a:1, why:"A path through nature — outdoors."},
+      {q:"the waterfront", opts:IO, a:1, why:"The area next to a river or the sea."},
+      {q:"a bowling alley", opts:IO, a:0, why:"Bowling is an indoor game."},
+      {q:"an art gallery", opts:IO, a:0, why:"Pictures hang inside a building."},
+    ]},
+  { id:"v3", tab:"vocab", type:"typed", plain:true, en:"Complete the sentences", ru:"Дополни предложения",
+    ins:["Use ONE word from the box: average · inhabitants · climbing · operas · carnival · regularly · meeting · waterfront · market","Вставь ОДНО слово из рамки: average · inhabitants · climbing · operas · carnival · regularly · meeting · waterfront · market"],
+    items:[
+      {q:"Canadians spend, on ___, 43.5 hours a week online.", accept:["average"], say:"Canadians spend, on average, 43.5 hours a week online.", hint:"в среднем = on a _ _ _ _ _ _ _"},
+      {q:"Spain has six bars per 1,000 ___.", accept:["inhabitants"], say:"Spain has six bars per 1,000 inhabitants.", hint:"жители (мн. ч.)"},
+      {q:"In New Zealand people love hiking, mountain ___ and water sports.", accept:["climbing"], say:"In New Zealand people love hiking, mountain climbing and water sports.", hint:"альпинизм = mountain c…ing"},
+      {q:"In Thailand people love soap ___ and watch about 22 hours of TV a week.", accept:["operas"], say:"In Thailand people love soap operas and watch about 22 hours of TV a week.", hint:"мыльные оперы (мн. ч.)"},
+      {q:"Brazil is famous for its ___.", accept:["carnival"], say:"Brazil is famous for its carnival.", hint:"карнавал"},
+      {q:"Over 80% of people in Greece exercise ___.", accept:["regularly"], say:"Over 80 percent of people in Greece exercise regularly.", hint:"регулярно"},
+      {q:"In Spain a bar is not just for drinking — it’s a ___ place for friends and families.", accept:["meeting"], say:"In Spain a bar is not just for drinking. It's a meeting place for friends and families.", hint:"место встречи = a m…ing place"},
+      {q:"Let’s walk along the ___ and watch the boats.", accept:["waterfront"], say:"Let's walk along the waterfront and watch the boats.", hint:"набережная"},
+      {q:"I buy fresh fruit and old books at the street ___ on Sundays.", accept:["market"], say:"I buy fresh fruit and old books at the street market on Sundays.", hint:"уличный рынок = street m…"},
+    ]},
+  { id:"v4", tab:"vocab", type:"choice", en:"of or for?", ru:"of или for?",
+    ins:["Choose the preposition.","Выбери предлог."],
+    items:[
+      {q:"What are you afraid ___?", opts:PREP, a:0, why:"be afraid of."},
+      {q:"Russia is famous ___ ballet.", opts:PREP, a:1, why:"be famous for."},
+      {q:"I’m really proud ___ my sister.", opts:PREP, a:0, why:"be proud of."},
+      {q:"My little brother is scared ___ the dark.", opts:PREP, a:0, why:"be scared of."},
+      {q:"What is your city famous ___?", opts:PREP, a:1, why:"be famous for — предлог в конце вопроса."},
+      {q:"Are you proud ___ yourself?", opts:PREP, a:0, why:"be proud of."},
+      {q:"Kazan is famous ___ chak-chak.", opts:PREP, a:1, why:"be famous for."},
+      {q:"Lots of people are afraid ___ flying.", opts:PREP, a:0, why:"be afraid of + -ing."},
+    ]},
+  { id:"v5", tab:"vocab", type:"typed", plain:true, en:"Listen and write", ru:"Послушай и напиши",
+    ins:["Press 🔊, listen and type the word.","Нажми 🔊, послушай и напиши слово."],
+    items:[
+      {listen:"countryside", ru:"сельская местность", accept:["countryside","the countryside"], hint:"country + side"},
+      {listen:"waterfront", ru:"набережная", accept:["waterfront","the waterfront"], hint:"water + front"},
+      {listen:"shopping mall", ru:"торговый центр", accept:["shopping mall","a shopping mall"], hint:"shopping m _ _ _ (два слова)"},
+      {listen:"nature trail", ru:"природная тропа", accept:["nature trail","a nature trail"], hint:"nature t _ _ _ _ (два слова)"},
+      {listen:"inhabitant", ru:"житель", accept:["inhabitant","an inhabitant"], hint:"in-HAB-i-tant"},
+      {listen:"bowling alley", ru:"боулинг", accept:["bowling alley","a bowling alley"], hint:"bowling a _ _ _ _ (два слова)"},
+    ]},
+
+  /* ---------- grammar ---------- */
+  { id:"g1", tab:"grammar", type:"choice", en:"Subject or object question?", ru:"Вопрос к подлежащему или нет?",
+    ins:["Look at the answer. Is it the subject (кто/что делает)? Then no do/does/did.","Посмотри на ответ. Это подлежащее (кто/что делает)? Тогда без do/does/did."],
+    items:[
+      {q:"Who ___ the most TV? — Thai people.", opts:["does watch","watches"], a:1, why:"Thai people — подлежащее (кто смотрит?) → без does, глагол с -s: Who watches…?"},
+      {q:"What ___ in their free time? — New Zealanders go hiking.", opts:["do New Zealanders do","New Zealanders do"], a:0, why:"New Zealanders — подлежащее, а спрашиваем о действии (что делают?) → нужен do."},
+      {q:"Which country ___ the most bars per person? — Spain.", opts:["has","does have"], a:0, why:"Which country — подлежащее → has, без does."},
+      {q:"Who ___ the first football World Cup? — Uruguay.", opts:["did win","won"], a:1, why:"Уругвай — подлежащее (кто выиграл?) → Who won…?"},
+      {q:"What ___ last night? — I stayed at home.", opts:["you did","did you do"], a:1, why:"you — подлежащее, what — дополнение → What did you do?"},
+      {q:"Which sport ___ Brazil famous for? — Football.", opts:["is","does"], a:0, why:"famous — прилагательное → нужен be: Brazil is famous for… → Which sport is Brazil famous for?"},
+      {q:"Who ___ basketball? — James Naismith, a Canadian.", opts:["invented","did invent"], a:0, why:"Кто изобрёл? → подлежащее → Who invented…?"},
+      {q:"How many hours a week ___ online? — 43.5 hours.", opts:["Canadians spend","do Canadians spend"], a:1, why:"Canadians — подлежащее, спрашиваем о количестве часов → нужен do."},
+    ]},
+  { id:"g2", tab:"grammar", type:"choice", colOpts:true, en:"Choose the correct question", ru:"Выбери правильный вопрос",
+    ins:["Only one question is correct.","Правильный только один вопрос."],
+    items:[
+      {q:"", opts:["Who does spend the most time online?","Who spends the most time online?"], a:1, why:"Who — подлежащее → Who spends…?"},
+      {q:"", opts:["What is Spain famous for?","What does Spain famous for?"], a:0, why:"famous — прилагательное → is, не does."},
+      {q:"", opts:["Who did go to the concert hall?","Who went to the concert hall?"], a:1, why:"Who — подлежащее → went (2-я форма), без did."},
+      {q:"", opts:["What do you afraid of?","What are you afraid of?"], a:1, why:"afraid — прилагательное → What are you afraid of?"},
+      {q:"", opts:["Which country has the most galleries?","Which country does have the most galleries?"], a:0, why:"Which country — подлежащее → has."},
+      {q:"", opts:["Where you went at the weekend?","Where did you go at the weekend?"], a:1, why:"you — подлежащее, where — «другая информация» → did + go."},
+      {q:"", opts:["What happened at the carnival?","What did happen at the carnival?"], a:0, why:"What — подлежащее (что случилось?) → What happened?"},
+      {q:"", opts:["How many people do live in your city?","How many people live in your city?"], a:1, why:"How many people — подлежащее → без do."},
+    ]},
+  { id:"g3", tab:"grammar", type:"typed", self:true, en:"Make questions (from our lesson)", ru:"Составь вопросы (как на уроке)",
+    ins:["Make the type of question in brackets.","Составь вопрос того типа, который указан в скобках."],
+    items:[
+      {q:"The car is in the garage. → subject question", accept:["What is in the garage?"], hint:"Что стоит в гараже? → What + is…? (без does)"},
+      {q:"Julie loves chak-chak. → object question", accept:["What does Julie love?"], hint:"Что любит Джули? → What does Julie love?"},
+      {q:"Julie loves chak-chak. → subject question", accept:["Who loves chak-chak?","Who loves chak chak?","Who loves chakchak?"], hint:"Кто любит? → Who loves…? (с -s!)"},
+      {q:"The food was on the table. → object question", accept:["Where was the food?"], hint:"Где была еда? → Where was the food?"},
+      {q:"The food was on the table. → subject question", accept:["What was on the table?"], hint:"Что было на столе? → What was…?"},
+      {q:"The student is from Colombia. → object question", accept:["Where is the student from?","Where does the student come from?"], hint:"Откуда студент? → Where is the student from?"},
+      {q:"The student is from Colombia. → subject question", accept:["Who is from Colombia?","Which student is from Colombia?"], hint:"Кто из Колумбии? → Who is…?"},
+      {q:"David has lost his wallet. → object question", accept:["What has David lost?","What's David lost?"], hint:"Что потерял Дэвид? → What has David lost?"},
+      {q:"David has lost his wallet. → subject question", accept:["Who has lost his wallet?","Who's lost his wallet?","Who has lost their wallet?","Who has lost a wallet?"], hint:"Кто потерял? → Who has lost…?"},
+      {q:"Luke read the textbook. → object question", accept:["What did Luke read?"], hint:"Что читал Люк? → What did Luke read? (read — без -s после did)"},
+    ]},
+  { id:"g4", tab:"grammar", type:"typed", self:true, en:"be + adjective + preposition: questions", ru:"be + прилагательное + предлог: вопросы",
+    ins:["Write the question. Put the preposition at the end.","Напиши вопрос. Предлог — в конце."],
+    items:[
+      {q:"(what / you / afraid of?)", accept:["What are you afraid of?"], hint:"What + are + you + afraid of?"},
+      {q:"(what / Russia / famous for?)", accept:["What is Russia famous for?"], hint:"What + is + Russia + famous for?"},
+      {q:"(who / afraid of / spiders?)", accept:["Who is afraid of spiders?"], hint:"Who — подлежащее → Who is afraid of…?"},
+      {q:"(which city / famous for / its carnival?)", accept:["Which city is famous for its carnival?"], hint:"Which city — подлежащее → Which city is famous for…?"},
+      {q:"(what / you / proud of?)", accept:["What are you proud of?"], hint:"What + are + you + proud of?"},
+      {q:"(what / Keanu Reeves / famous for?)", accept:["What is Keanu Reeves famous for?"], hint:"What + is + Keanu Reeves + famous for?"},
+    ]},
+
+  /* ---------- mixed ---------- */
+  { id:"m1", tab:"mix", type:"typed", plain:true, en:"Complete the question: ONE word", ru:"Дополни вопрос ОДНИМ словом",
+    ins:["Look at the answer and write the missing word.","Посмотри на ответ и напиши пропущенное слово."],
+    items:[
+      {q:"Which country ___ the most bars per person? — Spain.", accept:["has"], say:"Which country has the most bars per person?", hint:"подлежащее → has (без does)"},
+      {q:"What ___ people in Thailand watch? — Soap operas.", accept:["do"], say:"What do people in Thailand watch?", hint:"people — подлежащее, нужен помощник"},
+      {q:"Who ___ the most time outdoors? — New Zealanders.", accept:["spends"], say:"Who spends the most time outdoors?", hint:"spend + -s"},
+      {q:"Which city ___ famous for its live music? — Berlin.", accept:["is"], say:"Which city is famous for its live music?", hint:"famous — прилагательное → be"},
+      {q:"What ___ you do last weekend? — I went to a street market.", accept:["did"], say:"What did you do last weekend?", hint:"прошлое + you → …"},
+      {q:"Who ___ to the waterfront with you yesterday? — My sister.", accept:["went","came","walked"], say:"Who went to the waterfront with you yesterday?", hint:"Кто ходил? → прошедшее от go"},
+    ]},
+  { id:"m2", tab:"mix", type:"tiles", en:"Build the question", ru:"Собери вопрос",
+    ins:["Tap the words in the right order.","Нажимай на слова в правильном порядке."],
+    items:[
+      {ru:"Кто проводит больше всего времени на улице?", answer:"Who spends the most time outdoors?"},
+      {ru:"Чем известна Бразилия?", answer:"What is Brazil famous for?"},
+      {ru:"Чего ты боишься?", answer:"What are you afraid of?"},
+      {ru:"Что случилось на карнавале?", answer:"What happened at the carnival?"},
+      {ru:"Куда ты ходила в выходные?", answer:"Where did you go at the weekend?"},
+    ]},
+  { id:"m3", tab:"mix", type:"typed", self:true, en:"Find and correct the mistake", ru:"Найди и исправь ошибку",
+    ins:["Each sentence has ONE mistake. Write it correctly.","В каждом предложении ОДНА ошибка. Напиши правильно."],
+    items:[
+      {q:"✗ Who does spend the most time online?", accept:["Who spends the most time online?"], hint:"Who — подлежащее → без does, spend + -s."},
+      {q:"✗ What does Russia famous for?", accept:["What is Russia famous for?"], hint:"famous — прилагательное → is."},
+      {q:"✗ What you are afraid of?", accept:["What are you afraid of?"], hint:"В вопросе are стоит перед you."},
+      {q:"✗ Who did win the first World Cup?", accept:["Who won the first World Cup?"], hint:"Who — подлежащее → won, без did."},
+      {q:"✗ Which country have the most bars?", accept:["Which country has the most bars?"], hint:"country — он/она/оно → has."},
+      {q:"✗ I am proud for my family.", accept:["I am proud of my family."], hint:"proud of."},
+    ]},
+  { id:"m4", tab:"mix", type:"typed", self:true, en:"Translate into English", ru:"Переведи на английский",
+    ins:["Type the question in English.","Напиши вопрос по-английски."],
+    items:[
+      {q:"Как ты проводишь свободное время?", accept:["How do you spend your free time?"], hint:"How do you spend…?"},
+      {q:"Кто живёт рядом с набережной?", accept:["Who lives near the waterfront?","Who lives by the waterfront?","Who lives on the waterfront?","Who lives next to the waterfront?","Who lives close to the waterfront?"], hint:"Who — подлежащее → Who lives…?"},
+      {q:"Чем известен твой город?", accept:["What is your city famous for?","What is your town famous for?"], hint:"What is … famous for?"},
+      {q:"Кто ходил с тобой в поход?", accept:["Who went hiking with you?","Who went on a hike with you?","Who went for a hike with you?"], hint:"Who + went hiking…"},
+      {q:"Какой торговый центр тебе нравится?", accept:["Which shopping mall do you like?","What shopping mall do you like?","Which shopping centre do you like?","What shopping centre do you like?","Which mall do you like?","Which shopping mall do you like most?","Which shopping mall do you like best?"], hint:"you — подлежащее → Which shopping mall do you like?"},
+      {q:"Чем ты гордишься?", accept:["What are you proud of?"], hint:"What are you proud of?"},
+    ]},
+
+  /* ---------- your turn ---------- */
+  { id:"w1", tab:"turn", type:"write", en:"Your turn", ru:"Твоя очередь",
+    ins:["Write in English. Your teacher will check it.","Пиши по-английски. Учитель проверит."],
+    items:[
+      {p:"How do you spend your free time? Write 60–90 words about your favourite recreational places in your city. Use at least 5 new words.", pru:"Как ты проводишь свободное время? Напиши 60–90 слов о любимых местах для отдыха в своём городе. Используй минимум 5 новых слов.", model:"At the weekend I love walking along the waterfront. On Saturdays I sometimes go to…"},
+      {p:"Make a free-time survey for your friends: write 6 questions. 3 subject questions (Who…? Which…? — no do/did) and 3 questions with do / does / did.", pru:"Составь опрос о свободном времени: 6 вопросов. 3 вопроса к подлежащему (Who…? Which…? — без do/did) и 3 вопроса с do / does / did.", model:"1 Who goes to the most parties? 2 How often do you go to museums? …"},
+      {p:"Answer in full sentences: What are you afraid of? What are you proud of? What is your city famous for?", pru:"Ответь полными предложениями: Чего ты боишься? Чем ты гордишься? Чем известен твой город?", model:"I’m afraid of… I’m proud of… My city is famous for…"},
+    ]},
+];
+
+const TABS = [
+  {id:"words", en:"Words", ru:"Слова"},
+  {id:"cards", en:"Flashcards", ru:"Карточки"},
+  {id:"reading", en:"Reading", ru:"Текст"},
+  {id:"vocab", en:"Vocabulary", ru:"Практика слов"},
+  {id:"grammar", en:"Grammar", ru:"Who spends…?"},
+  {id:"mix", en:"Mixed", ru:"Всё вместе"},
+  {id:"turn", en:"Your turn", ru:"Твоя очередь"},
+  {id:"results", en:"Results", ru:"Итог"},
+];
+EXERCISES.find(e=>e.id==="v2").items.forEach(it=>{ it.say = it.q; });
+["v4","g1"].forEach(id=>EXERCISES.find(e=>e.id===id).items.forEach(it=>{ it.say = it.q.split(" — ")[0].replace("___", it.opts[it.a]); }));
+
+const PRAISE = ["Верно! · Correct!","Отлично! · Great!","Супер! · Super!","Молодец! · Well done!","Плюс балл! · One more point! 🧭"];
+const OOPS = ["Не совсем · Not quite","Почти! · Almost!","Небольшая ошибка · A small mistake"];
+
+/* =========================================================
+   STATE + STORAGE
+   ========================================================= */
+let memStore = null;
+function loadState(){ try{ const s = localStorage.getItem(STORE_KEY); return s ? JSON.parse(s) : memStore; }catch(e){ return memStore; } }
+function saveState(){ try{ localStorage.setItem(STORE_KEY, JSON.stringify(state)); }catch(e){ memStore = JSON.parse(JSON.stringify(state)); } }
+function freshState(){ return {name:STUDENT, tab:"words", ans:{}, shuf:{}, known:[], fc:{i:0, dir:"en", onlyLearning:false, order:null}, writing:{}}; }
+let state = Object.assign(freshState(), loadState() || {});
+
+/* =========================================================
+   HELPERS
+   ========================================================= */
+const $ = (s, el=document) => el.querySelector(s);
+function h(tag, attrs={}, ...kids){
+  const el = document.createElement(tag);
+  for (const [k,v] of Object.entries(attrs||{})){
+    if (k === "class") el.className = v;
+    else if (k === "html") el.innerHTML = v;
+    else if (k.startsWith("on")) el.addEventListener(k.slice(2), v);
+    else if (v !== false && v != null) el.setAttribute(k, v);
+  }
+  for (const kid of kids.flat()){ if (kid == null || kid === false) continue; el.append(kid.nodeType ? kid : document.createTextNode(kid)); }
+  return el;
+}
+function esc(s){ return String(s).replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+function rand(arr){ return arr[Math.floor(Math.random()*arr.length)]; }
+function shuffled(arr){ const a = arr.slice(); for (let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function stableShuffle(key, arr){
+  if (!state.shuf[key] || state.shuf[key].length !== arr.length){
+    let idx = shuffled(arr.map((_,i)=>i));
+    if (arr.length > 1 && idx.every((v,i)=>v===i)) idx.reverse();
+    state.shuf[key] = idx; saveState();
+  }
+  return state.shuf[key].map(i=>arr[i]);
+}
+function capFirst(s){ return s.charAt(0).toUpperCase() + s.slice(1); }
+
+/* speech */
+let voice = null;
+function pickVoice(){ if (!("speechSynthesis" in window)) return; const vs = speechSynthesis.getVoices(); voice = vs.find(v=>/en[-_]GB/i.test(v.lang)) || vs.find(v=>/^en/i.test(v.lang)) || null; }
+if ("speechSynthesis" in window){ pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+function speak(text){
+  try{
+    if (!("speechSynthesis" in window)) return;
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(String(text).replace(/[“”]/g,""));
+    u.lang = "en-GB"; u.rate = 0.88; if (voice) u.voice = voice;
+    speechSynthesis.speak(u);
+  }catch(e){}
+}
+function sayBtn(text){ return h("button",{class:"say", type:"button", "aria-label":"Listen: "+text, "data-say":text}, "🔊"); }
+function sayInline(t){ return `<button class="say" type="button" data-say="${esc(t)}" aria-label="Listen">🔊</button>`; }
+document.addEventListener("click", e=>{ const b = e.target.closest("[data-say]"); if (b){ e.stopPropagation(); speak(b.getAttribute("data-say")); } });
+
+/* checking */
+const CONTRACTIONS = [
+  [/\bi'm\b/g,"i am"],[/\bdon't\b/g,"do not"],[/\bdoesn't\b/g,"does not"],[/\bdidn't\b/g,"did not"],
+  [/\bisn't\b/g,"is not"],[/\baren't\b/g,"are not"],[/\bcan't\b/g,"cannot"],[/\bcan not\b/g,"cannot"],
+  [/\bcouldn't\b/g,"could not"],[/\bwouldn't\b/g,"would not"],[/\bwon't\b/g,"will not"],
+  [/\bi'll\b/g,"i will"],[/\bwe'll\b/g,"we will"],[/\bthey'll\b/g,"they will"],[/\bhe'll\b/g,"he will"],[/\bshe'll\b/g,"she will"],[/\byou'll\b/g,"you will"],
+  [/\bi'd\b/g,"i would"],[/\bhe'd (?=(?:\w+ )?(?:been|taken|lost|seen|done|had|gone|met|bought|broken|finished|blown|forgotten)\b)/g,"he had "],[/\bshe'd (?=(?:\w+ )?(?:been|taken|lost|seen|done|had|gone|met|bought|broken|finished|blown|forgotten)\b)/g,"she had "],[/\bthey'd (?=(?:\w+ )?(?:been|taken|lost|seen|done|had|gone|met|bought|broken|finished|blown|forgotten)\b)/g,"they had "],
+  [/\bhe'd\b/g,"he would"],[/\bshe'd\b/g,"she would"],[/\bthey'd\b/g,"they would"],
+  [/\bwhat's\b/g,"what is"],[/\bwho's\b/g,"who is"],[/\bwhere's\b/g,"where is"],[/\bthere's\b/g,"there is"],[/\bit's\b/g,"it is"],[/\bthat's\b/g,"that is"],[/\bwe're\b/g,"we are"],[/\bthey're\b/g,"they are"],[/\byou're\b/g,"you are"],
+  [/\bhaven't\b/g,"have not"],[/\bhasn't\b/g,"has not"],[/\bhadn't\b/g,"had not"],[/\bi've\b/g,"i have"],[/\bwe've\b/g,"we have"],[/\bthey've\b/g,"they have"],[/\byou've\b/g,"you have"],
+  [/\bwasn't\b/g,"was not"],[/\bweren't\b/g,"were not"],
+];
+function norm(s){
+  s = String(s).toLowerCase().replace(/[’‘`´]/g,"'").replace(/[“”«»„]/g,'"').replace(/\s+/g," ").trim();
+  s = s.replace(/^["']+/,"").replace(/[.!?,;:…"]+$/,"").replace(/^["']+|["]+$/g,"").trim();
+  s = s.replace(/[.!?,;:…]+$/,"").trim();
+  for (const [re,rep] of CONTRACTIONS) s = s.replace(re, rep);
+  s = s.replace(/\s*,\s*/g,", ").replace(/\s+/g," ").trim();
+  return s;
+}
+// reporting starts the student may type in front of the gap answer
+const LEAD_RE = /^(?:(?:she|he|they|the man|emma|tom|anna|lisa|mark)\s+(?:said|told\s+(?:me|him|her|us|them))(?:\s+that)?\s+)?(?:she|he|they|it|the feathers)\s+/;
+function matches(val, accept, item){
+  const v = norm(val);
+  if (accept.some(a=>norm(a)===v)) return true;
+  if (item && item.pre && !item.post){ const v2 = v.replace(LEAD_RE, ""); if (v2 !== v && accept.some(a=>norm(a)===v2)) return true; }
+  return false;
+}
+function styleNotes(val, model, item){
+  const notes = []; const t = val.trim();
+  if (!item.pre && t && t[0] !== t[0].toUpperCase()) notes.push("Начинай предложение с большой буквы 🙂 · Start with a capital letter.");
+  if (/\?\s*$/.test(model) && !/\?\s*["”]?\s*$/.test(t)) notes.push("Не забудь «?» в конце вопроса · Don't forget the question mark.");
+  return notes;
+}
+
+/* =========================================================
+   SCORING
+   ========================================================= */
+function exItems(ex){
+  if (ex.type === "match") return ex.rounds.flatMap((r,ri)=>r.pairs.map((p,pi)=>({key:ri+"-"+pi})));
+  return ex.items.map((it,i)=>({key:String(i)}));
+}
+function A(exId){ return state.ans[exId] || (state.ans[exId] = {}); }
+function exScore(ex){
+  if (ex.type === "write") return null;
+  const items = exItems(ex); const a = state.ans[ex.id] || {};
+  let done=0, ok=0;
+  items.forEach(({key})=>{ const r = a[key]; if (r && r.done){ done++; if (r.ok) ok++; } });
+  return {done, ok, total: items.length};
+}
+function totals(){ let ok=0,total=0,done=0; EXERCISES.forEach(ex=>{ const s=exScore(ex); if (s){ ok+=s.ok; total+=s.total; done+=s.done; } }); return {ok,total,done}; }
+function refreshScore(){
+  const t = totals();
+  $("#scoreText").textContent = `${t.ok} / ${t.total} ✓ · done ${Math.round(t.done/t.total*100)}%`;
+  $("#barFill").style.width = (t.done/t.total*100)+"%";
+  const cc = document.getElementById("cartCount"); if (cc) cc.textContent = t.ok;
+  EXERCISES.forEach(ex=>{ const el = document.getElementById("sc-"+ex.id); const s = exScore(ex); if (el && s) el.textContent = s.done ? `${s.ok}/${s.total}` : ""; });
+  renderTabs();
+}
+
+/* =========================================================
+   TABS
+   ========================================================= */
+function tabBadge(tabId){
+  const exs = EXERCISES.filter(e=>e.tab===tabId && e.type!=="write");
+  if (!exs.length) return "";
+  let ok=0,total=0,done=0; exs.forEach(e=>{ const s=exScore(e); ok+=s.ok; total+=s.total; done+=s.done; });
+  return done===total ? `${ok}/${total}` : "";
+}
+function renderTabs(){
+  const nav = $("#tabs"); nav.innerHTML = "";
+  TABS.forEach((t,i)=>{
+    const b = tabBadge(t.id);
+    nav.append(h("button",{class:"tab"+(state.tab===t.id?" active":""), role:"tab", "aria-selected":state.tab===t.id?"true":"false", type:"button", onclick:()=>showTab(t.id)},
+      `${i+1}. ${t.en}`, b ? h("span",{class:"badge"},b) : null, h("span",{class:"ru"},t.ru)));
+  });
+}
+function showTab(id){
+  state.tab = id; saveState();
+  document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("active", p.id==="panel-"+id));
+  renderTabs();
+  if (id === "results") renderResults();
+  if (id === "cards") renderCard();
+  const act = document.querySelector(".tab.active"); if (act && act.scrollIntoView) act.scrollIntoView({block:"nearest", inline:"center"});
+  const top = $("#main").offsetTop - 120; window.scrollTo({top: top > 0 ? top : 0});
+}
+
+/* =========================================================
+   PANELS
+   ========================================================= */
+function panel(id){ return h("section",{class:"panel", id:"panel-"+id, role:"tabpanel"}); }
+function nextBtn(toId, en, ru){ return h("div",{style:"text-align:right"}, h("button",{class:"btn primary", type:"button", onclick:()=>showTab(toId)}, `${en} · ${ru} →`)); }
+function ruleCard(step, en, ru, html){ return h("div",{class:"card rule"}, h("span",{class:"step"}, step), h("h2",{}, en), h("p",{class:"head-ru"}, ru), h("div",{html})); }
+
+/* ---------- flashcards ---------- */
+function deck(){
+  if (!state.fc.order || state.fc.order.length !== WORDS.length) state.fc.order = WORDS.map((_,i)=>i);
+  let idx = state.fc.order;
+  if (state.fc.onlyLearning) idx = idx.filter(i=>!state.known.includes(WORDS[i].key));
+  return idx;
+}
+function renderCards(){
+  const p = panel("cards");
+  p.append(h("div",{class:"card"},
+    h("h2",{},"Flashcards"), h("p",{class:"head-ru"},"Карточки"),
+    h("p",{},"Tap the card to turn it over. Then choose: I know it / Still learning."),
+    h("p",{class:"ru"},"Нажми на карточку, чтобы перевернуть. Потом выбери: «Знаю» или «Ещё учу»."),
+    h("div",{class:"fc-tools"},
+      h("button",{class:"btn ghost", type:"button", id:"fcDir", onclick:()=>{ state.fc.dir = state.fc.dir==="en"?"ru":"en"; saveState(); renderCard(); }}),
+      h("button",{class:"btn ghost", type:"button", onclick:()=>{ state.fc.order = shuffled(WORDS.map((_,i)=>i)); state.fc.i=0; saveState(); renderCard(); }}, "🔀 Shuffle · Перемешать"),
+      h("button",{class:"btn ghost", type:"button", id:"fcFilter", onclick:()=>{ state.fc.onlyLearning=!state.fc.onlyLearning; state.fc.i=0; saveState(); renderCard(); }})),
+    h("div",{class:"scene"}, h("div",{class:"flash", id:"flash", tabindex:"0", role:"button", "aria-label":"Flashcard, tap to flip",
+      onclick:()=>$("#flash").classList.toggle("flipped"),
+      onkeydown:(e)=>{ if (e.key==="Enter"||e.key===" "){ e.preventDefault(); $("#flash").classList.toggle("flipped"); } }},
+      h("div",{class:"face front", id:"fcFront"}), h("div",{class:"face back", id:"fcBack"}))),
+    h("div",{class:"fc-count", id:"fcCount"}),
+    h("div",{class:"fc-nav"},
+      h("button",{class:"btn", type:"button", onclick:()=>{ const d=deck(); if(!d.length) return; state.fc.i=(state.fc.i-1+d.length)%d.length; saveState(); renderCard(); }}, "← Prev"),
+      h("button",{class:"btn", type:"button", onclick:()=>{ const d=deck(); if(!d.length) return; state.fc.i=(state.fc.i+1)%d.length; saveState(); renderCard(); }}, "Next →")),
+    h("div",{class:"fc-know"},
+      h("button",{class:"btn good", type:"button", id:"knowBtn", onclick:()=>markCard(true)}, "✓ I know it · Знаю"),
+      h("button",{class:"btn warn", type:"button", onclick:()=>markCard(false)}, "↻ Still learning · Ещё учу")),
+    h("div",{class:"known-bar"}, h("div",{class:"bar"}, h("i",{id:"knownFill"})), h("p",{class:"small", id:"knownText", style:"text-align:center"}))
+  ), nextBtn("reading","Reading","Текст"));
+  return p;
+}
+function markCard(know){
+  const d = deck(); if (!d.length) return;
+  const w = WORDS[d[state.fc.i % d.length]];
+  state.known = state.known.filter(x=>x!==w.key); if (know) state.known.push(w.key);
+  if (!(state.fc.onlyLearning && know)) state.fc.i = (state.fc.i+1) % Math.max(1,d.length);
+  saveState(); renderCard();
+}
+function renderCard(){
+  const flash = $("#flash"); if (!flash) return;
+  flash.classList.remove("flipped");
+  $("#fcDir").textContent = state.fc.dir==="en" ? "EN → RU" : "RU → EN";
+  $("#fcFilter").textContent = state.fc.onlyLearning ? "Only words I'm learning ✓" : "All words · Все слова";
+  $("#fcFilter").classList.toggle("on", state.fc.onlyLearning);
+  const d = deck(); const front = $("#fcFront"), back = $("#fcBack");
+  front.innerHTML = ""; back.innerHTML = "";
+  const kn = state.known.filter(k=>WORDS.some(w=>w.key===k)).length;
+  $("#knownFill").style.width = (kn/WORDS.length*100)+"%";
+  $("#knownText").textContent = `Known · Знаю: ${kn} / ${WORDS.length}`;
+  if (!d.length){ front.append(h("div",{class:"big"},"🎉"), h("div",{class:"word"},"All done!"), h("div",{class:"ru"},"Ты знаешь все слова!")); $("#fcCount").textContent=""; return; }
+  if (state.fc.i >= d.length) state.fc.i = 0;
+  const w = WORDS[d[state.fc.i]]; const sf = speakForm(w.en);
+  if (state.fc.dir==="en"){
+    front.append(h("div",{class:"big","aria-hidden":"true"}, w.emoji), h("div",{class:"word"}, w.en), h("div",{class:"ru"}, w.ipa), sayBtn(sf), h("div",{class:"hint"},"tap to flip · нажми"));
+    back.append(h("div",{class:"word"}, w.ru), h("div",{}, w.en+" ", sayBtn(sf)), h("div",{class:"ex"}, "“"+w.ex+"” ", sayBtn(w.ex)));
+  } else {
+    front.append(h("div",{class:"big","aria-hidden":"true"}, w.emoji), h("div",{class:"word"}, w.ru), h("div",{class:"hint"},"tap to flip · нажми"));
+    back.append(h("div",{class:"word"}, w.en), h("div",{}, w.ipa+" ", sayBtn(sf)), h("div",{class:"ex"}, "“"+w.ex+"” ", sayBtn(w.ex)));
+  }
+  $("#fcCount").textContent = `${state.fc.i+1} / ${d.length}` + (state.known.includes(w.key) ? " · ✓ known" : "");
+}
+
+/* ---------- exercise renderers ---------- */
+let exCounter = 0;
+function exCard(ex){
+  const n = ++exCounter;
+  const c = h("div",{class:"card ex", id:"ex-"+ex.id},
+    h("span",{class:"score", id:"sc-"+ex.id}),
+    h("span",{class:"num"}, "Exercise "+n+" · Упражнение "+n),
+    h("h2",{}, ex.en), h("p",{class:"head-ru"}, ex.ru),
+    h("p",{style:"margin:0"}, ex.ins[0]), h("p",{class:"ru", style:"margin:0 0 6px"}, ex.ins[1]));
+  const body = h("div");
+  ({match:renderMatch, choice:renderChoice, tiles:renderTiles, typed:renderTyped, write:renderWrite})[ex.type](ex, body);
+  c.append(body);
+  return c;
+}
+function fullSentence(it){
+  if (it.say) return it.say;
+  if (it.listen) return it.listen;
+  if (it.q && it.q.includes("___")) return it.q.replace("___", it.opts[it.a]);
+  const o = it.opts[it.a];
+  if (/·/.test(o)) return it.q;
+  return o;
+}
+function renderChoice(ex, body){
+  ex.items.forEach((it, i)=>{
+    const key = String(i);
+    const item = h("div",{class:"item"});
+    const q = h("div",{class:"q"}, h("span",{class:"muted"}, (i+1)+"."));
+    if (it.listen) q.append(h("button",{class:"listen-btn", type:"button", "aria-label":"Play the word", "data-say":it.listen},"🔊"));
+    if (it.emoji) q.append(h("span",{class:"emoji","aria-hidden":"true"}, it.emoji));
+    if (it.direct) q.append(h("span",{class:"direct"}, it.direct));
+    if (it.q) q.append(h("span",{class:"qt", html: (it.listen ? it.q : esc(it.q)).replace("___",'<span class="gap">&nbsp;?&nbsp;</span>')}));
+    item.append(q);
+    const opts = h("div",{class:"opts"+(ex.colOpts?" col":"")});
+    const fb = h("div");
+    it.opts.forEach((o, oi)=>{
+      const b = h("button",{class:"opt", type:"button"}, o);
+      b.addEventListener("click", ()=>{
+        if (A(ex.id)[key] && A(ex.id)[key].done) return;
+        const ok = oi === it.a;
+        A(ex.id)[key] = {done:true, ok, pick:o};
+        saveState(); paint(true); refreshScore();
+        if (ok) speak(fullSentence(it));
+      });
+      opts.append(b);
+    });
+    item.append(opts, fb);
+    function paint(fresh){
+      const r = (state.ans[ex.id]||{})[key];
+      if (!r || !r.done) return;
+      [...opts.children].forEach((b, oi)=>{ b.disabled = true; if (oi === it.a) b.classList.add("right"); else if (it.opts[oi] === r.pick) b.classList.add("wrong"); });
+      const gapEl = item.querySelector(".gap"); if (gapEl) gapEl.textContent = " "+it.opts[it.a]+" ";
+      fb.className = "fb " + (r.ok ? "ok" : "no"); fb.innerHTML = "";
+      fb.append(h("b",{}, r.ok ? (fresh ? rand(PRAISE) : "Верно! · Correct!") : (fresh ? rand(OOPS) : "Не совсем · Not quite")), " ", it.why || "");
+      const s = fullSentence(it); if (s && !it.listen) fb.append(" ", sayBtn(s));
+    }
+    paint(false);
+    body.append(item);
+  });
+}
+function renderMatch(ex, body){
+  ex.rounds.forEach((round, ri)=>{
+    body.append(h("div",{class:"round-title"}, `Round ${ri+1}: ${round.title[0]} · ${round.title[1]}`));
+    const grid = h("div",{class:"match"}); const L = h("div",{class:"col"}), R = h("div",{class:"col"});
+    let sel = null;
+    const rights = stableShuffle(ex.id+"-r"+ri, round.pairs.map((p,pi)=>({p,pi})));
+    const lBtns = round.pairs.map((p,pi)=>{
+      const b = h("button",{class:"mbtn", type:"button"}, p[0]);
+      b.addEventListener("click", ()=>{ const r=A(ex.id)[ri+"-"+pi]; if (r && r.done) return; lBtns.forEach(x=>x.classList.remove("sel")); sel = pi; b.classList.add("sel"); speak(p[0]); });
+      return b;
+    });
+    const rBtns = rights.map(({p,pi})=>{
+      const b = h("button",{class:"mbtn", type:"button"}, p[1]); b.dataset.pi = pi;
+      b.addEventListener("click", ()=>{
+        if (sel === null || b.classList.contains("done")) return;
+        const key = ri+"-"+sel; const rec = A(ex.id)[key] || (A(ex.id)[key] = {done:false, ok:true, wrong:[]});
+        if (pi === sel){ rec.done = true; rec.pick = p[1]; sel = null; saveState(); paint(); refreshScore(); }
+        else { rec.ok = false; rec.wrong.push(p[1]); saveState(); b.classList.remove("shake"); void b.offsetWidth; b.classList.add("shake"); setTimeout(()=>b.classList.remove("shake"), 400); }
+      });
+      return b;
+    });
+    function paint(){
+      round.pairs.forEach((p,pi)=>{
+        const r = (state.ans[ex.id]||{})[ri+"-"+pi]; const done = r && r.done;
+        lBtns[pi].classList.toggle("done", !!done); lBtns[pi].classList.remove("sel");
+        rBtns.forEach(rb=>{ if (+rb.dataset.pi===pi && done) rb.classList.add("done"); });
+      });
+    }
+    L.append(...lBtns); R.append(...rBtns); grid.append(L, R); body.append(grid); paint();
+  });
+}
+function renderTiles(ex, body){
+  ex.items.forEach((it, i)=>{
+    const key = String(i); const words = it.answer.split(" ");
+    const pool = stableShuffle(ex.id+"-t"+i, words.map((w,wi)=>({w,wi})));
+    const item = h("div",{class:"item"}, h("div",{class:"q"}, `${i+1}. `, h("span",{class:"ru", style:"font-size:1em"}, it.ru)));
+    const built = h("div",{class:"built", "aria-label":"Your sentence"}); const poolEl = h("div",{class:"pool"}); const fb = h("div");
+    const checkBtn = h("button",{class:"btn primary", type:"button"}, "Check · Проверить");
+    const clearBtn = h("button",{class:"btn ghost", type:"button"}, "Clear · Очистить");
+    let picked = [];
+    function orderFor(sentence){ const used = new Set(); return sentence.split(" ").map(w=>{ const pi = pool.findIndex((t,j)=>t.w===w && !used.has(j)); used.add(pi); return pi; }); }
+    function draw(){
+      built.innerHTML = ""; poolEl.innerHTML = "";
+      const r = (state.ans[ex.id]||{})[key]; const locked = !!(r && r.done);
+      picked.forEach((pi, k)=>built.append(h("button",{class:"tile", type:"button", disabled:locked, onclick:()=>{ picked.splice(k,1); draw(); }}, pool[pi].w)));
+      pool.forEach((t, pi)=>{ if (!picked.includes(pi)) poolEl.append(h("button",{class:"tile", type:"button", disabled:locked, onclick:()=>{ picked.push(pi); draw(); }}, t.w)); });
+      checkBtn.disabled = locked; clearBtn.disabled = locked;
+    }
+    function showFb(fresh){
+      const r = (state.ans[ex.id]||{})[key]; fb.innerHTML = ""; fb.className = "";
+      if (!r) return;
+      if (r.done && r.ok){ fb.className="fb ok"; fb.append(h("b",{}, fresh?rand(PRAISE):"Верно! · Correct!"), " "+it.answer+" ", sayBtn(it.answer)); }
+      else if (r.done){ fb.className="fb no"; fb.append(h("b",{},"Правильно так · The answer is: "), it.answer+" ", sayBtn(it.answer)); }
+      else if (r.tries===1){ fb.className="fb info"; fb.append(h("b",{},"Try again · Попробуй ещё раз. "), `Подсказка: начни со слов «${words.slice(0,2).join(" ")}».`); }
+    }
+    checkBtn.addEventListener("click", ()=>{
+      if (picked.length !== words.length){ fb.className="fb info"; fb.textContent="Use all the words · Используй все слова."; return; }
+      const val = picked.map(pi=>pool[pi].w).join(" ");
+      const rec = A(ex.id)[key] || (A(ex.id)[key] = {tries:0});
+      rec.tries++; rec.val = val;
+      if (val === it.answer){ rec.done = true; rec.ok = true; speak(it.answer); }
+      else if (rec.tries >= 2){ rec.done = true; rec.ok = false; picked = orderFor(it.answer); }
+      saveState(); draw(); showFb(true); refreshScore();
+    });
+    clearBtn.addEventListener("click", ()=>{ picked = []; draw(); });
+    const rec = (state.ans[ex.id]||{})[key]; if (rec && rec.done) picked = orderFor(it.answer);
+    item.append(built, poolEl, h("div",{class:"opts"}, checkBtn, clearBtn), fb);
+    draw(); showFb(false); body.append(item);
+  });
+}
+function modelOf(ex, it){
+  const a = it.accept[0];
+  if (it.pre && it.post) return capFirst(a) + (/\?$/.test(a) ? "" : ".");
+  if (it.pre) return a;
+  let m = capFirst(a); if (!/[.?!]$/.test(m)) m += ".";
+  if (ex.plain) m = a;
+  return m;
+}
+function renderTyped(ex, body){
+  ex.items.forEach((it, i)=>{
+    const key = String(i);
+    const model = modelOf(ex, it);
+    const spoken = it.say ? it.say : it.listen ? it.listen : (it.pre ? (it.post ? model : it.pre.replace(" (that)","") + " " + model + ".") : model);
+    const q = h("div",{class:"q"}, h("span",{class:"muted"}, (i+1)+"."));
+    if (it.listen) q.append(h("button",{class:"listen-btn", type:"button", "aria-label":"Play the word", "data-say":it.listen},"🔊"), h("span",{class:"ru"}, "(" + it.ru + ")"));
+    if (it.direct) q.append(h("span",{class:"direct"}, it.direct));
+    if (it.q) q.append(h("span",{}, it.q));
+    const item = h("div",{class:"item"}, q);
+    const inp = h("input",{type:"text", autocomplete:"off", autocapitalize:"off", spellcheck:"false", "aria-label":"Your answer "+(i+1)});
+    const btn = h("button",{class:"btn primary", type:"button"}, "Check · Проверить");
+    const fb = h("div");
+    function paint(fresh){
+      const r = (state.ans[ex.id]||{})[key]; fb.innerHTML = ""; fb.className = "";
+      if (!r) return;
+      inp.value = r.val || "";
+      if (r.done){ inp.disabled = true; btn.disabled = true; inp.classList.toggle("okk", !!r.ok); inp.classList.toggle("bad", !r.ok); }
+      if (r.done && r.ok){
+        fb.className = "fb ok";
+        fb.append(h("b",{}, r.self ? "Отмечено как верное · Marked as correct" : (fresh?rand(PRAISE):"Верно! · Correct!")), " ", (it.pre && !it.post ? it.pre + " " + model : model), " ", sayBtn(spoken));
+        if (!r.self && !ex.plain) styleNotes(r.val||"", model, it).forEach(n=>fb.append(h("div",{class:"small"}, n)));
+      } else if (r.done){
+        fb.className = "fb no";
+        fb.append(h("b",{},"Правильный ответ · Model answer: "), (it.pre && !it.post ? it.pre + " " + model : model), " ", sayBtn(spoken), h("div",{class:"small"}, it.hint));
+        if (ex.self) fb.append(h("button",{class:"btn ghost", type:"button", style:"margin-top:6px", onclick:()=>{ r.ok = true; r.self = true; saveState(); paint(false); refreshScore(); }}, "My answer is also correct ✓ · Мой ответ тоже верный"));
+      } else if (r.tries === 1){
+        fb.className = "fb info"; fb.append(h("b",{},"Try again · Попробуй ещё раз. "), it.hint);
+      }
+    }
+    btn.addEventListener("click", ()=>{
+      const val = inp.value.trim(); if (!val) return;
+      const rec = A(ex.id)[key] || (A(ex.id)[key] = {tries:0});
+      rec.tries++; rec.val = val; rec.correct = (it.pre && !it.post ? it.pre + " " + model : model);
+      if (matches(val, it.accept, it)){ rec.done = true; rec.ok = true; speak(spoken); }
+      else if (rec.tries >= 2){ rec.done = true; rec.ok = false; }
+      saveState(); paint(true); refreshScore();
+    });
+    inp.addEventListener("keydown", e=>{ if (e.key==="Enter") btn.click(); });
+    const row = h("div",{class:"typed"});
+    if (it.pre) row.append(h("span",{class:"pre"}, it.pre));
+    row.append(inp); if (it.post) row.append(h("span",{class:"pre"}, it.post)); row.append(btn);
+    item.append(row, fb); paint(false); body.append(item);
+  });
+}
+function renderWrite(ex, body){
+  ex.items.forEach((it, i)=>{
+    const ta = h("textarea",{"aria-label":it.p, placeholder:"Write here… · Пиши здесь…"});
+    ta.value = state.writing[i] || "";
+    const count = h("div",{class:"small muted"});
+    const upd = ()=>{ const n = (ta.value.trim().match(/\S+/g)||[]).length; count.textContent = `Words · Слов: ${n}`; };
+    ta.addEventListener("input", ()=>{ state.writing[i] = ta.value; saveState(); upd(); }); upd();
+    body.append(h("div",{class:"item"}, h("div",{class:"q"}, `${i+1}. ${it.p}`), h("div",{class:"ru", style:"margin-bottom:6px"}, it.pru),
+      h("div",{class:"small muted", style:"margin-bottom:6px"}, "Example start · Пример начала: ", h("i",{}, it.model)), ta, count));
+  });
+}
+const exById = (id)=>EXERCISES.find(e=>e.id===id);
+
+
+/* ---------- words ---------- */
+function renderWords(){
+  const p = panel("words");
+  p.append(h("div",{class:"card"},
+    h("h2",{},"Places to visit and free time"), h("p",{class:"head-ru"},"Места для отдыха и свободное время"),
+    h("p",{},"Press 🔊 to hear each word. Read the example."),
+    h("p",{class:"ru"},"Нажимай 🔊, чтобы послушать слово. Прочитай пример.")));
+  GROUPS.forEach(([g,en,ru,em])=>{
+    const grid = h("div",{class:"words"});
+    WORDS.filter(w=>w.group===g).forEach(w=>grid.append(h("div",{class:"w"},
+      h("div",{class:"em","aria-hidden":"true"}, w.emoji),
+      h("div",{class:"t"}, h("b",{}, w.en), " ", h("span",{class:"ipa"}, w.ipa), h("div",{class:"ru"}, w.ru), h("div",{class:"exs"}, w.ex)),
+      sayBtn(w.en))));
+    p.append(h("div",{class:"card"}, h("h3",{class:"cat-title", style:"margin-top:0"}, em+" "+en, h("span",{class:"ru"}," · "+ru)), grid));
+  });
+  const care = h("div",{class:"card careful"}, h("h2",{},"⚠️ Careful with these"), h("p",{class:"head-ru"},"Осторожно! Здесь часто ошибаются"));
+  const ul = h("ul"); CAREFUL.forEach(c=>ul.append(h("li",{html:c}))); care.append(ul);
+  p.append(care, nextBtn("cards","Flashcards","Карточки"));
+  return p;
+}
+
+/* ---------- practice panels ---------- */
+function renderTabExercises(tabId, next){
+  const p = panel(tabId);
+  EXERCISES.filter(e=>e.tab===tabId).forEach(ex=>p.append(exCard(ex)));
+  if (next) p.append(nextBtn(...next));
+  return p;
+}
+
+/* ---------- grammar ---------- */
+/* ---------- reading ---------- */
+function gl(word, gloss){ return `<button type="button" class="gl" data-g="${esc(gloss)}">${esc(word)}</button>`; }
+document.addEventListener("click", e=>{ const g = e.target.closest(".gl"); if (g) g.classList.toggle("open"); });
+const ARTICLE = [
+  ["🇨🇦","Internet", `${gl("On average","в среднем")}, Canadians spend 43.5 hours a week online — eight hours more than people in the USA, who are number two. One reason: Canadian winters are long and cold, so people spend a lot of time ${gl("indoors","в помещении, дома")}.`,
+    "On average, Canadians spend 43.5 hours a week online, eight hours more than people in the USA, who are number two. One reason: Canadian winters are long and cold, so people spend a lot of time indoors."],
+  ["⚽","Sport", `Football is the world’s most popular sport. ${gl("Surprisingly","как ни странно")}, number two is cricket. Not many countries play it ${gl("seriously","всерьёз")}, but it’s hugely popular in India, a country of over a billion people.`,
+    "Football is the world's most popular sport. Surprisingly, number two is cricket. Not many countries play it seriously, but it's hugely popular in India, a country of over a billion people."],
+  ["🇳🇿","Outdoors", `New Zealanders spend the most time outdoors. The ${gl("countryside","сельская местность, природа")} is perfect for ${gl("hiking","пешие походы")}, ${gl("mountain climbing","альпинизм")} and ${gl("water sports","водные виды спорта")}, and you are never more than two hours’ ${gl("drive","езда на машине")} from the sea. And of course, there’s rugby!`,
+    "New Zealanders spend the most time outdoors. The countryside is perfect for hiking, mountain climbing and water sports, and you are never more than two hours' drive from the sea. And of course, there's rugby!"],
+  ["🇪🇸","Bars", `Spain has six bars per 1,000 ${gl("inhabitants","жителей")} — the highest number in the world. But a Spanish bar isn’t just for drinking. It’s a ${gl("meeting place","место встречи")} for families and friends, and a good place to eat tapas.`,
+    "Spain has six bars per 1,000 inhabitants, the highest number in the world. But a Spanish bar isn't just for drinking. It's a meeting place for families and friends, and a good place to eat tapas."],
+  ["🇬🇧","Galleries and museums", `Six of the world’s 20 ${gl("most visited","самые посещаемые")} art galleries and museums are in the UK, for example the National Gallery, the British Museum and Tate Modern.`,
+    "Six of the world's 20 most visited art galleries and museums are in the UK, for example the National Gallery, the British Museum and Tate Modern."],
+  ["🇹🇭","TV", `Thai people are the biggest ${gl("TV-watchers","телезрители")}: they spend 22.4 hours a week in front of the TV. Next are the Philippines (21 hours) and Egypt (20.9 hours), which is famous for its very long ${gl("soap operas","мыльные оперы, сериалы")}.`,
+    "Thai people are the biggest TV-watchers: they spend 22.4 hours a week in front of the TV. Next are the Philippines, 21 hours, and Egypt, 20.9 hours, which is famous for its very long soap operas."],
+  ["🇧🇷","Party!", `Who ${gl("parties","веселится, ходит на вечеринки")} the most? It’s hard to say, but Brazil, with its famous ${gl("carnival","карнавал")}, is a good answer. Other great party places are Bangkok, Berlin (for ${gl("live music","живая музыка")}) and Ibiza (for dance music).`,
+    "Who parties the most? It's hard to say, but Brazil, with its famous carnival, is a good answer. Other great party places are Bangkok, Berlin for live music, and Ibiza for dance music."],
+  ["🇬🇷🇪🇪","Exercising", `People in Greece and Estonia exercise the most: over 80 percent of them ${gl("exercise regularly","регулярно занимаются спортом")}. Football and Olympic sports are the most popular, but Estonia also has a very ${gl("unusual","необычный")} game — ice cricket!`,
+    "People in Greece and Estonia exercise the most: over 80 percent of them exercise regularly. Football and Olympic sports are the most popular, but Estonia also has a very unusual game: ice cricket!"],
+];
+function renderReading(){
+  const p = panel("reading");
+  const art = h("div",{class:"article"});
+  ARTICLE.forEach(([fl, title, html, plain], i)=>art.append(h("div",{class:"fact"},
+    h("h4",{}, h("span",{class:"n"}, String(i+1)), h("span",{"aria-hidden":"true"}, fl), title, sayBtn(plain)),
+    h("p",{html}))));
+  p.append(h("div",{class:"card"},
+    h("h2",{},"How the world spends its free time"), h("p",{class:"head-ru"},"Как мир проводит свободное время"),
+    h("p",{},"Read the article. Tap the yellow words to see the translation. Press 🔊 to listen."),
+    h("p",{class:"ru"},"Прочитай статью. Нажми на жёлтые слова, чтобы увидеть перевод. Нажми 🔊, чтобы послушать."),
+    art));
+  EXERCISES.filter(e=>e.tab==="reading").forEach(ex=>p.append(exCard(ex)));
+  p.append(h("div",{class:"card careful"}, h("h2",{},"💡 Look at the quiz questions"), h("p",{class:"head-ru"},"Посмотри на вопросы викторины"),
+    h("p",{html:`<b>Who spends</b> the most time online? <b>Which country has</b> the most bars? <b>Which nation watches</b> the most TV?`}),
+    h("p",{html:`Где здесь <b>do / does / did</b>? Их нет! Почему — узнаешь во вкладке <b>Grammar</b>. 😉`})));
+  p.append(nextBtn("vocab","Vocabulary practice","Практика слов"));
+  return p;
+}
+
+/* ---------- grammar ---------- */
+const QMACH = [
+  {s:"Julie loves chak-chak.", subj:"Julie", obj:"chak-chak", aux:"does", qs:"Who loves chak-chak?", qo:"What does Julie love?", rs:"Кто любит чак-чак? — Джули.", ro:"Что любит Джули? — Чак-чак."},
+  {s:"Canadians spend 43.5 hours a week online.", subj:"Canadians", obj:"43.5 hours", aux:"do", qs:"Who spends 43.5 hours a week online?", qo:"How many hours a week do Canadians spend online?", rs:"Кто проводит 43,5 часа в неделю онлайн? — Канадцы.", ro:"Сколько часов в неделю канадцы проводят онлайн? — 43,5."},
+  {s:"Luke read the textbook.", subj:"Luke", obj:"the textbook", aux:"did", qs:"Who read the textbook?", qo:"What did Luke read?", rs:"Кто читал учебник? — Люк.", ro:"Что читал Люк? — Учебник."},
+  {s:"David has lost his wallet.", subj:"David", obj:"his wallet", aux:"has", qs:"Who has lost his wallet?", qo:"What has David lost?", rs:"Кто потерял кошелёк? — Дэвид.", ro:"Что потерял Дэвид? — Кошелёк."},
+  {s:"Brazil is famous for its carnival.", subj:"Brazil", obj:"its carnival", aux:"is", qs:"Which country is famous for its carnival?", qo:"What is Brazil famous for?", rs:"Какая страна известна карнавалом? — Бразилия.", ro:"Чем известна Бразилия? — Карнавалом."},
+];
+function renderQMachine(){
+  let si = 0, mode = "s";
+  const sRow = h("div",{class:"pick"}), mRow = h("div",{class:"pick"});
+  const before = h("div",{class:"say-d"}), after = h("div",{class:"say-r"});
+  function draw(){
+    sRow.innerHTML = ""; mRow.innerHTML = "";
+    QMACH.forEach((x,i)=>sRow.append(h("button",{type:"button", class:i===si?"on":"", onclick:()=>{ si=i; draw(); }}, x.s)));
+    [["s","Ask about the SUBJECT · кто? что? (делает)"],["o","Ask about OTHER information · что? кого? сколько?"]].forEach(([k,l])=>mRow.append(h("button",{type:"button", class:k===mode?"on":"", onclick:()=>{ mode=k; draw(); }}, l)));
+    const x = QMACH[si];
+    const ask = mode === "s" ? x.subj : x.obj;
+    before.innerHTML = esc(x.s).replace(esc(ask), `<u>${esc(ask)}</u>`) +
+      `<div class="small" style="opacity:.9;margin-top:6px">${mode==="s" ? "no helper · без помощника — порядок как в утверждении" : `helper <b>${esc(x.aux)}</b> before the subject · помощник перед подлежащим`}</div>`;
+    const q = mode === "s" ? x.qs : x.qo;
+    const hl = mode === "s" ? esc(q) : esc(q).replace(new RegExp("\\b(" + x.aux + ")\\b"), '<span class="k">$1</span>');
+    after.innerHTML = `${hl} ${sayInline(q)}<div class="small muted" style="font-weight:600;margin-top:4px">${esc(mode==="s"?x.rs:x.ro)}</div>`;
+    after.classList.remove("show"); void after.offsetWidth; after.classList.add("show");
+  }
+  draw();
+  return h("div",{class:"machine"}, h("b",{},"🧭 The question machine · Машина вопросов"),
+    h("div",{class:"small ru"},"Choose a sentence, then what you want to ask about. · Выбери предложение и о чём спросить."), sRow, mRow,
+    h("div",{class:"stage"}, before, h("div",{class:"arrow","aria-hidden":"true"},"→"), after));
+}
+function renderGrammar(){
+  const p = panel("grammar");
+  p.append(ruleCard("Step 1 · Шаг 1","Two kinds of questions","Два вида вопросов", `
+    <p>Вспомним предложение из статьи: <b>Greeks exercise the most.</b> К нему можно задать два разных вопроса:</p>
+    <div class="test">
+      <div class="qbox s"><h4>a) Subject question · вопрос к подлежащему</h4>
+        <p><b>Who exercises the most?</b> ${sayInline("Who exercises the most?")}</p>
+        <p>— <span class="ans">Greeks</span> exercise the most.</p>
+        <p class="small">Ответ — это <b>тот, кто делает действие</b> (подлежащее).</p></div>
+      <div class="qbox o"><h4>b) Object question · вопрос к дополнению / другой информации</h4>
+        <p><b>What did you do last night?</b> ${sayInline("What did you do last night?")}</p>
+        <p>— I <span class="ans">went to a party</span>.</p>
+        <p class="small">Подлежащее (<b>you</b>) уже есть в вопросе. Спрашиваем о другом: что? где? когда? сколько?</p></div>
+    </div>
+    <h3>🎯 How do I know? The answer test · Как понять? Тест ответом</h3>
+    <p>Представь ответ. Если ответ — это тот, <b>кто / что делает действие</b>, это вопрос к подлежащему. Всё остальное — обычный вопрос с помощником.</p>
+    <p>🇷🇺 В русском разницу показывает падеж: <b>кто</b> любит? / <b>кого</b> любит? В английском её показывает наличие <b>do / does / did</b>.</p>`));
+  p.append(ruleCard("Step 2 · Шаг 2","Object questions: we need a helper","Вопрос к дополнению: нужен помощник", `
+    <p>Это обычный вопрос, который ты уже знаешь: вопросительное слово + <b>вспомогательный глагол</b> + подлежащее + глагол.</p>
+    <div class="tw"><table class="g"><tr><th>question word</th><th>helper</th><th>subject</th><th>verb…</th></tr>
+      <tr><td>What</td><td><span class="k">do</span></td><td>people in Thailand</td><td>watch? ${sayInline("What do people in Thailand watch?")}</td></tr>
+      <tr><td>How many hours</td><td><span class="k">does</span></td><td>she</td><td>spend online? ${sayInline("How many hours does she spend online?")}</td></tr>
+      <tr><td>Where</td><td><span class="k">did</span></td><td>you</td><td>go last weekend? ${sayInline("Where did you go last weekend?")}</td></tr>
+      <tr><td>Where</td><td><span class="k">is</span></td><td>the student</td><td>from? ${sayInline("Where is the student from?")}</td></tr>
+      <tr><td>What</td><td><span class="k">has</span></td><td>David</td><td>lost? ${sayInline("What has David lost?")}</td></tr></table></div>
+    <p>Помощник: <b>do / does / did</b> в Present и Past Simple, а если в предложении уже есть <b>am / is / are / was / were / has / have / can</b> — они сами встают перед подлежащим.</p>`));
+  p.append(ruleCard("Step 3 · Шаг 3","Subject questions: no helper!","Вопрос к подлежащему: без помощника!", `
+    <p>Если вопросительное слово само является <b>подлежащим</b>, то do / does / did <b>не нужны</b>. Мы просто ставим вопросительное слово на место подлежащего, а всё остальное оставляем как в утверждении.</p>
+    <ul><li><b>Who</b> — о людях: <i>Who works at the hospital?</i> ${sayInline("Who works at the hospital?")}</li>
+      <li><b>What</b> — о вещах и событиях: <i>What happened at the party?</i> ${sayInline("What happened at the party?")}</li>
+      <li><b>Which / How many + существительное</b>: <i>Which country has the most bars?</i> ${sayInline("Which country has the most bars?")}</li></ul>
+    <div class="tw"><table class="g"><tr><th>statement · утверждение</th><th>subject question · вопрос</th></tr>
+      <tr><td><b>Canadians</b> spend the most time online.</td><td><span class="k">Who</span> spend<b>s</b> the most time online? ${sayInline("Who spends the most time online?")}</td></tr>
+      <tr><td><b>Uruguay</b> won the first World Cup.</td><td><span class="k">Who</span> won the first World Cup? ${sayInline("Who won the first World Cup?")}</td></tr>
+      <tr><td><b>Thailand</b> watches the most TV.</td><td><span class="k">Which country</span> watches the most TV? ${sayInline("Which country watches the most TV?")}</td></tr>
+      <tr><td><b>Two friends</b> came to the party.</td><td><span class="k">How many friends</span> came to the party? ${sayInline("How many friends came to the party?")}</td></tr></table></div>
+    <p>⚠️ <b>Who / What</b> — как <b>he / she / it</b>: в Present Simple глагол с <b>-s</b>, даже если в ответе много людей: <i>Who <b>spends</b>…? — Canadians.</i> ✗ <s>Who spend…?</s> В прошлом — <b>-ed</b> или 2-я форма: <i>won, went, read</i>.</p>`));
+  p.append(h("div",{class:"card"}, renderQMachine()));
+  p.append(exCard(exById("g1")));
+  p.append(exCard(exById("g2")));
+  p.append(ruleCard("Step 4 · Шаг 4","It works with be, has and other tenses","Работает с be, has и в других временах", `
+    <p>Вопрос к подлежащему: вопросительное слово встаёт на место подлежащего — <b>и всё</b>. Вопрос к другой информации: помощник (<b>is / was / has / did…</b>) встаёт перед подлежащим.</p>
+    <div class="tw"><table class="g"><tr><th>sentence</th><th>subject question</th><th>other question</th></tr>
+      <tr><td>The student is from Colombia.</td><td>Who <b>is</b> from Colombia? ${sayInline("Who is from Colombia?")}</td><td>Where <span class="k">is</span> the student from? ${sayInline("Where is the student from?")}</td></tr>
+      <tr><td>The food was on the table.</td><td>What <b>was</b> on the table? ${sayInline("What was on the table?")}</td><td>Where <span class="k">was</span> the food? ${sayInline("Where was the food?")}</td></tr>
+      <tr><td>David has lost his wallet.</td><td>Who <b>has lost</b> his wallet? ${sayInline("Who has lost his wallet?")}</td><td>What <span class="k">has</span> David lost? ${sayInline("What has David lost?")}</td></tr>
+      <tr><td>Luke read the textbook.</td><td>Who <b>read</b> the textbook? ${sayInline("Who read the textbook?")}</td><td>What <span class="k">did</span> Luke read? ${sayInline("What did Luke read?")}</td></tr></table></div>
+    <h3>Typical mistakes · Типичные ошибки</h3>
+    <div class="mist">
+      <span class="x">Who did win the World Cup?</span><span class="v">Who won the World Cup?</span>
+      <span class="x">What did happen?</span><span class="v">What happened?</span>
+      <span class="x">Who spend the most time online?</span><span class="v">Who spends the most time online?</span>
+      <span class="x">Where you went last weekend?</span><span class="v">Where did you go last weekend?</span>
+      <span class="x">What did Luke reads?</span><span class="v">What did Luke read?</span>
+    </div>`));
+  p.append(exCard(exById("g3")));
+  p.append(ruleCard("Step 5 · Шаг 5","be + adjective + preposition","be + прилагательное + предлог", `
+    <p><b>afraid, scared, famous, proud</b> — это прилагательные, поэтому с ними нужен <b>be</b> (а не do / does), и у каждого свой предлог:</p>
+    <div class="tw"><table class="g"><tr><th>phrase</th><th>statement</th><th>question</th></tr>
+      <tr><td>be afraid <span class="k">of</span><br>be scared <span class="k">of</span></td><td>I’m afraid of my course work. ${sayInline("I'm afraid of my course work.")}</td><td>What <b>are</b> you afraid <span class="k">of</span>? ${sayInline("What are you afraid of?")}</td></tr>
+      <tr><td>be famous <span class="k">for</span></td><td>He is famous for his film roles. ${sayInline("He is famous for his film roles.")}</td><td>What <b>is</b> Keanu Reeves famous <span class="k">for</span>? ${sayInline("What is Keanu Reeves famous for?")}</td></tr>
+      <tr><td>be proud <span class="k">of</span></td><td>I’m proud of my family. ${sayInline("I'm proud of my family.")}</td><td>What <b>are</b> you proud <span class="k">of</span>? ${sayInline("What are you proud of?")}</td></tr></table></div>
+    <p>📌 В вопросе предлог остаётся <b>в конце</b>: <i>What is Russia famous <b>for</b>?</i> По-русски наоборот — в начале: «<b>Чем</b> известна Россия?», «<b>Чего</b> ты боишься?»</p>
+    <p>📌 И здесь работает правило подлежащего: <i><b>Who is</b> afraid of spiders?</i> ${sayInline("Who is afraid of spiders?")} · <i><b>Which country is</b> famous for its carnival?</i> ${sayInline("Which country is famous for its carnival?")}</p>
+    <div class="mist">
+      <span class="x">What does Russia famous for?</span><span class="v">What is Russia famous for?</span>
+      <span class="x">I proud of my family.</span><span class="v">I’m proud of my family.</span>
+      <span class="x">I’m afraid from spiders.</span><span class="v">I’m afraid of spiders.</span>
+    </div>`));
+  p.append(exCard(exById("g4")));
+  p.append(nextBtn("mix","Mixed practice","Всё вместе"));
+  return p;
+}
+
+/* ---------- results + report ---------- */
+function itemLabel(ex, it){
+  if (it.listen && ex.type==="typed") return "🔊 " + it.listen + " (" + it.ru + ")";
+  if (it.listen) return "🔊 " + it.listen;
+  return [it.emoji, it.direct, it.q ? it.q.replace(/<[^>]+>/g,"") : "", it.pre && !it.post ? it.pre + " …" : ""].filter(Boolean).join(" ");
+}
+function correctOf(ex, it){
+  if (ex.type==="choice") return it.opts[it.a];
+  if (ex.type==="tiles") return it.answer;
+  const m = modelOf(ex, it); return it.pre && !it.post ? it.pre + " " + m : m;
+}
+function mistakesList(){
+  const out = [];
+  EXERCISES.forEach(ex=>{
+    const a = state.ans[ex.id] || {};
+    if (ex.type==="match") ex.rounds.forEach((r,ri)=>r.pairs.forEach((pr,pi)=>{ const rec=a[ri+"-"+pi]; if (rec && rec.done && !rec.ok) out.push({ex:ex.en, q:pr[0], your:(rec.wrong||[]).join(", "), right:pr[1]}); }));
+    else if (ex.type!=="write") ex.items.forEach((it,i)=>{ const rec=a[i]; if (rec && rec.done && !rec.ok) out.push({ex:ex.en, q: ex.type==="tiles"?it.ru:itemLabel(ex,it), your: rec.pick || rec.val, right: correctOf(ex,it)}); });
+  });
+  return out;
+}
+function bandMsg(pct){
+  const n = state.name || STUDENT;
+  if (pct>=90) return `Who did the best homework? ${n} did! · Кто лучше всех сделал домашку? Ты! 🌍`;
+  if (pct>=75) return "Great job! Just a few small mistakes. · Отличная работа! Совсем немного ошибок. 🌟";
+  if (pct>=50) return "Good work! Look at your mistakes and try the question machine again. · Хорошо! Посмотри на ошибки и ещё раз попробуй машину вопросов. 💪";
+  return "Keep going! Read the rules again and repeat the exercises. · Не сдавайся! Перечитай правила и повтори упражнения. 🌱";
+}
+function buildReport(){
+  const t = totals(); const pct = t.total ? Math.round(t.ok/t.total*100) : 0;
+  const L = [];
+  L.push(`HOMEWORK: ${TOPIC}`, `Student: ${state.name || "—"}`, `Date: ${new Date().toLocaleDateString("en-GB")}`,
+    `Score: ${t.ok}/${t.total} (${pct}%) · completed ${t.done}/${t.total}`, `Flashcards known: ${state.known.length}/${WORDS.length}`, "", "SCORES BY EXERCISE:");
+  EXERCISES.forEach(ex=>{ const s=exScore(ex); if (s) L.push(`- ${ex.en}: ${s.ok}/${s.total}${s.done<s.total?` (done ${s.done})`:""}`); });
+  const ms = mistakesList();
+  L.push("", `MISTAKES (${ms.length}):`); if (!ms.length) L.push("none 🎉");
+  ms.forEach(m=>L.push(`- [${m.ex}] ${m.q} — answer: ${m.your||"—"} → correct: ${m.right}`));
+  const self = [];
+  EXERCISES.filter(e=>e.type==="typed").forEach(ex=>ex.items.forEach((it,i)=>{ const r=(state.ans[ex.id]||{})[i]; if (r && r.self) self.push(`${itemLabel(ex,it)} → ${r.val}`); }));
+  if (self.length){ L.push("", "SELF-MARKED AS CORRECT (please check):"); self.forEach(s=>L.push("- "+s)); }
+  L.push("", "TYPED ANSWERS:");
+  EXERCISES.filter(e=>e.type==="typed"||e.type==="tiles").forEach(ex=>ex.items.forEach((it,i)=>{ const r=(state.ans[ex.id]||{})[i]; L.push(`- ${ex.type==="tiles"?it.ru:itemLabel(ex,it)} → ${r&&r.val?r.val:"—"}${r&&r.done?(r.ok?(r.self?" ✓(self)":" ✓")+(r.tries===2&&!r.self?" (2nd try)":""):" ✗"):""}`); }));
+  L.push("", "WRITING:");
+  exById("w1").items.forEach((it,i)=>{ L.push(`${i+1}. ${it.p}`, (state.writing[i]||"—").trim(), ""); });
+  return L.join("\n");
+}
+function shortReport(full){ return full.length <= 1500 ? full : full.slice(0,1450) + "\n…\n(Full report: use “Copy text” · Полный отчёт — кнопка «Копировать текст»)"; }
+function copyText(text, btn){
+  const done = ()=>{ const o = btn.textContent; btn.textContent = "Copied ✓ · Скопировано"; setTimeout(()=>btn.textContent=o, 1800); };
+  const fallback = ()=>{ const ta = h("textarea",{style:"position:fixed;left:-9999px;top:0"}); ta.value=text; document.body.append(ta); ta.select(); try{ document.execCommand("copy"); done(); }catch(e){} ta.remove(); };
+  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, fallback); else fallback();
+}
+function renderResults(){
+  const p = $("#panel-results"); p.innerHTML = "";
+  const t = totals(); const pct = t.total ? Math.round(t.ok/t.total*100) : 0;
+  const c1 = h("div",{class:"card"}, h("h2",{},"Your results"), h("p",{class:"head-ru"},"Твои результаты"),
+    h("div",{class:"big-score"}, `${t.ok} / ${t.total} · ${pct}%`),
+    h("p",{}, `Completed · Выполнено: ${t.done} / ${t.total}`),
+    h("p",{}, `Flashcards known · Карточки «знаю»: ${state.known.length} / ${WORDS.length}`),
+    h("p",{style:"font-weight:700"}, bandMsg(pct)));
+  EXERCISES.forEach(ex=>{ const s = exScore(ex); if (s) c1.append(h("div",{class:"res-row"}, h("span",{}, ex.en+" · ", h("span",{class:"ru"}, ex.ru)), h("b",{}, `${s.ok}/${s.total}` + (s.done<s.total ? ` (${s.done} done)` : "")))); });
+  p.append(c1);
+  const ms = mistakesList();
+  const c2 = h("div",{class:"card"}, h("h2",{},"Mistakes to look at"), h("p",{class:"head-ru"},"Ошибки, на которые стоит посмотреть"));
+  if (!ms.length) c2.append(h("p",{}, "No mistakes yet! · Ошибок пока нет! 🎉"));
+  ms.forEach(m=>c2.append(h("div",{class:"mistake"}, h("b",{}, m.ex+": "), m.q, h("br"), "Your answer · Твой ответ: ", h("s",{}, m.your||"—"), h("br"), "Correct · Правильно: ", h("b",{}, m.right))));
+  p.append(c2);
+  const c3 = h("div",{class:"card"}, h("h2",{},"Your writing"), h("p",{class:"head-ru"},"Твои тексты"));
+  exById("w1").items.forEach((it,i)=>c3.append(h("p",{}, h("b",{}, it.p), h("br"), (state.writing[i]||"—"))));
+  p.append(c3);
+  const full = buildReport();
+  const subject = `${TOPIC} — ${state.name||STUDENT} — ${t.ok}/${t.total}`;
+  const short = shortReport(full);
+  const send = h("div",{class:"send"});
+  if (navigator.share) send.append(h("button",{class:"btn primary", type:"button", onclick:()=>{ navigator.share({title:subject, text:full}).catch(()=>{}); }}, "📤 Share · Поделиться"));
+  send.append(
+    h("a",{class:"btn", href:`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(TEACHER_EMAIL)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(short)}`, target:"_blank", rel:"noopener"}, "✉️ Send in Gmail"),
+    h("a",{class:"btn", href:`https://t.me/share/url?url=${encodeURIComponent(subject)}&text=${encodeURIComponent(short)}`, target:"_blank", rel:"noopener"}, "Telegram"),
+    h("a",{class:"btn", href:`https://wa.me/?text=${encodeURIComponent(subject+"\n"+short)}`, target:"_blank", rel:"noopener"}, "WhatsApp"),
+    h("a",{class:"btn", href:`mailto:${TEACHER_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(short)}`}, "📧 Email app"));
+  const copyB = h("button",{class:"btn good", type:"button"}, "📋 Copy text · Копировать текст");
+  copyB.addEventListener("click", ()=>copyText(full, copyB));
+  send.append(copyB);
+  p.append(h("div",{class:"card"}, h("h2",{},"Send to your teacher"), h("p",{class:"head-ru"},"Отправь результаты учителю"),
+    h("p",{}, "On a phone, press “Share” and choose Telegram, WhatsApp or email. Or copy the text and send it. · На телефоне нажми «Поделиться». Или скопируй текст и отправь учителю."),
+    h("p",{}, "Teacher's email · Почта учителя: ", h("span",{class:"email"}, TEACHER_EMAIL)), send,
+    h("details",{}, h("summary",{style:"cursor:pointer;font-weight:700;margin-top:10px"},"Show the report · Показать отчёт"), h("pre",{style:"white-space:pre-wrap;font-size:.85em;background:#F8F7FC;padding:10px;border-radius:10px"}, full))));
+  const conf = h("div",{class:"confirm"}, h("p",{style:"margin:0 0 8px"}, h("b",{},"Delete all answers? · Удалить все ответы?")),
+    h("button",{class:"btn", type:"button", style:"border-color:var(--bad);color:var(--bad);margin-right:8px", onclick:()=>{ const name = state.name; state = freshState(); state.name = name; saveState(); location.reload(); }}, "Yes · Да"),
+    h("button",{class:"btn ghost", type:"button", onclick:()=>conf.classList.remove("show")}, "No · Нет"));
+  p.append(h("div",{class:"card"}, h("button",{class:"btn ghost", type:"button", onclick:()=>conf.classList.add("show")}, "↺ Start again · Начать заново"), conf));
+}
+
+/* =========================================================
+   INIT
+   ========================================================= */
+function init(){
+  const main = $("#main");
+  main.append(renderWords(), renderCards(), renderReading(), renderTabExercises("vocab",["grammar","Grammar","Грамматика"]), renderGrammar(), renderTabExercises("mix",["turn","Your turn","Твоя очередь"]), renderTabExercises("turn",["results","Results","Итог"]), panel("results"));
+  const ni = $("#nameInput"); ni.value = state.name || "";
+  const setName = ()=>{ $("#forName").textContent = "for " + (state.name || STUDENT); };
+  ni.addEventListener("input", ()=>{ state.name = ni.value.trim(); saveState(); setName(); });
+  setName();
+  if (!TABS.some(t=>t.id===state.tab)) state.tab = "words";
+  document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("active", p.id==="panel-"+state.tab));
+  renderTabs(); refreshScore(); renderCard();
+  if (state.tab==="results") renderResults();
+}
+init();
+</script>
+</body>
+</html>
