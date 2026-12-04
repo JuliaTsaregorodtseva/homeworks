@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>We are family: collocations &amp; uses of have — Daria</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Prata&display=swap" rel="stylesheet">
+<style>
+:root{
+  --plum:#23413A; --plum2:#162B26; --coral:#A8443F; --honey:#D4A94F; --lilac:#E9E0CC; --violet:#6E5B3B;
+  --green:#3F8A64; --red:#C2453F; --paper:#F7F2E7; --white:#fffdf8; --ink:#1E2B27; --muted:#7A7262;
+  --line:#E6DCC8; --line2:#EFE8D8;
+  --radius:16px; --shadow:0 4px 18px rgba(30,43,39,.10);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:Manrope,system-ui,sans-serif;color:var(--ink);background:var(--paper);font-size:17px;line-height:1.5}
+h1,h2,h3{font-family:Prata,Georgia,serif;font-weight:400;line-height:1.2;margin:0}
+button{font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px}
+.muted{color:var(--muted)}
+
+/* header: family album */
+header.hero{background:var(--plum);color:#fff;padding:28px 0 24px;position:relative;overflow:hidden}
+.hero .wrap{position:relative;z-index:1}
+.hero .kicker{color:var(--honey);font-weight:800;letter-spacing:.14em;font-size:.76rem;text-transform:uppercase}
+.hero h1{font-size:clamp(1.6rem,5.5vw,2.4rem);margin:8px 0 6px;max-width:64%}
+.hero p{margin:4px 0;max-width:64%;color:var(--lilac)}
+.namebox{margin-top:12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.namebox input{border:0;border-radius:10px;padding:8px 12px;font:inherit;width:180px}
+.album{position:absolute;right:20px;top:22px;width:250px;height:190px;z-index:0}
+.album .ph{position:absolute;width:104px;height:122px;background:#F3EAD6;border-radius:4px;padding:8px 8px 26px;box-shadow:0 6px 16px rgba(0,0,0,.35)}
+.album .ph span{display:flex;width:100%;height:100%;align-items:center;justify-content:center;font-size:40px;background:#CDB98F;filter:sepia(.55)}
+.album .ph i{position:absolute;left:0;right:0;bottom:5px;text-align:center;font-family:Prata,serif;font-style:normal;font-size:.72rem;color:#5b4a2c}
+.hero{background-image:radial-gradient(circle at 85% 20%,rgba(212,169,79,.18),transparent 55%)}
+.hero h1 em{color:var(--honey);font-style:italic}
+@media(max-width:620px){.hero h1,.hero p{max-width:100%}.album{opacity:.2;right:-60px}}
+/* grammar */
+.rule{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
+@media(max-width:640px){.rule{grid-template-columns:1fr}}
+.rbox{border:2px solid var(--line);border-radius:14px;padding:12px 14px}
+.rbox h3{font-size:1.05rem;margin-bottom:6px}
+.rbox.main{border-color:#BFD5C9;background:#F1F7F3}
+.rbox.aux{border-color:#E4D0A2;background:#FBF5E6}
+.rbox ul{margin:4px 0 0;padding-left:18px}.rbox li{margin:5px 0}
+.k{background:var(--honey);color:var(--plum2);border-radius:5px;padding:0 4px;font-weight:800}
+.ex-s{color:var(--violet);font-style:italic}
+table.t{width:100%;border-collapse:collapse;margin-top:10px;font-size:.95rem}
+table.t th,table.t td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+table.t th{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.tscroll{overflow-x:auto}
+.diag-s{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.diag-s .opt.on{border-color:var(--plum);background:var(--plum);color:#fff}
+.diag-out{margin-top:12px;border-radius:14px;background:var(--plum);color:#fff;padding:14px 16px;min-height:120px}
+.diag-out .row{display:flex;gap:10px;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.15)}
+.diag-out .row:last-child{border-bottom:0}
+.diag-out .lab{flex:0 0 110px;color:var(--honey);font-weight:800;font-size:.82rem;text-transform:uppercase;letter-spacing:.06em;padding-top:2px}
+@media(max-width:420px){.diag-out .lab{flex-basis:84px}}
+.phr{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:10px}
+@media(max-width:640px){.phr{grid-template-columns:1fr}}
+.phr div{border-radius:12px;padding:10px 12px;background:var(--paper)}
+.phr b{display:block;margin-bottom:4px}
+.base{color:var(--muted);font-size:.85rem;font-style:italic;margin:0 4px 0 2px}
+textarea.wr{width:100%;min-height:170px;border:2px solid var(--line);border-radius:12px;padding:10px 12px;font:inherit;margin-top:8px;resize:vertical;background:#fff}
+.wc{font-size:.88rem;font-weight:700;color:var(--muted);margin-top:4px}
+.wc.ok{color:var(--green)}
+
+.bar{position:sticky;top:0;z-index:20;background:rgba(247,242,231,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:10px 0 8px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;border:0;background:var(--white);border-radius:999px;padding:9px 15px;font-weight:700;color:var(--plum);box-shadow:var(--shadow);min-height:44px;white-space:nowrap}
+.tab.active{background:var(--plum);color:#fff}
+.tab .sc{font-size:.8em;opacity:.85;margin-left:4px}
+.prog{display:flex;align-items:center;gap:10px;padding-bottom:10px;font-size:.88rem;font-weight:700}
+.track{flex:1;height:10px;background:var(--line);border-radius:99px;overflow:hidden}
+.fill{height:100%;width:0;background:linear-gradient(90deg,var(--coral),var(--honey));transition:width .4s}
+
+main{padding:18px 0 60px}
+.panel{display:none}.panel.active{display:block}
+.card{background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;margin:14px 0}
+.tag{display:inline-block;font-weight:800;font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--coral);margin-bottom:6px}
+.card h2{font-size:1.3rem;margin-bottom:6px}
+.say{border:0;background:var(--lilac);border-radius:50%;width:38px;height:38px;flex:0 0 38px;font-size:16px;display:inline-flex;align-items:center;justify-content:center;color:var(--plum)}
+.btn{border:0;border-radius:12px;padding:10px 16px;font-weight:800;min-height:44px;background:var(--plum);color:#fff}
+.btn.honey{background:var(--honey);color:var(--plum2)}
+.btn.ghost{background:var(--lilac);color:var(--plum)}
+.btn.green{background:var(--green)}
+.next{display:flex;justify-content:flex-end;margin-top:10px}
+
+/* word list */
+.wgroup{margin-top:10px}
+.word{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line2)}
+.word:first-child{border-top:0}
+.word .em{font-size:28px;width:40px;flex:0 0 40px;text-align:center}
+.word .w{font-weight:800;font-size:1.05rem}
+.word .pos{color:var(--muted);font-size:.85rem;font-weight:600;margin-left:6px}
+.word .d{margin-top:2px}
+.word .e{color:var(--violet);font-style:italic;font-size:.95rem;margin-top:2px}
+.careful{background:#FFF5DE;border-radius:var(--radius);padding:16px 18px;margin:14px 0}
+.careful h2{font-size:1.15rem}
+.careful ul{margin:8px 0 0;padding-left:20px}
+.careful li{margin:6px 0}
+.x{color:var(--red);text-decoration:line-through}
+.v{color:var(--green);font-weight:800}
+
+/* flashcards */
+.fc-wrap{display:flex;flex-direction:column;align-items:center;gap:12px}
+.fc-top{width:100%;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.fc-top .btn{padding:8px 12px;font-size:.9rem}
+.fc-top .btn.on{background:var(--coral);color:#fff}
+.flip{perspective:1200px;width:100%;max-width:520px;height:300px}
+.flip-in{position:relative;width:100%;height:100%;transition:transform .55s;transform-style:preserve-3d;cursor:pointer}
+.flip.flipped .flip-in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:22px;box-shadow:var(--shadow);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:22px}
+.front{background:var(--white);border:3px solid var(--lilac)}
+.back{background:var(--plum);color:#fff;transform:rotateY(180deg)}
+.face .big-em{font-size:54px;line-height:1}
+.face .fw{font-family:Prata,serif;font-size:1.65rem;margin-top:10px}
+.face .fd{font-size:1.08rem;margin-top:8px}
+.back .fe{color:var(--honey);font-style:italic;margin-top:10px}
+.face .say{position:absolute;right:14px;top:14px}
+.face .hint{position:absolute;bottom:12px;font-size:.8rem;color:var(--muted)}
+.back .hint{color:var(--lilac)}
+.fc-nav{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center}
+.fc-count{font-weight:800;min-width:70px;text-align:center}
+.known{width:100%;max-width:520px}
+.known .track{height:12px}
+.known .fill{background:var(--green)}
+
+/* exercises */
+.ex{background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;margin:18px 0}
+.ex-head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.ex-head h3{font-size:1.12rem}
+.ex-score{font-weight:800;color:var(--plum);background:var(--lilac);border-radius:999px;padding:4px 10px;font-size:.85rem;white-space:nowrap}
+.instr{margin:4px 0 6px;color:var(--muted)}
+.item{border-top:1px solid var(--line2);padding:12px 0}
+.item:first-of-type{border-top:0}
+.q{font-weight:700}
+.qn{display:inline-flex;width:28px;height:28px;border-radius:50%;background:var(--coral);color:#fff;font-size:.85rem;align-items:center;justify-content:center;margin-right:8px;flex:0 0 28px}
+.qrow{display:flex;align-items:flex-start}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.opt{border:2px solid var(--line);background:#fff;border-radius:12px;padding:9px 14px;min-height:44px;font-weight:700;color:var(--ink);text-align:left}
+.opt.right{border-color:var(--green);background:#E6F3EC}
+.opt.wrong{border-color:var(--red);background:#FBE9E8}
+.opt[disabled]{cursor:default}
+.inrow{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.inrow input{flex:1 1 220px;min-width:0;border:2px solid var(--line);border-radius:12px;padding:10px 12px;font:inherit;min-height:46px}
+.inrow input.ok,.gap.ok{border-color:var(--green);background:#E6F3EC}
+.inrow input.bad,.gap.bad{border-color:var(--red);background:#FBE9E8}
+.fb{margin-top:8px;border-radius:12px;padding:10px 12px;font-size:.95rem;display:none}
+.fb.show{display:block}
+.fb.good{background:#E6F3EC}.fb.bad{background:#FBE9E8}.fb.hint{background:#FFF5DE}
+.fb .why{display:block;margin-top:4px}
+/* match */
+.match{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.mcol{display:flex;flex-direction:column;gap:8px}
+.mbtn{border:2px solid var(--line);background:#fff;border-radius:12px;padding:10px 12px;min-height:48px;text-align:left;font-weight:700;color:var(--ink);font-size:.95rem}
+.mbtn.sel{border-color:var(--coral);background:#F8E7E3}
+.mbtn.done{border-color:var(--green);background:#E6F3EC;cursor:default}
+.mbtn.miss{border-color:var(--red);background:#FBE9E8}
+.mbtn .tagn{display:inline-block;min-width:22px;font-weight:800;color:var(--violet)}
+@media(max-width:420px){.mbtn{font-size:.88rem;padding:8px 9px}}
+/* gap text */
+.bank{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.bank span{background:var(--lilac);border-radius:999px;padding:4px 12px;font-weight:700;font-size:.92rem}
+.gaptext{line-height:2.3}
+.gap{border:2px solid var(--line);border-radius:10px;padding:3px 8px;font:inherit;line-height:1.3;height:40px;width:150px;max-width:100%;vertical-align:middle}
+.gnum{font-size:.75rem;font-weight:800;color:var(--coral);vertical-align:super;margin-right:2px}
+
+/* results */
+.big{font-family:Prata,serif;font-size:2.4rem;color:var(--plum)}
+.rlist{list-style:none;padding:0;margin:0}
+.rlist li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line2)}
+.mist{background:var(--paper);border-radius:12px;padding:10px 12px;margin:8px 0;font-size:.95rem}
+.send{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.send a{text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.confirm{display:none;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.confirm.show{display:flex}
+.email{user-select:all;font-weight:800}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:20px 0 40px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="album" aria-hidden="true">
+    <div class="ph" style="left:0;top:22px;transform:rotate(-8deg)"><span>👵</span><i>1943</i></div>
+    <div class="ph" style="left:74px;top:0;transform:rotate(4deg);z-index:2"><span>👨‍👩‍👧</span><i>reunion</i></div>
+    <div class="ph" style="left:146px;top:34px;transform:rotate(10deg)"><span>🏛️</span><i>legacy</i></div>
+  </div>
+  <div class="wrap">
+    <div class="kicker">Advanced · Vocabulary &amp; Grammar · Homework</div>
+    <h1>We are <em>family</em></h1>
+    <p>Collocations from the lesson, agreeing and disagreeing, and every use of <b>have</b>: main verb or auxiliary, stative or dynamic, <i>have got</i>, <i>have to</i>, <i>have sth done</i> – plus idioms with <i>have</i>.</p>
+    <p>Work in order: Words → Flashcards → 1 → 2 → 3 → 4 → 5 → Results. Your answers are saved automatically.</p>
+    <div class="namebox"><label for="sname">Name:</label><input id="sname" value="Daria" autocomplete="off"></div>
+  </div>
+</header>
+
+<div class="bar"><div class="wrap">
+  <nav class="tabs" id="tabs" aria-label="Sections"></nav>
+  <div class="prog"><div class="track"><div class="fill" id="fill"></div></div><span id="ptext"></span></div>
+</div></div>
+<main class="wrap" id="main"></main>
+<footer>Made for Daria · Enjoy it! 📜</footer>
+
+<script>
+/* ===================== DATA ===================== */
+const TEACHER = "ulchik2211@gmail.com";
+const TITLE = "We are family — collocations & uses of have";
+const KEY = "daria-family-have-v1";
+
+const WORDS = [
+ {g:"c", em:"🔎", w:"conclusively disproved", pos:"collocation (adv + participle)", d:"shown without any doubt to be false", e:"The story of her survival was conclusively disproved by DNA tests."},
+ {g:"c", em:"⚰️", w:"an ill-fated family", pos:"collocation (adj + noun)", d:"a family marked by bad luck and tragedy, often ending in death", e:"So many of this ill-fated family died young."},
+ {g:"c", em:"📕", w:"a damning description", pos:"collocation (adj + noun)", d:"an account that is extremely critical and shows someone behaved very badly", e:"She wrote a damning description of him in her memoir."},
+ {g:"c", em:"🤝", w:"shared beliefs", pos:"collocation (adj + noun)", d:"principles or values held in common by two or more people", e:"Their shared beliefs in independence and education held them together."},
+ {g:"c", em:"✋", w:"be strongly opposed (to sth)", pos:"collocation (adv + adj)", d:"to disagree completely with an idea or plan", e:"She was strongly opposed to many of his views."},
+ {g:"c", em:"🌑", w:"in the dead of night", pos:"idiom", d:"in the middle of the night, when it is darkest and quietest", e:"He left home in the dead of night."},
+ {g:"c", em:"🛡️", w:"seek refuge (with sb / in a place)", pos:"collocation (verb + noun)", d:"to look for a safe place, especially to escape danger or persecution", e:"She sought refuge with her beloved brother in the USA."},
+ {g:"v", em:"🏛️", w:"statesman / stateswoman", pos:"noun", d:"a respected, experienced and wise political leader", e:"He was remembered as a great statesman rather than a mere politician."},
+ {g:"v", em:"📢", w:"preach (about sth)", pos:"verb, often disapproving", d:"to give unwanted moral advice in a boring way; also: to try to persuade people to follow a belief", e:"My mother's always preaching about keeping my room tidy."},
+ {g:"v", em:"🧠", w:"have / suffer a stroke", pos:"collocation", d:"to experience a sudden loss of blood supply to the brain", e:"She suffered a stroke that left her unable to travel."},
+ {g:"i", em:"🗣️", w:"have it out with sb", pos:"idiom", d:"to talk openly and directly with someone about a problem, often angrily", e:"I'm going to have it out with her about the money."},
+ {g:"i", em:"😜", w:"have sb on", pos:"idiom", d:"to play a joke on someone by making them believe something untrue", e:"You're getting married? You're having me on!"},
+ {g:"i", em:"🍝", w:"have a go (at sth)", pos:"idiom", d:"to try to do something", e:"I'm going to have a go at making home-made pasta."},
+ {g:"i", em:"😂", w:"have a laugh", pos:"idiom", d:"to enjoy yourself and have fun with other people", e:"We had such a laugh at the party last night."},
+ {g:"i", em:"🙄", w:"have had it (with sb / sth)", pos:"idiom", d:"to have had enough of someone or something; to be unwilling to tolerate it any longer", e:"That's it. I've had it with Mark."},
+ {g:"i", em:"🎯", w:"have (got) it in for sb", pos:"idiom", d:"to dislike someone and treat them unfairly", e:"My boss really has it in for me."},
+ {g:"i", em:"💪", w:"have (got) it in you", pos:"idiom", d:"to have the ability or courage to do something", e:"I don't think I've got it in me to find somebody new."},
+ {g:"i", em:"🪵", w:"have a chip on your shoulder", pos:"idiom", d:"to feel resentful or bitter because you think you have been treated unfairly", e:"He's had a chip on his shoulder since he didn't get into Oxford."},
+ {g:"i", em:"🥊", w:"have a barney", pos:"idiom (UK, informal)", d:"to have a noisy argument", e:"My brothers had a barney about who should drive."},
+ {g:"v", em:"🏖️", w:"have a day off", pos:"collocation", d:"to have a day when you do not go to work", e:"I'm having a day off tomorrow to see my grandparents."},
+];
+
+const TABS = [
+ {id:"words", t:"Words"},
+ {id:"cards", t:"Flashcards"},
+ {id:"col", t:"1 · Collocations"},
+ {id:"gram", t:"2 · Grammar: have"},
+ {id:"idi", t:"3 · Idioms with have"},
+ {id:"mix", t:"4 · Mix"},
+ {id:"write", t:"5 · Your turn"},
+ {id:"results", t:"Results"},
+];
+
+const EX = [
+ /* ---------- COLLOCATIONS ---------- */
+ {id:"c1", step:"col", type:"match", en:"1. Match the collocations to their meanings", instr:"Tap a collocation, then tap its meaning.",
+  pairs:[["conclusively disproved","shown beyond doubt to be untrue"],["an ill-fated family","a family dogged by misfortune and tragedy"],["a damning description","a highly critical account of someone's behaviour"],["shared beliefs","values two people hold in common"],["strongly opposed to","completely against"],["in the dead of night","when it is darkest and quietest"],["seek refuge","look for a safe place to escape danger"]]},
+ {id:"c2", step:"col", type:"type", en:"2. Complete the sentences", instr:"Type the missing word. Each word is used once.",
+  bank:["conclusively","dead","damning","ill-fated","opposed","seek","shared"],
+  items:[
+   {q:"The rumour that genius always runs in the bloodline was ______ disproved by historians studying the family.", accept:["conclusively"], model:"conclusively", hint:"An adverb meaning ‘without any doubt’.", why:"conclusively disproved / proved / shown"},
+   {q:"The once-prominent dynasty became known as an ______ family, marked by tragedy despite their great ancestor's achievements.", accept:["ill-fated"], model:"ill-fated", hint:"Hyphenated adjective: doomed to misfortune.", why:"an ill-fated family / voyage / attempt"},
+   {q:"A biographer offered a ______ description of how jealousy and greed tore the relatives apart.", accept:["damning"], model:"damning", hint:"It also collocates with ‘evidence’ and ‘report’.", why:"a damning description / report / verdict / evidence"},
+   {q:"Despite quarrels, the siblings held onto ______ beliefs about duty, honour and service.", accept:["shared"], model:"shared", hint:"Held in common.", why:"shared beliefs / values / interests"},
+   {q:"Some members were strongly ______ to continuing the family legacy, preferring a quiet life away from fame.", accept:["opposed"], model:"opposed", hint:"be strongly ______ to sth.", why:"be strongly opposed to + noun / -ing"},
+   {q:"Letters reveal how, in the ______ of night, they often discussed their fears of betrayal and downfall.", accept:["dead"], model:"dead", hint:"A fixed phrase: in the ______ of night / of winter.", why:"in the dead of night (also: the dead of winter)"},
+   {q:"Exiled from their homeland, the children had to ______ refuge in distant lands.", accept:["seek"], model:"seek", hint:"A formal verb meaning ‘look for’.", why:"seek refuge / shelter / asylum (past: sought)"},
+  ]},
+ {id:"c3", step:"col", type:"choice", en:"3. Choose the correct collocation", instr:"Only one option fits naturally.",
+  items:[
+   {q:"The tragic history of the royal house made it an example of a(n) …", opts:["shared beliefs","ill-fated family","damning description"], a:1, why:"A royal house with a tragic history = an ill-fated family."},
+   {q:"The rebels met secretly ______ to discuss their fears.", opts:["in the dead of night","conclusively disproved","seek refuge"], a:0, why:"Meeting secretly → at night, unseen."},
+   {q:"The biographer gave ______ of the quarrels that destroyed the family's name.", opts:["a damning description","strongly opposed","an ill-fated family"], a:0, why:"give a damning description of sth."},
+   {q:"Which adverb collocates naturally with ‘disproved’?", opts:["heavily","conclusively","deeply"], a:1, why:"conclusively proved / disproved; deeply concerned; heavily criticised."},
+   {q:"Thousands of families were forced to ______ across the border.", opts:["seek refuge","search refuge","find a refuge for"], a:0, why:"The fixed collocation is seek refuge (no preposition after seek)."},
+  ]},
+
+ /* ---------- GRAMMAR ---------- */
+ {id:"g1", step:"gram", type:"choice", nosay:1, en:"4. Main verb or auxiliary?", instr:"Decide what ‘have’ is doing in each sentence.",
+  items:[
+   {q:"I have a large extended family.", opts:["main verb","auxiliary"], a:0, why:"Possession (stative). Questions need do: Do you have…?"},
+   {q:"They've been married for 15 years.", opts:["main verb","auxiliary"], a:1, why:"Present perfect: have + past participle."},
+   {q:"We're going to have our house repainted next week.", opts:["main verb","auxiliary"], a:0, why:"Causative: have + object + past participle. Main verb, so: Are you going to have it repainted?"},
+   {q:"I've got to go now – I'm meeting my girlfriend for lunch.", opts:["main verb","auxiliary"], a:1, why:"In have got (to), have is an auxiliary: Have you got to…?"},
+   {q:"I'm having problems with my Wi-Fi.", opts:["main verb","auxiliary"], a:0, why:"Dynamic have (experience) – main verb, so it can be continuous."},
+   {q:"If I hadn't taken a taxi, I wouldn't have arrived in time.", opts:["main verb","auxiliary"], a:1, why:"Past perfect and perfect infinitive – both auxiliary uses."},
+  ]},
+ {id:"g2", step:"gram", type:"choice", nosay:1, en:"5. Same or different?", instr:"Compare the options from the lesson and choose the correct analysis.",
+  items:[
+   {q:"I haven't got / I don't have / I haven't … any siblings.", opts:["All three are possible; haven't alone is rare outside fixed expressions.","Only ‘I don't have’ is correct.","All three are equally common in everyday speech."], a:0, why:"No difference in meaning or register between haven't got and don't have; bare haven't is uncommon except in fixed phrases (I haven't time, I haven't a clue)."},
+   {q:"I've been making / I've made … loads of food for a family dinner tonight.", opts:["No difference in meaning.","Both possible: ‘been making’ stresses duration (maybe not finished); ‘made’ stresses completion.","Only ‘I've made’ is correct."], a:1, why:"Continuous → activity/duration; simple → completed result."},
+   {q:"Have we got to / Do we have to … dress up for the party?", opts:["Both possible, same meaning; ‘have we got to’ is more informal and less common in AmE.","Only ‘Do we have to’ is grammatical.","‘Have we got to’ refers to the past."], a:0, why:"have got to = informal, mainly British; have to = neutral."},
+   {q:"I've had some lovely photos taken / I've taken some lovely photos … of the children.", opts:["Same meaning.","Different: ‘had … taken’ = a photographer did it for me; ‘taken’ = I did it myself.","Only the second is correct."], a:1, why:"Causative have: someone else does it for you."},
+  ]},
+ {id:"g3", step:"gram", type:"choice", en:"6. Stative or dynamic?", instr:"Choose the correct form.",
+  items:[
+   {q:"I ___ a terrible headache – can we talk later?", opts:["have","am having"], a:0, why:"have for illnesses is stative: I have a headache / a cold."},
+   {q:"We ___ a fantastic time here – I wish you were with us!", opts:["have","are having"], a:1, why:"have a good time = an experience (dynamic) → continuous possible."},
+   {q:"She ___ two older sisters and a stepbrother.", opts:["has","is having"], a:0, why:"Possession and relationships → stative, no continuous."},
+   {q:"Sorry, can I call you back? We ___ dinner.", opts:["have","are having"], a:1, why:"have dinner = an action in progress now."},
+   {q:"How long ___ your flat in London?", opts:["have you had","have you been having"], a:0, why:"Possession is stative → present perfect simple, not continuous."},
+  ]},
+ {id:"g4", step:"gram", type:"choice", nosay:1, en:"7. Right or wrong?", instr:"Is the sentence correct? After you answer, the explanation shows the correction.",
+  items:[
+   {q:"I don't think you should drive until you've had your brakes fixed.", opts:["Right ✓","Wrong ✗"], a:0, why:"Correct causative: have + object + past participle."},
+   {q:"I can't come on holiday because I haven't got any money.", opts:["Right ✓","Wrong ✗"], a:0, why:"Correct: have got for possession."},
+   {q:"Has your husband to work tomorrow?", opts:["Right ✓","Wrong ✗"], a:1, why:"✗ → Does your husband have to work…? / Has your husband got to work…? Have to is a main verb, so it needs do."},
+   {q:"The staff don't have to dress formally in this company – they can wear what they like.", opts:["Right ✓","Wrong ✗"], a:0, why:"Correct: don't have to = it isn't necessary."},
+   {q:"How long have you been having your flat in London?", opts:["Right ✓","Wrong ✗"], a:1, why:"✗ → How long have you had…? Possession is stative."},
+   {q:"What time are we having dinner tonight?", opts:["Right ✓","Wrong ✗"], a:0, why:"Correct: dynamic have (an action) + present continuous for an arrangement."},
+   {q:"My parents had got a lot of problems with my sister when she was a teenager.", opts:["Right ✓","Wrong ✗"], a:1, why:"✗ → had a lot of problems. We normally use had, not had got, for past possession."},
+   {q:"I don't have a holiday for 18 months. I really need a break.", opts:["Right ✓","Wrong ✗"], a:1, why:"✗ → I haven't had a holiday for 18 months (unfinished period → present perfect)."},
+   {q:"Have we got to do this exercise now?", opts:["Right ✓","Wrong ✗"], a:0, why:"Correct: have got to for a specific obligation (informal)."},
+  ]},
+ {id:"g5", step:"gram", type:"rewrite", en:"8. Key-word transformations", instr:"Complete the second sentence so that it means the same as the first. Use a form of have or have got. Type the whole missing part.",
+  items:[
+   {q:"She's an only child.  →  She ______ brothers or sisters.", accept:["hasn't got any","doesn't have any","has no","has not got any","does not have any","hasn't any"], model:"hasn't got any / doesn't have any", hint:"Possession, negative: two possible forms."},
+   {q:"We used to pay someone to take a family photograph every year.  →  We used ______ every year.", accept:["to have a family photograph taken","to have a family photo taken","to have a family picture taken","to have a photograph of the family taken","to have a photo of the family taken","to have our family photograph taken","to have our family photo taken","to have a family portrait taken"], model:"to have a family photograph taken", hint:"Causative: have + object + past participle."},
+   {q:"Having car insurance is compulsory for all drivers.  →  All ______ car insurance.", accept:["drivers have to have","drivers have got to have","drivers must have"], model:"drivers have to have", hint:"Obligation + possession: two forms of have."},
+   {q:"He's seeing his father tomorrow. He last saw him two years ago.  →  He's seeing his father tomorrow. He ______ two years.", accept:["hasn't seen him for","hasn't seen his father for","has not seen him for","has not seen his father for","hasn't seen him in","hasn't seen his father in"], model:"hasn't seen him for", hint:"Present perfect + for."},
+   {q:"He lacks the right qualifications for this job.  →  He ______ for this job.", accept:["doesn't have the right qualifications","hasn't got the right qualifications","does not have the right qualifications","has not got the right qualifications"], model:"doesn't have / hasn't got the right qualifications", hint:"lack = not have."},
+   {q:"It isn't necessary for us to do it now; we can do it later.  →  We ______; we can do it later.", accept:["don't have to do it now","haven't got to do it now","do not have to do it now","have not got to do it now"], model:"don't have to do it now", hint:"Lack of obligation."},
+   {q:"The sea was amazingly clear and warm – we swam every morning.  →  The sea was amazingly clear and warm – we ______ every morning.", accept:["had a swim","had a swim in it"], model:"had a swim", hint:"have + noun for an activity."},
+   {q:"When did you start to get on badly?  →  How long ______ badly?", accept:["have you been getting on","have you got on","have you two been getting on"], model:"have you been getting on", hint:"Duration up to now → present perfect continuous."},
+   {q:"I need someone to fix the central heating.  →  I need ______.", accept:["to have the central heating fixed","to get the central heating fixed","to have the heating fixed","to have my central heating fixed","to have our central heating fixed"], model:"to have the central heating fixed", hint:"Causative again."},
+  ]},
+
+ /* ---------- IDIOMS ---------- */
+ {id:"i1", step:"idi", type:"match", en:"9. Match the idioms to their meanings", instr:"Tap an idiom, then tap its meaning.",
+  pairs:[["have it out with sb","talk openly about a problem"],["have sb on","play a joke on sb"],["have a go","try"],["have a laugh","enjoy yourself"],["have had it with sb","have had enough of sb"],["have it in for sb","dislike sb and treat them unfairly"],["have it in you","feel capable of sth"]]},
+ {id:"i2", step:"idi", type:"type", en:"10. Complete the sentences with one word", instr:"Type ONE word in each gap.",
+  items:[
+   {q:"He was a good interviewee, but I don't think he has it in ______ to do the job.", accept:["him"], model:"him", hint:"have it in + object pronoun.", why:"have (got) it in you/him/me = be capable of it"},
+   {q:"We went on a girls' night out last weekend, and we had a real ______.", accept:["laugh"], model:"laugh", hint:"= we enjoyed ourselves.", why:"have a (real) laugh"},
+   {q:"Are you really going to do a bungee jump or are you having me ______?", accept:["on"], model:"on", hint:"A particle.", why:"have sb on = joke"},
+   {q:"My maths teacher has really ______ it in for me. She's much stricter with me than with the rest of the class.", accept:["got"], model:"got", hint:"has … it in for = has got it in for.", why:"have got it in for sb"},
+   {q:"I've ______ it with always tidying up after you.", accept:["had"], model:"had", hint:"= I've had enough.", why:"I've had it with sth"},
+   {q:"I'm going to ______ it out with my flatmate tonight – the noise has to stop.", accept:["have"], model:"have", hint:"Base form after going to.", why:"have it out with sb"},
+   {q:"Why don't you have a ______ at windsurfing? It's easier than it looks.", accept:["go"], model:"go", hint:"= try.", why:"have a go at sth"},
+   {q:"He's had a ______ on his shoulder since his brother got the family business.", accept:["chip"], model:"chip", hint:"A small piece of wood.", why:"have a chip on your shoulder = feel resentful"},
+  ]},
+
+ /* ---------- MIX ---------- */
+ {id:"m1", step:"mix", type:"text", en:"11. The family reunion – complete the text", instr:"Use a collocation or an expression with have. The prompt in brackets helps.",
+  parts:[
+   "Our family reunion last summer was nearly a disaster. My aunt and my mother have never seen eye to eye – in fact, they've always been strongly ",{accept:["opposed"],base:"against"}," to each other's ideas. This time my aunt finally decided to ",{accept:["have"],base:"talk openly"}," it out with Mum about an old family secret. The row started at dinner, and in the ",{accept:["dead"],base:"middle"}," of night we could still hear them shouting. By breakfast my cousin, who loves drama, had already posted a ",{accept:["damning"],base:"very critical"}," description of the evening in the family chat.",{br:1},
+   "But then Grandpa told us a story we'd never heard: in 1943 his parents had to ",{accept:["seek"],base:"look for"}," refuge in Sweden, and they survived because of their ",{accept:["shared"],base:"common"}," beliefs about helping each other. In the end everyone calmed down and we had a real ",{accept:["laugh"],base:"fun"}," about the whole thing. Mum says she's ",{accept:["had"],base:"enough"}," it with family drama – but she's already planning next year's reunion!",
+  ]},
+ {id:"m2", step:"mix", type:"choice", nosay:1, en:"12. Agreeing and disagreeing", instr:"What is the speaker doing?",
+  items:[
+   {q:"“I agree up to a point, but…”", opts:["half-agreeing","politely disagreeing","strongly disagreeing"], a:0, why:"Partial agreement before your own view."},
+   {q:"“I'm not sure I agree with you.”", opts:["half-agreeing","politely disagreeing","strongly disagreeing"], a:1, why:"A soft, polite way to disagree."},
+   {q:"“I can't accept that idea.”", opts:["half-agreeing","politely disagreeing","strongly disagreeing"], a:2, why:"Direct and forceful."},
+   {q:"“I see what you mean, but…”", opts:["half-agreeing","politely disagreeing","strongly disagreeing"], a:0, why:"Acknowledges the other view first."},
+   {q:"“I don't really think that's right.”", opts:["half-agreeing","politely disagreeing","strongly disagreeing"], a:1, why:"‘don't really’ softens the disagreement."},
+   {q:"“I totally disagree with you on this point.”", opts:["half-agreeing","politely disagreeing","strongly disagreeing"], a:2, why:"‘totally’ makes it strong."},
+  ]},
+
+];
+
+const WRITE = [
+ {q:"Choose ONE statement: “Parents should never try to be their children's friends.” / “You have to love your family, but you don't have to like them.” / “A person's family background decides their future.” Write 120–150 words giving your opinion. Use at least two phrases for agreeing or disagreeing and two collocations from the lesson.", min:120},
+ {q:"Choose three sentences and say whether they are true for you and why: “When someone in my family annoys me, I always keep quiet rather than having it out with them.” / “I've been arguing a lot with my family recently.” / “I don't mind having my photo taken, but I'd hate to have my portrait painted.” / “I've got to try to get out more.” Use different uses of have.", min:80},
+];
+
+
+/* ===================== STATE ===================== */
+let mem = {};
+try{ const s = localStorage.getItem(KEY); if(s) mem = JSON.parse(s)||{}; }catch(e){}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(mem)); }catch(e){} }
+mem.items = mem.items||{}; mem.known = mem.known||{}; mem.match = mem.match||{}; mem.write = mem.write||{};
+const nameEl = document.getElementById("sname");
+if(mem.name) nameEl.value = mem.name;
+nameEl.addEventListener("input", e=>{ mem.name=e.target.value; save(); });
+
+/* ===================== HELPERS ===================== */
+const $ = (s,el=document)=>el.querySelector(s);
+function esc(s){ return String(s).replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+function norm(s, keepHyphen){
+  let t = String(s).toLowerCase().replace(/[‘’`´]/g,"'").replace(/[“”]/g,'"').replace(/[–—]/g," ");
+  if(!keepHyphen) t = t.replace(/-/g," ");
+  t = t.replace(/\bwon't\b/g,"will not").replace(/\bcan't\b/g,"cannot").replace(/n't\b/g," not").replace(/'ll\b/g," will")
+       .replace(/\bi'm\b/g,"i am").replace(/'re\b/g," are").replace(/\b(he|she|it|that|there|what|who)'s\b/g,"$1 is").replace(/'ve\b/g," have").replace(/'d\b/g," would");
+  return t.replace(/[.,!?;:"\/…]/g," ").replace(/\s+/g," ").trim();
+}
+const matches = (a, acc, keep)=> acc.some(x=>norm(x,keep)===norm(a,keep));
+let voice=null;
+function pickVoice(){ if(!("speechSynthesis" in window)) return; const v=speechSynthesis.getVoices(); voice = v.find(x=>/en-GB/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null; }
+if("speechSynthesis" in window){ pickVoice(); speechSynthesis.onvoiceschanged=pickVoice; }
+function say(t){ if(!("speechSynthesis" in window)) return; try{ speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(String(t).replace(/_+/g," ").replace(/\(sb\)/g,"")); u.lang="en-GB"; if(voice) u.voice=voice; u.rate=.88; speechSynthesis.speak(u);}catch(e){} }
+const sayBtn = t=>`<button class="say" type="button" aria-label="Listen" data-say="${esc(t)}">🔊</button>`;
+const PRAISE=["Correct!","Well done!","Spot on!","Great!","Exactly!","Nice one!"];
+const OOPS=["Not quite.","Almost!","Close, but no."];
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+function shuffle(a, seed){ let h=0; for(const c of String(seed)) h=(h*31+c.charCodeAt(0))>>>0; a=a.slice(); for(let i=a.length-1;i>0;i--){ h=(h*1103515245+12345)>>>0; const j=h%(i+1); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+
+/* ===================== SCORING ===================== */
+const ik=(ex,i)=>ex.id+"-"+i;
+function exItems(ex){ return ex.type==="match"? ex.pairs : ex.type==="text"? ex.parts.filter(p=>p&&p.accept) : ex.items; }
+const exTotal = ex=>exItems(ex).length;
+function exScore(ex){ let s=0,d=0; exItems(ex).forEach((_,i)=>{ const st=mem.items[ik(ex,i)]; if(st&&st.done){ d++; s+=st.pts||0; } }); return {s,d}; }
+function totals(){ let s=0,t=0,d=0; EX.forEach(ex=>{ const r=exScore(ex); s+=r.s; d+=r.d; t+=exTotal(ex); }); return {s,t,d}; }
+const fmt=n=>Number.isInteger(n)?String(n):n.toFixed(1);
+function refresh(){
+  const {s,t,d}=totals();
+  $("#fill").style.width=(t?d/t*100:0)+"%";
+  $("#ptext").textContent=`Done ${d}/${t} · Score ${fmt(s)}`;
+  EX.forEach(ex=>{ const b=document.getElementById("sc-"+ex.id); if(b){ const r=exScore(ex); b.textContent=`${fmt(r.s)} / ${exTotal(ex)}`; } });
+  TABS.forEach(tb=>{ const el=document.getElementById("tsc-"+tb.id); if(!el) return;
+    if(tb.id==="cards"){ const k=Object.values(mem.known).filter(Boolean).length; el.textContent = k? `${k}/${WORDS.length}`:""; return; }
+    const exs=EX.filter(e=>e.step===tb.id); if(!exs.length) return; let s=0,t=0,d=0; exs.forEach(e=>{const r=exScore(e); s+=r.s; d+=r.d; t+=exTotal(e);}); el.textContent = (d===t&&t)? `✓ ${fmt(s)}/${t}`:""; });
+}
+
+/* ===================== WORDS TAB ===================== */
+function wordsHTML(){
+  const row = w=>`<div class="word"><div class="em">${w.em}</div><div style="flex:1"><div><span class="w">${esc(w.w)}</span><span class="pos">${w.pos}</span></div><div class="d">${esc(w.d)}</div><div class="e">${esc(w.e)}</div></div>${sayBtn(w.w+". "+w.e)}</div>`;
+  return `
+  <div class="card"><span class="tag">Hi, Daria!</span><h2>The language from our lesson</h2>
+   <p class="muted">Read the collocations and idioms, listen to them 🔊 and learn them with the flashcards. The grammar of <i>have</i> is explained in section 2.</p></div>
+  <div class="card"><span class="tag">Part 1</span><h2>Collocations from the texts</h2><div class="wgroup">${WORDS.filter(w=>w.g==="c").map(row).join("")}</div></div>
+  <div class="card"><span class="tag">Part 2</span><h2>Other useful words</h2><div class="wgroup">${WORDS.filter(w=>w.g==="v").map(row).join("")}</div></div>
+  <div class="card"><span class="tag">Part 3</span><h2>Idioms with have</h2><div class="wgroup">${WORDS.filter(w=>w.g==="i").map(row).join("")}</div></div>
+  <div class="careful"><span class="tag">Careful with these</span><h2>Collocation traps</h2><ul>
+   <li><span class="v">strongly opposed <u>to</u></span> + noun / -ing: <i>She was strongly opposed to selling the house.</i> – not <span class="x">opposed against</span>.</li>
+   <li><span class="v">seek refuge</span> (no preposition after <i>seek</i>); past form <b>sought</b>. Not <span class="x">search refuge</span>.</li>
+   <li><b>damning</b> goes with critical documents and words: <i>a damning report / verdict / description / evidence / remarks</i>.</li>
+   <li><b>ill-fated</b> = destined for disaster: <i>an ill-fated family / voyage / expedition</i>. Keep the hyphen before a noun.</li>
+   <li><b>conclusively</b> is formal and strong: <i>conclusively proved / disproved / shown</i>. In speech people often say <i>proved beyond doubt</i>.</li>
+   <li><b>preach</b> is often disapproving: <i>Stop preaching at me!</i> A <b>statesman</b> is admired; a <b>politician</b> can be neutral or negative.</li>
+   <li><b>have a barney</b> is informal British English – fine with friends, not in an essay.</li>
+  </ul></div>`;
+}
+/* ===================== FLASHCARDS ===================== */
+let fc = {order: WORDS.map((_,i)=>i), pos:0, dir:"en", onlyL:false};
+function fcList(){ return fc.onlyL ? fc.order.filter(i=>!mem.known[i]) : fc.order; }
+function cardsHTML(){
+  return `<div class="card"><span class="tag">Flashcards</span><h2>Learn the words</h2><p class="muted">Tap the card to flip it. Mark each word “I know it” or “Still learning”.</p>
+   <div class="fc-wrap">
+    <div class="fc-top">
+     <button class="btn ghost" type="button" id="fcdir">Direction: word → meaning</button>
+     <button class="btn ghost" type="button" id="fcshuf">🔀 Shuffle</button>
+     <button class="btn ghost" type="button" id="fconly">Only words I'm learning</button>
+    </div>
+    <div class="flip" id="flip" role="button" tabindex="0" aria-label="Flashcard, press to flip"><div class="flip-in"><div class="face front" id="ffront"></div><div class="face back" id="fback"></div></div></div>
+    <div class="fc-nav"><button class="btn ghost" type="button" id="fcprev" aria-label="Previous">←</button><span class="fc-count" id="fccount"></span><button class="btn ghost" type="button" id="fcnext" aria-label="Next">→</button></div>
+    <div class="fc-nav"><button class="btn green" type="button" id="fcknow">✓ I know it</button><button class="btn honey" type="button" id="fclearn">↺ Still learning</button></div>
+    <div class="known"><div class="prog" style="padding:0"><div class="track"><div class="fill" id="kfill"></div></div><span id="ktext"></span></div></div>
+   </div></div>`;
+}
+function drawCard(){
+  const list=fcList(), F=$("#ffront"), B=$("#fback"), flip=$("#flip");
+  flip.classList.remove("flipped");
+  const k=Object.values(mem.known).filter(Boolean).length;
+  $("#kfill").style.width=(k/WORDS.length*100)+"%"; $("#ktext").textContent=`Known: ${k}/${WORDS.length}`;
+  if(!list.length){ F.innerHTML=`<div class="big-em">🎉</div><div class="fw">You know them all!</div><div class="fd">Switch off the filter to review again.</div>`; B.innerHTML=""; $("#fccount").textContent="0/0"; return; }
+  if(fc.pos>=list.length) fc.pos=0;
+  const w=WORDS[list[fc.pos]];
+  const known = mem.known[list[fc.pos]] ? `<div class="hint">✓ marked as known</div>` : `<div class="hint">tap to flip</div>`;
+  if(fc.dir==="en"){
+    F.innerHTML=`${sayBtn(w.w)}<div class="big-em">${w.em}</div><div class="fw">${esc(w.w)}</div><div class="fd muted">${w.pos}</div>${known}`;
+    B.innerHTML=`${sayBtn(w.e)}<div class="fd">${esc(w.d)}</div><div class="fe">${esc(w.e)}</div><div class="hint">tap to flip back</div>`;
+  } else {
+    F.innerHTML=`<div class="big-em">${w.em}</div><div class="fd" style="font-size:1.2rem">${esc(w.d)}</div><div class="fd muted">${w.pos}</div>${known}`;
+    B.innerHTML=`${sayBtn(w.w)}<div class="fw">${esc(w.w)}</div><div class="fe">${esc(w.e)}</div><div class="hint">tap to flip back</div>`;
+  }
+  $("#fccount").textContent=`${fc.pos+1}/${list.length}`;
+}
+function bindCards(){
+  const flip=$("#flip");
+  const toggle=e=>{ if(e && e.target.closest(".say")) return; flip.classList.toggle("flipped"); };
+  flip.addEventListener("click",toggle);
+  flip.addEventListener("keydown",e=>{ if(e.key===" "||e.key==="Enter"){ e.preventDefault(); toggle(); } });
+  $("#fcprev").addEventListener("click",()=>{ const n=fcList().length; if(n){ fc.pos=(fc.pos-1+n)%n; drawCard(); } });
+  $("#fcnext").addEventListener("click",()=>{ const n=fcList().length; if(n){ fc.pos=(fc.pos+1)%n; drawCard(); } });
+  $("#fcshuf").addEventListener("click",()=>{ fc.order=shuffle(fc.order, Date.now()); fc.pos=0; drawCard(); });
+  $("#fcdir").addEventListener("click",e=>{ fc.dir = fc.dir==="en"?"def":"en"; e.target.textContent = fc.dir==="en"?"Direction: word → meaning":"Direction: meaning → word"; drawCard(); });
+  $("#fconly").addEventListener("click",e=>{ fc.onlyL=!fc.onlyL; e.target.classList.toggle("on",fc.onlyL); fc.pos=0; drawCard(); });
+  const mark=v=>{ const list=fcList(); if(!list.length) return; const idx=list[fc.pos]; mem.known[idx]=v; save(); if(!(fc.onlyL&&v)) fc.pos=(fc.pos+1)%Math.max(1,fcList().length); drawCard(); refresh(); };
+  $("#fcknow").addEventListener("click",()=>mark(true));
+  $("#fclearn").addEventListener("click",()=>mark(false));
+  drawCard();
+}
+
+/* ===================== EXERCISES ===================== */
+function head(ex){ return `<div class="ex-head"><div><h3>${ex.en}</h3><div class="instr">${ex.instr}</div></div><span class="ex-score" id="sc-${ex.id}"></span></div>`+(ex.bank?`<div class="bank">${shuffle(ex.bank,ex.id).map(w=>`<span>${esc(w)}</span>`).join("")}</div>`:""); }
+function renderEx(ex){
+  const box=document.getElementById("ex-"+ex.id);
+  if(ex.type==="match"){ renderMatch(ex,box); return; }
+  if(ex.type==="text"){ renderText(ex,box); return; }
+  box.innerHTML = head(ex) + ex.items.map((_,i)=>`<div class="item" id="it-${ex.id}-${i}"></div>`).join("");
+  ex.items.forEach((_,i)=>renderItem(ex,i));
+}
+function renderItem(ex,i){
+  const it=ex.items[i], k=ik(ex,i), st=mem.items[k]||{}, el=document.getElementById(`it-${ex.id}-${i}`), num=`<span class="qn">${i+1}</span>`;
+  if(ex.type==="choice"){
+    el.innerHTML=`<div class="qrow">${num}<div class="q">${esc(it.q)}</div></div><div class="opts">${it.opts.map((o,j)=>`<button type="button" class="opt" data-j="${j}">${esc(o)}</button>`).join("")}</div><div class="fb"></div>`;
+    const btns=el.querySelectorAll(".opt");
+    const finish=(c,silent)=>{ btns.forEach((b,j)=>{ b.disabled=true; if(j===it.a) b.classList.add("right"); if(j===c&&j!==it.a) b.classList.add("wrong"); });
+      const ok=c===it.a, fb=el.querySelector(".fb"); fb.className="fb show "+(ok?"good":"bad");
+      fb.innerHTML=`<b>${ok?rnd(PRAISE):rnd(OOPS)+" → "+esc(it.opts[it.a])}</b><span class="why">💡 ${esc(it.why)}</span>`;
+      if(ok&&!silent&&!ex.nosay) say(it.say || (it.q.includes("___")? it.q.replace("___", it.opts[it.a]).replace(/[“”]/g,"") : it.opts[it.a])); };
+    if(st.done) finish(st.choice,true);
+    btns.forEach(b=>b.addEventListener("click",()=>{ if(mem.items[k]&&mem.items[k].done) return; const j=+b.dataset.j;
+      mem.items[k]={done:true,choice:j,pts:j===it.a?1:0,answer:it.opts[j],correct:it.opts[it.a],q:it.q}; save(); finish(j,false); refresh(); }));
+    return;
+  }
+  // typed kinds: type, listen, rewrite
+  const keep = ex.type==="listen";
+  const qhtml = ex.type==="listen" ? `<button class="btn ghost" type="button" data-say="${esc(it.say)}">🔊 Play word ${i+1}</button>` : `<div class="q">${esc(it.q)}</div>`;
+  el.innerHTML=`<div class="qrow">${num}${qhtml}</div><div class="inrow"><input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Answer ${i+1}"><button class="btn" type="button">Check</button></div><div class="fb"></div>`;
+  const inp=el.querySelector("input"), btn=el.querySelector(".inrow .btn"), fb=el.querySelector(".fb");
+  const lock=s=>{ inp.value=s.answer||""; inp.disabled=true; btn.style.display="none"; inp.classList.add(s.pts>0?"ok":"bad");
+    const why = it.why? `<span class="why">💡 ${esc(it.why)}</span>`:"";
+    if(s.self){ fb.className="fb show good"; fb.innerHTML=`<b>Marked as correct ✓</b><span class="why">Model answer: ${esc(it.model)}</span>`; }
+    else if(s.pts===1){ fb.className="fb show good"; fb.innerHTML=`<b>${rnd(PRAISE)}</b> ${sayBtn(it.model)} ${esc(it.model)}${why}`; }
+    else if(s.pts===0.5){ fb.className="fb show good"; fb.innerHTML=`<b>Correct on the second try.</b> ${sayBtn(it.model)} ${esc(it.model)}${why}`; }
+    else { fb.className="fb show bad"; fb.innerHTML=`<b>Answer:</b> ${sayBtn(it.model)} ${esc(it.model)}${why}`; } };
+  const offerSelf=()=>{ const b=document.createElement("button"); b.type="button"; b.className="btn green"; b.style.marginTop="8px"; b.textContent="My answer is also correct ✓";
+    b.addEventListener("click",()=>{ const s=mem.items[k]; s.pts=1; s.self=true; save(); lock(s); refresh(); }); fb.appendChild(b); };
+  if(st.done){ lock(st); if(ex.type==="rewrite"&&st.pts===0&&!st.self) offerSelf(); return; }
+  if(st.tries===1){ inp.value=st.last||""; fb.className="fb show hint"; fb.innerHTML=`<b>${rnd(OOPS)}</b> ${esc(it.hint||"Check the word list.")} Try again.`; }
+  const check=()=>{
+    const v=inp.value.trim(); if(!v){ inp.focus(); return; }
+    const cur=mem.items[k]||{tries:0}, q = it.q || ("Listening: "+it.say);
+    if(matches(v,it.accept,keep)){ mem.items[k]={done:true,pts:cur.tries?0.5:1,answer:v,correct:it.model,q}; save(); lock(mem.items[k]); say(it.model); refresh(); return; }
+    if(ex.type==="listen" && matches(v,it.accept,false)){ // right word, missing / extra hyphen
+      if(!cur.tries){ mem.items[k]={tries:1,last:v}; save(); fb.className="fb show hint"; fb.innerHTML=`<b>Almost!</b> Right word, but check the hyphens (-). Try again.`; return; } }
+    if(ex.type==="rewrite"){
+      if(!cur.tries){ mem.items[k]={tries:1,last:v}; save(); inp.classList.add("bad"); setTimeout(()=>inp.classList.remove("bad"),700);
+        fb.className="fb show hint"; fb.innerHTML=`<b>${rnd(OOPS)}</b> ${esc(it.hint||"Check the structure.")} Try again.`; return; }
+      mem.items[k]={done:true,pts:0,answer:v,correct:it.model,q}; save(); lock(mem.items[k]); offerSelf(); refresh(); return;
+    }
+    if(!cur.tries){ mem.items[k]={tries:1,last:v}; save(); inp.classList.add("bad"); setTimeout(()=>inp.classList.remove("bad"),700); fb.className="fb show hint"; fb.innerHTML=`<b>${rnd(OOPS)}</b> ${esc(it.hint||"")} Try again.`; }
+    else { mem.items[k]={done:true,pts:0,answer:v,correct:it.model,q}; save(); lock(mem.items[k]); refresh(); }
+  };
+  btn.addEventListener("click",check); inp.addEventListener("keydown",e=>{ if(e.key==="Enter") check(); });
+}
+
+/* match */
+function renderMatch(ex,box){
+  const L=ex.pairs.map((p,i)=>i), R=shuffle(ex.pairs.map((p,i)=>i), ex.id);
+  box.innerHTML = head(ex) + `<div class="match"><div class="mcol" id="ml-${ex.id}"></div><div class="mcol" id="mr-${ex.id}"></div></div><div class="fb" id="mfb-${ex.id}"></div>`;
+  let sel=null;
+  const draw=()=>{
+    $(`#ml-${ex.id}`).innerHTML = L.map(i=>{ const st=mem.items[ik(ex,i)]||{}; return `<button type="button" class="mbtn ${st.done?"done":""} ${sel===i?"sel":""}" data-l="${i}" ${st.done?"disabled":""}>${esc(ex.pairs[i][0])}${st.done&&st.pts===0?" ✗":""}</button>`; }).join("");
+    $(`#mr-${ex.id}`).innerHTML = R.map(i=>{ const st=mem.items[ik(ex,i)]||{}; return `<button type="button" class="mbtn ${st.done?"done":""}" data-r="${i}" ${st.done?"disabled":""}>${esc(ex.pairs[i][1])}</button>`; }).join("");
+    const all = ex.pairs.every((_,i)=>(mem.items[ik(ex,i)]||{}).done);
+    if(all){ const fb=$(`#mfb-${ex.id}`); const r=exScore(ex); fb.className="fb show good"; fb.innerHTML=`<b>All matched!</b> ${fmt(r.s)}/${exTotal(ex)} on the first try. Items with ✗ were wrong the first time.`; }
+  };
+  box.addEventListener("click",e=>{
+    const l=e.target.closest("[data-l]"), r=e.target.closest("[data-r]");
+    if(l){ sel=+l.dataset.l; draw(); say(ex.pairs[sel][0]); return; }
+    if(r && sel!==null){
+      const ri=+r.dataset.r, k=ik(ex,sel), st=mem.items[k]||{};
+      if(ri===sel){ mem.items[k]={done:true, pts: st.missed?0:1, answer: st.missed? st.missed : ex.pairs[sel][1], correct:ex.pairs[sel][1], q:ex.pairs[sel][0]}; sel=null; save(); draw(); refresh(); }
+      else { if(!st.missed){ mem.items[k]={missed:ex.pairs[ri][1]}; save(); } r.classList.add("miss"); const fb=$(`#mfb-${ex.id}`); fb.className="fb show hint"; fb.innerHTML=`<b>${rnd(OOPS)}</b> Try another one.`; setTimeout(()=>r.classList.remove("miss"),600); }
+    } else if(r){ const fb=$(`#mfb-${ex.id}`); fb.className="fb show hint"; fb.textContent="First tap something on the left."; }
+  });
+  draw();
+}
+
+/* gap text */
+function renderText(ex,box){
+  let g=0, html=head(ex)+`<div class="gaptext">`;
+  ex.parts.forEach(p=>{ if(typeof p==="string") html+=esc(p); else if(p.br) html+="<br><br>"; else { html+=`<span class="gnum">${g+1}</span><input class="gap" data-g="${g}" aria-label="Gap ${g+1}" autocomplete="off" autocapitalize="off" spellcheck="false">${p.base?`<span class="base">(${esc(p.base)})</span>`:""}`; g++; } });
+  html+=`</div><div class="inrow"><button class="btn" type="button" data-tc>Check</button></div><div class="fb"></div>`;
+  box.innerHTML=html;
+  const gaps=exItems(ex), inputs=box.querySelectorAll(".gap"), fb=box.querySelector(".fb");
+  const paint=()=>{ let all=true; inputs.forEach((inp,i)=>{ const st=mem.items[ik(ex,i)]||{};
+      if(st.done){ inp.value=st.pts>0?st.answer:gaps[i].accept[0]; inp.disabled=true; inp.classList.add(st.pts>0?"ok":"bad"); }
+      else { all=false; if(st.last!=null&&!inp.value) inp.value=st.last; } });
+    if(all){ box.querySelector("[data-tc]").style.display="none"; fb.className="fb show good"; fb.innerHTML="<b>Done!</b> Red gaps now show the correct word."; } };
+  paint();
+  box.querySelector("[data-tc]").addEventListener("click",()=>{
+    let wrong=0, empty=0;
+    inputs.forEach((inp,i)=>{ const k=ik(ex,i), st=mem.items[k]||{tries:0}; if(st.done) return; const v=inp.value.trim(); if(!v){ empty++; return; }
+      const q=`Text gap ${i+1}`;
+      if(matches(v,gaps[i].accept,true)) mem.items[k]={done:true,pts:st.tries?0.5:1,answer:v,correct:gaps[i].accept[0],q};
+      else if(!st.tries){ mem.items[k]={tries:1,last:v}; wrong++; inp.classList.add("bad"); }
+      else mem.items[k]={done:true,pts:0,answer:v,correct:gaps[i].accept[0],q}; });
+    save(); paint(); refresh();
+    if(empty&&!wrong){ fb.className="fb show hint"; fb.textContent="Fill in all the gaps first."; }
+    else if(wrong){ fb.className="fb show hint"; fb.innerHTML=`<b>${wrong} gap(s) to fix.</b> Read the whole sentence again – think about the collocation or the idiom. Check the spelling too.`; }
+  });
+}
+
+/* ===================== TABS ===================== */
+function build(){
+  $("#tabs").innerHTML = TABS.map(t=>`<button class="tab" type="button" id="tab-${t.id}" data-tab="${t.id}">${t.t}<span class="sc" id="tsc-${t.id}"></span></button>`).join("");
+  $("#main").innerHTML = TABS.map(t=>`<section class="panel" id="p-${t.id}" aria-labelledby="tab-${t.id}"></section>`).join("");
+  $("#p-words").innerHTML = wordsHTML() + `<div class="next"><button class="btn honey" type="button" data-go="cards">Flashcards →</button></div>`;
+  $("#p-cards").innerHTML = cardsHTML() + `<div class="next"><button class="btn honey" type="button" data-go="col">Exercises →</button></div>`;
+  const intro = {col:["Collocations","Word partnerships from the texts about famous families."], gram:["Grammar: have","Read the rule first, try the diagnostic, then do the exercises."], idi:["Idioms with have","Informal, very common in conversation."], mix:["Everything together","Collocations, have and the language of agreeing and disagreeing."]};
+  ["col","gram","idi","mix"].forEach((id,n)=>{
+    const p=$("#p-"+id); let h=`<div class="card"><span class="tag">Section ${n+1}</span><h2>${intro[id][0]}</h2><p class="muted">${intro[id][1]} Choice questions: your first answer counts. Typed answers: you get a hint and a second try.</p></div>`;
+    if(id==="gram") h+=ruleHTML();
+    if(id==="mix") h+=phrasesHTML();
+    EX.filter(e=>e.step===id).forEach(e=>h+=`<div class="ex" id="ex-${e.id}"></div>`);
+    const next = TABS[TABS.findIndex(t=>t.id===id)+1].id;
+    h+=`<div class="next"><button class="btn honey" type="button" data-go="${next}">Next →</button></div>`; p.innerHTML=h;
+  });
+  $("#p-write").innerHTML = writeHTML() + `<div class="next"><button class="btn honey" type="button" data-go="results">See my results →</button></div>`;
+  EX.forEach(renderEx); bindCards(); bindDiag(); bindWrite();
+}
+
+/* ===================== GRAMMAR CARD ===================== */
+const DIAG = [
+ {s:"I have two brothers.", t:"MAIN verb – stative (possession / relationships)", q:"Do you have two brothers?", n:"I don't have two brothers.", c:"✗ I'm having two brothers."},
+ {s:"I've got two brothers.", t:"AUXILIARY – have got (possession, informal)", q:"Have you got two brothers?", n:"I haven't got two brothers.", c:"✗ Not possible with have got."},
+ {s:"We had a barney last night.", t:"MAIN verb – dynamic (an action / experience)", q:"Did you have a barney last night?", n:"We didn't have a barney.", c:"✓ We were having a barney when Dad walked in."},
+ {s:"She has to look after her grandmother.", t:"MAIN verb – obligation (have to)", q:"Does she have to look after her grandmother?", n:"She doesn't have to look after her.", c:"✓ She's having to look after her a lot these days. (temporary)"},
+ {s:"They've lived here for years.", t:"AUXILIARY – perfect tense", q:"Have they lived here for years?", n:"They haven't lived here for years.", c:"✓ They've been living here for years."},
+ {s:"We had the house repainted.", t:"MAIN verb – causative (have sth done)", q:"Did you have the house repainted?", n:"We didn't have the house repainted.", c:"✓ We're having the house repainted this week."},
+];
+function ruleHTML(){
+  return `<div class="card"><span class="tag">The rule</span><h2>Two kinds of have</h2>
+   <p>The key question is always: <b>is <i>have</i> a main verb or an auxiliary?</b> It decides how you make questions and negatives, whether you can contract it, and whether the continuous is possible.</p>
+   <div class="rule">
+    <div class="rbox main"><h3>Main verb → questions with <span class="k">do</span></h3><ul>
+     <li><b>Stative</b> – possession, relationships, illness: <span class="ex-s">She has two sisters. I have a headache.</span> No continuous.</li>
+     <li><b>Dynamic</b> – actions & experiences: <span class="ex-s">have dinner / a shower / a good time / a row / a baby / a go</span>. Continuous is fine: <span class="ex-s">We're having lunch.</span></li>
+     <li><b>have to</b> – obligation: <span class="ex-s">Do you have to work tomorrow?</span> (not <span class="x">Have you to…?</span>)</li>
+     <li><b>have + object + past participle</b> – someone does it for you: <span class="ex-s">I had my hair cut.</span></li>
+    </ul></div>
+    <div class="rbox aux"><h3>Auxiliary → questions by <span class="k">inversion</span></h3><ul>
+     <li><b>Perfect forms</b>: <span class="ex-s">I've known him for years. She'd already left. You should have told me.</span></li>
+     <li><b>have got</b> – possession (informal, mainly British, present only): <span class="ex-s">Have you got a minute?</span></li>
+     <li><b>have got to</b> – a specific obligation, often now: <span class="ex-s">I've got to go – I'm meeting Anna.</span></li>
+     <li>Contracts easily: <span class="ex-s">I've, she's, we'd</span>.</li>
+    </ul></div>
+   </div>
+   <div class="tscroll"><table class="t"><tr><th>Test</th><th>Main verb</th><th>Auxiliary</th></tr>
+    <tr><td>Question</td><td>Do you have a car?</td><td>Have you got a car? / Have you seen it?</td></tr>
+    <tr><td>Negative</td><td>I don't have time.</td><td>I haven't got time. / I haven't seen it.</td></tr>
+    <tr><td>Contraction</td><td>Not with possession: <span class="x">I've a car</span> sounds old-fashioned</td><td>I've got a car. I've finished.</td></tr>
+    <tr><td>Past</td><td>I had a car. Did you have…?</td><td>had got is <b>not</b> used for past possession</td></tr>
+   </table></div></div>
+  <div class="card"><span class="tag">Try it</span><h2>The have diagnostic</h2><p class="muted">Tap a sentence to see what kind of <i>have</i> it is and how it behaves.</p>
+   <div class="diag-s">${DIAG.map((d,i)=>`<button type="button" class="opt" data-diag="${i}">${esc(d.s)}</button>`).join("")}</div>
+   <div class="diag-out" id="diag" aria-live="polite"><div class="row"><span class="lab">Tap</span><span>Choose a sentence above.</span></div></div></div>
+  <div class="careful"><span class="tag">Careful with these</span><h2>Grammar traps</h2><ul>
+   <li><span class="x">My parents had got a lot of problems.</span> → <span class="v">had a lot of problems</span> (use <i>had</i> for past possession).</li>
+   <li><span class="x">How long have you been having your flat?</span> → <span class="v">How long have you had your flat?</span> (stative = no continuous).</li>
+   <li><span class="x">Has your husband to work?</span> → <span class="v">Does your husband have to / Has your husband got to work?</span></li>
+   <li><span class="x">I don't have a holiday for 18 months.</span> → <span class="v">I haven't had a holiday for 18 months.</span></li>
+   <li><i>haven't</i> without <i>got</i> sounds formal or old-fashioned, except in fixed phrases: <i>I haven't time. I haven't a clue.</i></li>
+   <li><b>have to</b> = general or external obligation; <b>have got to</b> = a specific, often immediate one (more informal).</li>
+  </ul></div>`;
+}
+function bindDiag(){
+  document.querySelectorAll("[data-diag]").forEach(b=>b.addEventListener("click",()=>{
+    const d=DIAG[+b.dataset.diag];
+    document.querySelectorAll("[data-diag]").forEach(x=>x.classList.toggle("on",x===b));
+    $("#diag").innerHTML=[["Type",d.t],["Question",d.q],["Negative",d.n],["Continuous?",d.c]].map(([l,v])=>`<div class="row"><span class="lab">${l}</span><span>${esc(v)}</span></div>`).join("");
+    say(d.s+" "+d.q);
+  }));
+}
+function phrasesHTML(){
+  return `<div class="card"><span class="tag">Useful language</span><h2>Agreeing and disagreeing</h2>
+   <div class="phr">
+    <div><b>✅ Agreeing</b>I totally agree. · Absolutely. · That's exactly what I think.</div>
+    <div><b>🤏 Half-agreeing</b>I agree up to a point, but… · I see what you mean, but… · I take your point, but… · That's true, but…</div>
+    <div><b>🙂 Politely disagreeing</b>I'm not sure I agree with you. · I don't really think that's right. · I'm afraid I see it differently.</div>
+    <div><b>⛔ Strongly disagreeing</b>I totally disagree. · I can't accept that idea. · That's simply not true.</div>
+   </div></div>`;
+}
+
+/* ===================== WRITING ===================== */
+const wcount=t=>(String(t||"").trim().match(/\S+/g)||[]).length;
+function writeHTML(){
+  return `<div class="card"><span class="tag">Section 5</span><h2>Your turn</h2><p class="muted">These answers are not marked automatically – your teacher will read them. They are saved as you type and included in the report.</p></div>`+
+   WRITE.map((w,i)=>`<div class="ex"><h3>${i+1}. ${i===0?"Give your opinion":"True for you?"}</h3><p class="q" style="font-weight:600">${esc(w.q)}</p>
+    <textarea class="wr" data-w="${i}" aria-label="Writing task ${i+1}">${esc(mem.write[i]||"")}</textarea><div class="wc" id="wc-${i}"></div></div>`).join("");
+}
+function bindWrite(){
+  document.querySelectorAll("textarea[data-w]").forEach(ta=>{ const i=+ta.dataset.w;
+    const upd=()=>{ const n=wcount(ta.value), el=$("#wc-"+i); el.textContent=`${n} words · aim for at least ${WRITE[i].min}`; el.classList.toggle("ok",n>=WRITE[i].min); };
+    upd(); ta.addEventListener("input",()=>{ mem.write[i]=ta.value; save(); upd(); }); });
+}
+function show(id, noScroll){
+  document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.tab===id));
+  document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("active",p.id==="p-"+id));
+  if(id==="results") renderResults();
+  mem.tab=id; save();
+  if(!noScroll) window.scrollTo({top:$(".bar").offsetTop,behavior:"smooth"});
+  const b=document.getElementById("tab-"+id); if(b&&b.scrollIntoView) b.scrollIntoView({inline:"center",block:"nearest"});
+}
+
+/* ===================== RESULTS ===================== */
+const sname=()=>(nameEl.value||"Daria").trim();
+function band(p){ if(p>=90) return "🌟 Excellent! Your collocations and your have are both in great shape."; if(p>=75) return "👏 Very good – just a few small slips."; if(p>=50) return "👍 Good work. Review your mistakes and the flashcards once more."; return "💪 Keep going! Re-read the rule card and the word list, then try your mistakes again."; }
+function mistakes(){ const out=[]; EX.forEach(ex=>exItems(ex).forEach((_,i)=>{ const st=mem.items[ik(ex,i)]; if(st&&st.done&&st.pts<1&&!st.self) out.push({q:st.q,a:st.answer,c:st.correct,half:st.pts===0.5}); })); return out; }
+function report(){
+  const {s,t,d}=totals(), pct=t?Math.round(s/t*100):0, L=[];
+  L.push(`HOMEWORK: ${TITLE}`,`Student: ${sname()}`,`Date: ${new Date().toLocaleString("en-GB")}`,`Score: ${fmt(s)} / ${t} (${pct}%) · answered ${d}/${t}`,`Flashcards known: ${Object.values(mem.known).filter(Boolean).length}/${WORDS.length}`,"","BY EXERCISE:");
+  EX.forEach(ex=>{ const r=exScore(ex); L.push(`- ${ex.en}: ${fmt(r.s)}/${exTotal(ex)}${r.d<exTotal(ex)?` (not finished: ${r.d}/${exTotal(ex)})`:""}`); });
+  const m=mistakes(); L.push("",`MISTAKES (${m.length}):`); m.forEach(x=>L.push(`• ${x.q}\n   answer: ${x.a}${x.half?" (2nd try)":""}\n   correct: ${x.c}`));
+  const selfs=[]; EX.forEach(ex=>exItems(ex).forEach((_,i)=>{ const st=mem.items[ik(ex,i)]; if(st&&st.self) selfs.push(`• ${st.q}\n   answer: ${st.answer}\n   model: ${st.correct}`); }));
+  if(selfs.length){ L.push("","SELF-MARKED AS CORRECT (please check):",...selfs); }
+  L.push("","WRITING:"); WRITE.forEach((w,i)=>{ const t=(mem.write[i]||"").trim(); L.push(`${i+1}. ${w.q}`,`   (${wcount(t)} words)`, t? t : "— not written —",""); });
+  L.push("ALL ANSWERS:"); EX.forEach(ex=>{ L.push(ex.en); exItems(ex).forEach((_,i)=>{ const st=mem.items[ik(ex,i)]; L.push(`  ${i+1}. ${st&&st.done? st.answer+(st.self?" (self-marked)":st.pts===1?" ✓":st.pts===0.5?" ½":" ✗") : "—"}`); }); });
+  return L.join("\n");
+}
+function renderResults(){
+  const p=$("#p-results"), {s,t,d}=totals(), pct=t?Math.round(s/t*100):0, m=mistakes();
+  const subj=`${TITLE} — ${sname()} — ${fmt(s)}/${t}`, full=report();
+  const short = full.length>1500? full.slice(0,1500)+"\n…\n(Full report: use “Copy text”.)" : full;
+  const enc=encodeURIComponent;
+  p.innerHTML=`
+   <div class="card"><span class="tag">Results</span><div class="big">${fmt(s)} / ${t} <span style="font-size:1.2rem">· ${pct}%</span></div>
+    <p><b>${band(pct)}</b></p><p class="muted">Answered: ${d}/${t}${d<t?" – some exercises are not finished yet.":""} · Flashcards known: ${Object.values(mem.known).filter(Boolean).length}/${WORDS.length} · Writing: ${WRITE.map((w,i)=>wcount(mem.write[i])+" words").join(", ")}</p>
+    <ul class="rlist">${EX.map(ex=>{const r=exScore(ex); return `<li><span>${ex.en}</span><b>${fmt(r.s)}/${exTotal(ex)}</b></li>`;}).join("")}</ul></div>
+   <div class="card"><h2 style="font-size:1.15rem">Mistakes to review (${m.length})</h2>
+    ${m.length? m.map(x=>`<div class="mist"><b>${esc(x.q)}</b><br>✗ ${esc(x.a)}${x.half?" <span class='muted'>(correct on 2nd try)</span>":""}<br>✓ <b style="color:var(--green)">${esc(x.c)}</b></div>`).join("") : "<p>No mistakes! 🎉</p>"}</div>
+   <div class="card"><h2 style="font-size:1.15rem">Send to your teacher</h2>
+    <p class="muted">Choose one way. Teacher's email: <span class="email">${TEACHER}</span></p>
+    <div class="send">
+     ${navigator.share?`<button class="btn honey" type="button" id="bshare">📤 Share</button>`:""}
+     <a class="btn" target="_blank" rel="noopener" href="https://mail.google.com/mail/?view=cm&fs=1&to=${enc(TEACHER)}&su=${enc(subj)}&body=${enc(short)}">Gmail</a>
+     <a class="btn" target="_blank" rel="noopener" href="https://t.me/share/url?url=${enc(subj)}&text=${enc(short)}">Telegram</a>
+     <a class="btn" target="_blank" rel="noopener" href="https://wa.me/?text=${enc(subj+"\n\n"+short)}">WhatsApp</a>
+     <a class="btn" href="mailto:${TEACHER}?subject=${enc(subj)}&body=${enc(short)}">Email app</a>
+     <button class="btn ghost" type="button" id="bcopy">📋 Copy text</button>
+    </div><div class="fb" id="copyfb"></div></div>
+   <div class="card"><h2 style="font-size:1.15rem">Start again</h2>
+    <button class="btn ghost" type="button" id="breset">🗑 Delete all answers</button>
+    <div class="confirm" id="confirm"><span>Delete all answers?</span><button class="btn" type="button" id="ryes" style="background:var(--red)">Yes</button><button class="btn ghost" type="button" id="rno">No</button></div></div>`;
+  const sb=$("#bshare"); if(sb) sb.addEventListener("click",()=>navigator.share({title:subj,text:full}).catch(()=>{}));
+  $("#bcopy").addEventListener("click",()=>copyText(full));
+  $("#breset").addEventListener("click",()=>$("#confirm").classList.add("show"));
+  $("#rno").addEventListener("click",()=>$("#confirm").classList.remove("show"));
+  $("#ryes").addEventListener("click",()=>{ const nm=mem.name; mem={items:{},known:{},match:{},write:{},name:nm}; save(); fc={order:WORDS.map((_,i)=>i),pos:0,dir:"en",onlyL:false}; build(); refresh(); show("words"); });
+}
+function copyText(t){
+  const fb=$("#copyfb"), ok=()=>{ fb.className="fb show good"; fb.textContent="Copied! Paste it into a message to your teacher."; };
+  const fallback=()=>{ const ta=document.createElement("textarea"); ta.value=t; ta.style.position="fixed"; ta.style.opacity="0"; document.body.appendChild(ta); ta.select(); try{ document.execCommand("copy"); ok(); }catch(e){ fb.className="fb show hint"; fb.textContent="Please select and copy the text manually."; } ta.remove(); };
+  if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok,fallback); else fallback();
+}
+
+document.addEventListener("click",e=>{
+  const t=e.target.closest("[data-tab]"); if(t){ show(t.dataset.tab); return; }
+  const g=e.target.closest("[data-go]"); if(g){ show(g.dataset.go); return; }
+  const s=e.target.closest("[data-say]"); if(s){ e.stopPropagation(); say(s.dataset.say); }
+}, true);
+build(); refresh();
+show(mem.tab&&TABS.some(t=>t.id===mem.tab)?mem.tab:"words", true);
+</script>
+</body>
+</html>
