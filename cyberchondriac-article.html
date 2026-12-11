@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Confessions of a cyberchondriac · Article exercises</title>
+<title>My year with Dr Google · Reading</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
@@ -222,6 +222,8 @@ main{padding:18px 0 60px}
 .email{user-select:all;font-weight:800}
 footer{text-align:center;color:var(--muted);font-size:.85rem;padding:20px 0 40px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#tab-cards,#p-cards{display:none!important}
+.art p{margin:0 0 14px;line-height:1.7;font-size:1.04rem}.art .pn{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--plum);color:#fff;font-weight:800;font-size:.8rem;margin-right:8px;vertical-align:2px}
 </style>
 </head>
 <body>
@@ -229,9 +231,9 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:20px 0 40px
   <div class="medart" aria-hidden="true"><span class="plaster"></span><span class="cross"></span><svg viewBox="0 0 170 50"><polyline fill="none" stroke="#FFD166" stroke-width="3" stroke-linejoin="round" points="0,30 40,30 52,30 60,8 70,46 80,18 88,30 120,30 128,22 136,30 170,30"/></svg></div>
   <div class="wrap">
     <div class="kicker">Upper-Intermediate · Doctor, doctor! · Reading</div>
-    <h1>Confessions of a <em>cyberchondriac</em></h1>
-    <p>Two exercises on the article: summarise each paragraph and learn the seven highlighted medical phrases.</p>
-    <p>Work in order: Phrases → Flashcards → 1 → 2 → 3 → Results. Your answers are saved automatically.</p>
+    <h1>My year with <em>Dr Google</em></h1>
+    <p>Read the story of a cyberchondriac, then do two tasks: summarise each paragraph and match the highlighted medical phrases to their meanings.</p>
+    <p>Work in order: The article → 1 → 2 → Results. Your answers are saved automatically.</p>
     <div class="namebox"><label for="sname">Name:</label><input id="sname" value="" placeholder="Your name" autocomplete="off"></div>
   </div>
 </header>
@@ -242,53 +244,49 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:20px 0 40px
   <div class="prog"><div class="track"><div class="fill" id="fill"></div></div><span id="ptext"></span></div>
 </div></div>
 <main class="wrap" id="main"></main>
-<footer>Confessions of a cyberchondriac · Don't trust Dr Google! 🩺</footer>
+<footer>My year with Dr Google · A website is not a doctor! 🩺</footer>
 
 <script>
 /* ===================== DATA ===================== */
 const TEACHER = "ulchik2211@gmail.com";
-const TITLE = "Confessions of a cyberchondriac — article exercises";
-const KEY = "cyberchondriac-article-v1";
+const TITLE = "My year with Dr Google — reading";
+const KEY = "cyberchondriac-reading-v1";
 
-/* the 7 highlighted phrases from the article */
+/* the 7 highlighted phrases (used by the engine; no word list or flashcards are shown) */
 const WORDS = [
- {g:"a", em:"🤒", w:"under the weather", pos:"idiom", d:"not feeling very well", e:"I'm a bit under the weather today, so I'm staying in bed."},
- {g:"a", em:"💓", w:"heart rate", pos:"noun", d:"the speed at which your heart beats", e:"My heart rate goes up when I run for the bus."},
- {g:"a", em:"🫀", w:"open-heart surgery", pos:"noun", d:"the medical treatment of a heart problem that involves an operation", e:"My grandfather had open-heart surgery last year."},
- {g:"a", em:"😱", w:"worst-case scenarios", pos:"noun, usually plural", d:"the most terrible situations that could happen", e:"She always imagines worst-case scenarios."},
- {g:"a", em:"☠️", w:"a life-threatening illness", pos:"noun", d:"an illness which could kill you", e:"Malaria can be a life-threatening illness."},
- {g:"a", em:"📰", w:"scare stories", pos:"noun", d:"exaggerated reports in the news that make people worry", e:"Don't believe the scare stories about mobile phones."},
- {g:"a", em:"✨", w:"miracle cures", pos:"noun", d:"successful treatments for an illness that was thought to be impossible to cure", e:"Be careful with websites that sell miracle cures."},
+ {g:"a", em:"🤒", w:"under the weather", pos:"idiom", d:"not feeling very well", e:""},
+ {g:"a", em:"💓", w:"heart rate", pos:"noun", d:"the speed at which your heart beats", e:""},
+ {g:"a", em:"🫀", w:"open-heart surgery", pos:"noun", d:"an operation to treat a heart problem", e:""},
+ {g:"a", em:"😱", w:"worst-case scenarios", pos:"noun", d:"the most terrible situations that could happen", e:""},
+ {g:"a", em:"☠️", w:"a life-threatening illness", pos:"noun", d:"an illness which could kill you", e:""},
+ {g:"a", em:"📰", w:"scare stories", pos:"noun", d:"exaggerated news reports that make people worry", e:""},
+ {g:"a", em:"✨", w:"miracle cures", pos:"noun", d:"treatments that claim to cure an illness that cannot normally be cured", e:""},
 ];
-const GROUPS = [["all","All phrases"]];
+const GROUPS = [["all","All"]];
 const SCRIPTS = [];
 const WRITE = [];
 
 const TABS = [
- {id:"words", t:"Phrases"},
+ {id:"words", t:"The article"},
  {id:"cards", t:"Flashcards"},
- {id:"s1", t:"1 · The article"},
+ {id:"s1", t:"1 · Summary"},
  {id:"s2", t:"2 · Medical phrases"},
- {id:"s3", t:"3 · Use them"},
  {id:"results", t:"Results"},
 ];
 
+const ARTICLE = [
+ `Last spring I woke up with a headache that simply wouldn't go away. Most people would take a painkiller and get on with their day. I picked up my phone. By three o'clock the next morning, I had read forty articles and was certain that I had <span class="hl">a life-threatening illness</span>. I hadn't slept, and by breakfast I really was feeling <span class="hl">under the weather</span> – although that was mostly from lack of sleep.`,
+ `When I finally saw my GP, she listened patiently, checked my blood pressure and my <span class="hl">heart rate</span>, and smiled. ‘You've got a tension headache,’ she said. ‘Probably from staring at a screen all night.’ Then she asked how many hours I had spent researching my symptoms. When I told her, she taught me a new word: cyberchondria.`,
+ `You would think that was the end of it. It wasn't. The internet is full of <span class="hl">scare stories</span>, and once you start reading them, it's hard to stop. My aunt didn't help: every week she sent me links to <span class="hl">miracle cures</span> – a special tea that ‘cleans your blood’, a magnet you wear on your wrist. None of them was supported by any real science.`,
+ `Things got worse when I bought a smartwatch. Suddenly I could check my heart rate every minute of the day – and I did. If it went up after I had climbed the stairs, I imagined <span class="hl">worst-case scenarios</span>: a blocked artery, a heart attack, <span class="hl">open-heart surgery</span>. In the end, my wife banned the watch from the bedroom.`,
+ `A year later, I'm doing much better, and I've learnt three things. First, symptoms almost always have a boring explanation. Second, a website is not a doctor. And third, if I'm really worried, I book an appointment instead of searching online. My headaches have gone, by the way. So has the watch.`,
+];
+
 const EX = [
- {id:"a1", step:"s1", type:"match", en:"1. Summarise the article", instr:"Read the article again (in your book or our slides). Tap the beginning of each summary (paragraphs 1–5), then tap its ending.",
-  pairs:[["1 · When she found out she had a fast heart rate, the writer…","googled the possible causes."],["2 · At the hospital, she discovered that she…","was suffering from a chest infection and cyberchondria."],["3 · Since she got back from the hospital, she…","has been checking her symptoms online obsessively."],["4 · From online information, it's hard to know whether a condition…","is rare or very common."],["5 · A lot of medical information online…","isn't very reliable or up to date."]]},
- {id:"b1", step:"s2", type:"match", en:"2. Match the highlighted phrases to their definitions", instr:"Tap a phrase from the article, then tap its definition.",
-  pairs:[["open-heart surgery","the treatment of a heart problem that involves an operation"],["miracle cures","successful treatments for an illness thought impossible to cure"],["under the weather","(idiom) not feeling very well"],["scare stories","exaggerated news reports that make people worry"],["worst-case scenarios","the most terrible situations that could happen"],["heart rate","the speed at which your heart beats"],["a life-threatening illness","an illness which could kill you"]]},
- {id:"c1", step:"s3", type:"type", en:"3. Complete the sentences", instr:"Use a phrase from the box. Each phrase is used once.",
-  bank:["heart rate","life-threatening","miracle cures","open-heart surgery","scare stories","under the weather","worst-case scenarios"],
-  items:[
-   {q:"I'm feeling a bit ______ today, so I think I'll stay at home.", accept:["under the weather"], model:"under the weather", hint:"An idiom: not feeling very well.", why:"feel under the weather = feel a bit ill"},
-   {q:"When I saw the spider, my ______ went up to 150!", accept:["heart rate"], model:"heart rate", hint:"How fast your heart beats.", why:"heart rate = the speed of your heartbeat"},
-   {q:"Don't believe the ______ in the tabloids – the virus isn't that dangerous.", accept:["scare stories"], model:"scare stories", hint:"Exaggerated news reports.", why:"scare stories make people worry for no reason"},
-   {q:"My grandfather had ______ last year, and now he walks five kilometres a day.", accept:["open-heart surgery","open heart surgery"], model:"open-heart surgery", hint:"An operation on the heart.", why:"have open-heart surgery"},
-   {q:"She always imagines ______ – a small cough becomes lung cancer in her mind.", accept:["worst-case scenarios","worst case scenarios"], model:"worst-case scenarios", hint:"The most terrible things that could happen.", why:"imagine worst-case scenarios"},
-   {q:"Be careful with websites that sell ______ – most of them don't work at all.", accept:["miracle cures"], model:"miracle cures", hint:"Treatments that promise the impossible.", why:"miracle cures – often too good to be true"},
-   {q:"Malaria can be ______ if it isn't treated quickly.", accept:["life-threatening","life threatening"], model:"life-threatening", hint:"It could kill you.", why:"a life-threatening illness / be life-threatening"},
-  ]},
+ {id:"a1", step:"s1", type:"match", en:"1. Complete the summary of each paragraph", instr:"Read the article again. Tap the beginning of each summary (paragraphs 1–5), then tap the ending that completes it.",
+  pairs:[["1 · After one night of internet research, the writer…","was sure he was seriously ill."],["2 · His doctor explained that…","his headache was caused by looking at a screen."],["3 · His aunt kept sending him…","links to treatments with no scientific evidence."],["4 · His smartwatch made him…","check his heart all the time and imagine the worst."],["5 · Now, when he's worried, the writer…","makes an appointment instead of searching online."]]},
+ {id:"b1", step:"s2", type:"match", en:"2. Match the highlighted phrases to their definitions", instr:"Find each highlighted phrase in the article. Tap the phrase, then tap its definition.",
+  pairs:[["open-heart surgery","an operation to treat a heart problem"],["miracle cures","treatments that claim to cure what normally can't be cured"],["under the weather","(idiom) not feeling very well"],["scare stories","exaggerated news reports that make people worry"],["worst-case scenarios","the most terrible situations that could happen"],["heart rate","the speed at which your heart beats"],["a life-threatening illness","an illness which could kill you"]]},
 ];
 
 /* ===================== STATE ===================== */
@@ -369,17 +367,11 @@ function refresh(){
 
 /* ===================== WORDS TAB ===================== */
 function wordsHTML(){
-  const row = w=>`<div class="word"><div class="em">${ICON(w,40)}</div><div style="flex:1"><div><span class="w">${esc(w.w)}</span><span class="pos">${esc(w.pos)}</span></div><div class="d">${esc(w.d)}</div><div class="e">${esc(w.e)}</div></div>${sayBtn(w.w+". "+w.e)}</div>`;
   return `
-  <div class="card"><span class="tag">Reading</span><h2>The seven highlighted phrases</h2>
-   <p class="muted">These are the phrases in yellow in the article <i>Confessions of a cyberchondriac</i>. Keep the article open in your book or our slides while you do Exercise 1. Listen 🔊 and learn the phrases with the flashcards.</p>
-   <div class="wgroup">${WORDS.map(row).join("")}</div></div>
-  <div class="careful"><span class="tag">Careful with these</span><h2>Traps</h2><ul>
-   <li><b>under the weather</b> is informal and mild: a cold, not a serious illness.</li>
-   <li><b>life-threatening</b> and <b>open-heart</b> take a hyphen: <i>a life-threatening illness</i>, <i>open-heart surgery</i>.</li>
-   <li><b>worst-case scenarios</b>: the stress is on <b>WORST</b>; scenario = /səˈnɑːriəʊ/.</li>
-   <li><b>heart rate</b>, not <span class="x">heart speed</span>: <i>My heart rate is a bit fast.</i></li>
-  </ul></div>`;
+  <div class="card art"><span class="tag">Read the article</span><h2>My year with Dr Google</h2>
+   <p class="muted">A cyberchondriac (/ˌsaɪbəˈkɒndriæk/) is a person who keeps searching the internet for information about illnesses they think they might have. Read the article and notice the seven <span class="hl">highlighted</span> phrases. 🔊 reads each paragraph.</p>
+   ${ARTICLE.map((p,i)=>`<p><span class="pn">${i+1}</span>${p} ${sayBtn(p.replace(/<[^>]+>/g,""))}</p>`).join("")}
+  </div>`;
 }
 /* ===================== FLASHCARDS ===================== */
 let fc = {order: WORDS.map((_,i)=>i), pos:0, dir:"en", onlyL:false, set:0};
@@ -579,10 +571,10 @@ function renderText(ex,box){
 function build(){
   $("#tabs").innerHTML = TABS.map(t=>`<button class="tab" type="button" id="tab-${t.id}" data-tab="${t.id}">${t.t}<span class="sc" id="tsc-${t.id}"></span></button>`).join("");
   $("#main").innerHTML = TABS.map(t=>`<section class="panel" id="p-${t.id}" aria-labelledby="tab-${t.id}"></section>`).join("");
-  $("#p-words").innerHTML = wordsHTML() + `<div class="next"><button class="btn honey" type="button" data-go="cards">Flashcards →</button></div>`;
+  $("#p-words").innerHTML = wordsHTML() + `<div class="next"><button class="btn honey" type="button" data-go="s1">Tasks →</button></div>`;
   $("#p-cards").innerHTML = cardsHTML() + `<div class="next"><button class="btn honey" type="button" data-go="s1">Exercises →</button></div>`;
-  const intro = {s1:["The article","Match the beginnings and endings to summarise paragraphs 1–5."], s2:["Medical phrases","The seven highlighted phrases and their definitions."], s3:["Use them","Seven new sentences – use each phrase once."]};
-  ["s1","s2","s3"].forEach((id,n)=>{
+  const intro = {s1:["Summary","Use the article to complete the summary of each paragraph."], s2:["Medical phrases","The seven highlighted phrases from the article."]};
+  ["s1","s2"].forEach((id,n)=>{
     const p=$("#p-"+id); let h=`<div class="card"><span class="tag">Section ${n+1}</span><h2>${intro[id][0]}</h2><p class="muted">${intro[id][1]} Choice questions: your first answer counts. Typed answers: you get a hint and a second try.</p></div>`;
     EX.filter(e=>e.step===id).forEach(e=>{ h+=`<div class="ex" id="ex-${e.id}"></div>`; });
     const next = TABS[TABS.findIndex(t=>t.id===id)+1].id;
@@ -618,7 +610,7 @@ function band(p){ if(p>=90) return "🌟 Excellent! Better than Dr Google!"; if(
 function mistakes(){ const out=[]; EX.forEach(ex=>exItems(ex).forEach((_,i)=>{ const st=mem.items[ik(ex,i)]; if(st&&st.done&&st.pts<1&&!st.self) out.push({q:st.q,a:st.answer,c:st.correct,half:st.pts===0.5}); })); return out; }
 function report(){
   const {s,t,d}=totals(), pct=t?Math.round(s/t*100):0, L=[];
-  L.push(`HOMEWORK: ${TITLE}`,`Student: ${sname()}`,`Date: ${new Date().toLocaleString("en-GB")}`,`Score: ${fmt(s)} / ${t} (${pct}%) · answered ${d}/${t}`,`Flashcards known: ${Object.values(mem.known).filter(Boolean).length}/${WORDS.length}`,"","BY EXERCISE:");
+  L.push(`HOMEWORK: ${TITLE}`,`Student: ${sname()}`,`Date: ${new Date().toLocaleString("en-GB")}`,`Score: ${fmt(s)} / ${t} (${pct}%) · answered ${d}/${t}`,"","BY EXERCISE:");
   EX.forEach(ex=>{ const r=exScore(ex); L.push(`- ${ex.en}: ${fmt(r.s)}/${exTotal(ex)}${r.d<exTotal(ex)?` (not finished: ${r.d}/${exTotal(ex)})`:""}`); });
   const m=mistakes(); L.push("",`MISTAKES (${m.length}):`); m.forEach(x=>L.push(`• ${x.q}\n   answer: ${x.a}${x.half?" (2nd try)":""}\n   correct: ${x.c}`));
   const selfs=[]; EX.forEach(ex=>exItems(ex).forEach((_,i)=>{ const st=mem.items[ik(ex,i)]; if(st&&st.self) selfs.push(`• ${st.q}\n   answer: ${st.answer}\n   model: ${st.correct}`); }));
@@ -634,7 +626,7 @@ function renderResults(){
   const enc=encodeURIComponent;
   p.innerHTML=`
    <div class="card"><span class="tag">Results</span><div class="big">${fmt(s)} / ${t} <span style="font-size:1.2rem">· ${pct}%</span></div>
-    <p><b>${band(pct)}</b></p><p class="muted">Answered: ${d}/${t}${d<t?" – some exercises are not finished yet.":""} · Flashcards known: ${Object.values(mem.known).filter(Boolean).length}/${WORDS.length}</p>
+    <p><b>${band(pct)}</b></p><p class="muted">Answered: ${d}/${t}${d<t?" – some exercises are not finished yet.":""}</p>
     <ul class="rlist">${EX.map(ex=>{const r=exScore(ex); return `<li><span>${ex.en}</span><b>${fmt(r.s)}/${exTotal(ex)}</b></li>`;}).join("")}</ul></div>
    <div class="card"><h2 style="font-size:1.15rem">Mistakes to review (${m.length})</h2>
     ${m.length? m.map(x=>`<div class="mist"><b>${esc(x.q)}</b><br>✗ ${esc(x.a)}${x.half?" <span class='muted'>(correct on 2nd try)</span>":""}<br>✓ <b style="color:var(--green)">${esc(x.c)}</b></div>`).join("") : "<p>No mistakes! 🎉</p>"}</div>
