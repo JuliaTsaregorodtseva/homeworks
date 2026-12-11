@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Have a go! Food idioms with have / have got — warm-up</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#fff6ea;--paper:#fffdf9;--ink:#2a1f17;--muted:#6d6056;--line:#ecdfcd;
+  --tomato:#d4432a;--tomato-d:#a93220;--tomato-s:#fde4dc;
+  --basil:#2f7a4f;--basil-d:#225c3a;--basil-s:#e0f1e6;
+  --mustard:#e7a11a;--mustard-s:#fdf1d4;
+  --plum:#7a3b69;--plum-s:#f5e6f1;
+  --shadow:0 2px 0 rgba(42,31,23,.05),0 10px 26px rgba(42,31,23,.07);
+  --r:18px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.55 Nunito,system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.2;margin:0 0 .4em}
+h2{font-size:1.35rem}
+h3{font-size:1.1rem}
+p{margin:.35em 0}
+b,strong{font-weight:800}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px}
+.muted{color:var(--muted)}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--mustard);outline-offset:2px}
+
+/* gingham tablecloth */
+.gingham{height:22px;background-color:#fff;
+  background-image:linear-gradient(90deg,rgba(212,67,42,.45) 50%,transparent 50%),linear-gradient(rgba(212,67,42,.45) 50%,transparent 50%);
+  background-size:22px 22px}
+
+.hero{padding:26px 16px 10px}
+.kicker{display:inline-block;background:var(--tomato);color:#fff;font-weight:800;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;padding:4px 10px;border-radius:999px}
+.hero h1{font-size:clamp(2rem,7vw,3.2rem);margin:.35em 0 .1em;color:var(--tomato-d)}
+.hero .sub{font-size:1.08rem;font-weight:700}
+.hero .order{margin-top:10px;font-size:.95rem}
+.namebox{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}
+.namebox label{font-weight:800}
+.namebox input{flex:1 1 200px;max-width:320px;min-height:44px;border:2px solid var(--line);border-radius:12px;padding:8px 12px;font:inherit;background:var(--paper)}
+
+/* sticky bar */
+.bar{position:sticky;top:0;z-index:20;background:rgba(255,246,234,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:10px 16px 6px;scrollbar-width:none;max-width:900px;margin:0 auto}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;min-height:44px;border:2px solid var(--line);background:var(--paper);border-radius:999px;padding:6px 14px;font-weight:800;white-space:nowrap}
+.tab.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.tab .badge{display:inline-block;margin-left:6px;font-size:.78rem;background:var(--mustard-s);color:var(--ink);border-radius:999px;padding:1px 7px}
+.prog{display:flex;align-items:center;gap:12px;padding:2px 16px 10px}
+.pbar{flex:1;height:10px;background:var(--line);border-radius:99px;overflow:hidden}
+.pbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--basil),var(--mustard));border-radius:99px;transition:width .4s}
+.score{font-weight:800;font-size:.95rem;white-space:nowrap}
+
+main{padding:18px 16px 60px}
+.card{background:var(--paper);border-radius:var(--r);box-shadow:var(--shadow);padding:20px;margin:0 0 18px;border:1px solid var(--line)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:8px 18px;border-radius:12px;border:2px solid var(--ink);background:var(--ink);color:#fff;font-weight:800;text-decoration:none}
+.btn.alt{background:var(--paper);color:var(--ink)}
+.btn.red{background:var(--tomato);border-color:var(--tomato)}
+.btn.green{background:var(--basil);border-color:var(--basil)}
+.btn.small{min-height:44px;padding:6px 14px;font-size:.95rem}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.say{border:0;background:var(--mustard-s);border-radius:10px;min-width:40px;min-height:40px;font-size:1.05rem;vertical-align:middle}
+.say:hover{background:var(--mustard)}
+
+/* starter */
+.rules{display:grid;gap:10px;grid-template-columns:1fr 1fr;margin-top:10px}
+.rule{border-radius:14px;padding:12px 14px}
+.rule.h{background:var(--tomato-s)}
+.rule.g{background:var(--basil-s)}
+.rule b{display:block;font-family:Fraunces,Georgia,serif;font-size:1.05rem}
+.exgrid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.expcard{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:16px;position:relative}
+.expcard .em{font-size:1.8rem;line-height:1}
+.expcard h3{margin:.3em 0 .15em;color:var(--tomato-d)}
+.tag{display:inline-block;font-size:.78rem;font-weight:800;border-radius:999px;padding:2px 9px}
+.tag.h{background:var(--tomato-s);color:var(--tomato-d)}
+.tag.g{background:var(--basil-s);color:var(--basil-d)}
+.pat{font-size:.9rem;background:var(--mustard-s);border-radius:8px;padding:4px 8px;display:inline-block;margin:.4em 0}
+.exs{font-style:italic}
+.careful{background:var(--plum-s);border-left:6px solid var(--plum)}
+.careful h2{color:var(--plum)}
+.careful ul{margin:.3em 0 0;padding-left:1.1em}
+.careful li{margin:.45em 0}
+.x{color:var(--tomato-d);font-weight:800}
+.v{color:var(--basil-d);font-weight:800}
+.hl{background:var(--mustard-s);border-radius:5px;padding:0 4px;font-weight:800}
+
+/* flashcards */
+.fcwrap{max-width:520px;margin:0 auto}
+.fcmeta{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;font-weight:700}
+.flip{perspective:1200px;cursor:pointer;border:0;background:none;padding:0;width:100%;display:block;text-align:center}
+.flip-in{position:relative;min-height:280px;transition:transform .55s;transform-style:preserve-3d}
+.flip.on .flip-in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:22px;padding:22px 18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;box-shadow:var(--shadow);border:1px solid var(--line)}
+.face.front{background:var(--paper);background-image:radial-gradient(circle at 12px 12px,rgba(212,67,42,.12) 3px,transparent 4px);background-size:28px 28px}
+.face.back{background:var(--basil-s);transform:rotateY(180deg)}
+.face .big{font-size:2.6rem}
+.face .ex{font-family:Fraunces,Georgia,serif;font-size:1.5rem;color:var(--tomato-d)}
+.face .mean{font-size:1.12rem;font-weight:700}
+.face .tap{font-size:.85rem;color:var(--muted)}
+.fcbtns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}
+.kbar{height:10px;background:var(--line);border-radius:99px;overflow:hidden;margin:8px 0 4px}
+.kbar i{display:block;height:100%;background:var(--basil)}
+.chk{display:flex;align-items:center;gap:8px;min-height:44px;font-weight:700;justify-content:center}
+.chk input{width:22px;height:22px}
+
+/* practice */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chip{min-height:44px;border:2px solid var(--line);background:var(--paper);border-radius:12px;padding:6px 12px;font-weight:800;font-size:.92rem}
+.chip.on{border-color:var(--tomato);background:var(--tomato-s)}
+.chip.fin{border-color:var(--basil)}
+.chip span{color:var(--basil-d);margin-left:4px}
+.exhead{display:flex;gap:12px;align-items:flex-start;margin-bottom:10px}
+.num{flex:0 0 auto;width:42px;height:42px;border-radius:50%;background:var(--tomato);color:#fff;font-family:Fraunces,Georgia,serif;font-weight:800;font-size:1.2rem;display:flex;align-items:center;justify-content:center}
+.item{display:flex;gap:10px;padding:14px 0;border-top:1px dashed var(--line)}
+.item:first-of-type{border-top:0}
+.inum{flex:0 0 auto;width:28px;height:28px;border-radius:50%;background:var(--mustard-s);font-weight:800;font-size:.85rem;display:flex;align-items:center;justify-content:center;margin-top:2px}
+.item.is-ok .inum{background:var(--basil);color:#fff}
+.item.is-bad .inum{background:var(--tomato);color:#fff}
+.ibody{flex:1;min-width:0}
+.q{font-size:1.04rem;margin:0 0 8px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{min-height:44px;border:2px solid var(--line);background:#fff;border-radius:12px;padding:8px 14px;text-align:left;font-weight:700;max-width:100%}
+.opt:hover:not(:disabled){border-color:var(--ink)}
+.opt.right{background:var(--basil-s);border-color:var(--basil);color:var(--basil-d)}
+.opt.wrong{background:var(--tomato-s);border-color:var(--tomato);color:var(--tomato-d);text-decoration:line-through}
+.opt.dim{opacity:.5}
+.opt:disabled{cursor:default}
+.fb{margin-top:8px;border-radius:10px;padding:8px 12px;font-weight:700}
+.fb.ok{background:var(--basil-s);color:var(--basil-d)}
+.fb.bad{background:var(--tomato-s);color:var(--tomato-d)}
+.fb.hint{background:var(--mustard-s)}
+.why{margin-top:6px;font-size:.95rem;color:var(--muted);padding-left:12px;border-left:3px solid var(--mustard)}
+.line{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 8px;font-size:1.04rem}
+.inp{min-height:44px;flex:1 1 180px;max-width:100%;border:2px solid var(--line);border-radius:10px;padding:6px 10px;font:inherit;background:#fff;min-width:0}
+.inp:disabled{background:#f6f1ea}
+.blank{display:inline-block;min-width:70px;border-bottom:2px solid var(--ink)}
+.key{display:inline-block;background:var(--ink);color:#fff;font-weight:800;border-radius:6px;padding:1px 8px;letter-spacing:.05em;font-size:.9rem}
+.lead{font-weight:700}
+.listen{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:8px}
+.transcript{font-style:italic;color:var(--muted)}
+.tiles,.answer{display:flex;flex-wrap:wrap;gap:6px;min-height:52px;padding:6px;border-radius:12px}
+.answer{background:var(--mustard-s);border:2px dashed var(--mustard);margin-bottom:8px}
+.tile{min-height:42px;border:2px solid var(--ink);background:#fff;border-radius:10px;padding:4px 12px;font-weight:800}
+.answer .tile{background:var(--ink);color:#fff}
+.match{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mcol{display:flex;flex-direction:column;gap:8px}
+.mt{min-height:52px;border:2px solid var(--line);background:#fff;border-radius:12px;padding:8px 10px;text-align:left;font-weight:700;font-size:.95rem;position:relative}
+.mt.l{font-family:Fraunces,Georgia,serif;font-weight:600;color:var(--tomato-d)}
+.mt.sel{border-color:var(--tomato);background:var(--tomato-s)}
+.mt.done{border-color:var(--basil);background:var(--basil-s);color:var(--basil-d);cursor:default}
+.mt.bad{animation:shake .4s;border-color:var(--tomato)}
+.mt .n{display:inline-block;min-width:22px;height:22px;border-radius:50%;background:var(--basil);color:#fff;font-size:.78rem;text-align:center;line-height:22px;margin-right:6px;font-family:Nunito,sans-serif}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.exnav{display:flex;justify-content:space-between;gap:8px;margin-top:16px;flex-wrap:wrap}
+
+/* talk */
+.qlist{display:grid;gap:10px}
+.tq{display:flex;gap:10px;align-items:flex-start;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px}
+.tq .em{font-size:1.4rem}
+textarea{width:100%;min-height:160px;border:2px solid var(--line);border-radius:12px;padding:10px 12px;font:inherit;background:#fff;resize:vertical}
+.det{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.det span{font-size:.85rem;font-weight:800;border-radius:999px;padding:3px 10px;background:#f1ebe2;color:var(--muted)}
+.det span.yes{background:var(--basil-s);color:var(--basil-d)}
+
+/* bill */
+.receipt{background:#fff;max-width:560px;margin:0 auto 18px;padding:22px 20px;border-radius:6px;box-shadow:var(--shadow);font-variant-numeric:tabular-nums;position:relative}
+.receipt:after{content:"";position:absolute;left:0;right:0;bottom:-10px;height:10px;background:linear-gradient(-45deg,transparent 7px,#fff 0),linear-gradient(45deg,transparent 7px,#fff 0);background-size:14px 14px}
+.receipt h2{text-align:center}
+.rline{display:flex;gap:8px;align-items:baseline;padding:4px 0}
+.rline .dots{flex:1;border-bottom:2px dotted var(--line);transform:translateY(-4px)}
+.total{border-top:2px dashed var(--ink);margin-top:8px;padding-top:8px;font-size:1.25rem;font-weight:800}
+.msg{text-align:center;font-weight:800;margin-top:10px;font-size:1.05rem}
+.mist{list-style:none;padding:0;margin:0}
+.mist li{border-top:1px dashed var(--line);padding:10px 0}
+.mist .yours{color:var(--tomato-d)}
+.mist .corr{color:var(--basil-d);font-weight:800}
+.sendrow{display:flex;flex-wrap:wrap;gap:8px}
+.email{user-select:all;font-weight:800;background:var(--mustard-s);padding:2px 8px;border-radius:6px}
+.note{font-size:.9rem;color:var(--muted)}
+.confirm{margin-top:10px;background:var(--tomato-s);border-radius:12px;padding:12px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-weight:800;z-index:50;opacity:0;transition:opacity .3s;pointer-events:none;max-width:90vw;text-align:center}
+.toast.on{opacity:1}
+
+@media (max-width:560px){
+  .rules{grid-template-columns:1fr}
+  .card{padding:16px}
+  .match{gap:6px}
+  .mt{font-size:.88rem;padding:8px 7px}
+  .flip-in{min-height:300px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+<div class="gingham" aria-hidden="true"></div>
+<header class="wrap hero">
+  <span class="kicker">Warm-up · Upper-Intermediate</span>
+  <h1>Have a go! 🍳</h1>
+  <p class="sub">Idioms and expressions with <i>have</i> and <i>have got</i> — today's menu: food</p>
+  <p class="order muted">Work in this order: <b>Starter</b> (meet the expressions) → <b>Flashcards</b> → <b>Main course</b> (8 exercises) → <b>Dessert</b> (let's talk) → <b>The bill</b> (your score — send it to your teacher).</p>
+  <div class="namebox"><label for="name">Your name:</label><input id="name" type="text" autocomplete="given-name" placeholder="Type your first name"></div>
+</header>
+<div class="bar">
+  <nav class="tabs" id="tabs" aria-label="Sections"></nav>
+  <div class="prog wrap"><div class="pbar" aria-hidden="true"><i id="pfill"></i></div><div class="score" id="score">0 / 0</div></div>
+</div>
+<main class="wrap" id="main"></main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* =========================================================
+   DATA — edit content here
+   ========================================================= */
+const TEACHER = "ulchik2211@gmail.com";
+const TITLE = "Have a go! Food idioms with have / have got (warm-up)";
+const SHORT = "Have idioms (food) warm-up";
+const KEY = "have-idioms-food-warmup-v1";
+
+const EXPR = [
+  {id:"out", e:"have it out with sb", emoji:"🗣️", got:false,
+   m:"talk openly to someone about a problem you have with them, often in an angry way",
+   p:"have it out with + person",
+   x:"My flatmate keeps eating my cheese. Tonight I'm going to have it out with him."},
+  {id:"on", e:"have sb on", emoji:"🍩", got:false,
+   m:"play a joke on someone by making them believe something that isn't true",
+   p:"usually continuous: You're having me on!",
+   x:"You ate twelve doughnuts for breakfast? You're having me on!"},
+  {id:"go", e:"have a go (at sth / at doing sth)", emoji:"🍣", got:false,
+   m:"try to do something, often for the first time",
+   p:"have a go at + noun / -ing",
+   x:"I've never made sushi, but I'd love to have a go at it."},
+  {id:"laugh", e:"have a laugh", emoji:"🍕", got:false,
+   m:"enjoy yourself and have fun, especially with other people",
+   p:"have a laugh / have such a laugh",
+   x:"We had such a laugh at the pizza-making class."},
+  {id:"had", e:"have had it with sb/sth", emoji:"☕", got:false,
+   m:"have had enough of someone or something; you won't accept it any more",
+   p:"always present perfect: I've had it with…",
+   x:"That's it! I've had it with this café — the coffee is always cold."},
+  {id:"for", e:"have (got) it in for sb", emoji:"🔪", got:true,
+   m:"not like someone and be unpleasant to them, often for no good reason",
+   p:"have (got) it in for + person",
+   x:"The head chef has got it in for me — he always makes me chop the onions."},
+  {id:"inme", e:"have (got) it in me / you / her…", emoji:"🦃", got:true,
+   m:"feel capable of doing something (usually in negatives and questions)",
+   p:"have (got) it in + me/you/him… + to do sth",
+   x:"I don't think I've got it in me to cook Christmas dinner for twenty people."}
+];
+
+const EX = [
+  {id:"match", short:"Match", type:"match",
+   title:"Match the expression to its meaning",
+   instr:"Tap an expression on the left, then tap its meaning on the right.",
+   pairs:[
+     ["have it out with sb","talk openly to someone about a problem, often angrily"],
+     ["have sb on","play a joke on someone"],
+     ["have a go","try to do something"],
+     ["have a laugh","enjoy yourself, have fun"],
+     ["have had it with sb/sth","have had enough of someone or something"],
+     ["have (got) it in for sb","dislike someone and be unpleasant to them"],
+     ["have (got) it in you","feel capable of doing something"]
+   ]},
+
+  {id:"say", short:"What would you say?", type:"choice",
+   title:"What would you say?",
+   instr:"Read the situation and choose the best reply. Your first choice counts.",
+   items:[
+     {q:"Your friend says she's just got a job tasting chocolate — and they pay her in chocolate. You don't believe her.",
+      opts:["You've had it with me!","You're having me on!","You've got it in for me!"], a:1,
+      why:"<b>have sb on</b> = play a joke on sb. We usually use it in the continuous: <i>You're having me on!</i>"},
+     {q:"You've never made dumplings, but a friend offers to show you how.",
+      opts:["OK, I'll have a go!","OK, I've had it!","OK, I'll have you on!"], a:0,
+      why:"<b>have a go</b> = try, often for the first time."},
+     {q:"Your neighbour's barbecue smoke fills your kitchen every weekend. You've decided to talk to him about it, honestly and directly.",
+      opts:["I'm going to have him on.","I'm going to have a laugh with him.","I'm going to have it out with him."], a:2,
+      why:"<b>have it out with sb</b> = talk openly about a problem, often angrily."},
+     {q:"A waiter is rude to you every time you go to a café, but he's polite to everyone else.",
+      opts:["He's got it in me.","He's got it in for me.","He's having me on."], a:1,
+      why:"<b>have (got) it in for sb</b> = not like sb and be unpleasant to them. Don't forget <b>for</b>!"},
+     {q:"Your flatmate has burnt the frying pan for the third time this week. You've had enough.",
+      opts:["Right, I've had it with you!","Right, I've got it in you!","Right, I'm having a go!"], a:0,
+      why:"<b>have had it with sb/sth</b> = have had enough of sb/sth. It's always present perfect: <i>I've had it with…</i>"},
+     {q:"A friend asks if you'd like to open your own restaurant. You don't think you'd be able to do it.",
+      opts:["No, I don't think I've had it.","No, I don't think I've got it in for me.","No, I don't think I've got it in me."], a:2,
+      why:"<b>have (got) it in me</b> = feel capable of sth. We usually use it in negatives and questions."},
+     {q:"You're telling a friend about a dinner party full of jokes and silly games.",
+      opts:["We had it out!","We had such a laugh!","We had such a go!"], a:1,
+      why:"<b>have a laugh</b> = enjoy yourself. <i>such</i> makes it stronger: <i>We had such a laugh!</i>"}
+   ]},
+
+  {id:"got", short:"have or have got?", type:"choice",
+   title:"have — or have got too?",
+   instr:"Can you also use <b>have got</b> in each sentence? Remember: only <b>two</b> of the expressions work with <i>have got</i>.",
+   items:[
+     {q:"The new chef <span class='hl'>has</span> it in for me.", opts:["have got is possible too","only have"], a:0,
+      why:"✓ <i>The new chef's got it in for me.</i> — <b>have (got) it in for</b> works with both."},
+     {q:"I'm going to <span class='hl'>have</span> a go at making croissants.", opts:["have got is possible too","only have"], a:1,
+      why:"✗ <b>have a go</b> only exists with <i>have</i>."},
+     {q:"I don't think I <span class='hl'>have</span> it in me to give up chocolate.", opts:["have got is possible too","only have"], a:0,
+      why:"✓ <i>I don't think I've got it in me to give up chocolate.</i>"},
+     {q:"We <span class='hl'>had</span> a laugh at the food festival.", opts:["have got is possible too","only have"], a:1,
+      why:"✗ <b>have a laugh</b> only exists with <i>have</i>. (And remember: <i>have got</i> is only used in the present.)"},
+     {q:"I need to <span class='hl'>have</span> it out with my landlord about the broken oven.", opts:["have got is possible too","only have"], a:1,
+      why:"✗ <b>have it out with</b> only exists with <i>have</i>."},
+     {q:"<span class='hl'>Do</span> you <span class='hl'>have</span> it in you to run a marathon after that huge breakfast?", opts:["have got is possible too","only have"], a:0,
+      why:"✓ <i>Have you got it in you to run a marathon…?</i> — note the question form: <b>Have you got…?</b>"},
+     {q:"<span class='hl'>Are</span> you <span class='hl'>having</span> me on? You really cooked all this yourself?", opts:["have got is possible too","only have"], a:1,
+      why:"✗ <b>have sb on</b> only exists with <i>have</i> — and it's usually continuous: <i>Are you having me on?</i>"},
+     {q:"I<span class='hl'>'ve had</span> it with diets!", opts:["have got is possible too","only have"], a:1,
+      why:"✗ <i>I've had it</i> is the present perfect of <i>have</i>. You can't say <span class='x'>I've got it with diets</span>."},
+     {q:"My sister <span class='hl'>doesn't have</span> it in her to say no to dessert.", opts:["have got is possible too","only have"], a:0,
+      why:"✓ <i>My sister hasn't got it in her to say no to dessert.</i>"}
+   ]},
+
+  {id:"fix", short:"Fix the mistake", type:"type",
+   title:"One word is wrong",
+   instr:"Each sentence has <b>one</b> wrong word. Type the <b>correct</b> word that should replace it.",
+   items:[
+     {q:"You made a three-layer cake yourself? You're having me in!", accept:["on"], ph:"correct word",
+      full:"You made a three-layer cake yourself? You're having me on!",
+      hint:"Look at the particle at the end: have sb …?", why:"have sb <b>on</b> = play a joke on sb."},
+     {q:"I'm going to have it out to the waiter about the bill.", accept:["with"], ph:"correct word",
+      full:"I'm going to have it out with the waiter about the bill.",
+      hint:"have it out … sb — which preposition?", why:"have it out <b>with</b> sb."},
+     {q:"I've had it for fast food — from now on I'm cooking at home.", accept:["with"], ph:"correct word",
+      full:"I've had it with fast food — from now on I'm cooking at home.",
+      hint:"Which preposition follows I've had it…?", why:"have had it <b>with</b> sb/sth = have had enough of it."},
+     {q:"The cook has got it on for me — my portions are always tiny.", accept:["in"], ph:"correct word",
+      full:"The cook has got it in for me — my portions are always tiny.",
+      hint:"have (got) it … for sb", why:"have (got) it <b>in</b> for sb."},
+     {q:"I'd love to have a go in making bread.", accept:["at"], ph:"correct word",
+      full:"I'd love to have a go at making bread.",
+      hint:"have a go … + -ing", why:"have a go <b>at</b> (doing) sth."},
+     {q:"I don't think I've got it on me to eat insects.", accept:["in"], ph:"correct word",
+      full:"I don't think I've got it in me to eat insects.",
+      hint:"have (got) it … me", why:"have (got) it <b>in</b> me = feel capable of sth."},
+     {q:"We had such a laughter at the cookery class.", accept:["laugh"], ph:"correct word",
+      full:"We had such a laugh at the cookery class.",
+      hint:"The noun in the expression is shorter.", why:"have a <b>laugh</b> — not <span class='x'>a laughter</span> (laughter is uncountable)."},
+     {q:"She doesn't have it in herself to tell the chef the soup is cold.", accept:["her"], ph:"correct word",
+      full:"She doesn't have it in her to tell the chef the soup is cold.",
+      hint:"We use an object pronoun: in me, in you, in …", why:"have it in <b>me / you / him / her</b> — object pronoun, not a reflexive one."}
+   ]},
+
+  {id:"gap", short:"Complete it", type:"type",
+   title:"Complete the conversations",
+   instr:"Type the missing words (2–4 words). Use the correct form of an expression. Contractions are fine.",
+   items:[
+     {q:"A: Have you ever cooked Thai food?<br>B: No, but I'd love to ____ at it one day.", accept:["have a go"],
+      hint:"= try (3 words)", why:"have a go at sth = try it."},
+     {q:"A: I've won free pizza for a whole year!<br>B: Really? You're ____!", accept:["having me on","having a laugh"],
+      hint:"= you're joking with me (3 words, starts with having)", why:"<i>You're having me on!</i> = you're joking. (<i>You're having a laugh!</i> is also used in British English to mean <i>You can't be serious!</i>)"},
+     {q:"That's it! I ____ this café. The coffee is always cold!", accept:["have had it with"],
+      hint:"= I've had enough of (4 words)", why:"have had it with sth — always present perfect: <i>I've had it with…</i>"},
+     {q:"The head chef ____ me — he always gives me the worst jobs in the kitchen.", accept:["has it in for","has got it in for"],
+      hint:"= doesn't like me and is unpleasant to me (4–5 words)", why:"have (got) it in for sb — both <i>has it in for</i> and <i>has got / 's got it in for</i> are correct."},
+     {q:"We ____ at the barbecue last night — Tom told jokes all evening.", accept:["had a laugh","had such a laugh","had a great laugh","had a real laugh","had a good laugh","had a big laugh"],
+      hint:"= really enjoyed ourselves (3–4 words)", why:"have a laugh = enjoy yourself. Past: <i>We had (such) a laugh.</i>"},
+     {q:"Cook Christmas dinner for twenty people? No way — I don't think I ____.", accept:["have it in me","have got it in me"],
+      hint:"= I'm capable of it (4–5 words)", why:"have (got) it in me — <i>I don't think I've got it in me / I have it in me.</i>"},
+     {q:"The soup was cold again, so Mum decided to ____ the manager.", accept:["have it out with"],
+      hint:"= talk openly and angrily to (4 words)", why:"have it out with sb = talk openly about a problem."}
+   ]},
+
+  {id:"build", short:"Build it", type:"build",
+   title:"Build the sentences",
+   instr:"Tap the words in the right order. Tap a word in the yellow box to send it back.",
+   items:[
+     {t:["I'm","going","to","have","a","go","at","making","pasta"], end:"."},
+     {t:["Are","you","having","me","on"], end:"?"},
+     {t:["She's","got","it","in","for","the","new","waiter"], end:"."},
+     {t:["I've","had","it","with","takeaway","pizza"], end:"."},
+     {t:["We","had","such","a","laugh","at","the","cooking","class"], end:"."},
+     {t:["I","don't","think","I've","got","it","in","me","to","go","vegan"], end:"."}
+   ]},
+
+  {id:"listen", short:"Listen", type:"choice",
+   title:"Listen and choose",
+   instr:"Press 🔊 Play (you can listen more than once). Which expression do you hear?",
+   items:[
+     {say:"Honestly, I've had it with my microwave. It's broken again!",
+      opts:["have a go","have had it with","have (got) it in for","have sb on"], a:1, why:"<i>I've had it with my microwave</i> = I've had enough of it."},
+     {say:"Why don't you have a go at making the sauce?",
+      opts:["have a laugh","have it out with","have a go","have (got) it in you"], a:2, why:"<i>have a go at making</i> = try making."},
+     {say:"The baker's got it in for me since I complained about his bread.",
+      opts:["have (got) it in for","have (got) it in you","have had it with","have a laugh"], a:0, why:"<i>The baker's got it in for me</i> = he doesn't like me and is unpleasant to me."},
+     {say:"We had a real laugh at the wine tasting.",
+      opts:["have it out with","have sb on","have a go","have a laugh"], a:3, why:"<i>We had a real laugh</i> = we really enjoyed ourselves."},
+     {say:"You're having me on! You've never eaten a raw onion!",
+      opts:["have sb on","have a laugh","have had it with","have a go"], a:0, why:"<i>You're having me on!</i> = you're joking."},
+     {say:"I'm going to have it out with the delivery company. My soup arrived cold!",
+      opts:["have (got) it in for","have it out with","have a go","have had it with"], a:1, why:"<i>have it out with the delivery company</i> = complain to them openly."}
+   ]},
+
+  {id:"key", short:"Key word", type:"type",
+   title:"Say it with the key word",
+   instr:"Complete the second sentence so it means the same as the first. Use the <b>key word</b>. If the computer doesn't accept an answer you're sure about, you can mark it yourself.",
+   items:[
+     {lead:"I'm going to try making bread.", key:"GO", pre:"I'm going to", post:"making bread.", accept:["have a go at"], self:true,
+      hint:"have a … at", why:"try = <b>have a go at</b> (+ -ing)."},
+     {lead:"I've had enough of instant noodles.", key:"IT", pre:"I", post:"instant noodles.", accept:["have had it with"], self:true,
+      hint:"I've had … with", why:"have had enough of = <b>have had it with</b>."},
+     {lead:"You're joking! You made this cake yourself?", key:"ON", pre:"You're", post:"! You made this cake yourself?", accept:["having me on","having us on"], self:true,
+      hint:"having … on", why:"You're joking = <b>You're having me on!</b>"},
+     {lead:"The waiter clearly doesn't like me — he always ignores me.", key:"FOR", pre:"The waiter has", post:"— he always ignores me.", accept:["got it in for me","it in for me"], self:true,
+      hint:"has (got) it … for me", why:"not like sb and be unpleasant = <b>have (got) it in for sb</b>."},
+     {lead:"We really enjoyed ourselves at the food market.", key:"LAUGH", pre:"We", post:"at the food market.", accept:["had a laugh","had such a laugh","had a real laugh","had a great laugh","had a good laugh","really had a laugh","had a really good laugh","had a big laugh"], self:true,
+      hint:"had … laugh", why:"enjoy yourself = <b>have a laugh</b>."},
+     {lead:"I don't think I'm capable of eating a whole pizza on my own.", key:"ME", pre:"I don't think I've", post:"to eat a whole pizza on my own.", accept:["got it in me"], self:true,
+      hint:"I've got it … me", why:"feel capable = <b>have (got) it in me</b>."},
+     {lead:"I need to talk openly to my flatmate about the dirty dishes.", key:"OUT", pre:"I need to", post:"my flatmate about the dirty dishes.", accept:["have it out with"], self:true,
+      hint:"have it … with", why:"talk openly about a problem = <b>have it out with sb</b>."}
+   ]}
+];
+
+const TALK = [
+  {em:"🍣", q:"Is there a dish you've never cooked but would like to have a go at? Why that one?"},
+  {em:"🗣️", q:"Have you ever had it out with someone about food — a flatmate, a waiter, someone in your family? What happened?"},
+  {em:"🍕", q:"Tell me about a meal where you had a real laugh. Who was there and what was so funny?"},
+  {em:"☕", q:"Is there a food, a drink or a place to eat that you've had it with? What's wrong with it?"},
+  {em:"🥦", q:"Do you think you've got it in you to go vegan, or to give up sugar for a month? Why / why not?"},
+  {em:"🍩", q:"Has anyone ever had you on about food — for example, told you something strange was delicious?"},
+  {em:"🔪", q:"Have you ever felt that a teacher, a boss or a chef had it in for you? What did they do?"}
+];
+
+/* expression detector for the writing task */
+const DETECT = [
+  ["have it out with", /\bit out with\b/],
+  ["have sb on", /\b(have|has|had|having)\s+(me|you|him|her|us|them|everyone|everybody)\s+on\b/],
+  ["have a go", /\b(have|has|had|having|ve|d)\s+(a|another)\s+go\b/],
+  ["have a laugh", /\b(have|has|had|having)\s+(such\s+a|a|a\s+real|a\s+good|a\s+great|a\s+big|a\s+really\s+good)\s+laugh\b/],
+  ["have had it with", /\bhad it with\b/],
+  ["have (got) it in for", /\bit in for\b/],
+  ["have (got) it in me/you", /\bit in (me|you|him|her|us|them)\b/]
+];
+
+const PRAISE = ["Correct!","Exactly right!","Spot on!","Well done!","Perfect!","Delicious answer!","Nice one!","Chef's kiss!"];
+const OOPS = ["Not quite.","Almost — look at the answer.","Not this time.","Close, but no."];
+
+/* =========================================================
+   ENGINE
+   ========================================================= */
+const store = {
+  mem:null,
+  get(){ try{ const v = localStorage.getItem(KEY); return v ? JSON.parse(v) : this.mem; }catch(e){ return this.mem; } },
+  set(v){ this.mem = v; try{ localStorage.setItem(KEY, JSON.stringify(v)); }catch(e){} },
+  del(){ this.mem = null; try{ localStorage.removeItem(KEY); }catch(e){} }
+};
+function fresh(){ return {name:"", tab:"starter", ex:0, a:{}, sh:{}, fc:{known:{}, i:0, dir:"en", only:false, order:null}, writing:""}; }
+let S = store.get() || fresh();
+if(!S.fc) S.fc = fresh().fc;
+if(!S.a) S.a = {};
+if(!S.sh) S.sh = {};
+function save(){ store.set(S); }
+
+const $ = s => document.querySelector(s);
+const main = $("#main");
+function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function strip(h){ const d = document.createElement("div"); d.innerHTML = h; return d.textContent; }
+function rnd(a){ return a[Math.floor(Math.random()*a.length)]; }
+function shuffle(a){ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function order(key, n){
+  if(!S.sh[key] || S.sh[key].length !== n){
+    let a = [...Array(n).keys()];
+    let guard = 0;
+    do { shuffle(a); guard++; } while(n > 2 && guard < 20 && a.every((v,i)=>v===i));
+    S.sh[key] = a; save();
+  }
+  return S.sh[key];
+}
+function toast(t){ const el = $("#toast"); el.textContent = t; el.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(()=>el.classList.remove("on"), 2200); }
+
+/* normalise answers */
+function norm(s){
+  s = String(s||"").toLowerCase()
+    .replace(/[‘’ʼ`´]/g,"'")
+    .replace(/[—–-]/g," ")
+    .replace(/[.!?,;:"“”()]+/g," ");
+  s = s.replace(/\bwon't\b/g,"will not").replace(/\bcan't\b/g,"cannot").replace(/\bshan't\b/g,"shall not")
+       .replace(/n't\b/g," not").replace(/\bcan not\b/g,"cannot")
+       .replace(/'m\b/g," am").replace(/'re\b/g," are").replace(/'ve\b/g," have").replace(/'ll\b/g," will").replace(/'d\b/g," would")
+       .replace(/'s\s+(got|had|been)\b/g," has $1")
+       .replace(/\b(he|she|it|that|what|who|there|where|here)'s\b/g,"$1 is");
+  return s.replace(/\s+/g," ").trim();
+}
+function matches(v, list){ const n = norm(v); return list.some(a => norm(a) === n); }
+
+/* speech */
+let VOICE = null;
+function pickVoice(){
+  try{
+    const v = speechSynthesis.getVoices();
+    VOICE = v.find(x => /en[-_]GB/i.test(x.lang)) || v.find(x => /^en/i.test(x.lang)) || null;
+  }catch(e){}
+}
+if("speechSynthesis" in window){ pickVoice(); try{ speechSynthesis.onvoiceschanged = pickVoice; }catch(e){} }
+function speak(t){
+  if(!("speechSynthesis" in window)) { toast("Audio isn't available in this browser"); return; }
+  try{
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(t);
+    u.lang = "en-GB"; if(VOICE) u.voice = VOICE; u.rate = 0.88;
+    speechSynthesis.speak(u);
+  }catch(e){}
+}
+function sayBtn(t, label){ return `<button class="say" type="button" data-act="say" data-t="${esc(t)}" aria-label="${esc(label||"Listen")}">🔊</button>`; }
+
+/* state helpers */
+function ist(x, i){ S.a[x] = S.a[x] || {}; S.a[x][i] = S.a[x][i] || {}; return S.a[x][i]; }
+function mst(x){ S.a[x] = S.a[x] || {}; const a = S.a[x]; a.done = a.done || {}; a.miss = a.miss || {}; if(a.sel === undefined) a.sel = null; return a; }
+function exById(id){ return EX.find(e => e.id === id); }
+function nItems(ex){ return ex.type === "match" ? ex.pairs.length : ex.items.length; }
+function exStats(ex){
+  const n = nItems(ex); let done = 0, ok = 0;
+  const a = S.a[ex.id] || {};
+  if(ex.type === "match"){
+    for(let i=0;i<n;i++){ if(a.done && a.done[i]){ done++; if(!(a.miss && a.miss[i])) ok++; } }
+  } else {
+    for(let i=0;i<n;i++){ const s = a[i]; if(s && s.done){ done++; if(s.ok) ok++; } }
+  }
+  return {n, done, ok};
+}
+function totals(){
+  let n=0, done=0, ok=0;
+  EX.forEach(ex => { const s = exStats(ex); n += s.n; done += s.done; ok += s.ok; });
+  return {n, done, ok};
+}
+function fullOf(it){
+  if(it.full) return it.full;
+  if(it.pre !== undefined) return (it.pre + " " + it.accept[0] + " " + it.post).replace(/\s+([!?.,])/g,"$1").replace(/\s+—/g," —");
+  if(it.q){
+    let t = strip(it.q.replace(/<br>/g," | ")).replace("____", it.accept[0]);
+    const parts = t.split(" | ");
+    t = parts[parts.length-1].replace(/^[AB]:\s*/,"");
+    return t;
+  }
+  return "";
+}
+function buildSentence(it){ return it.t.join(" ") + it.end; }
+
+/* ---------- TABS ---------- */
+const TABS = [
+  {id:"starter", t:"🥗 Starter"},
+  {id:"cards", t:"🃏 Flashcards"},
+  {id:"main", t:"🍝 Main course"},
+  {id:"talk", t:"🍰 Dessert"},
+  {id:"bill", t:"🧾 The bill"}
+];
+function renderTabs(){
+  const tt = totals();
+  const known = EXPR.filter(e => S.fc.known[e.id]).length;
+  $("#tabs").innerHTML = TABS.map(t => {
+    let b = "";
+    if(t.id === "main" && tt.done) b = `<span class="badge">${tt.ok}/${tt.n}</span>`;
+    if(t.id === "cards" && known) b = `<span class="badge">${known}/${EXPR.length}</span>`;
+    return `<button class="tab ${S.tab===t.id?"on":""}" type="button" data-act="tab" data-id="${t.id}" ${S.tab===t.id?'aria-current="page"':""}>${t.t}${b}</button>`;
+  }).join("");
+  $("#pfill").style.width = (tt.n ? Math.round(tt.done/tt.n*100) : 0) + "%";
+  $("#score").textContent = `Score ${tt.ok} / ${tt.n}`;
+}
+
+function render(){
+  renderTabs();
+  const f = {starter:renderStarter, cards:renderCards, main:renderMain, talk:renderTalk, bill:renderBill}[S.tab] || renderStarter;
+  f();
+}
+
+/* ---------- STARTER ---------- */
+function renderStarter(){
+  let h = `<section class="card">
+    <h2>Starter: meet the expressions</h2>
+    <p>English has lots of idioms with <b>have</b>. Some of them can also be used with <b>have got</b> — but most can't.</p>
+    <div class="rules">
+      <div class="rule h"><b>Only have</b>have it out with · have sb on · have a go · have a laugh · have had it with</div>
+      <div class="rule g"><b>have <i>or</i> have got</b>have (got) it in for sb · have (got) it in me / you</div>
+    </div>
+    <p class="muted" style="margin-top:10px">Press 🔊 to hear each example. Then go to the Flashcards.</p>
+  </section>
+  <div class="exgrid">` + EXPR.map(e => `
+    <article class="expcard">
+      <div class="row" style="justify-content:space-between"><span class="em" aria-hidden="true">${e.emoji}</span>
+      <span class="tag ${e.got?"g":"h"}">${e.got?"have + have got":"only have"}</span></div>
+      <h3>${esc(e.e)}</h3>
+      <p>= ${esc(e.m)}</p>
+      <span class="pat">${esc(e.p)}</span>
+      <p class="exs">${sayBtn(e.x)} ${esc(e.x)}</p>
+    </article>`).join("") + `</div>
+  <section class="card careful" style="margin-top:18px">
+    <h2>⚠️ Careful with these</h2>
+    <ul>
+      <li><b>Small words matter:</b> have it out <span class="hl">with</span> sb · have sb <span class="hl">on</span> · have a go <span class="hl">at</span> (+ -ing) · have (got) it <span class="hl">in for</span> sb · have (got) it <span class="hl">in me</span> <span class="hl">to</span> do sth.</li>
+      <li><b>Don't drop <i>it</i>:</b> <span class="x">✗ I'm going to have out with him.</span> <span class="v">✓ I'm going to have it out with him.</span></li>
+      <li><b>have got</b> works only with <i>it in for</i> and <i>it in me</i>, and only in the present: <span class="v">✓ She's got it in for me.</span> <span class="x">✗ I've got a go at it.</span> <span class="x">✗ We've got a laugh.</span></li>
+      <li><b>I've had it with…</b> is the present perfect of <i>have</i> (= I've had enough). <span class="x">✗ I have it with fast food.</span> <span class="v">✓ I've had it with fast food.</span></li>
+      <li><b>have sb on</b> is almost always continuous: <span class="v">✓ You're having me on!</span> <span class="v">✓ Are you having me on?</span></li>
+      <li><b>it in me / you / her</b> — use an object pronoun: <span class="x">✗ in myself</span> <span class="v">✓ in me</span>.</li>
+      <li>In British English, <i>You're having a laugh!</i> also means <i>You must be joking!</i> And <i>have a go <b>at</b> someone</i> means criticise them angrily: <i>The chef had a go at me for being late.</i></li>
+    </ul>
+  </section>
+  <div class="row" style="justify-content:flex-end"><button class="btn red" type="button" data-act="tab" data-id="cards">Next: Flashcards →</button></div>`;
+  main.innerHTML = h;
+}
+
+/* ---------- FLASHCARDS ---------- */
+let flipped = false;
+function deckIds(){
+  if(!S.fc.order || S.fc.order.length !== EXPR.length) S.fc.order = EXPR.map((_,i)=>i);
+  let ids = S.fc.order.slice();
+  if(S.fc.only) ids = ids.filter(i => !S.fc.known[EXPR[i].id]);
+  return ids;
+}
+function renderCards(){
+  const ids = deckIds();
+  const known = EXPR.filter(e => S.fc.known[e.id]).length;
+  let h = `<section class="card"><div class="fcwrap">
+    <h2>Flashcards</h2>
+    <p class="muted">Tap the card to flip it. Mark each card <b>I know it</b> or <b>Still learning</b>.</p>
+    <div class="kbar" aria-hidden="true"><i style="width:${Math.round(known/EXPR.length*100)}%"></i></div>
+    <p style="font-weight:700;margin:0 0 10px">Known: ${known} / ${EXPR.length}</p>`;
+  if(!ids.length){
+    h += `<div class="fb ok" style="text-align:center">🎉 You know all the cards! Untick the filter to see them all again.</div>`;
+  } else {
+    if(S.fc.i >= ids.length) S.fc.i = 0;
+    const e = EXPR[ids[S.fc.i]];
+    const st = S.fc.known[e.id] === true ? "✓ known" : (S.fc.known[e.id] === false ? "still learning" : "");
+    const front = S.fc.dir === "en"
+      ? `<span class="big" aria-hidden="true">${e.emoji}</span><span class="ex">${esc(e.e)}</span>${sayBtn(e.e.replace(/sb/g,"somebody").replace(/sth/g,"something"))}<span class="tap">What does it mean? Tap to flip.</span>`
+      : `<span class="big" aria-hidden="true">${e.emoji}</span><span class="mean">${esc(e.m)}</span><span class="tap">Which expression is it? Tap to flip.</span>`;
+    const back = S.fc.dir === "en"
+      ? `<span class="mean">= ${esc(e.m)}</span><span class="tag ${e.got?"g":"h"}">${e.got?"have + have got":"only have"}</span><span class="exs">“${esc(e.x)}”</span>${sayBtn(e.x)}`
+      : `<span class="ex">${esc(e.e)}</span><span class="tag ${e.got?"g":"h"}">${e.got?"have + have got":"only have"}</span><span class="exs">“${esc(e.x)}”</span>${sayBtn(e.x)}`;
+    h += `<div class="fcmeta"><span>Card ${S.fc.i+1} of ${ids.length}</span><span class="muted">${st}</span></div>
+      <div class="flip ${flipped?"on":""}" id="flip" role="button" tabindex="0" data-act="fc-flip" aria-label="Flashcard. Press to flip.">
+        <div class="flip-in"><div class="face front">${front}</div><div class="face back">${back}</div></div>
+      </div>
+      <div class="fcbtns">
+        <button class="btn alt small" type="button" data-act="fc-prev">◀ Back</button>
+        <button class="btn small" type="button" data-act="fc-flip">Flip</button>
+        <button class="btn alt small" type="button" data-act="fc-next">Next ▶</button>
+      </div>
+      <div class="fcbtns">
+        <button class="btn green small" type="button" data-act="fc-know">✓ I know it</button>
+        <button class="btn red small" type="button" data-act="fc-learn">↻ Still learning</button>
+      </div>`;
+  }
+  h += `<div class="fcbtns">
+        <button class="btn alt small" type="button" data-act="fc-shuf">🔀 Shuffle</button>
+        <button class="btn alt small" type="button" data-act="fc-dir">${S.fc.dir==="en"?"Show meaning first":"Show expression first"}</button>
+      </div>
+      <label class="chk"><input type="checkbox" id="fconly" ${S.fc.only?"checked":""}> Only cards I'm still learning</label>
+    </div></section>
+    <div class="row" style="justify-content:flex-end"><button class="btn red" type="button" data-act="tab" data-id="main">Next: Main course →</button></div>`;
+  main.innerHTML = h;
+}
+
+/* ---------- MAIN COURSE ---------- */
+let lastBad = null;
+function renderMain(){
+  const cur = Math.min(S.ex||0, EX.length-1);
+  let h = `<section class="card"><h2>Main course: practice</h2>
+    <p class="muted">${EX.length} short exercises — from easy to harder. Choose any, but going in order works best.</p>
+    <div class="chips">` + EX.map((ex,k) => {
+      const s = exStats(ex);
+      return `<button class="chip ${k===cur?"on":""} ${s.done===s.n?"fin":""}" type="button" data-act="ex" data-k="${k}">${k+1}. ${esc(ex.short)}${s.done?`<span>${s.ok}/${s.n}</span>`:""}</button>`;
+    }).join("") + `</div></section>`;
+  const ex = EX[cur];
+  const s = exStats(ex);
+  h += `<section class="card" id="exbox"><div class="exhead"><span class="num">${cur+1}</span><div><h2>${esc(ex.title)}</h2><p class="muted">${ex.instr}</p></div></div>`;
+  if(ex.type === "match") h += matchHTML(ex);
+  else h += ex.items.map((it,i) => ex.type==="choice" ? choiceHTML(ex,it,i) : ex.type==="type" ? typeHTML(ex,it,i) : buildHTML(ex,it,i)).join("");
+  if(s.done === s.n) h += `<div class="fb ok" style="margin-top:12px">Exercise done: ${s.ok} / ${s.n}</div>`;
+  h += `<div class="exnav">
+      ${cur>0?`<button class="btn alt small" type="button" data-act="ex" data-k="${cur-1}">← Previous</button>`:"<span></span>"}
+      ${cur<EX.length-1?`<button class="btn red small" type="button" data-act="ex" data-k="${cur+1}">Next exercise →</button>`:`<button class="btn red small" type="button" data-act="tab" data-id="talk">Next: Dessert →</button>`}
+    </div></section>`;
+  main.innerHTML = h;
+  lastBad = null;
+}
+
+function matchHTML(ex){
+  const a = mst(ex.id);
+  const ord = order(ex.id, ex.pairs.length);
+  const left = ex.pairs.map((p,i) => `<button class="mt l ${a.done[i]?"done":""} ${a.sel===i?"sel":""}" type="button" data-act="ml" data-i="${i}" ${a.done[i]?"disabled":""}>${a.done[i]?`<span class="n">${i+1}</span>`:""}${esc(p[0])}</button>`).join("");
+  const right = ord.map(j => `<button class="mt ${a.done[j]?"done":""} ${lastBad===j?"bad":""}" type="button" data-act="mr" data-j="${j}" ${a.done[j]?"disabled":""}>${a.done[j]?`<span class="n">${j+1}</span>`:""}${esc(ex.pairs[j][1])}</button>`).join("");
+  const s = exStats(ex);
+  let msg = "";
+  if(a.sel !== null && a.sel !== undefined && !a.done[a.sel]) msg = `<div class="fb hint">Now tap the meaning of <b>${esc(ex.pairs[a.sel][0])}</b>.</div>`;
+  else if(s.done < s.n) msg = `<div class="fb hint">Matched ${s.done} of ${s.n}. Tap an expression.</div>`;
+  return `<div class="match"><div class="mcol">${left}</div><div class="mcol">${right}</div></div>${msg}`;
+}
+
+function choiceHTML(ex,it,i){
+  const s = ist(ex.id,i);
+  const done = !!s.done;
+  let h = `<div class="item ${done?(s.ok?"is-ok":"is-bad"):""}"><div class="inum">${i+1}</div><div class="ibody">`;
+  if(it.say){
+    h += `<div class="listen"><button class="btn small" type="button" data-act="say" data-t="${esc(it.say)}">🔊 Play</button>${done?`<span class="transcript">“${esc(it.say)}”</span>`:""}</div>`;
+  } else {
+    h += `<p class="q">${it.q}</p>`;
+  }
+  h += `<div class="opts">` + it.opts.map((o,k) => {
+    let c = "";
+    if(done){ if(k===it.a) c = "right"; else if(k===s.pick) c = "wrong"; else c = "dim"; }
+    return `<button class="opt ${c}" type="button" data-act="pick" data-x="${ex.id}" data-i="${i}" data-k="${k}" ${done?"disabled":""}>${esc(o)}</button>`;
+  }).join("") + `</div>`;
+  if(done){
+    h += `<div class="fb ${s.ok?"ok":"bad"}">${s.ok?"✓":"✗"} ${esc(s.msg||"")}</div><div class="why">${it.why}</div>`;
+  }
+  return h + `</div></div>`;
+}
+
+function typeHTML(ex,it,i){
+  const s = ist(ex.id,i);
+  const done = !!s.done;
+  let h = `<div class="item ${done?(s.ok?"is-ok":"is-bad"):""}"><div class="inum">${i+1}</div><div class="ibody">`;
+  if(it.lead) h += `<p class="q lead">${esc(it.lead)} <span class="key">${esc(it.key)}</span></p>`;
+  if(it.q) h += `<p class="q">${it.q.replace("____",'<span class="blank" aria-label="gap"></span>')}</p>`;
+  const inp = `<input class="inp" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" data-x="${ex.id}" data-i="${i}" value="${esc(s.v||"")}" ${done?"disabled":""} placeholder="${esc(it.ph||"type here")}" aria-label="Your answer for item ${i+1}">`;
+  if(it.pre !== undefined) h += `<div class="line"><span>${esc(it.pre)}</span>${inp}<span>${esc(it.post)}</span></div>`;
+  else h += `<div class="line">${inp}</div>`;
+  if(!done) h += `<button class="btn small" type="button" data-act="check" data-x="${ex.id}" data-i="${i}">Check</button>`;
+  if(!done && s.tries === 1) h += `<div class="fb hint">Not quite — try again. Hint: ${esc(it.hint)}</div>`;
+  const full = fullOf(it);
+  if(done && s.ok){
+    h += `<div class="fb ok">✓ ${esc(s.msg||"")}${s.tries>1?" (2nd try)":""}${s.self?" (marked by you)":""} ${sayBtn(full)} <span style="font-weight:600">${esc(full)}</span></div><div class="why">${it.why}</div>`;
+  } else if(done){
+    h += `<div class="fb bad">✗ The answer: <b>${esc(it.accept[0])}</b>${it.accept.length>1?` <span style="font-weight:600">(also: ${esc(it.accept.slice(1).join(" / "))})</span>`:""}</div>
+          <div class="why">${sayBtn(full)} ${esc(full)}<br>${it.why}</div>`;
+    if(it.self) h += `<div style="margin-top:8px"><button class="btn alt small" type="button" data-act="self" data-x="${ex.id}" data-i="${i}">My answer is also correct ✓</button></div>`;
+  }
+  return h + `</div></div>`;
+}
+
+function buildHTML(ex,it,i){
+  const s = ist(ex.id,i);
+  const done = !!s.done;
+  const ord = order(ex.id+"-"+i, it.t.length);
+  const cur = s.cur || [];
+  let h = `<div class="item ${done?(s.ok?"is-ok":"is-bad"):""}"><div class="inum">${i+1}</div><div class="ibody">`;
+  if(done){
+    h += `<div class="fb ${s.ok?"ok":"bad"}">${s.ok?"✓ "+esc(s.msg||""):"✗ The answer:"} ${sayBtn(buildSentence(it))} <span style="font-weight:600">${esc(buildSentence(it))}</span></div>`;
+    if(!s.ok && cur.length) h += `<div class="why">Your sentence: ${esc(cur.map(k=>it.t[k]).join(" ")+it.end)}</div>`;
+  } else {
+    h += `<div class="answer" aria-label="Your sentence">${cur.map(k => `<button class="tile" type="button" data-act="untile" data-x="${ex.id}" data-i="${i}" data-k="${k}">${esc(it.t[k])}</button>`).join("")}${cur.length?`<span style="align-self:center;font-weight:800">${it.end}</span>`:`<span class="muted" style="align-self:center;padding:0 6px">tap the words below…</span>`}</div>
+      <div class="tiles">${ord.filter(k => !cur.includes(k)).map(k => `<button class="tile" type="button" data-act="tile" data-x="${ex.id}" data-i="${i}" data-k="${k}">${esc(it.t[k])}</button>`).join("")}</div>
+      <div class="row" style="margin-top:6px">
+        <button class="btn small" type="button" data-act="bcheck" data-x="${ex.id}" data-i="${i}" ${cur.length===it.t.length?"":"disabled"}>Check</button>
+        <button class="btn alt small" type="button" data-act="bclear" data-x="${ex.id}" data-i="${i}" ${cur.length?"":"disabled"}>Clear</button>
+      </div>`;
+    if(s.tries === 1) h += `<div class="fb hint">Not quite — try again. Hint: it starts “${esc(it.t.slice(0,2).join(" "))}…”</div>`;
+  }
+  return h + `</div></div>`;
+}
+
+/* ---------- DESSERT (TALK) ---------- */
+function detectUsed(text){
+  const t = " " + String(text||"").toLowerCase().replace(/[‘’]/g,"'").replace(/'/g," ") + " ";
+  return DETECT.map(d => d[1].test(t));
+}
+function wordCount(t){ return (String(t||"").trim().match(/\S+/g)||[]).length; }
+function detHTML(){
+  const used = detectUsed(S.writing);
+  return `<div class="det">` + DETECT.map((d,k) => `<span class="${used[k]?"yes":""}">${used[k]?"✓ ":""}${esc(d[0])}</span>`).join("") + `</div>
+    <p class="note" style="margin-top:6px">Words: ${wordCount(S.writing)} · Expressions used: ${used.filter(Boolean).length} / ${DETECT.length}</p>`;
+}
+function renderTalk(){
+  main.innerHTML = `<section class="card"><h2>Dessert: let's talk 🍰</h2>
+    <p>Think about these questions before the lesson — we'll talk about them together. Try to use the expressions in your answers.</p>
+    <div class="qlist">${TALK.map(q => `<div class="tq"><span class="em" aria-hidden="true">${q.em}</span><div style="flex:1">${esc(q.q)}</div>${sayBtn(q.q)}</div>`).join("")}</div>
+  </section>
+  <section class="card"><h2>Your turn: write</h2>
+    <p>Choose <b>two or three</b> questions and write your answers (60–100 words). Try to use <b>at least four</b> expressions — they light up green when the app spots them.</p>
+    <textarea id="writing" placeholder="Last year I had a go at making ramen…">${esc(S.writing||"")}</textarea>
+    <div id="det">${detHTML()}</div>
+  </section>
+  <div class="row" style="justify-content:flex-end"><button class="btn red" type="button" data-act="tab" data-id="bill">Next: The bill →</button></div>`;
+}
+
+/* ---------- THE BILL ---------- */
+function mistakes(){
+  const out = [];
+  EX.forEach((ex,k) => {
+    if(ex.type === "match"){
+      const a = S.a[ex.id] || {};
+      ex.pairs.forEach((p,i) => { if(a.miss && a.miss[i]) out.push({ex:k+1, q:p[0], yours:"wrong match on first try", corr:p[1]}); });
+      return;
+    }
+    ex.items.forEach((it,i) => {
+      const s = (S.a[ex.id]||{})[i];
+      if(!s || !s.done || s.ok) return;
+      if(ex.type === "choice") out.push({ex:k+1, q: it.say ? "🔊 " + it.say : strip(it.q), yours: it.opts[s.pick], corr: it.opts[it.a]});
+      else if(ex.type === "type") out.push({ex:k+1, q: it.lead ? it.lead + " (" + it.key + ") → " + it.pre + " ___ " + it.post : strip(it.q.replace(/<br>/g," / ")), yours: s.v || "—", corr: it.accept[0]});
+      else out.push({ex:k+1, q:"Build the sentence", yours:(s.cur||[]).map(x=>it.t[x]).join(" ") + it.end, corr: buildSentence(it)});
+    });
+  });
+  return out;
+}
+function band(p){
+  if(p >= 90) return "Chef's kiss! 👩‍🍳 Excellent work.";
+  if(p >= 75) return "Delicious! Just a pinch more practice and it's perfect.";
+  if(p >= 50) return "Good effort! Look at your mistakes below and have another go.";
+  return "Don't worry — go back to the Starter and the Flashcards, then have another go.";
+}
+function report(){
+  const tt = totals();
+  const pct = tt.n ? Math.round(tt.ok/tt.n*100) : 0;
+  const known = EXPR.filter(e => S.fc.known[e.id]).length;
+  const L = [];
+  L.push(TITLE);
+  L.push("Student: " + (S.name || "—"));
+  L.push("Date: " + new Date().toLocaleDateString("en-GB"));
+  L.push("Score: " + tt.ok + "/" + tt.n + " (" + pct + "%) — answered " + tt.done + "/" + tt.n);
+  L.push("Flashcards known: " + known + "/" + EXPR.length);
+  L.push("");
+  L.push("EXERCISES");
+  EX.forEach((ex,k) => { const s = exStats(ex); L.push((k+1) + ". " + ex.short + ": " + s.ok + "/" + s.n + (s.done < s.n ? " (" + (s.n - s.done) + " not done)" : "")); });
+  const m = mistakes();
+  L.push("");
+  L.push("MISTAKES (" + m.length + ")");
+  m.forEach(x => L.push("[Ex " + x.ex + "] " + x.q + " → student: " + x.yours + " | correct: " + x.corr));
+  const selfs = [];
+  EX.forEach((ex,k) => { if(ex.type !== "type") return; ex.items.forEach((it,i) => { const s = (S.a[ex.id]||{})[i]; if(s && s.self) selfs.push("[Ex " + (k+1) + "] " + (it.lead||strip(it.q||"")) + " → student: " + s.v + " (self-marked as correct; model: " + it.accept[0] + ")"); }); });
+  if(selfs.length){ L.push(""); L.push("SELF-MARKED ANSWERS — please check"); selfs.forEach(x => L.push(x)); }
+  L.push("");
+  L.push("TYPED ANSWERS");
+  EX.forEach((ex,k) => {
+    if(ex.type !== "type") return;
+    ex.items.forEach((it,i) => { const s = (S.a[ex.id]||{})[i]; if(s && s.v) L.push("[Ex " + (k+1) + "." + (i+1) + "] " + s.v + (s.done ? (s.ok ? " ✓" : " ✗") : " (not checked)")); });
+  });
+  L.push("");
+  L.push("WRITING (" + wordCount(S.writing) + " words; expressions spotted: " + detectUsed(S.writing).filter(Boolean).length + "/" + DETECT.length + ")");
+  L.push(S.writing ? S.writing : "—");
+  return L.join("\n");
+}
+function subject(){ const tt = totals(); return SHORT + " — " + (S.name || "student") + " — " + tt.ok + "/" + tt.n; }
+function shortReport(){
+  const r = report();
+  if(r.length <= 1500) return r;
+  return r.slice(0, 1450) + "…\n\n(Report shortened — the full report is under “Copy text”.)";
+}
+
+function renderBill(){
+  const tt = totals();
+  const pct = tt.n ? Math.round(tt.ok/tt.n*100) : 0;
+  const known = EXPR.filter(e => S.fc.known[e.id]).length;
+  const m = mistakes();
+  const used = detectUsed(S.writing).filter(Boolean).length;
+  let h = `<div class="receipt">
+    <h2>🧾 The bill</h2>
+    <p class="muted" style="text-align:center;margin-top:-4px">${esc(S.name||"Your name")} · ${new Date().toLocaleDateString("en-GB")}</p>
+    ${EX.map((ex,k) => { const s = exStats(ex); return `<div class="rline"><span>${k+1}. ${esc(ex.short)}</span><span class="dots"></span><span>${s.done?`${s.ok}/${s.n}`:"—"}</span></div>`; }).join("")}
+    <div class="rline"><span>🃏 Flashcards known</span><span class="dots"></span><span>${known}/${EXPR.length}</span></div>
+    <div class="rline"><span>✍️ Expressions in writing</span><span class="dots"></span><span>${used}/${DETECT.length}</span></div>
+    <div class="rline total"><span>TOTAL</span><span class="dots"></span><span>${tt.ok}/${tt.n} · ${pct}%</span></div>
+    ${tt.done < tt.n ? `<p class="note" style="text-align:center">You've answered ${tt.done} of ${tt.n} items.</p>` : ""}
+    <p class="msg">${tt.done ? band(pct) : "Do the Main course first — then your bill will be ready!"}</p>
+  </div>`;
+  h += `<section class="card"><h2>Mistakes to review (${m.length})</h2>`;
+  h += m.length ? `<ul class="mist">${m.map(x => `<li><div class="note">Exercise ${x.ex}</div><div>${esc(x.q)}</div><div class="yours">Your answer: ${esc(x.yours)}</div><div class="corr">Correct: ${esc(x.corr)}</div></li>`).join("")}</ul>` : `<p class="muted">${tt.done ? "No mistakes — brilliant!" : "Nothing here yet."}</p>`;
+  h += `</section>`;
+  h += `<section class="card"><h2>Send to your teacher</h2>
+    ${!S.name ? `<p class="fb hint">Don't forget to type your name at the top of the page.</p>` : ""}
+    <p>Your teacher's email: <span class="email">${TEACHER}</span></p>
+    <div class="sendrow">
+      ${navigator.share ? `<button class="btn red" type="button" data-act="share">📤 Share</button>` : ""}
+      <button class="btn alt" type="button" data-act="gmail">Send in Gmail</button>
+      <button class="btn alt" type="button" data-act="tg">Telegram</button>
+      <button class="btn alt" type="button" data-act="wa">WhatsApp</button>
+      <button class="btn alt" type="button" data-act="mail">Email app</button>
+      <button class="btn" type="button" data-act="copy">📋 Copy text</button>
+    </div>
+    <p class="note" style="margin-top:8px">Gmail, Telegram, WhatsApp and Email app send a shorter version. “Share” and “Copy text” always include the full report.</p>
+  </section>
+  <section class="card"><h2>Start again</h2>
+    <p class="muted">This deletes all your answers and flashcard progress on this device.</p>
+    <div id="resetbox"><button class="btn alt" type="button" data-act="reset">Start again</button></div>
+  </section>`;
+  main.innerHTML = h;
+}
+
+/* ---------- copy ---------- */
+function copyText(t){
+  const fallback = () => {
+    const ta = document.createElement("textarea");
+    ta.value = t; ta.setAttribute("readonly",""); ta.style.position = "fixed"; ta.style.top = "-1000px";
+    document.body.appendChild(ta); ta.select();
+    let ok = false; try{ ok = document.execCommand("copy"); }catch(e){}
+    document.body.removeChild(ta);
+    toast(ok ? "Copied! Paste it into a message to your teacher." : "Couldn't copy — please select the text manually.");
+  };
+  try{
+    if(navigator.clipboard && window.isSecureContext){
+      navigator.clipboard.writeText(t).then(() => toast("Copied! Paste it into a message to your teacher."), fallback);
+    } else fallback();
+  }catch(e){ fallback(); }
+}
+function openUrl(u){ const w = window.open(u, "_blank", "noopener"); if(!w) location.href = u; }
+
+/* ---------- EVENTS ---------- */
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-act]");
+  if(!b) return;
+  const act = b.dataset.act;
+  const x = b.dataset.x, i = b.dataset.i !== undefined ? +b.dataset.i : null, k = b.dataset.k !== undefined ? +b.dataset.k : null;
+
+  if(act === "say"){ speak(b.dataset.t); return; }
+  if(act === "tab"){ S.tab = b.dataset.id; flipped = false; save(); render(); window.scrollTo({top: document.querySelector(".bar").offsetTop, behavior:"smooth"}); return; }
+  if(act === "ex"){ S.ex = k; save(); render(); const box = $("#exbox"); if(box) box.scrollIntoView({behavior:"smooth", block:"start"}); return; }
+
+  if(act === "pick"){
+    const ex = exById(x), it = ex.items[i], s = ist(x,i);
+    if(s.done) return;
+    s.pick = k; s.done = true; s.ok = (k === it.a); s.msg = s.ok ? rnd(PRAISE) : rnd(OOPS);
+    save(); render();
+    if(s.ok && !it.say) speak(strip(it.opts[it.a]));
+    return;
+  }
+  if(act === "check"){ checkType(x,i); return; }
+  if(act === "self"){
+    const s = ist(x,i); s.ok = true; s.self = true; s.msg = "OK — your teacher will check it."; save(); render(); return;
+  }
+  if(act === "tile"){ const s = ist(x,i); s.cur = (s.cur||[]).concat(k); save(); render(); return; }
+  if(act === "untile"){ const s = ist(x,i); s.cur = (s.cur||[]).filter(v => v !== k); save(); render(); return; }
+  if(act === "bclear"){ const s = ist(x,i); s.cur = []; save(); render(); return; }
+  if(act === "bcheck"){
+    const ex = exById(x), it = ex.items[i], s = ist(x,i);
+    if(s.done) return;
+    const got = (s.cur||[]).map(v => it.t[v]).join(" ");
+    const ok = norm(got) === norm(it.t.join(" ")) || (it.alt||[]).some(a => norm(a) === norm(got));
+    s.tries = (s.tries||0) + 1;
+    if(ok){ s.done = true; s.ok = true; s.msg = rnd(PRAISE); }
+    else if(s.tries >= 2){ s.done = true; s.ok = false; }
+    else { s.cur = []; }
+    save(); render();
+    if(ok) speak(buildSentence(it));
+    return;
+  }
+  if(act === "ml"){ const a = mst(x||"match"); a.sel = i; save(); render(); return; }
+  if(act === "mr"){
+    const a = mst("match"); const j = +b.dataset.j;
+    if(a.sel === null || a.sel === undefined){ toast("First tap an expression on the left"); return; }
+    if(j === a.sel){ a.done[j] = true; const ex = exById("match"); speak(ex.pairs[j][0].replace(/sb/g,"somebody").replace(/sth/g,"something")); a.sel = null; }
+    else { a.miss[a.sel] = true; lastBad = j; }
+    save(); render(); return;
+  }
+
+  /* flashcards */
+  if(act === "fc-flip"){ flipped = !flipped; const f = $("#flip"); if(f) f.classList.toggle("on", flipped); return; }
+  if(act === "fc-next" || act === "fc-prev"){
+    const n = deckIds().length; if(!n) return;
+    S.fc.i = (S.fc.i + (act === "fc-next" ? 1 : n - 1)) % n; flipped = false; save(); render(); return;
+  }
+  if(act === "fc-know" || act === "fc-learn"){
+    const ids = deckIds(); if(!ids.length) return;
+    const e2 = EXPR[ids[S.fc.i]];
+    S.fc.known[e2.id] = (act === "fc-know");
+    const ids2 = deckIds();
+    if(S.fc.only){ if(S.fc.i >= ids2.length) S.fc.i = 0; }
+    else S.fc.i = (S.fc.i + 1) % ids2.length;
+    flipped = false; save(); render();
+    toast(act === "fc-know" ? "Nice — marked as known" : "OK — you'll see it again");
+    return;
+  }
+  if(act === "fc-shuf"){ S.fc.order = shuffle(EXPR.map((_,n)=>n)); S.fc.i = 0; flipped = false; save(); render(); toast("Shuffled"); return; }
+  if(act === "fc-dir"){ S.fc.dir = S.fc.dir === "en" ? "m" : "en"; flipped = false; save(); render(); return; }
+
+  /* bill */
+  if(act === "share"){ try{ navigator.share({title: subject(), text: report()}).catch(()=>{}); }catch(err){} return; }
+  if(act === "gmail"){ openUrl("https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent(TEACHER) + "&su=" + encodeURIComponent(subject()) + "&body=" + encodeURIComponent(shortReport())); return; }
+  if(act === "tg"){ openUrl("https://t.me/share/url?url=" + encodeURIComponent(subject()) + "&text=" + encodeURIComponent(shortReport())); return; }
+  if(act === "wa"){ openUrl("https://wa.me/?text=" + encodeURIComponent(subject() + "\n\n" + shortReport())); return; }
+  if(act === "mail"){ location.href = "mailto:" + TEACHER + "?subject=" + encodeURIComponent(subject()) + "&body=" + encodeURIComponent(shortReport()); return; }
+  if(act === "copy"){ copyText(report()); return; }
+  if(act === "reset"){
+    $("#resetbox").innerHTML = `<div class="confirm"><p><b>Delete all answers?</b> This can't be undone.</p><div class="row"><button class="btn red small" type="button" data-act="reset-yes">Yes, delete</button><button class="btn alt small" type="button" data-act="reset-no">No, keep them</button></div></div>`;
+    return;
+  }
+  if(act === "reset-no"){ render(); return; }
+  if(act === "reset-yes"){ store.del(); S = fresh(); $("#name").value = ""; flipped = false; render(); window.scrollTo({top:0, behavior:"smooth"}); toast("All clear — start again!"); return; }
+});
+
+function checkType(x,i){
+  const ex = exById(x), it = ex.items[i], s = ist(x,i);
+  if(s.done) return;
+  const inp = document.querySelector(`.inp[data-x="${x}"][data-i="${i}"]`);
+  if(inp) s.v = inp.value;
+  if(!norm(s.v)){ toast("Type your answer first"); return; }
+  s.tries = (s.tries||0) + 1;
+  const ok = matches(s.v, it.accept);
+  if(ok){ s.done = true; s.ok = true; s.msg = rnd(PRAISE); }
+  else if(s.tries >= 2){ s.done = true; s.ok = false; s.msg = rnd(OOPS); }
+  save(); render();
+  if(ok) speak(fullOf(it));
+  // focus: same input if retry, otherwise next open input
+  setTimeout(() => {
+    let target = null;
+    if(!s.done) target = document.querySelector(`.inp[data-x="${x}"][data-i="${i}"]`);
+    else target = [...document.querySelectorAll(`.inp[data-x="${x}"]`)].find(el => !el.disabled && +el.dataset.i > i);
+    if(target){ try{ target.focus({preventScroll:false}); }catch(e){} }
+  }, 30);
+}
+
+document.addEventListener("input", e => {
+  const t = e.target;
+  if(t.id === "name"){ S.name = t.value.trim(); save(); return; }
+  if(t.classList && t.classList.contains("inp")){ ist(t.dataset.x, +t.dataset.i).v = t.value; save(); return; }
+  if(t.id === "writing"){ S.writing = t.value; save(); $("#det").innerHTML = detHTML(); return; }
+});
+document.addEventListener("change", e => {
+  if(e.target.id === "fconly"){ S.fc.only = e.target.checked; S.fc.i = 0; flipped = false; save(); render(); }
+});
+document.addEventListener("keydown", e => {
+  const t = e.target;
+  if(e.key === "Enter" && t.classList && t.classList.contains("inp")){ e.preventDefault(); checkType(t.dataset.x, +t.dataset.i); }
+  if((e.key === "Enter" || e.key === " ") && t.id === "flip"){ e.preventDefault(); flipped = !flipped; t.classList.toggle("on", flipped); }
+});
+
+$("#name").value = S.name || "";
+render();
+</script>
+</body>
+</html>
