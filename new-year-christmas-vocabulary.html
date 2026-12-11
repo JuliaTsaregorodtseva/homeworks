@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Christmas &amp; New Year · Vocabulary homework</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#13224a; --night2:#22397a; --gold:#f2c14e; --gold-soft:#fff5da;
+  --red:#d9484f; --red-soft:#fdebec; --green:#1f8466; --green-soft:#e2f5ed;
+  --ink:#1c2541; --muted:#66708c; --ru:#7b62a8; --bg:#f1f4fb; --card:#ffffff;
+  --line:#dde3f0; --radius:18px; --shadow:0 6px 22px rgba(19,34,74,.08);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:'Nunito',system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--ink);background:var(--bg);font-size:16px;line-height:1.5}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px}
+.ru{color:var(--ru)}
+.bi{display:inline}
+.bi .en,.bi .ru{display:block}
+.bi .ru{font-size:.9em;font-weight:600}
+
+/* hero */
+.hero{position:relative;overflow:hidden;color:#fff;padding:26px 0 22px;
+  background:radial-gradient(circle at 85% 15%,rgba(242,193,78,.35),transparent 40%),linear-gradient(160deg,var(--night),var(--night2))}
+.hero .ru{color:#cfc4ff}
+.snow{position:absolute;inset:0;pointer-events:none}
+.snow i{position:absolute;top:-12px;border-radius:50%;background:#fff;opacity:.75;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(420px) translateX(20px)}}
+.hero h1{font-family:'Unbounded',sans-serif;font-weight:700;font-size:clamp(1.45rem,5.4vw,2.2rem);line-height:1.15;margin:8px 0 4px}
+.hero .sub{font-size:1.05rem;margin:0 0 2px;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.chip{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:3px 11px;font-size:.84rem;font-weight:700}
+.namebox{margin-top:12px;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.namebox label{font-weight:700;font-size:.95rem}
+.namebox input{min-height:44px;border-radius:12px;border:2px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:#fff;padding:6px 12px;width:220px;max-width:100%}
+.namebox input::placeholder{color:#c8d1ee}
+.hello{margin-top:8px;font-weight:700;color:var(--gold)}
+
+/* sticky bar */
+.topbar{position:sticky;top:0;z-index:30;background:rgba(241,244,251,.97);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.tabs{display:flex;gap:6px;padding:8px 0 6px}
+.tab{flex:1;min-width:0;min-height:52px;border:2px solid var(--line);background:#fff;border-radius:14px;padding:4px 4px;line-height:1.15;font-weight:800;font-size:.86rem;position:relative}
+.tab .ru{display:block;font-size:.74rem;font-weight:700}
+.tab.on{background:var(--night);border-color:var(--night);color:#fff}
+.tab.on .ru{color:#cfc4ff}
+.tab .badge{position:absolute;top:-8px;right:-4px;background:var(--gold);color:var(--ink);border-radius:999px;font-size:.68rem;padding:0 6px;font-weight:800}
+.prog{display:flex;align-items:center;gap:10px;padding:0 0 8px;font-size:.84rem;font-weight:700;color:var(--muted)}
+.bar{flex:1;height:10px;background:#dfe5f2;border-radius:99px;overflow:hidden}
+.bar>span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--green),var(--gold));border-radius:99px;transition:width .4s}
+.score{white-space:nowrap;color:var(--ink)}
+
+main{padding:18px 0 60px}
+section.sec{display:none}
+section.sec.on{display:block}
+.card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px 16px;margin:0 0 16px}
+h2{font-family:'Unbounded',sans-serif;font-weight:700;font-size:1.15rem;margin:0 0 10px;line-height:1.25}
+h2 .ru{font-family:'Nunito',sans-serif;font-size:.95rem}
+h3{font-size:1.05rem;margin:0 0 8px}
+.steps{margin:0;padding-left:0;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:6px 0 6px 40px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:6px;width:28px;height:28px;border-radius:50%;background:var(--gold);font-weight:800;display:grid;place-items:center}
+.steps .ru{display:block;font-size:.92em}
+
+/* word list */
+.wgrid{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:680px){.wgrid{grid-template-columns:1fr 1fr}}
+.word{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:#fbfcff}
+.word .em{font-size:1.9rem;line-height:1;min-width:2.2rem;text-align:center;padding-top:2px}
+.word .w{font-weight:800;font-size:1.05rem}
+.word .t{color:var(--ru);font-weight:700;font-size:.95rem}
+.word .x{font-size:.9rem;color:var(--muted);margin-top:4px}
+.word .x i{color:var(--ink)}
+.spk{border:none;background:var(--gold-soft);border-radius:10px;min-width:40px;min-height:40px;font-size:1.05rem;vertical-align:middle;margin-left:4px}
+.spk.sm{min-width:34px;min-height:34px;font-size:.9rem}
+.spk:hover{background:#ffe9a8}
+.gtitle{display:flex;align-items:center;gap:8px;margin:6px 0 10px;font-weight:800;font-size:1.05rem}
+
+.careful{background:linear-gradient(180deg,#fff8e6,#fff);border:2px solid var(--gold)}
+.careful ul{margin:0;padding-left:0;list-style:none}
+.careful li{padding:9px 0;border-top:1px dashed #ecd9a0}
+.careful li:first-child{border-top:none}
+.bad{color:var(--red);font-weight:800;text-decoration:line-through;text-decoration-thickness:2px}
+.good{color:var(--green);font-weight:800}
+.careful .ru{display:block;font-size:.92em}
+
+.story p{margin:0 0 12px;font-size:1.04rem;line-height:1.7}
+.gloss{border:none;background:var(--gold-soft);border-bottom:2px solid var(--gold);border-radius:6px;padding:0 4px;font-weight:800;line-height:1.5;cursor:pointer}
+.gloss .gl{display:none;color:var(--ru);font-weight:700}
+.gloss.open .gl{display:inline}
+
+/* flashcards */
+.fc-top{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;margin-bottom:12px}
+.tog{min-height:44px;border:2px solid var(--line);background:#fff;border-radius:12px;padding:6px 12px;font-weight:700;font-size:.9rem}
+.tog.on{border-color:var(--night);background:#e8ecf8}
+.scene{perspective:1100px;margin:0 auto;max-width:520px}
+.fc{position:relative;height:310px;transform-style:preserve-3d;transition:transform .55s;cursor:pointer;border-radius:22px}
+.fc.flip{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;box-shadow:var(--shadow)}
+.front{background:linear-gradient(160deg,var(--night),var(--night2));color:#fff}
+.back{background:#fff;transform:rotateY(180deg);border:3px solid var(--gold)}
+.face .big{font-size:3.2rem;line-height:1.1;margin-bottom:8px}
+.face .main{font-family:'Unbounded',sans-serif;font-weight:700;font-size:clamp(1.15rem,5vw,1.6rem);line-height:1.25}
+.front .ru-main{font-family:'Nunito',sans-serif;font-weight:800;color:#e9e2ff}
+.face .tr{font-weight:800;color:var(--ru);font-size:1.15rem}
+.face .exs{margin-top:10px;font-size:.98rem}
+.face .exs .ru{display:block;font-size:.92em}
+.face .hintf{position:absolute;bottom:10px;font-size:.78rem;opacity:.75}
+.fc-nav{display:flex;gap:8px;justify-content:center;margin:14px 0 8px}
+.fc-nav button,.know button{min-height:48px;border-radius:14px;border:2px solid var(--line);background:#fff;font-weight:800;padding:6px 14px}
+.know{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:520px;margin:0 auto}
+.know .yes{background:var(--green-soft);border-color:var(--green);color:#135c47}
+.know .no{background:var(--gold-soft);border-color:var(--gold)}
+.know .ru{display:block;font-size:.8rem}
+.fc-count{text-align:center;color:var(--muted);font-weight:700;font-size:.9rem}
+.kbar{max-width:520px;margin:12px auto 0}
+
+/* exercises */
+.exchips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.exchip{min-width:44px;min-height:44px;border-radius:12px;border:2px solid var(--line);background:#fff;font-weight:800;padding:2px 8px;line-height:1.05;font-size:.92rem}
+.exchip small{display:block;font-size:.66rem;font-weight:700;color:var(--muted)}
+.exchip.done{background:var(--green-soft);border-color:var(--green)}
+.exchip.part{background:var(--gold-soft);border-color:var(--gold)}
+.exchip.on{outline:3px solid var(--night);outline-offset:1px}
+.exhead{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.exno{font-size:.8rem;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.exscore{background:var(--gold-soft);border-radius:999px;padding:3px 10px;font-weight:800;font-size:.88rem;white-space:nowrap}
+.instr{background:#f4f6fc;border-radius:12px;padding:10px 12px;margin:8px 0 6px;font-weight:600}
+.instr .ru{display:block;font-size:.94em}
+.item{padding:14px 0;border-top:1px dashed var(--line)}
+.item:first-of-type{border-top:none}
+.q{font-weight:700;font-size:1.06rem;margin-bottom:10px}
+.q .n{display:inline-grid;place-items:center;min-width:26px;height:26px;border-radius:50%;background:var(--night);color:#fff;font-size:.8rem;margin-right:6px;vertical-align:1px}
+.bigq{font-size:3rem;text-align:center;line-height:1.2;margin:4px 0 10px}
+.blank{display:inline-block;min-width:70px;border-bottom:2px solid var(--ink)}
+.filled{padding:0 3px;border-radius:5px}
+.filled.ok{background:var(--green-soft);color:#135c47}
+.filled.no{background:var(--red-soft);color:#8f1f26}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
+.opts.short{grid-template-columns:repeat(4,1fr)}
+.opt{min-height:48px;border:2px solid var(--line);background:#fff;border-radius:12px;padding:8px 10px;font-weight:700;text-align:center;line-height:1.25}
+.opt:hover:not(:disabled){border-color:var(--night2)}
+.opt.right{background:var(--green-soft);border-color:var(--green);color:#135c47}
+.opt.wrong{background:var(--red-soft);border-color:var(--red);color:#8f1f26}
+.opt:disabled{cursor:default}
+.opt.dim{opacity:.55}
+.fb{margin-top:10px;font-weight:800;border-radius:10px;padding:8px 12px}
+.fb.ok{background:var(--green-soft);color:#135c47}
+.fb.no{background:var(--red-soft);color:#8f1f26}
+.fb.try{background:var(--gold-soft);color:#6b4d00}
+.why{margin-top:6px;font-size:.94rem;color:var(--muted);padding-left:12px;border-left:3px solid var(--gold)}
+.note{margin-top:6px;font-size:.9rem;color:#6b4d00}
+.play{min-height:56px;min-width:150px;border:none;border-radius:16px;background:var(--night);color:#fff;font-weight:800;font-size:1.05rem;display:block;margin:0 auto 12px;padding:8px 18px}
+.trow{display:flex;gap:8px;flex-wrap:wrap}
+.tin{flex:1 1 200px;min-height:48px;border:2px solid var(--line);border-radius:12px;padding:8px 12px;background:#fff;min-width:0}
+.tin:disabled{background:#f6f7fb}
+.tin.okb{border-color:var(--green)} .tin.nob{border-color:var(--red)} .tin.tryb{border-color:var(--gold)}
+.btn{min-height:48px;border:none;border-radius:12px;background:var(--night);color:#fff;font-weight:800;padding:8px 16px}
+.btn.alt{background:#fff;color:var(--ink);border:2px solid var(--line)}
+.btn.gold{background:var(--gold);color:var(--ink)}
+.btn.green{background:var(--green)}
+.btn .ru{color:inherit;opacity:.85;font-size:.85em}
+.model{margin-top:6px;font-weight:700}
+
+/* match */
+.match{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mcol{display:flex;flex-direction:column;gap:8px}
+.mbtn{min-height:52px;border:2px solid var(--line);background:#fff;border-radius:12px;padding:6px 8px;font-weight:700;line-height:1.2}
+.mbtn.ru{color:var(--ru)}
+.mbtn.sel{border-color:var(--night);background:#e6ebfa}
+.mbtn.matched{background:var(--green-soft);border-color:var(--green);color:#135c47}
+.mbtn.late{background:#fff3d6;border-color:var(--gold);color:#6b4d00}
+.mbtn.flash{background:var(--red-soft);border-color:var(--red);animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+
+/* gap */
+.gaptext{font-size:1.05rem;line-height:2.2}
+.gapin{width:8.5em;max-width:60vw;min-height:40px;border:2px solid var(--line);border-radius:10px;padding:2px 8px;background:#fff}
+.gapin.tryb{border-color:var(--gold);background:#fffaf0}
+.gn{font-size:.72rem;font-weight:800;color:var(--muted);vertical-align:super;margin-right:2px}
+.gapdone{font-weight:800;padding:2px 6px;border-radius:6px}
+.gapdone.ok{background:var(--green-soft);color:#135c47}
+.gapdone.no{background:var(--red-soft);color:#8f1f26}
+.bank{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}
+.bank span{border:2px dashed var(--gold);border-radius:10px;padding:4px 10px;font-weight:800;background:var(--gold-soft)}
+.bank span.used{opacity:.45;text-decoration:line-through}
+
+/* builder */
+.line{min-height:56px;border:2px dashed var(--line);border-radius:12px;padding:6px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px;background:#fafbff}
+.pool{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.tile{min-height:44px;border:2px solid var(--night2);background:#fff;border-radius:10px;padding:4px 10px;font-weight:800}
+.line .tile{background:#e8ecf8}
+.ph{color:var(--muted);font-size:.88rem;padding:0 6px}
+
+.storybox{background:#fbfcff;border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin:8px 0}
+.storybox summary{font-weight:800;cursor:pointer;min-height:40px;display:flex;align-items:center}
+.storybox p{font-size:.97rem}
+
+textarea{width:100%;min-height:120px;border:2px solid var(--line);border-radius:12px;padding:10px 12px;resize:vertical;background:#fff}
+.wc{font-size:.84rem;color:var(--muted);text-align:right}
+.usewords{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+.usewords span{background:#eef1fa;border-radius:8px;padding:2px 8px;font-size:.88rem;font-weight:700}
+
+.sec .card{scroll-margin-top:130px}
+.exnav{display:flex;justify-content:space-between;gap:8px;margin-top:16px}
+
+/* results */
+.bigscore{text-align:center;padding:10px 0}
+.bigscore .num{font-family:'Unbounded',sans-serif;font-size:2.6rem;font-weight:700}
+.bigscore .pct{font-weight:800;color:var(--muted)}
+.msg{text-align:center;font-weight:800;font-size:1.1rem;margin:6px 0}
+.msg .ru{display:block}
+table.rt{width:100%;border-collapse:collapse;font-size:.95rem}
+table.rt td{padding:8px 4px;border-top:1px solid var(--line)}
+table.rt td:last-child{text-align:right;font-weight:800;white-space:nowrap}
+.mist{padding:8px 0;border-top:1px dashed var(--line);font-size:.95rem}
+.mist .g{color:var(--red);font-weight:700}
+.mist .c{color:var(--green);font-weight:800}
+.send{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:10px}
+.send a,.send button{display:flex;align-items:center;justify-content:center;text-align:center;min-height:52px;border-radius:14px;font-weight:800;text-decoration:none;padding:6px 10px;border:2px solid var(--line);background:#fff;color:var(--ink);line-height:1.15}
+.send .main{background:var(--green);border-color:var(--green);color:#fff;grid-column:1/-1}
+.email{user-select:all;-webkit-user-select:all;font-weight:800;background:#f4f6fc;border-radius:8px;padding:2px 8px}
+.okmsg{color:var(--green);font-weight:800;margin-top:8px;min-height:1.5em}
+pre.report{white-space:pre-wrap;word-break:break-word;font-size:.82rem;background:#f6f7fb;border-radius:12px;padding:12px;max-height:340px;overflow:auto}
+.confirm{background:var(--red-soft);border:2px solid var(--red);border-radius:14px;padding:12px;margin-top:10px}
+.confirm .row{display:flex;gap:8px;margin-top:8px}
+.warn{background:var(--gold-soft);border-radius:12px;padding:10px 12px;font-weight:700;margin-bottom:10px}
+.muted{color:var(--muted)}
+@media(max-width:400px){
+  .card{padding:16px 13px}
+  .tab{font-size:.8rem}
+  .tab .ru{font-size:.68rem}
+  .opts.short{grid-template-columns:repeat(2,1fr)}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .snow{display:none}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="snow" id="snow" aria-hidden="true"></div>
+  <div class="wrap" style="position:relative">
+    <div class="chips">
+      <span class="chip">🎄 Vocabulary · Лексика</span>
+      <span class="chip">Elementary / Pre-Intermediate</span>
+      <span class="chip">Lesson: Celebrating New Year</span>
+    </div>
+    <h1>Christmas &amp; New Year 🎆</h1>
+    <p class="sub">Рождество и Новый год — домашнее задание</p>
+    <p style="margin:6px 0 0">Learn the words, practise with flashcards, do the exercises and send your result to your teacher.<span class="ru" style="display:block">Выучи слова, потренируйся с карточками, сделай упражнения и отправь результат учителю.</span></p>
+    <div class="namebox">
+      <label for="nameIn">Your name · Твоё имя:</label>
+      <input id="nameIn" type="text" autocomplete="given-name" placeholder="Name · Имя">
+    </div>
+    <div class="hello" id="hello"></div>
+  </div>
+</header>
+
+<div class="topbar">
+  <div class="wrap">
+    <nav class="tabs" role="tablist">
+      <button class="tab" data-tab="words" role="tab">Words<span class="ru">Слова</span></button>
+      <button class="tab" data-tab="cards" role="tab">Cards<span class="ru">Карточки</span><span class="badge" id="bCards" hidden></span></button>
+      <button class="tab" data-tab="practice" role="tab">Practice<span class="ru">Упражнения</span><span class="badge" id="bPractice" hidden></span></button>
+      <button class="tab" data-tab="results" role="tab">Results<span class="ru">Итоги</span></button>
+    </nav>
+    <div class="prog">
+      <div class="bar" aria-hidden="true"><span id="progBar"></span></div>
+      <span class="score" id="scoreTxt">⭐ 0/0</span>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+  <section class="sec" id="sec-words"></section>
+  <section class="sec" id="sec-cards"><div class="card" id="cardsArea"></div></section>
+  <section class="sec" id="sec-practice"><div class="card" id="exArea"></div></section>
+  <section class="sec" id="sec-results"><div id="resArea"></div></section>
+</main>
+
+<script>
+/* =========================================================
+   DATA — words, tips, story, exercises (edit here)
+   ========================================================= */
+const TEACHER = 'ulchik2211@gmail.com';
+const HW_TITLE = 'Christmas & New Year vocabulary';
+const HW_TITLE_RU = 'Лексика: Рождество и Новый год';
+const LEVEL = 'Elementary / Pre-Intermediate';
+const STORE_KEY = 'christmas-new-year-v1';
+
+// g: 'ny' = New Year, 'xm' = Christmas
+const WORDS = [
+  {g:'ny', e:'🗓️', en:"New Year's Eve", ru:'канун Нового года (31 декабря)', ex:"What are you doing on New Year's Eve?", exRu:'Что ты делаешь в канун Нового года?'},
+  {g:'ny', e:'🙌', en:'welcome the New Year', ru:'встречать Новый год', ex:'We always welcome the New Year with our family.', exRu:'Мы всегда встречаем Новый год с семьёй.'},
+  {g:'ny', e:'🥳', en:'celebrate', ru:'праздновать', ex:'How do you celebrate New Year in your country?', exRu:'Как вы празднуете Новый год в вашей стране?'},
+  {g:'ny', e:'🎉', en:'attend a party', ru:'пойти на вечеринку', ex:"This year I'm attending a party in the city centre.", exRu:'В этом году я иду на вечеринку в центре города.'},
+  {g:'ny', e:'🛋️', en:'have a quiet night in', ru:'провести спокойный вечер дома', ex:"I'm tired. I want to have a quiet night in.", exRu:'Я устал(а). Хочу провести спокойный вечер дома.'},
+  {g:'ny', e:'👥', en:'a small gathering', ru:'небольшая встреча, посиделки', ex:"It's just a small gathering with my closest friends.", exRu:'Это просто небольшая встреча с самыми близкими друзьями.'},
+  {g:'ny', e:'👗', en:'dress up', ru:'нарядиться', ex:'We dress up and dance all night.', exRu:'Мы наряжаемся и танцуем всю ночь.'},
+  {g:'ny', e:'⏳', en:'the countdown', ru:'обратный отсчёт', ex:'Ten, nine, eight… Everyone joins the countdown!', exRu:'Десять, девять, восемь… Все считают вместе!'},
+  {g:'ny', e:'🕛', en:'midnight', ru:'полночь', ex:'At midnight we hug and say “Happy New Year!”', exRu:'В полночь мы обнимаемся и говорим «С Новым годом!»'},
+  {g:'ny', e:'🌠', en:'make a wish', ru:'загадать желание', ex:'Close your eyes and make a wish!', exRu:'Закрой глаза и загадай желание!'},
+  {g:'ny', e:'🥂', en:'make a toast', ru:'произнести тост', ex:'Dad makes a toast to the year ahead.', exRu:'Папа произносит тост за наступающий год.'},
+  {g:'ny', e:'🎆', en:'a firework display', ru:'салют, фейерверк', ex:'We watched the firework display from the bridge.', exRu:'Мы смотрели салют с моста.'},
+  {g:'ny', e:'🌱', en:'a fresh start', ru:'новое начало, «с чистого листа»', ex:'January always feels like a fresh start.', exRu:'Январь всегда ощущается как новое начало.'},
+  {g:'ny', e:'📝', en:"a New Year's resolution", ru:'новогоднее обещание (себе), цель на год', ex:"My New Year's resolution is to read more books.", exRu:'Моё новогоднее обещание — читать больше книг.'},
+  {g:'ny', e:'📅', en:'the year ahead', ru:'наступающий год', ex:'All the best for the year ahead!', exRu:'Всего наилучшего в наступающем году!'},
+  {g:'xm', e:'🌟', en:'Christmas Eve', ru:'Сочельник, канун Рождества (24 декабря)', ex:'On Christmas Eve children go to bed early.', exRu:'В Сочельник дети рано ложатся спать.'},
+  {g:'xm', e:'🔔', en:'Christmas Day', ru:'Рождество (25 декабря)', ex:'On Christmas Day we open our presents.', exRu:'На Рождество мы открываем подарки.'},
+  {g:'xm', e:'📦', en:'Boxing Day', ru:'26 декабря, второй день Рождества (в Великобритании)', ex:'On Boxing Day people relax and go shopping.', exRu:'В Boxing Day люди отдыхают и ходят по магазинам.'},
+  {g:'xm', e:'🎄', en:'a Christmas tree', ru:'ёлка', ex:'Our Christmas tree is in the living room.', exRu:'Наша ёлка стоит в гостиной.'},
+  {g:'xm', e:'✨', en:'decorate the tree', ru:'наряжать ёлку', ex:'We decorate the tree together.', exRu:'Мы наряжаем ёлку вместе.'},
+  {g:'xm', e:'🎀', en:'decorations', ru:'украшения', ex:'We keep the decorations in a big box.', exRu:'Мы храним украшения в большой коробке.'},
+  {g:'xm', e:'💡', en:'fairy lights', ru:'гирлянда (огоньки)', ex:'There are fairy lights in every window.', exRu:'В каждом окне — гирлянда.'},
+  {g:'xm', e:'🎁', en:'a present (= a gift)', ru:'подарок', ex:'Thank you for the present!', exRu:'Спасибо за подарок!'},
+  {g:'xm', e:'🎀🎁', en:'wrap presents', ru:'упаковывать подарки', ex:'I wrap all my presents on Christmas Eve.', exRu:'Я упаковываю все подарки в Сочельник.'},
+  {g:'xm', e:'🎅', en:'Father Christmas (= Santa Claus)', ru:'Санта-Клаус («британский Дед Мороз»)', ex:'Father Christmas brings presents to children.', exRu:'Санта-Клаус приносит детям подарки.'},
+  {g:'xm', e:'🧦', en:'a stocking', ru:'рождественский носок (для подарков)', ex:'Children hang a stocking by the bed.', exRu:'Дети вешают носок у кровати.'},
+  {g:'xm', e:'🦌', en:'a reindeer (two reindeer)', ru:'северный олень', ex:'Father Christmas travels with his reindeer.', exRu:'Санта-Клаус путешествует со своими оленями.'},
+  {g:'xm', e:'⛄', en:'a snowman', ru:'снеговик', ex:"Let's build a snowman in the garden!", exRu:'Давай слепим снеговика в саду!'},
+  {g:'xm', e:'🎶', en:'a carol', ru:'рождественская песня', ex:'We sing carols at Christmas.', exRu:'На Рождество мы поём рождественские песни.'},
+  {g:'xm', e:'💌', en:'Merry Christmas! / Happy New Year!', ru:'С Рождеством! / С Новым годом!', ex:'Merry Christmas and a Happy New Year!', exRu:'С Рождеством и Новым годом!'}
+];
+
+// "Careful with these" box: [wrong, right, English note, Russian note]
+const CAREFUL = [
+  ['meet the New Year', 'welcome the New Year', '“Встречать Новый год” is NOT “meet”.', 'По-русски «встречать», но meet = встретиться с человеком.'],
+  ['say a toast', 'make a toast (to the year ahead)', 'make a toast + to someone / something.', 'По-русски «сказать тост», по-английски make a toast to…'],
+  ['do a wish', 'make a wish', 'We make a wish.', 'Желание мы make, а не do.'],
+  ['visit a party', 'go to / attend a party', 'visit = a person or a place.', 'visit — это про людей и места, на вечеринку мы go / attend.'],
+  ['Merry New Year!', 'Happy New Year! · Merry (Happy) Christmas!', 'Merry goes with Christmas only.', 'Merry — только с Christmas.'],
+  ['in New Year’s Eve, in midnight', 'on New Year’s Eve, on Christmas Day, at midnight, at Christmas, in December', 'on + day / date, at + time, in + month.', 'on — день или дата, at — время, in — месяц.'],
+  ['two reindeers', 'one reindeer — two reindeer', 'reindeer has no -s in the plural.', 'У слова reindeer нет окончания -s во множественном числе.'],
+  ['a fireworks display', 'a firework display · watch the fireworks', 'Before “display” we say firework (no -s).', 'Перед display — firework без -s.'],
+  ['a New Year tree', 'a Christmas tree', 'In English it is a Christmas tree, even at New Year.', 'По-английски ёлка — всегда Christmas tree.'],
+  ['christmas, boxing day', 'Christmas, New Year’s Eve, Boxing Day', 'Holidays start with a capital letter.', 'Названия праздников пишем с заглавной буквы.']
+];
+
+// Story: [[English|Russian gloss]]
+const STORY = `Hi! I'm Anya, and I love to [[celebrate|праздновать]] the winter holidays. In the middle of December we take the [[decorations|украшения]] out of a big box and [[decorate the tree|наряжаем ёлку]] together. We put [[fairy lights|гирлянды]] in all the windows, and my little brother always builds [[a snowman|снеговика]] in the garden.
+
+My English friend Tom lives in London. On [[Christmas Eve|в Сочельник, 24 декабря]] he sent me a video: he was [[wrapping presents|упаковывал подарки]] and singing [[carols|рождественские песни]]. British children hang [[a stocking|рождественский носок]] by the bed and wait for [[Father Christmas|Санта-Клауса]] and his [[reindeer|оленей]]. On [[Christmas Day|на Рождество, 25 декабря]] Tom's family has a big lunch, and on [[Boxing Day|26 декабря]] they relax at home.
+
+For me, the biggest night is [[New Year's Eve|канун Нового года]]. Last year I was ill, so I [[had a quiet night in|провела спокойный вечер дома]]. This year I don't want to [[attend a party|идти на вечеринку]] in the city centre — it's too noisy. I'm planning [[a small gathering|небольшую встречу]] with my closest friends. We'll [[dress up|нарядимся]] and [[welcome the New Year|встретим Новый год]] together. Just before [[midnight|полночь]], we'll all shout [[the countdown|обратный отсчёт]]: ten, nine, eight… I'll [[make a wish|загадаю желание]], and my friend Oleg will [[make a toast|произнесёт тост]] to [[the year ahead|наступающий год]]. Then we'll go outside to watch the [[firework display|салют]].
+
+My [[New Year's resolution|новогоднее обещание себе]]? Go to the gym twice a week! January always feels like [[a fresh start|новое начало]]. [[Happy New Year|С Новым годом]]!`;
+
+const TF = ['True · Верно', 'False · Неверно'];
+
+const EXERCISES = [
+  {id:'m1', type:'match', title:['Match: New Year words','Соедини: новогодние слова'],
+   instr:['Tap an English phrase, then its translation.','Нажми на английскую фразу, а потом на её перевод.'],
+   pairs:[['midnight','полночь'],['the countdown','обратный отсчёт'],['a firework display','салют'],['make a toast','произнести тост'],['a fresh start','новое начало']]},
+  {id:'m2', type:'match', title:['Match: Christmas words','Соедини: рождественские слова'],
+   instr:['Tap an English phrase, then its translation.','Нажми на английскую фразу, а потом на её перевод.'],
+   pairs:[['a stocking','рождественский носок'],['a reindeer','северный олень'],['wrap presents','упаковывать подарки'],['decorate the tree','наряжать ёлку'],['Boxing Day','26 декабря']]},
+  {id:'emoji', type:'mc', big:true, title:['Look and choose','Посмотри и выбери'],
+   instr:['What is in the picture? Choose the word.','Что на картинке? Выбери слово.'],
+   items:[
+    {q:'🎅', o:['Father Christmas','a snowman','a reindeer','a carol'], a:0, why:'Father Christmas = Санта-Клаус'},
+    {q:'⛄', o:['a stocking','fairy lights','a snowman','a present'], a:2, why:'a snowman = снеговик'},
+    {q:'🦌', o:['a Christmas tree','a reindeer','a stocking','midnight'], a:1, why:'a reindeer = северный олень'},
+    {q:'🧦', o:['a present','decorations','a carol','a stocking'], a:3, why:'a stocking = рождественский носок'},
+    {q:'🎁', o:['a present','a snowman','the countdown','a toast'], a:0, why:'a present (= a gift) = подарок'},
+    {q:'🎆', o:['fairy lights','a fresh start','a firework display','a carol'], a:2, why:'a firework display = салют'}
+   ]},
+  {id:'mc', type:'mc', title:['Which word fits?','Какое слово подходит?'],
+   instr:['Choose the best word or phrase for each sentence.','Выбери слово или фразу, которые лучше всего подходят к предложению.'],
+   items:[
+    {q:'31st December is ___ .', o:['Boxing Day','Christmas Eve',"New Year's Eve",'Christmas Day'], a:2, why:"New Year's Eve = 31.12 · Christmas Eve = 24.12 · Christmas Day = 25.12 · Boxing Day = 26.12"},
+    {q:'In the UK, 26th December is ___ . People relax and go shopping.', o:['Boxing Day',"New Year's Eve",'Christmas Day','midnight'], a:0, why:'Boxing Day — 26 декабря, второй день Рождества в Великобритании.'},
+    {q:'Children hang a ___ by the bed, and Father Christmas fills it with small presents.', o:['snowman','stocking','carol','reindeer'], a:1, why:'a stocking — носок, в который кладут маленькие подарки.'},
+    {q:'Father Christmas travels in the sky with his ___ .', o:['decorations','fairy lights','reindeer','carols'], a:2, why:'Santa travels with his reindeer · Санта путешествует с оленями.'},
+    {q:"I'm tired and I don't want to go out. Let's ___ .", o:['attend a party','have a quiet night in','dress up','watch a firework display'], a:1, why:'have a quiet night in = провести спокойный вечер дома (не выходя).'},
+    {q:'We put ___ on the tree and in the windows. They look beautiful in the dark.', o:['fairy lights','snowmen','stockings','carols'], a:0, why:'fairy lights = гирлянда — она светится в темноте.'},
+    {q:'Before the party we ___ : I wear my best dress and my brother wears a suit.', o:['make a wish','dress up','celebrate','wrap presents'], a:1, why:'dress up = нарядиться, надеть лучшую одежду.'},
+    {q:"It isn't a big party — it's just a small ___ with five friends.", o:['countdown','resolution','gathering','display'], a:2, why:'a small gathering = небольшая встреча в узком кругу.'}
+   ]},
+  {id:'coll', type:'mc', title:['Which verb?','Какой глагол?'],
+   instr:['Choose the verb that goes with the phrase.','Выбери глагол, который сочетается с фразой.'],
+   items:[
+    {q:'___ a wish', o:['do','make','take'], a:1, why:'make a wish — не do!'},
+    {q:'___ a toast to the year ahead', o:['say','do','make'], a:2, why:'По-русски «сказать тост», а по-английски make a toast.'},
+    {q:'___ a party', o:['visit','attend','do'], a:1, why:'attend (go to) a party. Visit — про людей и места.'},
+    {q:'___ a quiet night in', o:['have','make','do'], a:0, why:'have a quiet night in · have a night out'},
+    {q:'___ a firework display', o:['look','listen','watch'], a:2, why:'watch a firework display (look AT something).'},
+    {q:'___ the tree', o:['decorate','do','make'], a:0, why:'decorate the tree = наряжать ёлку.'},
+    {q:'___ a snowman', o:['do','build','dress'], a:1, why:'build (or make) a snowman = слепить снеговика.'},
+    {q:'___ the New Year', o:['meet','visit','welcome'], a:2, why:'Встречать Новый год = welcome the New Year (не meet!).'}
+   ]},
+  {id:'prep', type:'mc', short:true, title:['Prepositions','Предлоги'],
+   instr:['Choose on, at, in or to.','Выбери on, at, in или to.'],
+   items:[
+    {q:"What are you doing ___ New Year's Eve?", o:['on','at','in','to'], a:0, why:"on + day: on New Year's Eve · on с днями и датами."},
+    {q:'We hug and kiss ___ midnight.', o:['on','at','in','to'], a:1, why:'at + time: at midnight, at 12 o’clock · at со временем.'},
+    {q:'We open our presents ___ Christmas Day.', o:['on','at','in','to'], a:0, why:'on Christmas Day — это день · on с днями.'},
+    {q:'Christmas is ___ December.', o:['on','at','in','to'], a:2, why:'in + month: in December · in с месяцами.'},
+    {q:"Let's make a toast ___ the year ahead!", o:['on','at','in','to'], a:3, why:'make a toast TO something / someone.'},
+    {q:"I'm tired. I want to have a quiet night ___ .", o:['on','at','in','to'], a:2, why:'a quiet night in = дома · a night out = вне дома.'}
+   ]},
+  {id:'listen', type:'mc', audio:true, title:['Listen and choose','Послушай и выбери'],
+   instr:['Press 🔊, listen and choose what you hear. You can listen many times.','Нажми 🔊, послушай и выбери, что ты слышишь. Слушать можно много раз.'],
+   items:[
+    {say:'a fresh start', o:['a fresh start','a firework display','a small gathering','fairy lights'], a:0, why:'a fresh start = новое начало'},
+    {say:'celebrate', o:['decorate','celebrate','dress up','welcome'], a:1, why:'celebrate = праздновать (decorate = украшать)'},
+    {say:'decorations', o:['the countdown','a resolution','decorations','celebrations'], a:2, why:'decorations = украшения'},
+    {say:'a carol', o:['a card','a candle','a snowman','a carol'], a:3, why:'a carol = рождественская песня'},
+    {say:'midnight', o:['Christmas Eve','midnight','the year ahead','Boxing Day'], a:1, why:'midnight = полночь'}
+   ]},
+  {id:'spell', type:'typed', title:['Spell it','Напиши слово'],
+   instr:['Write the English word. Check your spelling!','Напиши английское слово. Следи за правописанием!'],
+   items:[
+    {q:'полночь', hint:'m _ _ _ _ _ _ _  (8 letters · 8 букв)', accept:['midnight'], model:'midnight'},
+    {q:'подарок', hint:'p _ _ _ _ _ _  or  g _ _ _', accept:['present','a present','gift','a gift'], model:'a present / a gift'},
+    {q:'снеговик', hint:'s _ _ _ _ _ _  (snow + …)', accept:['snowman','a snowman'], model:'a snowman'},
+    {q:'праздновать', hint:'c e l _ _ _ _ _ _', accept:['celebrate','to celebrate'], model:'celebrate'},
+    {q:'украшения', hint:'d e c _ _ _ _ _ _ _ _', accept:['decorations','decoration','the decorations'], model:'decorations'}
+   ]},
+  {id:'gap', type:'gap', title:['Complete the message','Дополни сообщение'],
+   instr:['Write one word from the box in each gap, then press “Check”.','Впиши в каждый пропуск одно слово из рамки и нажми «Проверить».'],
+   bank:['toast','in','resolution','Eve','display','countdown','wish','midnight'],
+   text:[
+    "Hi Kate! 👋 What are you doing on New Year's ", {a:['eve'], model:'Eve'},
+    "? This year I'm really tired, so I'm going to have a quiet night ", {a:['in'], model:'in'},
+    ". I'll order some pizza and watch my favourite films. At 11:59 I'll turn on the TV and join the ", {a:['countdown'], model:'countdown'},
+    ": ten, nine, eight… At ", {a:['midnight'], model:'midnight'},
+    " I'll close my eyes and make a ", {a:['wish'], model:'wish'},
+    ". Then my parents will call me, and Dad will make a ", {a:['toast'], model:'toast'},
+    " to the year ahead. From my window I can see the firework ", {a:['display'], model:'display'},
+    " in the park! 🎆 And my New Year's ", {a:['resolution'], model:'resolution'},
+    "? Learn ten new English words every week! 😊"
+   ]},
+  {id:'build', type:'build', title:['Build the sentence','Составь предложение'],
+   instr:['Tap the words in the right order. Tap a word again to remove it.','Нажимай на слова в правильном порядке. Нажми ещё раз, чтобы убрать слово.'],
+   items:[
+    {s:'We decorate the tree in December.', ru:'Мы наряжаем ёлку в декабре.'},
+    {s:'I want to have a quiet night in.', ru:'Я хочу провести спокойный вечер дома.'},
+    {s:"What are you doing on New Year's Eve?", ru:'Что ты делаешь в канун Нового года?'},
+    {s:'Close your eyes and make a wish.', ru:'Закрой глаза и загадай желание.'},
+    {s:"Let's make a toast to the year ahead!", ru:'Давайте поднимем тост за наступающий год!'}
+   ]},
+  {id:'tf', type:'mc', story:true, noSay:true, title:["Anya's story: true or false?",'История Ани: верно или неверно?'],
+   instr:["Read Anya's story (Words tab or below) and choose True or False.",'Прочитай историю Ани (вкладка «Слова» или ниже) и выбери «Верно» или «Неверно».'],
+   items:[
+    {q:"Anya's family decorates the tree in the middle of December.", o:TF, a:0, why:'“In the middle of December we… decorate the tree together.”'},
+    {q:'Tom lives in Moscow.', o:TF, a:1, why:'Tom lives in London · Том живёт в Лондоне.'},
+    {q:'This year Anya is going to a big party in the city centre.', o:TF, a:1, why:'She is planning a small gathering with friends · Она планирует небольшую встречу с друзьями.'},
+    {q:'Anya will make a toast at midnight.', o:TF, a:1, why:'Oleg will make a toast · Тост произнесёт Олег.'},
+    {q:"Anya's New Year's resolution is to go to the gym.", o:TF, a:0, why:'“Go to the gym twice a week!”'}
+   ]},
+  {id:'trans', type:'typed', selfmark:true, title:['Translate into English','Переведи на английский'],
+   instr:['Write the sentences in English. Use the new words.','Напиши предложения по-английски. Используй новые слова.'],
+   items:[
+    {q:'Что ты делаешь в канун Нового года?', hint:"Use: What are you doing on …?", model:"What are you doing on New Year's Eve?",
+     accept:["what are you doing on new year's eve","what are you going to do on new year's eve","what will you do on new year's eve","what do you do on new year's eve"]},
+    {q:'В полночь я загадаю желание.', hint:'Use: at midnight + I will / I am going to + make a wish', model:"At midnight I'll make a wish.",
+     accept:['at midnight i will make a wish','i will make a wish at midnight','at midnight i am going to make a wish','i am going to make a wish at midnight']},
+    {q:'Мы наряжаем ёлку вместе.', hint:'Use: decorate the (Christmas) tree', model:'We decorate the Christmas tree together.',
+     accept:['we decorate the christmas tree together','we decorate the tree together','we decorate the new year tree together','we are decorating the christmas tree together','we are decorating the tree together','together we decorate the tree','together we decorate the christmas tree']},
+    {q:'Давайте поднимем тост за наступающий год!', hint:"Use: Let's make a toast to …", model:"Let's make a toast to the year ahead!",
+     accept:["let's make a toast to the year ahead","let's make a toast to the new year","let's raise a toast to the year ahead","let's drink to the year ahead","let's raise our glasses to the year ahead","let's make a toast to the coming year"]}
+   ]}
+];
+
+const WRITING = [
+  ['How do you usually welcome the New Year? Who do you celebrate with?', 'Как ты обычно встречаешь Новый год? С кем ты празднуешь?'],
+  ['Would you prefer to attend a big party or have a quiet night in? Why?', 'Что тебе больше нравится: пойти на большую вечеринку или провести спокойный вечер дома? Почему?'],
+  ["What is your New Year's resolution or your wish for the year ahead?", 'Какое у тебя новогоднее обещание себе или желание на наступающий год?']
+];
+const WRITING_WORDS = ["welcome the New Year","celebrate","attend a party","have a quiet night in","a small gathering","dress up","the countdown","at midnight","make a wish","make a toast","a firework display","a fresh start","New Year's resolution","the year ahead"];
+
+/* =========================================================
+   ENGINE
+   ========================================================= */
+const $ = (s, r=document) => r.querySelector(s);
+const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const bi = (en, ru) => `<span class="bi"><span class="en">${en}</span><span class="ru">${ru}</span></span>`;
+const pick = a => a[Math.floor(Math.random()*a.length)];
+const shuffle = a => { a = a.slice(); for (let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
+const PRAISE = ['Correct! · Верно!','Great! · Отлично!','Well done! · Молодец!','Perfect! · Идеально!','Super! · Супер!',"Yes, that's right! · Да, правильно!"];
+const OOPS = ['Not quite · Не совсем так','Oops! · Упс!','Almost · Почти'];
+
+/* ---------- storage ---------- */
+let MEM = null;
+const store = {
+  get(){ try { const s = localStorage.getItem(STORE_KEY); return s ? JSON.parse(s) : MEM; } catch(e){ return MEM; } },
+  set(v){ MEM = JSON.parse(JSON.stringify(v)); try { localStorage.setItem(STORE_KEY, JSON.stringify(v)); } catch(e){} },
+  clear(){ MEM = null; try { localStorage.removeItem(STORE_KEY); } catch(e){} }
+};
+function fresh(){ return {v:1, name:'', tab:'words', ex:0, fc:{known:{}, dir:'en', only:false, order:WORDS.map((_,i)=>i), idx:0}, ans:{}, writing:WRITING.map(()=> '')}; }
+function load(){
+  const s = store.get(); const f = fresh();
+  if (!s || typeof s !== 'object') return f;
+  const out = Object.assign(f, s);
+  out.fc = Object.assign(fresh().fc, s.fc || {});
+  if (!Array.isArray(out.fc.order) || out.fc.order.length !== WORDS.length) out.fc.order = WORDS.map((_,i)=>i);
+  if (!Array.isArray(out.writing)) out.writing = WRITING.map(()=> '');
+  return out;
+}
+let S = load();
+let saveT = null;
+function save(){ store.set(S); }
+function saveSoon(){ clearTimeout(saveT); saveT = setTimeout(save, 400); }
+
+/* ---------- audio ---------- */
+let VOICE = null;
+function pickVoice(){
+  try { const vs = window.speechSynthesis.getVoices();
+    VOICE = vs.find(v => /en[-_]GB/i.test(v.lang)) || vs.find(v => /^en/i.test(v.lang)) || null; } catch(e){}
+  return VOICE;
+}
+if ('speechSynthesis' in window){ try { pickVoice(); window.speechSynthesis.onvoiceschanged = pickVoice; } catch(e){} }
+function speak(t){
+  if (!t || !('speechSynthesis' in window)) return;
+  try { window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(t); u.lang = 'en-GB'; u.rate = 0.88;
+    const v = VOICE || pickVoice(); if (v) u.voice = v;
+    window.speechSynthesis.speak(u); } catch(e){}
+}
+const clean = s => s.replace(/\s*\(.*?\)/g,'').replace(/\s*\/\s*/g,' ').trim();
+const spk = (t, sm) => `<button class="spk${sm?' sm':''}" data-say="${esc(t)}" aria-label="Listen">🔊</button>`;
+
+/* ---------- checking ---------- */
+function norm(s){
+  s = String(s||'').toLowerCase()
+    .replace(/[‘’ʼ`´]/g,"'").replace(/[“”«»"]/g,'').replace(/[–—]/g,'-')
+    .replace(/,/g,' ').replace(/\s+/g,' ').trim()
+    .replace(/[.!?…;:]+$/,'').trim();
+  s = s.replace(/\bcan't\b/g,'cannot').replace(/\bcan not\b/g,'cannot').replace(/\bwon't\b/g,'will not')
+    .replace(/\b(\w+)n't\b/g,'$1 not')
+    .replace(/\bi'm\b/g,'i am').replace(/\b(\w+)'re\b/g,'$1 are').replace(/\b(\w+)'ve\b/g,'$1 have')
+    .replace(/\b(\w+)'ll\b/g,'$1 will').replace(/\b(\w+)'d\b/g,'$1 would')
+    .replace(/\blet's\b/g,'let us').replace(/\b(he|she|it|that|what|there|where|who|here)'s\b/g,'$1 is');
+  return s.replace(/\s+/g,' ').trim();
+}
+const isOk = (v, accept) => accept.map(norm).includes(norm(v));
+function capNote(raw, model, single){
+  const notes = [];
+  const r = String(raw).replace(/[‘’]/g,"'");
+  const m = String(model).replace(/[‘’]/g,"'");
+  const mw = m.replace(/[.,!?]/g,'').split(/\s+/);
+  const rw = r.replace(/[.,!?]/g,' ').split(/\s+/);
+  const caps = mw.filter((w,i) => (single || i>0) && /^[A-Z]/.test(w) && !/^I('|$)/.test(w));
+  const miss = caps.filter(w => !rw.includes(w));
+  if (miss.length) notes.push('💡 Capital letters: ' + miss.join(', ') + ' · Заглавные буквы!');
+  if (/\?\s*$/.test(m) && !/\?\s*$/.test(r)) notes.push('💡 Don’t forget the question mark “?” · Не забудь вопросительный знак.');
+  return notes.join(' ');
+}
+
+/* ---------- answers ---------- */
+function A(id){ return S.ans[id] || (S.ans[id] = {r:{}}); }
+function R(id, i){ const a = A(id); return a.r[i] || (a.r[i] = {done:false, ok:false, tries:0, val:'', draft:''}); }
+const gapsOf = ex => ex.text.filter(t => typeof t === 'object');
+function exTotal(ex){ return ex.type==='match' ? ex.pairs.length : ex.type==='gap' ? gapsOf(ex).length : ex.items.length; }
+function exScore(ex){
+  const a = S.ans[ex.id]; let s=0, d=0; const t = exTotal(ex);
+  if (a) for (let i=0;i<t;i++){ const r=a.r[i]; if (r && r.done){ d++; if (r.ok) s++; } }
+  return {s, d, t};
+}
+function totals(){ let s=0,d=0,t=0; EXERCISES.forEach(ex => { const x=exScore(ex); s+=x.s; d+=x.d; t+=x.t; }); return {s,d,t}; }
+const knownCount = () => Object.keys(S.fc.known).filter(k => S.fc.known[k]).length;
+
+function itemQ(ex, i){
+  if (ex.type==='match') return ex.pairs[i][0];
+  if (ex.type==='gap') return 'Gap ' + (i+1);
+  if (ex.type==='build') return ex.items[i].ru;
+  const it = ex.items[i];
+  if (ex.audio) return '🔊 (listening)';
+  return it.q;
+}
+function itemA(ex, i){
+  if (ex.type==='match') return ex.pairs[i][1];
+  if (ex.type==='gap') return gapsOf(ex)[i].model;
+  if (ex.type==='build') return ex.items[i].s;
+  if (ex.type==='typed') return ex.items[i].model;
+  const it = ex.items[i]; return it.o[it.a];
+}
+
+/* ---------- top bar ---------- */
+function updateTop(){
+  const t = totals();
+  $('#progBar').style.width = (t.t ? Math.round(t.d / t.t * 100) : 0) + '%';
+  $('#scoreTxt').textContent = `⭐ ${t.s}/${t.t} · done ${t.d}/${t.t}`;
+  const k = knownCount(), bc = $('#bCards');
+  bc.hidden = !k; bc.textContent = `${k}/${WORDS.length}`;
+  const bp = $('#bPractice');
+  bp.hidden = t.d < t.t; bp.textContent = `${t.s}/${t.t}`;
+  const n = (S.name||'').trim();
+  $('#hello').textContent = n ? `Hi, ${n}! 👋 Good luck! · Удачи!` : '';
+}
+
+/* ---------- tabs ---------- */
+function setTab(tab){
+  S.tab = tab; save();
+  document.querySelectorAll('.tab').forEach(b => { const on = b.dataset.tab===tab; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
+  document.querySelectorAll('section.sec').forEach(s => s.classList.toggle('on', s.id === 'sec-'+tab));
+  if (tab==='cards') renderCards();
+  if (tab==='practice') renderEx();
+  if (tab==='results') renderResults();
+}
+
+/* ---------- WORDS TAB ---------- */
+function storyHTML(){
+  return STORY.split(/\n\s*\n/).map(p => '<p>' + esc(p).replace(/\[\[(.+?)\|(.+?)\]\]/g,
+    (m, en, ru) => `<button class="gloss" aria-expanded="false">${en}<span class="gl"> (${ru})</span></button>`) + '</p>').join('');
+}
+const storyPlain = () => STORY.replace(/\[\[(.+?)\|.+?\]\]/g, '$1');
+function renderWords(){
+  const group = (g, title) => `<div class="gtitle">${title}</div><div class="wgrid">` + WORDS.filter(w => w.g===g).map(w => `
+    <div class="word"><div class="em" aria-hidden="true">${w.e}</div><div>
+      <div><span class="w">${esc(w.en)}</span> ${spk(clean(w.en))}</div>
+      <div class="t">${esc(w.ru)}</div>
+      <div class="x"><i>${esc(w.ex)}</i> ${spk(w.ex, true)}<br>${esc(w.exRu)}</div>
+    </div></div>`).join('') + '</div>';
+  $('#sec-words').innerHTML = `
+  <div class="card">
+    <h2>${bi('How to do this homework','Как делать это задание')}</h2>
+    <ol class="steps">
+      <li>Read the words and listen 🔊. Then read Anya's story.<span class="ru">Прочитай слова и послушай 🔊. Потом прочитай историю Ани.</span></li>
+      <li>Learn the words with <b>Cards</b>.<span class="ru">Выучи слова на вкладке «Карточки».</span></li>
+      <li>Do all the exercises in <b>Practice</b> (12 exercises + writing).<span class="ru">Сделай все упражнения на вкладке «Упражнения» (12 упражнений + письмо).</span></li>
+      <li>Open <b>Results</b> and send them to your teacher.<span class="ru">Открой «Итоги» и отправь их учителю.</span></li>
+    </ol>
+    <p class="muted" style="margin:8px 0 0">Your answers are saved on this device. · Ответы сохраняются на этом устройстве.</p>
+  </div>
+  <div class="card">
+    <h2>${bi('Words and phrases','Слова и выражения')} </h2>
+    ${group('ny','🎆 New Year · Новый год')}
+    <div style="height:16px"></div>
+    ${group('xm','🎄 Christmas · Рождество')}
+  </div>
+  <div class="card careful">
+    <h2>${bi('⚠️ Careful with these!','⚠️ Будь внимателен!')}</h2>
+    <ul>${CAREFUL.map(c => `<li><span class="bad">${esc(c[0])}</span> → <span class="good">${esc(c[1])}</span><br>${esc(c[2])}<span class="ru">${esc(c[3])}</span></li>`).join('')}</ul>
+  </div>
+  <div class="card story">
+    <h2>${bi("📖 Anya's winter holidays",'📖 Зимние праздники Ани')}</h2>
+    <p class="instr">Tap the yellow words to see the translation. · Нажми на жёлтые слова, чтобы увидеть перевод.</p>
+    <p><button class="btn gold" data-say="${esc(storyPlain())}">🔊 Listen to the story · Послушать</button></p>
+    ${storyHTML()}
+  </div>`;
+}
+
+/* ---------- FLASHCARDS ---------- */
+let flipped = false;
+function deck(){ return S.fc.only ? S.fc.order.filter(i => !S.fc.known[i]) : S.fc.order; }
+function renderCards(){
+  const d = deck(), box = $('#cardsArea'), k = knownCount();
+  if (S.fc.idx >= d.length) S.fc.idx = 0;
+  const top = `
+    <h2>${bi('Flashcards','Карточки')}</h2>
+    <p class="instr">Tap the card to turn it over. Then press “I know it” or “Still learning”.<span class="ru">Нажми на карточку, чтобы перевернуть её. Потом нажми «Знаю» или «Ещё учу».</span></p>
+    <div class="fc-top">
+      <button class="tog" data-fc="dir">${S.fc.dir==='en' ? '🇬🇧 → 🇷🇺 English first' : '🇷🇺 → 🇬🇧 Русский сначала'}</button>
+      <button class="tog" data-fc="shuffle">🔀 Shuffle · Перемешать</button>
+      <button class="tog ${S.fc.only?'on':''}" data-fc="only">${S.fc.only?'☑':'☐'} Only words I'm learning · Только «ещё учу»</button>
+    </div>`;
+  const kbar = `<div class="kbar"><div class="prog" style="padding:0"><div class="bar"><span style="width:${Math.round(k/WORDS.length*100)}%"></span></div><span class="score">Known · Знаю: ${k}/${WORDS.length}</span></div></div>`;
+  if (!d.length){
+    box.innerHTML = top + `<div class="fb ok" style="text-align:center">🎉 You know all the words! · Ты знаешь все слова!</div>
+      <p style="text-align:center"><button class="btn" data-fc="all">Show all cards · Показать все карточки</button></p>` + kbar;
+    return;
+  }
+  const w = WORDS[d[S.fc.idx]];
+  const enFirst = S.fc.dir === 'en';
+  const front = enFirst
+    ? `<div class="big">${w.e}</div><div class="main">${esc(w.en)}</div><div style="margin-top:10px">${spk(clean(w.en))}</div>`
+    : `<div class="big">${w.e}</div><div class="main ru-main">${esc(w.ru)}</div>`;
+  const back = enFirst
+    ? `<div class="tr">${esc(w.ru)}</div><div class="exs"><i>${esc(w.ex)}</i> ${spk(w.ex,true)}<span class="ru">${esc(w.exRu)}</span></div>`
+    : `<div class="main" style="color:var(--ink)">${esc(w.en)} ${spk(clean(w.en))}</div><div class="exs"><i>${esc(w.ex)}</i> ${spk(w.ex,true)}<span class="ru">${esc(w.exRu)}</span></div>`;
+  const isKnown = !!S.fc.known[d[S.fc.idx]];
+  box.innerHTML = top + `
+    <div class="scene"><div class="fc ${flipped?'flip':''}" id="fc" tabindex="0" role="button" aria-label="Flip the card">
+      <div class="face front">${front}<span class="hintf">tap to turn · нажми, чтобы перевернуть</span></div>
+      <div class="face back">${back}${isKnown?'<span class="hintf" style="color:var(--green)">✓ known · знаю</span>':''}</div>
+    </div></div>
+    <div class="fc-count" style="margin-top:10px">Card ${S.fc.idx+1} / ${d.length}</div>
+    <div class="fc-nav">
+      <button data-fc="prev" aria-label="Previous">◀</button>
+      <button data-fc="flip">↻ Turn · Перевернуть</button>
+      <button data-fc="next" aria-label="Next">▶</button>
+    </div>
+    <div class="know">
+      <button class="yes" data-fc="yes">✓ I know it<span class="ru">Знаю</span></button>
+      <button class="no" data-fc="no">↻ Still learning<span class="ru">Ещё учу</span></button>
+    </div>` + kbar;
+}
+function fcAction(act){
+  const d = deck(); const n = d.length;
+  if (act==='flip'){ flipped = !flipped; const el = $('#fc'); if (el) el.classList.toggle('flip', flipped); return; }
+  if (act==='dir'){ S.fc.dir = S.fc.dir==='en' ? 'ru' : 'en'; flipped=false; }
+  if (act==='shuffle'){ S.fc.order = shuffle(S.fc.order); S.fc.idx = 0; flipped=false; }
+  if (act==='only'){ S.fc.only = !S.fc.only; S.fc.idx = 0; flipped=false; }
+  if (act==='all'){ S.fc.only = false; S.fc.idx = 0; flipped=false; }
+  if (act==='prev' && n){ S.fc.idx = (S.fc.idx - 1 + n) % n; flipped=false; }
+  if (act==='next' && n){ S.fc.idx = (S.fc.idx + 1) % n; flipped=false; }
+  if (act==='yes' && n){ S.fc.known[d[S.fc.idx]] = true; flipped=false; if (!S.fc.only) S.fc.idx = (S.fc.idx + 1) % n; }
+  if (act==='no' && n){ delete S.fc.known[d[S.fc.idx]]; flipped=false; S.fc.idx = (S.fc.idx + 1) % n; }
+  save(); renderCards(); updateTop();
+}
+
+/* ---------- EXERCISES ---------- */
+let mSel = {l:null, r:null}, mFlash = null;
+const NW = EXERCISES.length; // index NW = writing
+function chipHTML(){
+  return `<div class="exchips">` + EXERCISES.map((ex,n) => {
+    const x = exScore(ex); const cls = x.d===x.t ? 'done' : x.d ? 'part' : '';
+    return `<button class="exchip ${cls} ${S.ex===n?'on':''}" data-act="go" data-n="${n}" aria-label="Exercise ${n+1}">${n+1}${x.d===x.t?`<small>${x.s}/${x.t}</small>`:''}</button>`;
+  }).join('') + `<button class="exchip ${S.writing.some(w=>w.trim())?'part':''} ${S.ex===NW?'on':''}" data-act="go" data-n="${NW}" aria-label="Writing">✍️</button></div>`;
+}
+function renderEx(focusSel){
+  const box = $('#exArea');
+  if (S.ex > NW || S.ex < 0) S.ex = 0;
+  let body = '';
+  if (S.ex === NW) body = writingHTML();
+  else {
+    const ex = EXERCISES[S.ex]; const x = exScore(ex);
+    body = `<div class="exhead"><div><div class="exno">Exercise ${S.ex+1} of ${NW} · Упражнение ${S.ex+1}</div>
+      <h2 style="margin-top:4px">${bi(ex.title[0], ex.title[1])}</h2></div><span class="exscore">${x.s}/${x.t}</span></div>
+      <div class="instr">${ex.instr[0]}<span class="ru">${ex.instr[1]}</span></div>`;
+    if (ex.type==='match') body += matchHTML(ex);
+    else if (ex.type==='mc') body += mcHTML(ex);
+    else if (ex.type==='typed') body += typedHTML(ex);
+    else if (ex.type==='gap') body += gapHTML(ex);
+    else if (ex.type==='build') body += buildHTML(ex);
+  }
+  const prev = S.ex > 0 ? `<button class="btn alt" data-act="go" data-n="${S.ex-1}">◀ Back · Назад</button>` : '<span></span>';
+  const next = S.ex < NW ? `<button class="btn" data-act="go" data-n="${S.ex+1}">Next · Дальше ▶</button>`
+                         : `<button class="btn green" data-act="results">Results · Итоги ▶</button>`;
+  box.innerHTML = chipHTML() + body + `<div class="exnav">${prev}${next}</div>`;
+  if (focusSel){ requestAnimationFrame(() => { const el = box.querySelector(focusSel); if (el){ el.focus(); if (el.select) el.select(); } }); }
+}
+
+/* match */
+function matchHTML(ex){
+  const a = A(ex.id);
+  if (!a.order){ a.order = shuffle(ex.pairs.map((_,i)=>i)); a.wrong = {}; a.first = {}; save(); }
+  const L = ex.pairs.map((p,i) => { const r = R(ex.id,i);
+    const cls = r.done ? (r.ok ? 'matched' : 'matched late') : (mSel.l===i ? 'sel' : '') + (mFlash && mFlash.l===i ? ' flash' : '');
+    return `<button class="mbtn ${cls}" data-act="ml" data-i="${i}" ${r.done?'disabled':''}>${esc(p[0])}</button>`; }).join('');
+  const Rr = a.order.map(j => { const r = R(ex.id,j);
+    const cls = r.done ? (r.ok ? 'matched' : 'matched late') : (mSel.r===j ? 'sel' : '') + (mFlash && mFlash.r===j ? ' flash' : '');
+    return `<button class="mbtn ru ${cls}" data-act="mr" data-i="${j}" ${r.done?'disabled':''}>${esc(ex.pairs[j][1])}</button>`; }).join('');
+  const x = exScore(ex);
+  const fb = x.d===x.t ? `<div class="fb ok">🎉 All matched! ${x.s}/${x.t} on the first try · С первой попытки: ${x.s}/${x.t}</div>` : '';
+  return `<div class="match"><div class="mcol">${L}</div><div class="mcol">${Rr}</div></div>${fb}`;
+}
+function matchTap(ex, side, i){
+  if (side==='l') mSel.l = (mSel.l===i ? null : i); else mSel.r = (mSel.r===i ? null : i);
+  if (mSel.l!==null && mSel.r!==null){
+    const a = A(ex.id), l = mSel.l, r = mSel.r;
+    if (l===r){ const it = R(ex.id,l); it.done = true; it.ok = !a.wrong[l]; it.val = it.ok ? ex.pairs[l][1] : (a.first[l] || ''); speak(clean(ex.pairs[l][0])); }
+    else { a.wrong[l] = (a.wrong[l]||0) + 1; if (!a.first[l]) a.first[l] = ex.pairs[r][1]; mFlash = {l, r};
+      setTimeout(() => { mFlash = null; if (S.tab==='practice' && EXERCISES[S.ex]===ex) renderEx(); }, 650); }
+    mSel = {l:null, r:null}; save(); updateTop();
+  }
+  renderEx();
+}
+
+/* multiple choice (also emoji, listening, true/false) */
+function sayOf(ex, it){ if (ex.noSay) return null; if (it.say) return it.say; if (ex.big) return clean(it.o[it.a]); return it.q.includes('___') ? it.q.replace(/\s*___\s*/, ' '+it.o[it.a]+' ').replace(/\s+([.!?])/g,'$1').trim() : null; }
+function mcHTML(ex){
+  let h = ex.story ? `<details class="storybox"><summary>📖 Anya's story · История Ани</summary>${storyHTML()}</details>` : '';
+  h += ex.items.map((it,i) => { const r = R(ex.id,i);
+    let q;
+    if (ex.audio) q = `<div class="q"><span class="n">${i+1}</span></div><button class="play" data-say="${esc(it.say)}">🔊 Play · Слушать</button>`;
+    else if (ex.big) q = `<div class="q"><span class="n">${i+1}</span></div><div class="bigq" aria-hidden="true">${it.q}</div>`;
+    else { const blank = r.done ? `<b class="filled ${r.ok?'ok':'no'}">${esc(it.o[it.a])}</b>` : '<span class="blank"></span>';
+      q = `<div class="q"><span class="n">${i+1}</span>${esc(it.q).replace('___', blank)}</div>`; }
+    const opts = it.o.map((o,k) => { let c = '';
+      if (r.done){ if (k===it.a) c='right'; else if (o===r.val) c='wrong'; else c='dim'; }
+      return `<button class="opt ${c}" data-act="mc" data-i="${i}" data-k="${k}" ${r.done?'disabled':''}>${esc(o)}</button>`; }).join('');
+    const say = sayOf(ex, it);
+    const fb = r.done ? `<div class="fb ${r.ok?'ok':'no'}">${r.ok ? (r.msg||PRAISE[0]) : (r.msg||OOPS[0]) + ' — ' + esc(it.o[it.a])} ${say?spk(say,true):''}</div>${it.why?`<div class="why">${esc(it.why)}</div>`:''}` : '';
+    return `<div class="item">${q}<div class="opts ${ex.short?'short':''}">${opts}</div>${fb}</div>`; }).join('');
+  return h;
+}
+function mcTap(ex, i, k){
+  const it = ex.items[i], r = R(ex.id,i); if (r.done) return;
+  r.done = true; r.ok = (k===it.a); r.val = it.o[k]; r.msg = r.ok ? pick(PRAISE) : pick(OOPS);
+  if (r.ok){ const s = sayOf(ex, it); if (s) speak(s); }
+  save(); renderEx(); updateTop();
+}
+
+/* typed (spelling, translation) */
+function typedHTML(ex){
+  return ex.items.map((it,i) => { const r = R(ex.id,i);
+    const st = r.done ? (r.ok?'okb':'nob') : r.tries ? 'tryb' : '';
+    let fb = '';
+    if (r.msg==='empty' && !r.done) fb = `<div class="fb try">Type your answer first · Сначала напиши ответ</div>`;
+    else if (r.done && r.ok) fb = `<div class="fb ok">${r.self?'✓ Marked as correct · Отмечено как верное':(r.msg||PRAISE[0])} ${spk(it.model.split(' / ')[0],true)}</div>${r.note?`<div class="note">${r.note}</div>`:''}${r.self?`<div class="model">Model answer · Образец: ${esc(it.model)}</div>`:''}`;
+    else if (r.done) fb = `<div class="fb no">Correct answer · Правильный ответ: ${esc(it.model)} ${spk(it.model.split(' / ')[0],true)}</div>` +
+      (ex.selfmark ? `<p style="margin:8px 0 0"><button class="btn alt" data-act="self" data-i="${i}">My answer is also correct ✓ · Мой ответ тоже верный</button></p>` : '');
+    else if (r.tries) fb = `<div class="fb try">${OOPS[0]} — try again · Попробуй ещё раз</div><div class="why">Hint · Подсказка: ${esc(it.hint)}</div>`;
+    return `<div class="item"><div class="q"><span class="n">${i+1}</span><span class="ru">${esc(it.q)}</span></div>
+      <div class="trow"><input class="tin ${st}" id="ti-${i}" data-ti="${i}" value="${esc(r.done ? r.val : (r.draft||''))}" ${r.done?'disabled':''} autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Answer ${i+1}">
+      ${r.done?'':`<button class="btn" data-act="tcheck" data-i="${i}">Check · Проверить</button>`}</div>${fb}</div>`; }).join('');
+}
+function typedCheck(ex, i){
+  const it = ex.items[i], r = R(ex.id,i); if (r.done) return;
+  const v = (r.draft||'').trim();
+  if (!v){ r.msg = 'empty'; renderEx('#ti-'+i); return; }
+  r.tries++; r.val = v; r.msg = '';
+  if (isOk(v, it.accept)){ r.done = true; r.ok = true; r.msg = pick(PRAISE); r.note = capNote(v, it.model.split(' / ')[0], false); speak(it.model.split(' / ')[0]); }
+  else if (r.tries >= 2){ r.done = true; r.ok = false; }
+  save(); updateTop();
+  renderEx(r.done ? '#ti-'+(i+1) : '#ti-'+i);
+}
+
+/* gap text */
+function gapHTML(ex){
+  const gaps = gapsOf(ex); let gi = 0;
+  const used = new Set(gaps.map((g,k) => { const r = R(ex.id,k); return r.done && r.ok ? g.model.toLowerCase() : null; }).filter(Boolean));
+  const bank = `<div class="bank">` + ex.bank.map(b => `<span class="${used.has(b.toLowerCase())?'used':''}">${esc(b)}</span>`).join('') + `</div>`;
+  const txt = ex.text.map(t => {
+    if (typeof t === 'string') return esc(t);
+    const k = gi++, r = R(ex.id,k);
+    if (r.done) return `<span class="gn">${k+1}</span><span class="gapdone ${r.ok?'ok':'no'}">${r.ok ? esc(r.val) : `<s>${esc(r.val)}</s> ${esc(t.model)}`}</span>`;
+    return `<span class="gn">${k+1}</span><input class="gapin ${r.tries?'tryb':''}" id="gi-${k}" data-g="${k}" value="${esc(r.draft||'')}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Gap ${k+1}">`;
+  }).join('');
+  const hints = gaps.map((g,k) => { const r = R(ex.id,k); return (!r.done && r.tries) ? `<div class="why">Gap ${k+1}: not quite — try again. It starts with “${esc(g.model[0])}…” · Пропуск ${k+1}: попробуй ещё раз.</div>` : ''; }).join('');
+  const notes = gaps.map((g,k) => { const r = R(ex.id,k); return r.done && r.note ? `<div class="note">Gap ${k+1}: ${r.note}</div>` : ''; }).join('');
+  const x = exScore(ex);
+  const fin = x.d===x.t ? `<div class="fb ${x.s===x.t?'ok':'try'}">Finished · Готово: ${x.s}/${x.t} ${spk(ex.text.map(t=>typeof t==='string'?t:t.model).join('').replace(/[👋🎆😊]/g,''),true)}</div>` : `<p><button class="btn" data-act="gcheck">Check · Проверить</button> <span class="muted" id="gmsg"></span></p>`;
+  return bank + `<div class="gaptext">${txt}</div>` + hints + notes + fin;
+}
+function gapCheck(ex){
+  const gaps = gapsOf(ex); let any = false;
+  gaps.forEach((g,k) => { const r = R(ex.id,k); if (r.done) return; const v = (r.draft||'').trim(); if (!v) return; any = true;
+    r.tries++; r.val = v;
+    if (isOk(v, g.a)){ r.done = true; r.ok = true; r.note = capNote(v, g.model, true); }
+    else if (r.tries >= 2){ r.done = true; r.ok = false; } });
+  save(); updateTop(); renderEx();
+  if (!any){ const m = $('#gmsg'); if (m) m.textContent = 'Fill in the gaps first · Сначала заполни пропуски'; }
+}
+
+/* sentence builder */
+function buildState(ex, i){
+  const r = R(ex.id,i), words = ex.items[i].s.split(' ');
+  if (!r.tiles){ let t; do { t = shuffle(words.map((_,k)=>k)); } while (words.length > 1 && t.every((v,k)=>v===k)); r.tiles = t; r.placed = []; }
+  return {r, words};
+}
+function buildHTML(ex){
+  return ex.items.map((it,i) => { const {r, words} = buildState(ex,i);
+    let inner;
+    if (r.done){
+      inner = `<div class="fb ${r.ok?'ok':'no'}">${r.ok ? (r.msg||PRAISE[0]) : 'Correct sentence · Правильно:'} ${r.ok?'':''}</div>
+        <div class="model">${esc(it.s)} ${spk(it.s,true)}</div>${!r.ok?`<div class="why">Your answer · Твой ответ: ${esc(r.val)}</div>`:''}`;
+    } else {
+      const line = r.placed.length ? r.placed.map((k,p) => `<button class="tile" data-act="brem" data-i="${i}" data-p="${p}">${esc(words[k])}</button>`).join('') : '<span class="ph">Tap the words below · Нажимай на слова внизу</span>';
+      const pool = r.tiles.filter(k => !r.placed.includes(k)).map(k => `<button class="tile" data-act="badd" data-i="${i}" data-k="${k}">${esc(words[k])}</button>`).join('');
+      let fb = '';
+      if (r.msg==='all') fb = `<div class="fb try">Use all the words · Используй все слова</div>`;
+      else if (r.tries) fb = `<div class="fb try">${OOPS[0]} — try again · Попробуй ещё раз</div><div class="why">${r.hint||''}</div>`;
+      inner = `<div class="line">${line}</div><div class="pool">${pool}</div>
+        <div class="trow"><button class="btn" data-act="bcheck" data-i="${i}">Check · Проверить</button><button class="btn alt" data-act="bclear" data-i="${i}">Clear · Очистить</button></div>${fb}`;
+    }
+    return `<div class="item"><div class="q"><span class="n">${i+1}</span><span class="ru">${esc(it.ru)}</span></div>${inner}</div>`; }).join('');
+}
+function buildAct(ex, act, i, el){
+  const {r, words} = buildState(ex,i); if (r.done) return;
+  r.msg = '';
+  if (act==='badd'){ const k = +el.dataset.k; if (!r.placed.includes(k)) r.placed.push(k); }
+  if (act==='brem'){ r.placed.splice(+el.dataset.p, 1); }
+  if (act==='bclear'){ r.placed = []; }
+  if (act==='bcheck'){
+    if (r.placed.length < words.length){ r.msg = 'all'; }
+    else {
+      const built = r.placed.map(k => words[k]).join(' ');
+      r.tries++; r.val = built;
+      if (built === ex.items[i].s){ r.done = true; r.ok = true; r.msg = pick(PRAISE); speak(ex.items[i].s); }
+      else if (r.tries >= 2){ r.done = true; r.ok = false; }
+      else { let n = 0; while (n < words.length && words[r.placed[n]] === words[n]) n++;
+        r.hint = n ? `The first ${n} word${n>1?'s are':' is'} correct · Первые слова (${n}) стоят верно.` : 'Check the first word · Проверь первое слово.'; }
+    }
+    updateTop();
+  }
+  save(); renderEx();
+}
+
+/* writing */
+function writingHTML(){
+  return `<div class="exno">Your turn · Твоя очередь</div>
+   <h2 style="margin-top:4px">${bi('✍️ Writing','✍️ Пишем')}</h2>
+   <div class="instr">Answer the questions. Write 2–4 sentences for each one and use the new words. Your teacher will read them.<span class="ru">Ответь на вопросы: 2–4 предложения на каждый, используй новые слова. Учитель прочитает твои ответы.</span></div>
+   <div class="usewords">${WRITING_WORDS.map(w=>`<span>${esc(w)}</span>`).join('')}</div>` +
+   WRITING.map((w,i) => `<div class="item"><div class="q"><span class="n">${i+1}</span>${esc(w[0])}<span class="ru" style="display:block;font-size:.92em">${esc(w[1])}</span></div>
+     <textarea data-w="${i}" aria-label="Writing ${i+1}" placeholder="Write here… · Пиши здесь…">${esc(S.writing[i]||'')}</textarea>
+     <div class="wc" id="wc-${i}">${wc(S.writing[i])} words · слов</div></div>`).join('');
+}
+const wc = s => (String(s||'').trim().match(/\S+/g)||[]).length;
+
+/* ---------- RESULTS ---------- */
+function mistakes(){
+  const out = [];
+  EXERCISES.forEach((ex,n) => { const t = exTotal(ex);
+    for (let i=0;i<t;i++){ const r = S.ans[ex.id] && S.ans[ex.id].r[i];
+      if (r && r.done && !r.ok) out.push({ex:`${n+1}. ${ex.title[0]}`, q:itemQ(ex,i), given:r.val, correct:itemA(ex,i)}); } });
+  return out;
+}
+function selfMarked(){
+  const out = [];
+  EXERCISES.forEach((ex,n) => { const t = exTotal(ex);
+    for (let i=0;i<t;i++){ const r = S.ans[ex.id] && S.ans[ex.id].r[i]; if (r && r.self) out.push({ex:`${n+1}`, q:itemQ(ex,i), given:r.val, model:itemA(ex,i)}); } });
+  return out;
+}
+function band(p){
+  if (p >= 90) return ['Excellent! You are a New Year star! 🌟','Отлично! Ты новогодняя звезда!'];
+  if (p >= 75) return ['Great job! Just a few small mistakes. 🎄','Отличная работа! Всего несколько ошибок.'];
+  if (p >= 50) return ['Good work! Look at your mistakes and try the cards again. 🎁','Хорошо! Посмотри на ошибки и повтори карточки.'];
+  return ['Keep practising — you can do it! ⛄','Продолжай тренироваться — у тебя получится!'];
+}
+function buildReport(){
+  const t = totals(), p = t.t ? Math.round(t.s/t.t*100) : 0;
+  const date = new Date().toLocaleDateString('en-GB', {day:'numeric', month:'long', year:'numeric'});
+  const L = [];
+  L.push(`${HW_TITLE} — homework report`);
+  L.push(`Student: ${(S.name||'').trim() || '—'}`);
+  L.push(`Date: ${date}`);
+  L.push(`Level: ${LEVEL}`);
+  L.push(`Score: ${t.s}/${t.t} (${p}%) · answered ${t.d}/${t.t}`);
+  L.push(`Flashcards known: ${knownCount()}/${WORDS.length}`);
+  L.push('', 'EXERCISES');
+  EXERCISES.forEach((ex,n) => { const x = exScore(ex); L.push(`${n+1}. ${ex.title[0]} — ${x.s}/${x.t}${x.d<x.t?` (not finished: ${x.d}/${x.t} done)`:''}`); });
+  const ms = mistakes();
+  L.push('', `MISTAKES (${ms.length})`);
+  if (!ms.length) L.push('No mistakes 🎉');
+  ms.forEach(m => L.push(`• [${m.ex}] ${m.q} — answer: ${m.given||'—'} → correct: ${m.correct}`));
+  const sm = selfMarked();
+  if (sm.length){ L.push('', 'SELF-MARKED AS CORRECT (please check)'); sm.forEach(m => L.push(`• ${m.q} — answer: ${m.given} (model: ${m.model})`)); }
+  L.push('', 'WRITING');
+  WRITING.forEach((w,i) => { L.push(`${i+1}. ${w[0]}`); L.push((S.writing[i]||'').trim() || '—'); });
+  L.push('', 'ALL ANSWERS');
+  EXERCISES.forEach((ex,n) => { L.push(`${n+1}. ${ex.title[0]}`); const t2 = exTotal(ex);
+    for (let i=0;i<t2;i++){ const r = S.ans[ex.id] && S.ans[ex.id].r[i];
+      L.push(`   ${i+1}) ${itemQ(ex,i)} → ${r && r.done ? (r.val||'—') + (r.ok ? ' ✓' : ' ✗') + (r.self ? ' (self-marked)' : '') : '(not done)'}`); } });
+  return L.join('\n');
+}
+function shortReport(full){
+  if (full.length <= 1500) return full;
+  return full.slice(0, 1500).replace(/\n[^\n]*$/, '') + "\n…\n(The report is longer. Full report: press “Copy text” and paste it. · Полный отчёт — кнопка «Copy text».)";
+}
+let confirmReset = false, copyMsg = '';
+function renderResults(){
+  const t = totals(), p = t.t ? Math.round(t.s/t.t*100) : 0, b = band(p);
+  const name = (S.name||'').trim() || 'Student';
+  const full = buildReport(), short = shortReport(full);
+  const subj = `${HW_TITLE} — ${name} — ${t.s}/${t.t}`;
+  const enc = encodeURIComponent;
+  const ms = mistakes();
+  const rows = EXERCISES.map((ex,n) => { const x = exScore(ex); return `<tr><td>${n+1}. ${esc(ex.title[0])}<br><span class="ru" style="font-size:.85em">${esc(ex.title[1])}</span></td><td>${x.d<x.t?`<span class="muted">${x.d}/${x.t} done</span><br>`:''}${x.s}/${x.t}</td></tr>`; }).join('');
+  const share = navigator.share ? `<button class="main" data-act="share">📤 Share · Поделиться</button>` : '';
+  $('#resArea').innerHTML = `
+  <div class="card">
+    <h2>${bi('Your results','Твои результаты')}</h2>
+    ${t.d < t.t ? `<div class="warn">You haven't finished everything yet: ${t.d}/${t.t} done. · Ты ещё не всё сделал(а): выполнено ${t.d}/${t.t}.</div>` : ''}
+    <div class="bigscore"><div class="num">${t.s}/${t.t}</div><div class="pct">${p}%</div></div>
+    <div class="msg">${b[0]}<span class="ru">${b[1]}</span></div>
+    <p style="text-align:center" class="muted">Flashcards known · Карточки «знаю»: <b>${knownCount()}/${WORDS.length}</b></p>
+    <table class="rt">${rows}</table>
+  </div>
+  <div class="card">
+    <h2>${bi(`Mistakes (${ms.length})`,'Ошибки')}</h2>
+    ${ms.length ? ms.map(m => `<div class="mist"><b>${esc(m.ex)}</b><br>${esc(m.q)}<br><span class="g">✗ ${esc(m.given||'—')}</span> → <span class="c">✓ ${esc(m.correct)}</span></div>`).join('')
+      : '<p>No mistakes so far! 🎉 · Пока ошибок нет!</p>'}
+  </div>
+  <div class="card">
+    <h2>${bi('📨 Send to your teacher','📨 Отправь учителю')}</h2>
+    <p style="margin:0">Choose one way to send your report. · Выбери, как отправить отчёт.</p>
+    <div class="send">
+      ${share}
+      <a href="https://mail.google.com/mail/?view=cm&fs=1&to=${enc(TEACHER)}&su=${enc(subj)}&body=${enc(short)}" target="_blank" rel="noopener">✉️ Gmail</a>
+      <a href="https://t.me/share/url?url=${enc(subj)}&text=${enc(short)}" target="_blank" rel="noopener">✈️ Telegram</a>
+      <a href="https://wa.me/?text=${enc(subj + '\n\n' + short)}" target="_blank" rel="noopener">💬 WhatsApp</a>
+      <a href="mailto:${TEACHER}?subject=${enc(subj)}&body=${enc(short)}">📧 Email app</a>
+      <button data-act="copy">📋 Copy text · Копировать</button>
+    </div>
+    <div class="okmsg" id="copyMsg" aria-live="polite">${copyMsg}</div>
+    <p class="muted" style="font-size:.9rem">Gmail, Telegram, WhatsApp and Email send a short version. “Copy text” copies the full report. · Gmail, Telegram, WhatsApp и Email отправляют короткую версию, «Copy text» копирует полный отчёт.</p>
+    <p>Teacher's email · Почта учителя: <span class="email">${TEACHER}</span></p>
+    <details><summary style="font-weight:800;cursor:pointer;min-height:40px">👀 See the report · Посмотреть отчёт</summary><pre class="report">${esc(full)}</pre></details>
+  </div>
+  <div class="card">
+    <h2>${bi('Start again','Начать заново')}</h2>
+    <p style="margin:0 0 8px">This deletes all your answers on this device. · Это удалит все ответы на этом устройстве.</p>
+    ${confirmReset ? `<div class="confirm"><b>Delete all answers? · Удалить все ответы?</b><div class="row"><button class="btn" style="background:var(--red)" data-act="resetyes">Yes · Да</button><button class="btn alt" data-act="resetno">No · Нет</button></div></div>`
+      : `<button class="btn alt" data-act="reset">🔄 Start again · Начать заново</button>`}
+  </div>`;
+}
+function copyText(txt){
+  const done = ok => { copyMsg = ok ? '✓ Copied! Now paste it in a message to your teacher. · Скопировано! Вставь текст в сообщение учителю.' : 'Could not copy — open “See the report” and copy it by hand. · Не получилось — открой отчёт и скопируй вручную.'; const m = $('#copyMsg'); if (m) m.textContent = copyMsg; setTimeout(()=>{copyMsg='';},4000); };
+  const fallback = () => { try { const ta = document.createElement('textarea'); ta.value = txt; ta.setAttribute('readonly',''); ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, txt.length); const ok = document.execCommand('copy'); document.body.removeChild(ta); done(ok); } catch(e){ done(false); } };
+  try { if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(txt).then(()=>done(true)).catch(fallback); else fallback(); } catch(e){ fallback(); }
+}
+
+/* ---------- events ---------- */
+document.addEventListener('click', e => {
+  const sp = e.target.closest('[data-say]');
+  if (sp){ e.stopPropagation(); speak(sp.dataset.say); return; }
+  const gl = e.target.closest('.gloss');
+  if (gl){ gl.classList.toggle('open'); gl.setAttribute('aria-expanded', gl.classList.contains('open')); return; }
+  const tb = e.target.closest('.tab');
+  if (tb){ setTab(tb.dataset.tab); window.scrollTo({top: $('.hero').offsetHeight, behavior:'smooth'}); return; }
+  const fc = e.target.closest('[data-fc]');
+  if (fc){ fcAction(fc.dataset.fc); return; }
+  if (e.target.closest('#fc')){ fcAction('flip'); return; }
+  const b = e.target.closest('[data-act]'); if (!b) return;
+  const act = b.dataset.act, i = b.dataset.i != null ? +b.dataset.i : null;
+  const ex = EXERCISES[S.ex];
+  switch (act){
+    case 'go': S.ex = +b.dataset.n; mSel = {l:null,r:null}; save(); renderEx(); $('#exArea').scrollIntoView({behavior:'smooth', block:'start'}); break;
+    case 'results': setTab('results'); break;
+    case 'ml': matchTap(ex,'l',i); break;
+    case 'mr': matchTap(ex,'r',i); break;
+    case 'mc': mcTap(ex, i, +b.dataset.k); break;
+    case 'tcheck': typedCheck(ex, i); break;
+    case 'self': { const r = R(ex.id,i); r.ok = true; r.self = true; save(); updateTop(); renderEx(); break; }
+    case 'gcheck': gapCheck(ex); break;
+    case 'badd': case 'brem': case 'bclear': case 'bcheck': buildAct(ex, act, i, b); break;
+    case 'copy': copyText(buildReport()); break;
+    case 'share': { const t = totals(); const txt = buildReport();
+      try { navigator.share({title:`${HW_TITLE} — ${(S.name||'').trim()||'Student'} — ${t.s}/${t.t}`, text: txt}).catch(()=>{}); } catch(err){} break; }
+    case 'reset': confirmReset = true; renderResults(); break;
+    case 'resetno': confirmReset = false; renderResults(); break;
+    case 'resetyes': store.clear(); S = fresh(); confirmReset = false; flipped = false; mSel = {l:null,r:null};
+      $('#nameIn').value = ''; save(); updateTop(); renderResults(); break;
+  }
+});
+document.addEventListener('input', e => {
+  const t = e.target;
+  if (t.id === 'nameIn'){ S.name = t.value; saveSoon(); updateTop(); return; }
+  const ex = EXERCISES[S.ex];
+  if (t.dataset.ti != null){ R(ex.id, +t.dataset.ti).draft = t.value; saveSoon(); }
+  else if (t.dataset.g != null){ R(ex.id, +t.dataset.g).draft = t.value; saveSoon(); }
+  else if (t.dataset.w != null){ S.writing[+t.dataset.w] = t.value; const c = $('#wc-'+t.dataset.w); if (c) c.textContent = wc(t.value) + ' words · слов'; saveSoon(); }
+});
+document.addEventListener('keydown', e => {
+  const t = e.target;
+  if (e.key === 'Enter' && t.dataset && t.dataset.ti != null){ e.preventDefault(); typedCheck(EXERCISES[S.ex], +t.dataset.ti); return; }
+  if (e.key === 'Enter' && t.dataset && t.dataset.g != null){ e.preventDefault(); gapCheck(EXERCISES[S.ex]); return; }
+  if (S.tab === 'cards' && !/INPUT|TEXTAREA/.test(t.tagName)){
+    if (e.key === 'ArrowRight') fcAction('next');
+    else if (e.key === 'ArrowLeft') fcAction('prev');
+    else if ((e.key === ' ' || e.key === 'Enter') && t.id === 'fc'){ e.preventDefault(); fcAction('flip'); }
+  }
+});
+window.addEventListener('pagehide', save);
+
+/* ---------- init ---------- */
+(function snow(){
+  const s = $('#snow'); let h = '';
+  for (let i=0;i<22;i++){ const z = 3 + Math.random()*5;
+    h += `<i style="left:${Math.random()*100}%;width:${z}px;height:${z}px;animation-duration:${7+Math.random()*9}s;animation-delay:-${Math.random()*12}s"></i>`; }
+  s.innerHTML = h;
+})();
+$('#nameIn').value = S.name || '';
+renderWords();
+updateTop();
+setTab(S.tab || 'words');
+</script>
+</body>
+</html>
