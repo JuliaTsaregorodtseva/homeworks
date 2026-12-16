@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Friends &amp; Phrasal Verbs — Nastya · Pre-Intermediate</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fbf5ec; --card:#fff; --ink:#1f1c4d; --soft:#6a6690; --line:#ebe1d1;
+  --coral:#e2554f; --mustard:#e39a2d; --teal:#2d7b84; --sage:#4f9c80; --plum:#93387e; --navy:#1f1c4d; --grey:#8c8aa3; --sky:#3d7fc0;
+  --ok:#25804f; --okbg:#e5f4eb; --bad:#c23f39; --badbg:#fdeceb; --warn:#9a6411; --warnbg:#fff3d9;
+  --r:18px; --shadow:0 1px 0 rgba(31,28,77,.05),0 8px 22px rgba(31,28,77,.07);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 'Nunito',system-ui,-apple-system,'Segoe UI',sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:'Unbounded','Nunito',sans-serif;line-height:1.2;margin:0;font-weight:700}
+p{margin:.3em 0}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px}
+.ru{color:var(--soft);font-size:.93em}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--mustard);outline-offset:2px;border-radius:8px}
+[hidden]{display:none!important}
+
+/* hero */
+.hero{background:var(--navy);color:#fff;position:relative;overflow:hidden;padding:26px 0 22px}
+.hero svg.threads{position:absolute;inset:0;width:100%;height:100%;opacity:.55;pointer-events:none}
+.hero .wrap{position:relative}
+.kicker{display:inline-flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.kicker span{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.2);border-radius:99px;padding:3px 11px;font-size:.8em;font-weight:700}
+.hero h1{font-size:clamp(1.45rem,5.4vw,2.3rem)}
+.hero .sub{color:#d9d6f2;font-size:1.02em;margin-top:6px}
+.hi{margin-top:16px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.hi b{font-size:1.1em}
+.namebox{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);border-radius:12px;padding:6px 10px}
+.namebox label{font-size:.82em;color:#d9d6f2}
+.namebox input{background:#fff;border:0;border-radius:8px;padding:7px 10px;font:inherit;font-weight:700;color:var(--ink);width:140px;min-height:38px}
+.howto{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:6px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.howto li{background:rgba(255,255,255,.08);border-radius:12px;padding:8px 10px;font-size:.86em;line-height:1.35}
+.howto li b{display:block}
+.howto li span{color:#cfcbef}
+
+/* tabs */
+.navbar{position:sticky;top:0;z-index:20;background:rgba(251,245,236,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:8px 0 6px}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:1 1 0;min-width:0;min-height:48px;border:2px solid transparent;background:transparent;border-radius:14px;padding:5px 2px;line-height:1.15;text-align:center}
+.tab b{display:block;font-size:.92em}
+.tab small{display:block;color:var(--soft);font-size:.76em}
+.tab .badge{display:inline-block;margin-top:2px;font-size:.7em;font-weight:800;background:var(--mustard);color:#fff;border-radius:99px;padding:0 7px}
+.tab[aria-selected="true"]{background:var(--card);border-color:var(--navy);box-shadow:var(--shadow)}
+.prog{display:flex;align-items:center;gap:10px;padding:0 0 8px;font-size:.82em;font-weight:700}
+.bar{flex:1;height:9px;background:#e9dfcd;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--coral),var(--mustard),var(--sage),var(--teal),var(--plum));border-radius:99px;transition:width .4s}
+
+main{padding:20px 0 60px}
+section.panel{display:none}
+section.panel.on{display:block}
+.sechead{margin:6px 0 16px}
+.sechead h2{font-size:1.35rem}
+.sechead .ru{margin-top:2px}
+
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:16px;margin:0 0 14px}
+
+/* words */
+.wgrid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.word{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:14px 14px 12px;border-top:6px solid var(--c);display:flex;flex-direction:column;gap:4px}
+.word .top{display:flex;align-items:center;gap:10px}
+.word .em{font-size:1.9em;line-height:1}
+.word .pv{font-family:'Unbounded',sans-serif;font-weight:700;font-size:1.12em}
+.pv .pt{color:var(--c)}
+.word .ipa{color:var(--soft);font-size:.86em}
+.word .pat{font-size:.92em}
+.word .pat i{color:var(--soft)}
+.tag{display:inline-block;font-size:.72em;font-weight:800;border-radius:99px;padding:1px 9px;margin-top:2px;align-self:flex-start}
+.tag.sep{background:#e6f1fb;color:#235a8c}
+.tag.ins{background:#fbe9f4;color:#84306f}
+.tag.no{background:#eef0e4;color:#4f5a22}
+.word .tr{font-weight:700;margin-top:2px}
+.word .ex{border-top:1px dashed var(--line);margin-top:6px;padding-top:6px;font-size:.93em}
+.say{border:0;background:#f2ecff;border-radius:12px;min-width:44px;min-height:44px;font-size:1.1em;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.say:hover{background:#e6ddff}
+.say.sm{min-width:36px;min-height:36px;font-size:.95em;border-radius:10px;vertical-align:middle}
+.top .say{margin-left:auto}
+
+.careful{background:#fff8e8;border:2px solid #f2d79c;border-radius:var(--r);padding:16px;margin-top:18px}
+.careful h3{font-size:1.05rem;margin-bottom:8px}
+.careful ol{margin:0;padding-left:1.25em;display:grid;gap:10px}
+.careful li{padding-left:2px}
+.careful .eg{display:block;margin-top:3px}
+.yes{color:var(--ok);font-weight:800}
+.no{color:var(--bad);font-weight:800;text-decoration:line-through;text-decoration-thickness:2px}
+.hl{background:#ffe7a8;border-radius:4px;padding:0 3px}
+
+/* story */
+.story{font-size:1.06em;line-height:1.75}
+.story p{margin:0 0 12px}
+.gl{border:0;background:color-mix(in srgb,var(--c) 16%,#fff);border-bottom:3px solid var(--c);border-radius:6px;padding:0 4px;font-weight:800;min-height:30px}
+.gloss{background:#f4f1fb;color:var(--soft);border-radius:6px;padding:1px 6px;margin-left:3px;font-size:.88em;font-weight:700}
+.storyhead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.storyhead h3{font-size:1.15rem}
+
+/* buttons */
+.btn{border:0;border-radius:14px;min-height:46px;padding:9px 16px;font-weight:800;background:var(--navy);color:#fff;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;line-height:1.2;text-align:center}
+.btn.alt{background:#fff;color:var(--navy);border:2px solid var(--navy)}
+.btn.soft{background:#efe8da;color:var(--ink)}
+.btn.coral{background:var(--coral)}
+.btn.teal{background:var(--teal)}
+.btn.plum{background:var(--plum)}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+
+/* flashcards */
+.fcwrap{max-width:520px;margin:0 auto}
+.fctop{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap;font-weight:700;font-size:.9em}
+.flip{perspective:1200px;height:300px;cursor:pointer;margin-bottom:12px}
+.flip .inner{position:relative;width:100%;height:100%;transition:transform .55s;transform-style:preserve-3d}
+.flip.flipped .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:22px;box-shadow:var(--shadow);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:18px;background:var(--card);border:3px solid var(--c)}
+.face.back{transform:rotateY(180deg);background:color-mix(in srgb,var(--c) 9%,#fff)}
+.face .big{font-family:'Unbounded',sans-serif;font-size:1.6rem;font-weight:700;margin:6px 0}
+.face .bigru{font-size:1.35rem;font-weight:800;margin:6px 0}
+.face .em{font-size:3rem;line-height:1}
+.face .exs{font-size:.95em;margin-top:8px}
+.face .hint{position:absolute;bottom:10px;font-size:.75em;color:var(--soft)}
+.face .say{position:absolute;top:10px;right:10px}
+.fcnav{display:grid;grid-template-columns:auto 1fr auto;gap:8px;margin-bottom:8px}
+.fcknow{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.fcknow .btn{width:100%}
+.btn.know{background:var(--ok)}
+.btn.learn{background:var(--mustard)}
+.fcopts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center}
+.check{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:700;font-size:.92em}
+.check input{width:22px;height:22px;accent-color:var(--teal)}
+.kbar{height:10px;background:#e9dfcd;border-radius:99px;overflow:hidden;margin:4px 0 14px}
+.kbar i{display:block;height:100%;background:var(--ok);width:0;transition:width .3s}
+.alldone{text-align:center;padding:40px 16px}
+
+/* exercises */
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.chip{border:2px solid var(--line);background:var(--card);border-radius:12px;min-height:44px;min-width:44px;padding:4px 10px;font-weight:800;font-size:.85em;line-height:1.1}
+.chip small{display:block;font-size:.72em;color:var(--soft);font-weight:700}
+.chip[aria-current="true"]{border-color:var(--navy);background:var(--navy);color:#fff}
+.chip[aria-current="true"] small{color:#d9d6f2}
+.chip.full{border-color:var(--ok)}
+.exhead{margin-bottom:14px}
+.exnum{display:inline-block;background:var(--mustard);color:#fff;font-weight:800;border-radius:99px;padding:1px 10px;font-size:.8em;margin-bottom:6px}
+.exhead h2{font-size:1.25rem}
+.instr{background:#efe9dc;border-radius:12px;padding:9px 12px;margin-top:10px;font-size:.95em}
+.item{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:14px;margin-bottom:12px;display:flex;gap:10px;align-items:flex-start}
+.qn{flex:none;width:30px;height:30px;border-radius:50%;background:var(--navy);color:#fff;font-weight:800;font-size:.85em;display:flex;align-items:center;justify-content:center;margin-top:2px}
+.qb{flex:1;min-width:0}
+.q{font-weight:700;font-size:1.02em}
+.blank{display:inline-block;min-width:3.2em;border-bottom:2.5px solid var(--ink);margin:0 2px}
+.opts{display:grid;gap:8px;margin-top:10px;grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
+.opts.wide{grid-template-columns:1fr}
+.opt{border:2px solid var(--line);background:#fffdf8;border-radius:14px;min-height:46px;padding:8px 12px;font-weight:700;text-align:left}
+.opt:hover:not(:disabled){border-color:var(--navy)}
+.opt.right{background:var(--okbg);border-color:var(--ok);color:#16583a}
+.opt.wrong{background:var(--badbg);border-color:var(--bad);color:#8a2a25}
+.opt:disabled{cursor:default}
+.fb:empty{display:none}
+.fb{margin-top:10px}
+.fbmsg{border-radius:10px;padding:7px 11px;font-weight:800;display:inline-block}
+.fbmsg.ok{background:var(--okbg);color:var(--ok)}
+.fbmsg.bad{background:var(--badbg);color:var(--bad)}
+.fbmsg.warn{background:var(--warnbg);color:var(--warn)}
+.why{margin-top:6px;font-size:.92em;color:#3d3a66;background:#f5f2fb;border-radius:10px;padding:7px 11px}
+.selfbtn{margin-top:8px;border:2px dashed var(--teal);background:#fff;border-radius:12px;min-height:44px;padding:6px 12px;font-weight:800;color:var(--teal)}
+
+.tw{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.tw input{flex:1 1 200px;min-width:0;border:2px solid var(--line);border-radius:12px;min-height:46px;padding:8px 12px;font:inherit;font-weight:700;color:var(--ink);background:#fffdf8}
+.tw input:focus{border-color:var(--navy);outline:none;box-shadow:0 0 0 3px rgba(227,154,45,.35)}
+.tw .chk{border:0;border-radius:12px;min-height:46px;padding:6px 14px;background:var(--navy);color:#fff;font-weight:800}
+.tw.ok input{border-color:var(--ok);background:var(--okbg)}
+.tw.bad input{border-color:var(--bad);background:var(--badbg)}
+.tw.try input{border-color:var(--mustard);background:var(--warnbg)}
+.tw.inline{display:inline-flex;margin:3px 2px;gap:4px;flex-wrap:nowrap;vertical-align:middle;max-width:100%}
+.tw.inline input{flex:0 1 auto;min-height:40px;padding:4px 8px;max-width:calc(100vw - 110px)}
+.tw.inline .chk{min-height:40px;min-width:40px;padding:4px 10px}
+.gaptext{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:16px;line-height:2.25;font-size:1.03em}
+.gaptext h3{font-size:1.05rem;line-height:1.3;margin-bottom:4px}
+.gn{font-weight:800;color:var(--plum);font-size:.75em;margin-right:1px}
+.cue{color:var(--soft);font-size:.86em;font-weight:700;white-space:nowrap}
+.gapfb{margin-top:10px}
+.gapfb .fb{margin-top:6px}
+
+.audio{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.audio .btn{min-height:44px;padding:6px 14px}
+
+/* match */
+.match{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mcol{display:flex;flex-direction:column;gap:8px}
+.mt{border:2px solid var(--line);background:var(--card);border-radius:14px;min-height:52px;padding:8px 10px;font-weight:800;text-align:left;font-size:.95em;line-height:1.25;box-shadow:var(--shadow)}
+.mt.r{font-weight:700}
+.mt.sel{border-color:var(--navy);background:#eeeaff}
+.mt.done{border-color:var(--c);background:color-mix(in srgb,var(--c) 15%,#fff);cursor:default}
+.mt.shake{animation:shake .35s;border-color:var(--bad);background:var(--badbg)}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.mtip{margin-top:10px;font-weight:700}
+
+/* builder */
+.ans{min-height:56px;border:2px dashed #cfc3ae;border-radius:14px;padding:6px;display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;background:#fffdf8}
+.bank{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.tile{border:0;border-radius:11px;min-height:44px;padding:6px 12px;font-weight:800;background:#e9e3ff;color:var(--ink);box-shadow:0 2px 0 #c9bff0}
+.ans .tile{background:#fff1d6;box-shadow:0 2px 0 #ebcf96}
+.ans.ok{border-style:solid;border-color:var(--ok);background:var(--okbg)}
+.ans.bad{border-style:solid;border-color:var(--bad);background:var(--badbg)}
+.btn.sm{min-height:44px;padding:6px 12px;font-size:.92em}
+
+/* writing */
+.wq textarea{width:100%;min-height:120px;border:2px solid var(--line);border-radius:12px;padding:10px 12px;font:inherit;color:var(--ink);background:#fffdf8;resize:vertical;margin-top:8px}
+.wq textarea:focus{border-color:var(--navy);outline:none}
+.wmeta{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin-top:6px;font-size:.8em}
+.pvchip{border-radius:99px;padding:1px 8px;background:#eee9df;color:#8b8577;font-weight:800}
+.pvchip.on{background:var(--c);color:#fff}
+
+.exnav{display:flex;justify-content:space-between;gap:8px;margin-top:18px}
+
+/* results */
+.score{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.ring{width:118px;height:118px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--ok) calc(var(--p)*1%),#e9dfcd 0);flex:none}
+.ring div{width:92px;height:92px;border-radius:50%;background:#fff;display:grid;place-items:center;text-align:center;font-family:'Unbounded',sans-serif;font-weight:700;font-size:1.25rem;line-height:1.1}
+.ring small{display:block;font-family:'Nunito';font-size:.6em;color:var(--soft)}
+table{width:100%;border-collapse:collapse;font-size:.93em}
+td,th{padding:7px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+td.n{text-align:right;white-space:nowrap;font-weight:800}
+.mist{display:grid;gap:8px}
+.mist div{border-left:4px solid var(--coral);background:#fffaf6;border-radius:8px;padding:6px 10px;font-size:.92em}
+.send{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin-top:10px}
+.send .btn{width:100%}
+.mail{user-select:all;font-weight:800;background:#efe9dc;border-radius:8px;padding:2px 8px;word-break:break-all}
+.confirm{background:var(--badbg);border:2px solid var(--bad);border-radius:14px;padding:12px;margin-top:10px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 16px;border-radius:12px;font-weight:800;z-index:50;max-width:calc(100% - 32px);text-align:center}
+pre.report{white-space:pre-wrap;word-break:break-word;font:13px/1.45 ui-monospace,Menlo,Consolas,monospace;background:#f7f3ea;border-radius:12px;padding:12px;max-height:300px;overflow:auto}
+footer{text-align:center;color:var(--soft);font-size:.8em;padding:10px 16px 30px}
+
+@media (max-width:420px){
+  body{font-size:16px}
+  .match{gap:7px}
+  .tab b{font-size:.8em}
+  .tab small{font-size:.66em}
+  .tabs{gap:2px}
+  .howto li{font-size:.8em;padding:6px 8px}
+  .mt{font-size:.88em;padding:7px 8px}
+  .flip{height:290px}
+  .face .big{font-size:1.4rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <svg class="threads" viewBox="0 0 900 260" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M-10 60 C 200 10, 320 200, 520 120 S 820 40, 920 140" stroke="#e2554f" stroke-width="5" fill="none"/>
+    <path d="M-10 200 C 180 120, 360 250, 560 180 S 780 60, 920 90" stroke="#e39a2d" stroke-width="5" fill="none"/>
+    <path d="M-10 130 C 120 220, 380 40, 600 60 S 800 220, 920 210" stroke="#4f9c80" stroke-width="5" fill="none"/>
+    <path d="M100 -10 C 160 100, 260 180, 330 270" stroke="#93387e" stroke-width="5" fill="none"/>
+    <path d="M760 -10 C 700 90, 820 170, 700 270" stroke="#3d7fc0" stroke-width="5" fill="none"/>
+    <circle cx="520" cy="120" r="9" fill="#e2554f"/><circle cx="560" cy="180" r="9" fill="#e39a2d"/><circle cx="600" cy="60" r="9" fill="#4f9c80"/><circle cx="330" cy="250" r="9" fill="#93387e"/>
+  </svg>
+  <div class="wrap">
+    <div class="kicker"><span>Pre-Intermediate</span><span>Vocabulary · Лексика</span><span>Phrasal verbs · Фразовые глаголы</span></div>
+    <h1>Friends who’ve got your back</h1>
+    <p class="sub">Друзья, на которых можно положиться · 8 phrasal verbs about relationships</p>
+    <div class="hi">
+      <b id="hello">Hi, Nastya! 👋</b>
+      <div class="namebox"><label for="nameIn">Your name<br>Твоё имя</label><input id="nameIn" type="text" autocomplete="off"></div>
+    </div>
+    <ol class="howto">
+      <li><b>1 · Words</b><span>Слова: послушай и прочитай</span></li>
+      <li><b>2 · Story</b><span>Текст: нажимай на цветные фразы</span></li>
+      <li><b>3 · Cards</b><span>Карточки: выучи слова</span></li>
+      <li><b>4 · Exercises</b><span>10 упражнений</span></li>
+      <li><b>5 · Results</b><span>Итоги: отправь учителю</span></li>
+    </ol>
+  </div>
+</header>
+
+<div class="navbar">
+  <div class="wrap">
+    <div class="tabs" role="tablist" aria-label="Sections">
+      <button class="tab" role="tab" data-tab="words"><b>Words</b><small>Слова</small></button>
+      <button class="tab" role="tab" data-tab="story"><b>Story</b><small>Текст</small></button>
+      <button class="tab" role="tab" data-tab="cards"><b>Cards</b><small>Карточки</small><span class="badge" id="cardBadge" hidden></span></button>
+      <button class="tab" role="tab" data-tab="ex"><b>Exercises</b><small>Упражнения</small><span class="badge" id="exBadge" hidden></span></button>
+      <button class="tab" role="tab" data-tab="results"><b>Results</b><small>Итоги</small></button>
+    </div>
+    <div class="prog"><span id="progTxt">0/0</span><div class="bar"><i id="progBar"></i></div><span id="scoreTxt">★ 0</span></div>
+  </div>
+</div>
+
+<main class="wrap">
+  <!-- WORDS -->
+  <section class="panel" id="p-words" role="tabpanel">
+    <div class="sechead">
+      <h2>8 phrasal verbs: friends and family</h2>
+      <p class="ru">8 фразовых глаголов про друзей и близких. Нажми 🔊, чтобы послушать.</p>
+    </div>
+    <div class="wgrid" id="wordGrid"></div>
+    <div class="careful" id="careful"></div>
+    <div class="row" style="margin-top:16px"><button class="btn" data-go="story">Next: Story → · Дальше: текст</button></div>
+  </section>
+
+  <!-- STORY -->
+  <section class="panel" id="p-story" role="tabpanel">
+    <div class="sechead">
+      <h2>Read the story</h2>
+      <p class="ru">Прочитай текст. Нажми на цветную фразу — увидишь перевод.</p>
+    </div>
+    <div class="card">
+      <div class="storyhead"><h3>My friend Lena</h3><button class="btn soft sm" id="readStory">🔊 Listen · Слушать</button><button class="btn soft sm" id="stopStory">⏹ Stop</button></div>
+      <div class="story" id="story"></div>
+    </div>
+    <div class="row"><button class="btn" data-go="cards">Next: Flashcards → · Дальше: карточки</button></div>
+  </section>
+
+  <!-- CARDS -->
+  <section class="panel" id="p-cards" role="tabpanel">
+    <div class="sechead">
+      <h2>Flashcards</h2>
+      <p class="ru">Карточки. Нажми на карточку, чтобы перевернуть. Отмечай: «Знаю» или «Ещё учу».</p>
+    </div>
+    <div class="fcwrap">
+      <div class="fctop"><span id="fcCount">1 / 8</span><span id="fcKnown">Known · Знаю: 0/8</span></div>
+      <div class="kbar"><i id="fcBar"></i></div>
+      <div id="fc"></div>
+      <div class="fcopts">
+        <button class="btn soft sm" id="fcShuffle">🔀 Shuffle · Перемешать</button>
+        <button class="btn soft sm" id="fcDir">EN → RU</button>
+        <label class="check"><input type="checkbox" id="fcOnly"> Only words I’m learning · Только те, что учу</label>
+      </div>
+      <div class="row" style="justify-content:center;margin-top:16px"><button class="btn" data-go="ex">Next: Exercises → · Дальше: упражнения</button></div>
+    </div>
+  </section>
+
+  <!-- EXERCISES -->
+  <section class="panel" id="p-ex" role="tabpanel">
+    <div class="chips" id="chips"></div>
+    <div id="exBody"></div>
+    <div class="exnav"><button class="btn alt" id="prevEx">← Back · Назад</button><button class="btn" id="nextEx">Next · Дальше →</button></div>
+  </section>
+
+  <!-- RESULTS -->
+  <section class="panel" id="p-results" role="tabpanel">
+    <div id="resBody"></div>
+  </section>
+</main>
+<footer>Homework for Nastya · Made with care by your teacher 💛</footer>
+
+<script>
+/* =========================================================
+   DATA — edit words, story and exercises here
+   ========================================================= */
+const STUDENT = 'Nastya';
+const STUDENT_RU = 'Настя';
+const TEACHER = 'ulchik2211@gmail.com';
+const TITLE = 'Friends & phrasal verbs';
+const TITLE_RU = 'Друзья и фразовые глаголы';
+const LEVEL = 'Pre-Intermediate';
+const KEY = 'nastya-friends-phrasal-verbs-2-v1';
+const COLORS = ['#4f9c80','#e2554f','#e39a2d','#8c8aa3','#1f1c4d','#2d7b84','#93387e','#c9821f'];
+
+const WORDS = [
+  {en:'depend on', v:'depend', p:'on', pat:'depend on <i>someone</i>', ipa:'/dɪˈpend ɒn/', ru:'полагаться на, рассчитывать на (кого-то)', short:'положиться на кого-то', emoji:'🤝', kind:'ins',
+   ex:'Emma knows she can always depend on Sophie.', exRu:'Эмма знает, что всегда может положиться на Софи.'},
+  {en:'help out', v:'help', p:'out', pat:'help <i>someone</i> out', ipa:'/ˌhelp ˈaʊt/', ru:'помогать, выручать (в трудной ситуации)', short:'выручить, помочь', emoji:'🛍️', kind:'sep',
+   ex:'Mario has difficulty walking, so Katya helps him out by doing his shopping.', exRu:'Марио трудно ходить, поэтому Катя выручает его — ходит за него в магазин.'},
+  {en:'cheer up', v:'cheer', p:'up', pat:'cheer <i>someone</i> up', ipa:'/ˌtʃɪər ˈʌp/', ru:'подбадривать, поднимать настроение', short:'подбодрить', emoji:'😊', kind:'sep',
+   ex:'When Yun Han is sad, Esme always knows how to cheer her up.', exRu:'Когда Юн Хан грустно, Эсме всегда знает, как её подбодрить.'},
+  {en:'pick up', v:'pick', p:'up', pat:'pick <i>someone</i> up (from…)', ipa:'/ˌpɪk ˈʌp/', ru:'забирать (кого-то откуда-то), заезжать за (кем-то)', short:'забрать (кого-то)', emoji:'🚗', kind:'sep',
+   ex:'Johannes sometimes picks Olivia’s children up from school.', exRu:'Йоханнес иногда забирает детей Оливии из школы.'},
+  {en:'fall out', v:'fall', p:'out', pat:'fall out (with <i>someone</i>) · fell – fallen', ipa:'/ˌfɔːl ˈaʊt/', ru:'поссориться (с кем-то)', short:'поссориться', emoji:'😤', kind:'no',
+   ex:'Lewis and Yazeed fell out with each other about money.', exRu:'Льюис и Язид поссорились из-за денег.'},
+  {en:'calm down', v:'calm', p:'down', pat:'calm <i>someone</i> down · Calm down!', ipa:'/ˌkɑːm ˈdaʊn/', ru:'успокаивать; calm down — успокоиться', short:'успокоить(ся)', emoji:'😌', kind:'sep',
+   ex:'Sven gets angry quite easily, but Natalia is great at calming him down.', exRu:'Свен легко злится, но Наталья отлично умеет его успокаивать.'},
+  {en:'look up to', v:'look', p:'up to', pat:'look up to <i>someone</i>', ipa:'/ˌlʊk ˈʌp tə/', ru:'уважать, восхищаться (кем-то), равняться на', short:'восхищаться, уважать', emoji:'⭐', kind:'ins',
+   ex:'Tomasz has always looked up to Doris because she has achieved so much.', exRu:'Томаш всегда восхищался Дорис, потому что она многого добилась.'},
+  {en:'invite over', v:'invite', p:'over', pat:'invite <i>someone</i> over', ipa:'/ɪnˌvaɪt ˈəʊvə/', ru:'приглашать к себе (домой) в гости', short:'пригласить к себе', emoji:'🏠', kind:'sep',
+   ex:'Meera often invites her friends over because she loves cooking for them.', exRu:'Мира часто приглашает друзей к себе, потому что любит для них готовить.'}
+];
+const KIND = {sep:['separable','можно разделить'], ins:['inseparable','нельзя разделить'], no:['no object','без дополнения']};
+
+const CAREFUL = `
+<h3>⚠️ Careful with these · Будь внимательна!</h3>
+<ol>
+<li><b>Pronouns go in the middle.</b> <span class="ru">Если дополнение — местоимение (me, you, him, her, us, them), оно стоит <u>между</u> глаголом и частицей:</span>
+  <span class="eg"><span class="yes">cheer her up</span> · <span class="yes">pick them up</span> · <span class="yes">calm him down</span> · <span class="yes">invite us over</span> · <span class="yes">help me out</span><br><span class="no">cheer up her</span> <span class="no">pick up them</span></span>
+  <span class="ru">С существительным можно и так, и так: <span class="yes">pick up the children</span> = <span class="yes">pick the children up</span>.</span></li>
+<li><b>These never split.</b> <span class="ru">Эти глаголы не разделяются — дополнение всегда после:</span>
+  <span class="eg"><span class="yes">depend on her</span> · <span class="yes">look up to him</span> · <span class="yes">fall out with them</span></span></li>
+<li><b>depend <span class="hl">ON</span></b>, not <span class="no">depend from</span>. <span class="ru">По-русски «зависеть <b>от</b>», но по-английски — <b>on</b>: It depends on the weather.</span></li>
+<li><b>fall – <span class="hl">fell</span> – fallen</b> <span class="ru">— неправильный глагол: <span class="yes">We fell out.</span> <span class="no">We falled out.</span> Поссориться <b>с кем-то</b> = fall out <b>with</b> someone; <b>из-за чего-то</b> = fall out <b>about</b> something.</span></li>
+<li><b>look up to ≠ look up.</b> <span class="ru"><b>look up to</b> my mum = восхищаться мамой; <b>look up</b> a word = найти слово (в словаре); <b>look up</b> = поднять глаза.</span></li>
+<li><b>Two meanings without an object.</b> <span class="ru"><b>Calm down!</b> = Успокойся! <b>Cheer up!</b> = Не грусти! Взбодрись!</span></li>
+<li><b>invite someone over</b> <span class="ru">= пригласить к <b>себе домой</b>. Не нужно добавлять «to my home»: <span class="yes">I invited them over for dinner.</span></span></li>
+<li><b>Pronunciation.</b> <span class="ru">В <b>calm</b> буква <b>l</b> не читается: /kɑːm/. Ударение обычно на частице: pick <b>UP</b>, calm <b>DOWN</b>.</span></li>
+</ol>`;
+
+/* story: [[phrase|translation|word index]] */
+const STORY = [
+  "I’ve known Lena since we were seven, and she is the person I [[depend on|полагаюсь на|0]] most. Last winter I was ill for two weeks, and she really [[helped me out|выручила меня|1]]: she did my shopping and walked my dog.",
+  "Lena always knows how to [[cheer me up|поднять мне настроение|2]]. She sends me silly videos and takes me out for ice cream. On Fridays she [[picks my little brother up|забирает моего младшего брата|3]] from school, because my parents work late.",
+  "Of course, we don’t always agree. Last year we [[fell out|поссорились|4]] about a party, but we talked and [[sorted things out|всё уладили|-1]]. When I get stressed before exams, Lena [[calms me down|успокаивает меня|5]].",
+  "I really [[look up to|восхищаюсь, уважаю|6]] her because she is kind and brave. Once a month she [[invites us over|приглашает нас к себе|7]] and cooks pasta for everyone."
+];
+
+/* expand "{a|b}" variants into a list of strings */
+function expand(s){ const m=s.match(/\{([^{}]*)\}/); if(!m) return [s]; return m[1].split('|').flatMap(o=>expand(s.replace(m[0],o))); }
+
+const EXERCISES = [
+  {id:'match', type:'match', title:'Match the phrasal verbs', ru:'Соедини фразовый глагол с переводом',
+   instr:'Tap a phrasal verb on the left, then its translation on the right.', instrRu:'Нажми на фразовый глагол слева, затем на его перевод справа.',
+   pairs: WORDS.map(w=>({l:w.en, r:w.short}))},
+
+  {id:'tf', type:'mc', noShuffle:true, title:'Story check: true or false?', ru:'Проверь себя по тексту: верно или неверно?',
+   instr:'Read “My friend Lena” (tab Story) and decide.', instrRu:'Прочитай «My friend Lena» (вкладка «Текст») и реши.',
+   items:[
+    {q:'The writer met Lena at university.', opts:['True · Верно','False · Неверно'], a:'False · Неверно', why:'They have known each other since they were seven. · Они знакомы с семи лет.'},
+    {q:'Lena did the writer’s shopping when the writer was ill.', opts:['True · Верно','False · Неверно'], a:'True · Верно', why:'“She helped me out: she did my shopping and walked my dog.”'},
+    {q:'Lena picks the writer’s little brother up from school on Fridays.', opts:['True · Верно','False · Неверно'], a:'True · Верно', why:'“On Fridays she picks my little brother up from school.”'},
+    {q:'After the argument, they stopped being friends.', opts:['True · Верно','False · Неверно'], a:'False · Неверно', why:'They fell out, but they talked and sorted things out. · Они поссорились, но потом всё уладили.'},
+    {q:'Lena invites her friends over every week.', opts:['True · Верно','False · Неверно'], a:'False · Неверно', why:'Once a month, not every week. · Раз в месяц, а не каждую неделю.'},
+    {q:'The writer thinks Lena is kind and brave.', opts:['True · Верно','False · Неверно'], a:'True · Верно', why:'“I really look up to her because she is kind and brave.”'}
+   ]},
+
+  {id:'particle', type:'mc', title:'Choose the missing word', ru:'Выбери пропущенное слово (частицу или предлог)',
+   instr:'Which word completes the phrasal verb?', instrRu:'Какое слово дополняет фразовый глагол?',
+   items:[
+    {q:'Can you pick me ___ from the station at six?', opts:['up','out','on','over'], a:'up', say:'Can you pick me up from the station at six?', why:'pick someone up = забрать кого-то.'},
+    {q:'Don’t worry, you can always depend ___ me.', opts:['on','from','of','to'], a:'on', say:'Don’t worry, you can always depend on me.', why:'depend ON — не from, хотя по-русски «зависеть ОТ».'},
+    {q:'She was sad, so we took her to the cinema to cheer her ___.', opts:['up','down','out','over'], a:'up', say:'She was sad, so we took her to the cinema to cheer her up.', why:'cheer someone up = подбодрить. Up — настроение «вверх».'},
+    {q:'Calm ___! It’s only a small problem.', opts:['down','up','out','on'], a:'down', say:'Calm down! It’s only a small problem.', why:'Calm down! = Успокойся!'},
+    {q:'My neighbour is old, so I often help her ___ with the shopping.', opts:['out','down','over','to'], a:'out', say:'My neighbour is old, so I often help her out with the shopping.', why:'help someone out = выручить, помочь.'},
+    {q:'Let’s invite the Petrovs ___ for dinner on Saturday.', opts:['over','down','on','with'], a:'over', say:'Let’s invite the Petrovs over for dinner on Saturday.', why:'invite someone over = пригласить к себе домой.'},
+    {q:'Max fell out ___ his best friend about a girl.', opts:['with','to','on','at'], a:'with', say:'Max fell out with his best friend about a girl.', why:'fall out WITH someone = поссориться С кем-то.'},
+    {q:'I really look up ___ my older sister.', opts:['to','on','with','from'], a:'to', say:'I really look up to my older sister.', why:'look up TO someone = восхищаться кем-то, равняться на кого-то.'},
+    {q:'Last year Kate and her sister fell ___ and didn’t speak for a month.', opts:['out','up','on','to'], a:'out', say:'Last year Kate and her sister fell out and didn’t speak for a month.', why:'fall out = поссориться.'}
+   ]},
+
+  {id:'situ', type:'mc', title:'What’s happening?', ru:'Что происходит? Выбери фразовый глагол',
+   instr:'Read the situation and choose the phrasal verb that describes it.', instrRu:'Прочитай ситуацию и выбери фразовый глагол, который её описывает.',
+   items:[
+    {q:'Anna’s car is broken, so every morning her friend drives to her house and takes her to work.', opts:['pick up','fall out','look up to','calm down'], a:'pick up', say:'Her friend picks her up every morning.', why:'Her friend <b>picks her up</b>. · Подруга заезжает за ней.'},
+    {q:'Oleg is very nervous before his exam. His mum talks to him quietly and makes him a cup of tea.', opts:['calm down','invite over','pick up','fall out'], a:'calm down', say:'His mum calms him down.', why:'His mum <b>calms him down</b>. · Мама его успокаивает.'},
+    {q:'Kate and Mia had a big argument and stopped talking to each other.', opts:['fall out','cheer up','depend on','invite over'], a:'fall out', say:'Kate and Mia fell out.', why:'They <b>fell out</b>. · Они поссорились.'},
+    {q:'Ben thinks his grandfather is a wonderful person and wants to be like him.', opts:['look up to','pick up','calm down','help out'], a:'look up to', say:'Ben looks up to his grandfather.', why:'Ben <b>looks up to</b> his grandfather. · Бен восхищается дедушкой.'},
+    {q:'Lisa is sad because she failed her driving test. Her friends tell her jokes and buy her a cake.', opts:['cheer up','fall out','pick up','depend on'], a:'cheer up', say:'Her friends cheer her up.', why:'Her friends <b>cheer her up</b>. · Друзья её подбадривают.'},
+    {q:'Sam is moving to a new flat. His brother comes for the day and carries boxes for him.', opts:['help out','look up to','fall out','calm down'], a:'help out', say:'His brother helps him out.', why:'His brother <b>helps him out</b>. · Брат его выручает.'},
+    {q:'Whenever Dasha has a problem, she knows her sister will always be there for her.', opts:['depend on','invite over','pick up','fall out'], a:'depend on', say:'Dasha can always depend on her sister.', why:'Dasha can always <b>depend on</b> her sister. · Даша может положиться на сестру.'},
+    {q:'Every Friday, Tom asks his friends to come to his flat and play board games.', opts:['invite over','depend on','calm down','look up to'], a:'invite over', say:'Tom invites his friends over every Friday.', why:'Tom <b>invites his friends over</b>. · Том приглашает друзей к себе.'}
+   ]},
+
+  {id:'correct', type:'mc', wide:true, title:'Choose the correct sentence', ru:'Выбери правильное предложение',
+   instr:'Only one sentence is correct. Watch the word order!', instrRu:'Правильное только одно. Следи за порядком слов!',
+   items:[
+    {ru:'Папа всегда меня подбадривает.', opts:['My dad always cheers me up.','My dad always cheers up me.'], a:'My dad always cheers me up.', why:'Pronoun in the middle: cheer <b>me</b> up. · Местоимение — между глаголом и частицей.'},
+    {ru:'Можешь забрать их в пять?', opts:['Can you pick them up at five?','Can you pick up them at five?'], a:'Can you pick them up at five?', why:'Pronoun in the middle: pick <b>them</b> up. · Местоимение — в середину.'},
+    {ru:'Я всегда могу положиться на брата.', opts:['I can always depend on my brother.','I can always depend from my brother.','I can always depend of my brother.'], a:'I can always depend on my brother.', why:'depend <b>on</b> — не from и не of.'},
+    {ru:'Мы поссорились в прошлом году.', opts:['We fell out last year.','We falled out last year.','We fall out last year.'], a:'We fell out last year.', why:'fall – <b>fell</b> – fallen: неправильный глагол. Last year → Past Simple.'},
+    {ru:'Она очень уважает свою учительницу.', opts:['She really looks up to her teacher.','She really looks her teacher up to.','She really looks up her teacher.'], a:'She really looks up to her teacher.', why:'look up to — не разделяется. А «look up her teacher» значит «найти учительницу (например, в интернете)».'},
+    {ru:'Давай пригласим их к себе сегодня вечером.', opts:['Let’s invite them over tonight.','Let’s invite over them tonight.'], a:'Let’s invite them over tonight.', why:'Pronoun in the middle: invite <b>them</b> over.'},
+    {ru:'Я поссорилась с лучшей подругой.', opts:['I fell out with my best friend.','I fell out my best friend.','I fell out to my best friend.'], a:'I fell out with my best friend.', why:'fall out <b>with</b> someone = поссориться <b>с</b> кем-то.'},
+    {ru:'Успокойся! Всё в порядке.', opts:['Calm down! Everything is OK.','Calm you down! Everything is OK.','Calm up! Everything is OK.'], a:'Calm down! Everything is OK.', why:'Calm down! = Успокойся! Без «you».'}
+   ]},
+
+  {id:'listen', type:'listen', title:'Listen and type', ru:'Послушай и напиши',
+   instr:'Press ▶, listen and type the missing words.', instrRu:'Нажми ▶, послушай и напиши пропущенные слова.',
+   items:[
+    {audio:'Can you pick me up at seven?', q:'Can you ________ at seven?', accept:['pick me up'], model:'pick me up', hint:'3 words · 3 слова: «забрать меня»'},
+    {audio:'I really look up to my mum.', q:'I really ________ my mum.', accept:['look up to'], model:'look up to', hint:'3 words · 3 слова: «восхищаюсь»'},
+    {audio:'Please calm down. It’s not a big problem.', q:'Please ________. It’s not a big problem.', accept:['calm down'], model:'calm down', hint:'2 words · 2 слова: «успокойся». В calm буква l не читается.'},
+    {audio:'We fell out last summer.', q:'We ________ last summer.', accept:['fell out'], model:'fell out', hint:'2 words, Past Simple · 2 слова: «поссорились»'},
+    {audio:'You can always depend on me.', q:'You can always ________ me.', accept:['depend on'], model:'depend on', hint:'2 words · 2 слова: «положиться на»'},
+    {audio:'Let’s invite Masha over.', q:'Let’s ________.', accept:['invite masha over'], model:'invite Masha over', hint:'3 words · 3 слова: «пригласим Машу к себе»'}
+   ]},
+
+  {id:'build', type:'build', title:'Build the sentence', ru:'Собери предложение',
+   instr:'Tap the words in the right order. Tap a word again to remove it.', instrRu:'Нажимай на слова в правильном порядке. Нажми ещё раз, чтобы убрать слово.',
+   items:[
+    {ru:'Мои друзья всегда меня подбадривают.', tiles:['My','friends','always','cheer','me','up'], accept:['my friends always cheer me up'], model:'My friends always cheer me up.', hint:'Местоимение — в середину: cheer … up.'},
+    {ru:'Можешь забрать детей из школы?', tiles:['Can','you','pick','the kids','up','from school?'], accept:['can you pick the kids up from school','can you pick up the kids from school'], model:'Can you pick the kids up from school?', hint:'Question: Can + you + verb… · Вопрос начинается с Can.'},
+    {ru:'Я восхищаюсь своей бабушкой.', tiles:['I','look','up','to','my grandmother'], accept:['i look up to my grandmother'], model:'I look up to my grandmother.', hint:'look up to — три слова подряд.'},
+    {ru:'В прошлом году они поссорились друг с другом.', tiles:['They','fell','out','with','each other','last year'], accept:['they fell out with each other last year','last year they fell out with each other'], model:'They fell out with each other last year.', hint:'fall out with someone.'},
+    {ru:'Она пригласила нас к себе на ужин.', tiles:['She','invited','us','over','for dinner'], accept:['she invited us over for dinner'], model:'She invited us over for dinner.', hint:'Местоимение — в середину: invite … over.'},
+    {ru:'Никто не может успокоить его так, как сестра.', tiles:['Nobody','can','calm','him','down','like his sister'], accept:['nobody can calm him down like his sister'], model:'Nobody can calm him down like his sister.', hint:'calm … down: him — в середину.'},
+    {ru:'Пожалуйста, помоги мне с этой коробкой.', tiles:['Please','help','me','out','with this box'], accept:['please help me out with this box','help me out with this box please'], model:'Please help me out with this box.', hint:'help … out: me — в середину.'}
+   ]},
+
+  {id:'gaps', type:'gaps', title:'Complete the text', ru:'Дополни текст',
+   instr:'Write the phrasal verb + pronoun in the correct form. Press ✓ or Enter after each gap.', instrRu:'Напиши фразовый глагол с местоимением в нужной форме. После каждого пропуска нажми ✓ или Enter.',
+   heading:'My grandma',
+   text:'When I was little, my grandma {0} from school every day. I {1} because she is the kindest person I know. When I cried, she always knew how to {2}: she told me funny stories. When I was angry, she {3} with a cup of hot chocolate. Now I’m an adult, but I still {4} for good advice. Last month my brother and I {5} about money, but Grandma helped us to sort things out. Next Sunday she is going to {6} for lunch, and I will {7} in the kitchen.',
+   gaps:[
+    {cue:'pick up + me', accept:['picked me up','would pick me up','used to pick me up'], model:'picked me up', hint:'Past Simple: pick → picked. Местоимение — в середину: pick … up.'},
+    {cue:'look up to + her', accept:['look up to her','really look up to her','always look up to her'], model:'look up to her', hint:'Present Simple (I + verb). Look up to не разделяется.'},
+    {cue:'cheer up + me', accept:['cheer me up'], model:'cheer me up', hint:'After “how to” → base form. Местоимение — в середину: cheer … up.'},
+    {cue:'calm down + me', accept:['calmed me down','would calm me down','used to calm me down'], model:'calmed me down', hint:'Past Simple: calm → calmed. Местоимение — в середину.'},
+    {cue:'depend on + her', accept:['depend on her'], model:'depend on her', hint:'Present Simple after “I still”. Предлог — on (не from).'},
+    {cue:'fall out', accept:['fell out','fell out with each other'], model:'fell out', hint:'Неправильный глагол: fall – fell – fallen.'},
+    {cue:'invite over + us', accept:['invite us over'], model:'invite us over', hint:'After “going to” → base form. Местоимение — в середину: invite … over.'},
+    {cue:'help out + her', accept:['help her out'], model:'help her out', hint:'After “will” → base form. Местоимение — в середину: help … out.'}
+   ]},
+
+  {id:'translate', type:'type', self:true, title:'Translate into English', ru:'Переведи на английский',
+   instr:'Use the phrasal verbs. If your answer is different but also correct, press “My answer is also correct”.', instrRu:'Используй фразовые глаголы. Если твой вариант другой, но тоже верный, нажми «Мой ответ тоже верный».',
+   items:[
+    {ru:'Я всегда могу на тебя положиться.', accept:['i can always depend on you','i can depend on you always','i always can depend on you'], model:'I can always depend on you.', hint:'Use · Используй: depend on'},
+    {ru:'Вчера мы с Олей поссорились.', accept:[...expand('{olya|olia|olga} and i fell out yesterday'),...expand('yesterday {olya|olia|olga} and i fell out'),...expand('i fell out with {olya|olia|olga} yesterday'),...expand('yesterday i fell out with {olya|olia|olga}'),...expand('{me and olya|olya and me} fell out yesterday')], model:'Olya and I fell out yesterday.', hint:'«Мы с Олей» = Olya and I. Поссорились = fell out.'},
+    {ru:'Мама заберёт меня из школы.', accept:expand('{my |}{mum|mother} {will|is going to} pick me up from school'), model:'My mum will pick me up from school.', hint:'Future: will + pick … up. Местоимение — в середину.'},
+    {ru:'Успокойся! Всё хорошо.', accept:expand('calm down {everything is|it is} {ok|fine|all right|alright|good}'), model:'Calm down! Everything is OK.', hint:'Успокойся! = Calm down!'},
+    {ru:'Я очень уважаю своего дедушку.', accept:[...expand('i {really |}look up to my {grandfather|grandad|grandpa}'),...expand('i look up to my {grandfather|grandad|grandpa} {a lot|very much}')], model:'I really look up to my grandfather.', hint:'Уважать, восхищаться = look up to.'},
+    {ru:'Давай пригласим друзей к себе в субботу.', accept:[...expand('let us invite {our |my |}friends over on saturday'),...expand('on saturday let us invite {our |my |}friends over')], model:'Let’s invite our friends over on Saturday.', hint:'Let’s + invite … over. Дни недели — с большой буквы.'},
+    {ru:'Можешь меня выручить?', accept:expand('{can|could} you help me out'), model:'Can you help me out?', hint:'Выручить = help … out. Не забудь «?»'}
+   ]},
+
+  {id:'write', type:'write', title:'Your turn', ru:'Твоя очередь: напиши о себе',
+   instr:'Write 2–3 sentences for each question. Try to use the phrasal verbs! Your teacher will check this part.', instrRu:'Напиши 2–3 предложения на каждый вопрос. Используй фразовые глаголы! Эту часть проверит учитель.',
+   items:[
+    {q:'Who can you always depend on? Why?', ru:'На кого ты всегда можешь положиться? Почему?'},
+    {q:'Who do you look up to? What is special about this person?', ru:'Кем ты восхищаешься? Что особенного в этом человеке?'},
+    {q:'What do you do to cheer up a friend when they are sad?', ru:'Что ты делаешь, чтобы подбодрить друга, когда ему грустно?'},
+    {q:'Have you ever fallen out with a friend? What happened? Did you sort things out?', ru:'Ты когда-нибудь ссорилась с другом или подругой? Что случилось? Вы всё уладили?'}
+   ]}
+];
+
+/* patterns to spot the phrasal verbs in free writing */
+const PV_RX = [
+  /\bdepend(s|ed|ing)?\s+on\b/i,
+  /\bhelp(s|ed|ing)?\b(\s+[\w’']+){0,3}\s+out\b/i,
+  /\bcheer(s|ed|ing)?\b(\s+[\w’']+){0,3}\s+up\b/i,
+  /\bpick(s|ed|ing)?\b(\s+[\w’']+){0,4}\s+up\b/i,
+  /\b(fall|falls|fell|fallen|falling)\s+out\b/i,
+  /\bcalm(s|ed|ing)?\b(\s+[\w’']+){0,3}\s+down\b/i,
+  /\blook(s|ed|ing)?\s+up\s+to\b/i,
+  /\binvit(e|es|ed|ing)\b(\s+[\w’']+){0,4}\s+over\b/i
+];
+
+const PRAISE = ['Correct! · Верно!','Great job! · Отлично!','Well done! · Молодец!','Exactly! · Точно!','Perfect! · Идеально!','Super! · Супер!','Yes! · Да, верно!'];
+const NOPE = ['Not quite — try again · Почти! Попробуй ещё раз','Hmm, not yet — one more try · Ещё не совсем — ещё попытка','Close! Check the hint · Близко! Посмотри подсказку'];
+
+/* =========================================================
+   ENGINE
+   ========================================================= */
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+function h(tag,cls,html){const e=document.createElement(tag); if(cls) e.className=cls; if(html!=null) e.innerHTML=html; return e;}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function strip(s){return String(s).replace(/<[^>]+>/g,'');}
+
+/* storage with in-memory fallback */
+function blank(){return {name:STUDENT, tab:'words', cur:0, ex:{}, known:{}, writing:{}, card:{dir:'en', only:false, pos:0, order:null}};}
+function load(){ try{ const s=localStorage.getItem(KEY); if(s){ const o=JSON.parse(s); const b=blank(); return Object.assign(b,o,{card:Object.assign(b.card,o.card||{})}); } }catch(e){} return blank(); }
+let state=load();
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+function getRec(id,i){ return state.ex[id] && state.ex[id][i]; }
+function rec(id,i){ state.ex[id]=state.ex[id]||{}; return state.ex[id][i]=state.ex[id][i]||{tries:[],done:false,correct:false}; }
+
+/* speech */
+const TTS = typeof window!=='undefined' && 'speechSynthesis' in window && typeof SpeechSynthesisUtterance!=='undefined';
+let voice=null;
+function pickVoice(){ try{ const vs=speechSynthesis.getVoices(); voice=vs.find(v=>v.lang==='en-GB')||vs.find(v=>/^en[-_]GB/i.test(v.lang))||vs.find(v=>/^en/i.test(v.lang))||null; }catch(e){} }
+if(TTS){ pickVoice(); try{ speechSynthesis.onvoiceschanged=pickVoice; }catch(e){} }
+function speak(t,rate){ if(!TTS||!t) return; try{ speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(strip(t).replace(/_+/g,' ')); u.lang='en-GB'; if(voice) u.voice=voice; u.rate=rate||0.88; speechSynthesis.speak(u);}catch(e){} }
+function sayBtn(text,cls){ const b=h('button','say'+(cls?' '+cls:''),'🔊'); b.type='button'; b.setAttribute('aria-label','Listen: '+strip(text)); b.addEventListener('click',e=>{e.stopPropagation(); speak(text);}); if(!TTS) b.hidden=true; return b; }
+
+/* answer checking */
+const CONTR={"i'm":"i am","you're":"you are","we're":"we are","they're":"they are","he's":"he is","she's":"she is","it's":"it is","that's":"that is","everything's":"everything is","let's":"let us","don't":"do not","doesn't":"does not","didn't":"did not","can't":"cannot","won't":"will not","isn't":"is not","aren't":"are not","wasn't":"was not","weren't":"were not","haven't":"have not","hasn't":"has not","couldn't":"could not","wouldn't":"would not","shouldn't":"should not","i'll":"i will","you'll":"you will","we'll":"we will","they'll":"they will","he'll":"he will","she'll":"she will","i've":"i have","you've":"you have","we've":"we have","they've":"they have","i'd":"i would","mum's":"mum is"};
+function norm(s){
+  s=String(s).toLowerCase().replace(/[’‘`´]/g,"'").replace(/[“”«»]/g,'"');
+  s=s.replace(/[.,!?;:"()—–]/g,' ').replace(/\s+-\s+/g,' ');
+  s=s.replace(/\s+/g,' ').trim();
+  s=s.split(' ').map(w=>CONTR[w]||w).join(' ');
+  s=s.replace(/\bcan not\b/g,'cannot').replace(/\bokay\b/g,'ok').replace(/\bmom\b/g,'mum').replace(/\bgranddad\b/g,'grandad');
+  return s;
+}
+function accepts(it,v){ const n=norm(v); return (it.accept||[]).some(a=>norm(a)===n); }
+
+/* deterministic shuffle so the order stays the same between visits */
+function hash(s){let x=2166136261; for(const c of s){x^=c.charCodeAt(0); x=Math.imul(x,16777619);} return x>>>0;}
+function sshuffle(arr,seed){ const a=arr.slice(); let x=hash(seed)||1; for(let i=a.length-1;i>0;i--){ x^=x<<13; x>>>=0; x^=x>>>17; x^=x<<5; x>>>=0; const j=x%(i+1); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+
+function praise(i){return PRAISE[i%PRAISE.length];}
+function nope(i){return NOPE[i%NOPE.length];}
+function fmtQ(q){return esc(q).replace(/_{3,}/g,'<span class="blank"></span>');}
+function toast(msg){ const t=h('div','toast',msg); t.setAttribute('role','status'); document.body.append(t); setTimeout(()=>t.remove(),2200); }
+
+/* counting */
+function exItems(ex){ return ex.type==='match'?ex.pairs:ex.type==='gaps'?ex.gaps:ex.type==='write'?[]:ex.items; }
+function exTotal(ex){ return exItems(ex).length; }
+function exScore(ex){ return exItems(ex).reduce((s,_,i)=>{const r=getRec(ex.id,i); return s+(r&&r.done&&r.correct?1:0);},0); }
+function exDone(ex){ return exItems(ex).reduce((s,_,i)=>{const r=getRec(ex.id,i); return s+(r&&r.done?1:0);},0); }
+function totals(){ let score=0,total=0,done=0; const per=EXERCISES.filter(e=>e.type!=='write').map(e=>{const n=exTotal(e),s=exScore(e),d=exDone(e); score+=s; total+=n; done+=d; return {e,n,s,d};}); return {score,total,done,per}; }
+
+function updateProgress(){
+  const t=totals();
+  $('#progTxt').textContent=`Done · Сделано ${t.done}/${t.total}`;
+  $('#progBar').style.width=(t.total?t.done/t.total*100:0)+'%';
+  $('#scoreTxt').textContent=`★ ${t.score}`;
+  const eb=$('#exBadge'); if(t.done){eb.hidden=false; eb.textContent=`${t.score}/${t.total}`;} else eb.hidden=true;
+  const k=Object.values(state.known).filter(Boolean).length; const cb=$('#cardBadge'); if(k){cb.hidden=false; cb.textContent=`${k}/${WORDS.length}`;} else cb.hidden=true;
+  if(document.getElementById('chips')) renderChips();
+}
+
+/* ---------- tabs ---------- */
+function toTop(){ const y=$('.hero').offsetHeight; if(window.scrollY>y) window.scrollTo({top:y}); }
+function showTab(t){
+  state.tab=t; save();
+  $$('.tab').forEach(b=>b.setAttribute('aria-selected', b.dataset.tab===t?'true':'false'));
+  $$('section.panel').forEach(p=>p.classList.toggle('on', p.id==='p-'+t));
+  if(t==='results') renderResults();
+  if(t==='cards') renderCard();
+  if(t==='ex') renderEx();
+  if(TTS) try{speechSynthesis.cancel();}catch(e){}
+}
+$$('.tab').forEach(b=>b.addEventListener('click',()=>{showTab(b.dataset.tab); toTop();}));
+document.addEventListener('click',e=>{ const g=e.target.closest('[data-go]'); if(g){ showTab(g.dataset.go); toTop(); } });
+
+/* ---------- name ---------- */
+function setHello(){ const n=(state.name||'').trim()||STUDENT; const ru=n===STUDENT?STUDENT_RU:n; $('#hello').textContent=`Hi, ${n}! 👋 · Привет, ${ru}!`; }
+$('#nameIn').value=state.name||STUDENT;
+$('#nameIn').addEventListener('input',e=>{state.name=e.target.value; save(); setHello();});
+
+/* ---------- words ---------- */
+function renderWords(){
+  const g=$('#wordGrid'); g.innerHTML='';
+  WORDS.forEach((w,k)=>{
+    const c=h('article','word'); c.style.setProperty('--c',COLORS[k]);
+    const top=h('div','top');
+    top.append(h('span','em',w.emoji), h('span','pv',`${esc(w.v)} <span class="pt">${esc(w.p)}</span>`), sayBtn(w.en));
+    c.append(top);
+    c.append(h('div','ipa',w.ipa));
+    c.append(h('div','pat',w.pat));
+    c.append(h('span','tag '+w.kind,`${KIND[w.kind][0]} · ${KIND[w.kind][1]}`));
+    c.append(h('div','tr',esc(w.ru)));
+    const ex=h('div','ex'); const line=h('div',null,esc(w.ex)+' '); line.append(sayBtn(w.ex,'sm')); ex.append(line, h('div','ru',esc(w.exRu)));
+    c.append(ex);
+    g.append(c);
+  });
+  $('#careful').innerHTML=CAREFUL;
+}
+
+/* ---------- story ---------- */
+function renderStory(){
+  const box=$('#story'); box.innerHTML='';
+  STORY.forEach(par=>{
+    const p=h('p');
+    par.split(/(\[\[[^\]]+\]\])/).forEach(seg=>{
+      const m=seg.match(/^\[\[([^|]+)\|([^|]+)\|(-?\d+)\]\]$/);
+      if(!m){ p.append(document.createTextNode(seg)); return; }
+      const k=+m[3]; const b=h('button','gl',esc(m[1])); b.type='button';
+      b.style.setProperty('--c', k>=0?COLORS[k]:'#8c8aa3'); b.setAttribute('aria-expanded','false');
+      const gl=h('span','gloss',esc(m[2])); gl.hidden=true;
+      b.addEventListener('click',()=>{ gl.hidden=!gl.hidden; b.setAttribute('aria-expanded',String(!gl.hidden)); if(!gl.hidden) speak(m[1]); });
+      p.append(b,gl);
+    });
+    box.append(p);
+  });
+  const full=STORY.map(s=>s.replace(/\[\[([^|]+)\|[^\]]+\]\]/g,'$1')).join(' ');
+  $('#readStory').onclick=()=>speak(full,0.85);
+  $('#stopStory').onclick=()=>{ if(TTS) try{speechSynthesis.cancel();}catch(e){} };
+  if(!TTS){ $('#readStory').hidden=true; $('#stopStory').hidden=true; }
+}
+
+/* ---------- flashcards ---------- */
+function deck(){
+  let order=(state.card.order&&state.card.order.length===WORDS.length)?state.card.order:WORDS.map((_,k)=>k);
+  if(state.card.only) order=order.filter(k=>!state.known[k]);
+  return order;
+}
+function renderCard(){
+  const box=$('#fc'); box.innerHTML='';
+  const known=WORDS.filter((_,k)=>state.known[k]).length;
+  $('#fcKnown').textContent=`Known · Знаю: ${known}/${WORDS.length}`;
+  $('#fcBar').style.width=(known/WORDS.length*100)+'%';
+  $('#fcDir').textContent=state.card.dir==='en'?'EN → RU':'RU → EN';
+  $('#fcOnly').checked=!!state.card.only;
+  const d=deck();
+  if(!d.length){ $('#fcCount').textContent='0 / 0'; box.append(h('div','card alldone','<div style="font-size:3rem">🎉</div><h3>You know all the words!</h3><p class="ru">Ты знаешь все слова! Сними галочку, чтобы повторить всё.</p>')); return; }
+  if(state.card.pos>=d.length||state.card.pos<0) state.card.pos=0;
+  const k=d[state.card.pos], w=WORDS[k];
+  $('#fcCount').textContent=`${state.card.pos+1} / ${d.length}`;
+  const en=state.card.dir==='en';
+  const flip=h('div','flip'); flip.tabIndex=0; flip.setAttribute('role','button'); flip.setAttribute('aria-label','Flashcard. Press to flip · Нажми, чтобы перевернуть');
+  flip.style.setProperty('--c',COLORS[k]);
+  const inner=h('div','inner');
+  const enFace=`<div class="em">${w.emoji}</div><div class="big">${esc(w.en)}</div><div class="pat">${w.pat}</div>`;
+  const ruFace=`<div class="em">${w.emoji}</div><div class="bigru">${esc(w.ru)}</div>`;
+  const front=h('div','face front', (en?enFace:ruFace)+`<div class="hint">tap to flip · нажми, чтобы перевернуть</div>`);
+  const back=h('div','face back', en
+     ? `<div class="bigru">${esc(w.ru)}</div><div class="exs">${esc(w.ex)}</div><div class="exs ru">${esc(w.exRu)}</div>`
+     : `<div class="big">${esc(w.en)}</div><div class="pat">${w.pat}</div><div class="exs">${esc(w.ex)}</div><div class="exs ru">${esc(w.exRu)}</div>`);
+  if(en) front.append(sayBtn(w.en)); else back.append(sayBtn(w.en));
+  back.append(Object.assign(sayBtn(w.ex),{style:'top:auto;bottom:10px'}));
+  inner.append(front,back); flip.append(inner);
+  const toggle=()=>flip.classList.toggle('flipped');
+  flip.addEventListener('click',toggle);
+  flip.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){e.preventDefault(); toggle();} });
+  box.append(flip);
+  const nav=h('div','fcnav');
+  const prev=h('button','btn alt','◀'); prev.setAttribute('aria-label','Previous card');
+  const fl=h('button','btn soft','Flip · Перевернуть');
+  const next=h('button','btn alt','▶'); next.setAttribute('aria-label','Next card');
+  prev.onclick=()=>{ state.card.pos=(state.card.pos-1+d.length)%d.length; save(); renderCard(); };
+  next.onclick=()=>{ state.card.pos=(state.card.pos+1)%d.length; save(); renderCard(); };
+  fl.onclick=toggle;
+  nav.append(prev,fl,next); box.append(nav);
+  const kn=h('div','fcknow');
+  const yes=h('button','btn know','✓ I know it · Знаю'); const no=h('button','btn learn','↻ Still learning · Ещё учу');
+  yes.onclick=()=>{ state.known[k]=true; if(!state.card.only) state.card.pos=(state.card.pos+1)%d.length; save(); updateProgress(); renderCard(); };
+  no.onclick=()=>{ state.known[k]=false; state.card.pos=(state.card.pos+1)%deck().length||0; save(); updateProgress(); renderCard(); };
+  if(state.known[k]) yes.innerHTML='✓ Known · Уже знаю';
+  kn.append(yes,no); box.append(kn);
+}
+$('#fcShuffle').onclick=()=>{ const a=WORDS.map((_,k)=>k); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]];} state.card.order=a; state.card.pos=0; save(); renderCard(); toast('Shuffled · Перемешано 🔀'); };
+$('#fcDir').onclick=()=>{ state.card.dir=state.card.dir==='en'?'ru':'en'; save(); renderCard(); };
+$('#fcOnly').onchange=e=>{ state.card.only=e.target.checked; state.card.pos=0; save(); renderCard(); };
+
+/* ---------- exercises ---------- */
+function renderChips(){
+  const c=$('#chips'); c.innerHTML='';
+  EXERCISES.forEach((ex,n)=>{
+    const tot=exTotal(ex), d=exDone(ex), s=exScore(ex);
+    let sub = ex.type==='write' ? (Object.values(state.writing).some(v=>v&&v.trim())?'✍️':'✍') : (d? `${s}/${tot}` : `${tot}`);
+    const b=h('button','chip'+(tot&&d===tot?' full':''),`${n+1}<small>${sub}</small>`);
+    b.setAttribute('aria-label',`Exercise ${n+1}: ${ex.title}`);
+    if(n===state.cur) b.setAttribute('aria-current','true');
+    b.onclick=()=>{ state.cur=n; save(); renderEx(); toTop(); };
+    c.append(b);
+  });
+}
+const RENDER={};
+
+function renderEx(){
+  const n=Math.min(Math.max(state.cur||0,0),EXERCISES.length-1); state.cur=n;
+  const ex=EXERCISES[n];
+  renderChips();
+  const box=$('#exBody'); box.innerHTML='';
+  const tot=exTotal(ex);
+  box.append(h('div','exhead',`<span class="exnum">Exercise ${n+1} of ${EXERCISES.length}${tot?` · ${tot} items`:''}</span><h2>${ex.title}</h2><p class="ru">${ex.ru}</p><div class="instr">${ex.instr}<br><span class="ru">${ex.instrRu}</span></div>`));
+  const body=h('div','exitems'); box.append(body);
+  RENDER[ex.type](ex,body);
+  $('#prevEx').disabled=n===0;
+  $('#nextEx').textContent= n===EXERCISES.length-1 ? 'Results · Итоги →' : 'Next · Дальше →';
+}
+$('#prevEx').onclick=()=>{ if(state.cur>0){state.cur--; save(); renderEx(); toTop();} };
+$('#nextEx').onclick=()=>{ if(state.cur<EXERCISES.length-1){state.cur++; save(); renderEx(); toTop();} else showTab('results'); };
+
+/* multiple choice (also true/false) */
+RENDER.mc=(ex,box)=>{
+  ex.items.forEach((it,i)=>{
+    const c=h('div','item');
+    c.innerHTML=`<span class="qn">${i+1}</span><div class="qb">${it.q?`<p class="q">${fmtQ(it.q)}</p>`:''}${it.ru?`<p class="${it.q?'ru':'q'}">${esc(it.ru)}</p>`:''}<div class="opts${ex.wide?' wide':''}"></div><div class="fb" aria-live="polite"></div></div>`;
+    const ob=$('.opts',c), fb=$('.fb',c);
+    const order=ex.noShuffle?it.opts:sshuffle(it.opts,ex.id+i);
+    order.forEach(o=>{
+      const b=h('button','opt',esc(o)); b.type='button'; b.dataset.v=o;
+      b.addEventListener('click',()=>{
+        const r=rec(ex.id,i); if(r.done) return;
+        r.tries=[o]; r.done=true; r.correct=(o===it.a); save(); paint(true); updateProgress();
+      });
+      ob.append(b);
+    });
+    function paint(live){
+      const r=getRec(ex.id,i); if(!r||!r.done) return;
+      $$('.opt',ob).forEach(b=>{ b.disabled=true; if(b.dataset.v===it.a) b.classList.add('right'); else if(b.dataset.v===r.tries[0]) b.classList.add('wrong'); });
+      fb.innerHTML=(r.correct?`<div class="fbmsg ok">✓ ${praise(i)}</div>`:`<div class="fbmsg bad">✗ The answer is · Правильно: ${esc(it.a)}</div>`)+(it.why?`<div class="why">${it.why}</div>`:'');
+      if(live&&r.correct&&it.say) speak(it.say);
+    }
+    paint(false);
+    box.append(c);
+  });
+};
+
+/* shared logic for typed answers and sentence builders */
+function attempt(exId,i,it,v){
+  const r=rec(exId,i); if(r.done) return r;
+  r.tries.push(v);
+  if(accepts(it,v)){ r.done=true; r.correct=true; }
+  else if(r.tries.length>=2){ r.done=true; r.correct=false; }
+  save(); updateProgress(); return r;
+}
+function fbHTML(exId,i,it,pre){
+  const r=getRec(exId,i); if(!r||!r.tries.length) return '';
+  const last=r.tries[r.tries.length-1]; pre=pre||'';
+  let x='';
+  if(r.done&&r.correct){
+    x=`<div class="fbmsg ok">${pre}✓ ${r.self?'Marked as correct · Отмечено как верное':praise(i)}${r.tries.length>1&&!r.self?' (2nd try · со 2-й попытки)':''}</div>`;
+    if(r.self) x+=`<div class="why">Model · Образец: <b>${esc(it.model)}</b></div>`;
+    if(/\?$/.test(it.model||'') && !/\?\s*$/.test(last) && !r.self) x+=`<div class="why">Don’t forget the question mark “?” · Не забудь вопросительный знак.</div>`;
+  } else if(r.done){
+    x=`<div class="fbmsg bad">${pre}✗ The answer is · Правильно: <b>${esc(it.model)}</b></div>`;
+    if(it.why) x+=`<div class="why">${it.why}</div>`;
+    else if(it.hint) x+=`<div class="why">${it.hint}</div>`;
+    if(it.selfOK) x+=`<button class="selfbtn" type="button">My answer is also correct ✓ · Мой ответ тоже верный</button>`;
+  } else {
+    x=`<div class="fbmsg warn">${pre}${nope(i)}</div>${it.hint?`<div class="why">💡 ${it.hint}</div>`:''}`;
+  }
+  return x;
+}
+function bindSelf(fb,exId,i,after){ const sb=$('.selfbtn',fb); if(sb) sb.onclick=()=>{ const r=rec(exId,i); r.correct=true; r.self=true; save(); updateProgress(); after(); }; }
+
+function typedWidget(exId,i,it,opts){
+  opts=opts||{};
+  const w=h('span','tw'+(opts.inline?' inline':''));
+  const inp=h('input'); inp.type='text'; inp.autocomplete='off'; inp.spellcheck=false;
+  inp.setAttribute('autocapitalize','off'); inp.setAttribute('autocorrect','off');
+  inp.setAttribute('aria-label', opts.label||`Answer ${i+1}`);
+  if(opts.inline) inp.style.width=(Math.max(9,(it.model||'').length+3))+'ch';
+  const btn=h('button','chk',opts.inline?'✓':'Check · Проверить'); btn.type='button'; btn.setAttribute('aria-label','Check');
+  w.append(inp,btn);
+  const fb=opts.fbBox||h('div','fb'); fb.setAttribute('aria-live','polite');
+  function paint(live){
+    const r=getRec(exId,i);
+    w.classList.remove('ok','bad','try');
+    if(!r||!r.tries.length){ fb.innerHTML=''; return; }
+    inp.value=r.tries[r.tries.length-1];
+    if(r.done){ inp.disabled=true; btn.disabled=true; w.classList.add(r.correct?'ok':'bad'); } else w.classList.add('try');
+    fb.innerHTML=fbHTML(exId,i,it,opts.inline?`(${i+1}) `:'');
+    bindSelf(fb,exId,i,()=>paint(false));
+    if(live&&r.done&&r.correct) speak(it.say||it.model);
+    if(live&&!r.done){ inp.focus(); inp.select(); }
+  }
+  function check(){ const v=inp.value.trim(); if(!v){inp.focus(); return;} attempt(exId,i,it,v); paint(true); }
+  btn.addEventListener('click',check);
+  inp.addEventListener('keydown',e=>{ if(e.key==='Enter'){e.preventDefault(); check();} });
+  paint(false);
+  return {w,fb};
+}
+
+/* translation / typed items */
+RENDER.type=(ex,box)=>{
+  ex.items.forEach((it,i)=>{
+    const item=Object.assign({},it,{selfOK:!!ex.self});
+    const c=h('div','item'); const qb=h('div','qb');
+    qb.append(h('p','q',esc(it.ru)));
+    if(it.q) qb.append(h('p',null,fmtQ(it.q)));
+    const t=typedWidget(ex.id,i,item,{label:'Translation '+(i+1)});
+    qb.append(t.w,t.fb);
+    c.append(h('span','qn',i+1),qb); box.append(c);
+  });
+};
+
+/* listening */
+RENDER.listen=(ex,box)=>{
+  if(!TTS) box.append(h('div','why','🔇 Audio is not available on this device — use the Russian hints. · На этом устройстве нет звука — используй подсказки на русском.'));
+  ex.items.forEach((it,i)=>{
+    const c=h('div','item'); const qb=h('div','qb');
+    const au=h('div','audio');
+    const play=h('button','btn teal','▶ Listen · Слушать'); play.onclick=()=>speak(it.audio,0.85);
+    const slow=h('button','btn soft','🐢 Slow · Медленно'); slow.onclick=()=>speak(it.audio,0.6);
+    if(TTS) au.append(play,slow);
+    qb.append(au, h('p','q',fmtQ(it.q)));
+    if(!TTS) qb.append(h('p','ru','💡 '+esc(it.hint)));
+    const t=typedWidget(ex.id,i,Object.assign({},it,{say:it.audio}),{label:'Missing words '+(i+1)});
+    qb.append(t.w,t.fb);
+    c.append(h('span','qn',i+1),qb); box.append(c);
+  });
+};
+
+/* gap-fill text */
+RENDER.gaps=(ex,box)=>{
+  const p=h('div','gaptext'); p.append(h('h3',null,esc(ex.heading)));
+  const fbl=h('div','gapfb');
+  const body=h('div');
+  ex.text.split(/\{(\d+)\}/).forEach((seg,n)=>{
+    if(n%2===0){ body.append(document.createTextNode(seg)); return; }
+    const g=+seg, it=ex.gaps[g];
+    const fb=h('div','fb'); fbl.append(fb);
+    const t=typedWidget(ex.id,g,it,{inline:true,fbBox:fb,label:`Gap ${g+1}: ${it.cue}`});
+    body.append(h('sup','gn',String(g+1)), t.w, h('span','cue',` (${esc(it.cue)})`));
+  });
+  p.append(body,fbl); box.append(p);
+};
+
+/* sentence builder */
+RENDER.build=(ex,box)=>{
+  ex.items.forEach((it,i)=>{
+    const c=h('div','item'); const qb=h('div','qb');
+    qb.append(h('p','q',esc(it.ru)));
+    const ans=h('div','ans'); ans.setAttribute('aria-label','Your sentence · Твоё предложение');
+    const bank=h('div','bank');
+    const row=h('div','row');
+    const chk=h('button','btn sm','Check · Проверить'); const rst=h('button','btn soft sm','↺ Reset · Сначала');
+    row.append(chk,rst);
+    const fb=h('div','fb'); fb.setAttribute('aria-live','polite');
+    qb.append(ans,bank,row,fb);
+    c.append(h('span','qn',i+1),qb); box.append(c);
+    let order=sshuffle(it.tiles.map((_,k)=>k),ex.id+i);
+    if(order.every((v,k)=>v===k)) order=order.slice(1).concat(order[0]);
+    let placed=[];
+    function draw(){
+      const r=getRec(ex.id,i); const done=r&&r.done;
+      ans.innerHTML=''; bank.innerHTML='';
+      if(done){
+        const last=r.tries[r.tries.length-1];
+        ans.append(h('span',null,`<b>${esc(r.correct?last:it.model)}</b>`));
+        ans.className='ans '+(r.correct?'ok':'bad'); bank.hidden=true; row.hidden=true;
+      } else {
+        ans.className='ans';
+        placed.forEach((k,pos)=>{ const t=h('button','tile',esc(it.tiles[k])); t.onclick=()=>{placed.splice(pos,1); draw();}; ans.append(t); });
+        order.forEach(k=>{ if(placed.includes(k)) return; const t=h('button','tile',esc(it.tiles[k])); t.onclick=()=>{placed.push(k); draw();}; bank.append(t); });
+      }
+      fb.innerHTML=fbHTML(ex.id,i,it);
+    }
+    chk.onclick=()=>{
+      if(placed.length<it.tiles.length){ fb.innerHTML='<div class="fbmsg warn">Use all the words · Используй все слова</div>'; return; }
+      const v=placed.map(k=>it.tiles[k]).join(' ');
+      const r=attempt(ex.id,i,it,v);
+      if(!r.done) placed=[];
+      draw();
+      if(r.done&&r.correct) speak(it.model);
+    };
+    rst.onclick=()=>{ placed=[]; draw(); };
+    draw();
+  });
+};
+
+/* matching */
+RENDER.match=(ex,box)=>{
+  const grid=h('div','match'), L=h('div','mcol'), R=h('div','mcol');
+  const tip=h('div','mtip'); tip.setAttribute('aria-live','polite');
+  let sel=null;
+  const rOrder=sshuffle(ex.pairs.map((_,k)=>k),'match-right');
+  const lBtns=[], rBtns={};
+  ex.pairs.forEach((p,k)=>{
+    const b=h('button','mt l',esc(p.l)); b.style.setProperty('--c',COLORS[k]);
+    b.onclick=()=>{ const r=getRec(ex.id,k); if(r&&r.done) return; sel=k; paint(); speak(p.l); };
+    lBtns[k]=b; L.append(b);
+  });
+  rOrder.forEach(k=>{
+    const b=h('button','mt r',esc(ex.pairs[k].r)); b.style.setProperty('--c',COLORS[k]);
+    b.onclick=()=>{
+      const rk=getRec(ex.id,k); if(rk&&rk.done) return;
+      if(sel==null){ tip.innerHTML='👈 First tap a phrasal verb on the left · Сначала выбери глагол слева'; return; }
+      const r=rec(ex.id,sel);
+      if(k===sel){ r.done=true; r.correct=r.tries.length===0; sel=null; save(); updateProgress(); paint(); }
+      else { r.tries.push(ex.pairs[k].r); save(); b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake'); tip.innerHTML='<span style="color:var(--bad)">Not this one — try again · Не то, попробуй ещё</span>'; setTimeout(()=>b.classList.remove('shake'),400); }
+    };
+    rBtns[k]=b; R.append(b);
+  });
+  function paint(){
+    let done=0, ok=0;
+    ex.pairs.forEach((p,k)=>{
+      const r=getRec(ex.id,k); const d=r&&r.done; if(d){done++; if(r.correct) ok++;}
+      lBtns[k].classList.toggle('done',!!d); rBtns[k].classList.toggle('done',!!d);
+      lBtns[k].classList.toggle('sel',sel===k);
+      lBtns[k].disabled=!!d; rBtns[k].disabled=!!d;
+      lBtns[k].setAttribute('aria-pressed',String(sel===k));
+    });
+    tip.innerHTML = done===ex.pairs.length
+      ? `<div class="fbmsg ok">✓ All matched! · Всё соединено! First try · С первой попытки: ${ok}/${ex.pairs.length}</div>`
+      : `Matched · Соединено: ${done}/${ex.pairs.length}`;
+  }
+  grid.append(L,R); box.append(grid,tip); paint();
+};
+
+/* free writing */
+RENDER.write=(ex,box)=>{
+  ex.items.forEach((it,i)=>{
+    const c=h('div','item wq'); const qb=h('div','qb');
+    qb.append(h('p','q',esc(it.q)), h('p','ru',esc(it.ru)));
+    const ta=h('textarea'); ta.value=state.writing[i]||''; ta.setAttribute('aria-label',it.q); ta.placeholder='Write here… · Пиши здесь…';
+    const meta=h('div','wmeta');
+    function upd(){
+      const v=ta.value; const words=(v.trim().match(/\S+/g)||[]).length;
+      meta.innerHTML=`<span style="font-weight:800;margin-right:4px">${words} words · слов</span>`+WORDS.map((w,k)=>`<span class="pvchip${PV_RX[k].test(v)?' on':''}" style="--c:${COLORS[k]}">${esc(w.en)}</span>`).join('');
+    }
+    ta.addEventListener('input',()=>{ state.writing[i]=ta.value; save(); upd(); renderChips(); });
+    upd(); qb.append(ta,meta);
+    c.append(h('span','qn',i+1),qb); box.append(c);
+  });
+  box.append(h('p','ru','The coloured labels light up when you use a phrasal verb. · Цветные метки загораются, когда ты используешь фразовый глагол.'));
+};
+
+/* ---------- results & report ---------- */
+function qLabel(ex,i){
+  if(ex.type==='match') return ex.pairs[i].l;
+  if(ex.type==='gaps') return `gap ${i+1} (${ex.gaps[i].cue})`;
+  const it=ex.items[i];
+  return strip(it.q||it.ru||it.audio||'');
+}
+function correctOf(ex,i){
+  if(ex.type==='match') return ex.pairs[i].r;
+  if(ex.type==='gaps') return ex.gaps[i].model;
+  const it=ex.items[i]; return it.a||it.model;
+}
+function mistakes(){
+  const out=[];
+  EXERCISES.forEach((ex,n)=>{
+    if(ex.type==='write') return;
+    exItems(ex).forEach((_,i)=>{
+      const r=getRec(ex.id,i); if(!r||!r.done) return;
+      const it= ex.type==='match'?null: ex.type==='gaps'?ex.gaps[i]:ex.items[i];
+      let firstWrong;
+      if(ex.type==='mc') firstWrong=!r.correct;
+      else if(ex.type==='match') firstWrong=r.tries.length>0;
+      else firstWrong=!accepts(it,r.tries[0]);
+      if(!firstWrong) return;
+      let status = ex.type==='match'?'matched later':(r.self?'self-marked correct':(r.correct?'fixed on 2nd try':'wrong'));
+      out.push({n:n+1, ex, q:qLabel(ex,i), given:r.tries.join(' → '), right:correctOf(ex,i), status});
+    });
+  });
+  return out;
+}
+function band(p){
+  if(p>=90) return ['🌟 Brilliant work!','Блестяще! Ты отлично знаешь эти фразовые глаголы.'];
+  if(p>=75) return ['🎉 Great job!','Отличная работа! Посмотри ошибки ниже — и всё будет идеально.'];
+  if(p>=50) return ['👍 Good effort!','Хорошо! Повтори карточки и посмотри ошибки ещё раз.'];
+  return ['💪 Keep going!','Не сдавайся! Повтори слова и карточки — и попробуй снова.'];
+}
+function dateStr(){ const d=new Date(); return d.toLocaleDateString('en-GB'); }
+function buildReport(){
+  const t=totals(); const pct=t.total?Math.round(t.score/t.total*100):0;
+  const name=(state.name||'').trim()||STUDENT;
+  const known=WORDS.filter((_,k)=>state.known[k]).length;
+  const L=[];
+  L.push(`Homework: ${TITLE} (${LEVEL})`);
+  L.push(`Student: ${name}`);
+  L.push(`Date: ${dateStr()}`);
+  L.push(`Score: ${t.score}/${t.total} (${pct}%) · answered ${t.done}/${t.total}`);
+  L.push(`Flashcards known: ${known}/${WORDS.length}`);
+  L.push('');
+  L.push('PER EXERCISE');
+  t.per.forEach((x,k)=>L.push(`${k+1}. ${x.e.title}: ${x.s}/${x.n}${x.d<x.n?` (answered ${x.d})`:''}`));
+  const wr=EXERCISES.find(e=>e.type==='write');
+  const wrote=wr.items.filter((_,i)=>(state.writing[i]||'').trim()).length;
+  L.push(`${EXERCISES.length}. ${wr.title}: ${wrote}/${wr.items.length} answers written`);
+  L.push('');
+  const ms=mistakes();
+  L.push(`MISTAKES (first try) — ${ms.length}`);
+  if(!ms.length) L.push('none 🎉');
+  ms.forEach(m=>L.push(`- Ex${m.n}: ${m.q} | wrote: ${m.given} | correct: ${m.right} [${m.status}]`));
+  L.push('');
+  L.push('WRITING');
+  wr.items.forEach((it,i)=>{ L.push(`${i+1}) ${it.q}`); L.push(`   ${(state.writing[i]||'').trim()||'—'}`); });
+  L.push('');
+  L.push('ALL ANSWERS');
+  EXERCISES.forEach((ex,n)=>{
+    if(ex.type==='write') return;
+    const parts=exItems(ex).map((_,i)=>{ const r=getRec(ex.id,i); if(!r||!r.done) return `${i+1}) —`; const last= ex.type==='match'?(r.correct?'✓':'✓ after '+r.tries.length+' wrong'):r.tries[r.tries.length-1]; return `${i+1}) ${last}${ex.type==='match'?'':(r.correct?(r.self?' ✓(self)':' ✓'):' ✗')}`; });
+    L.push(`Ex${n+1}: `+parts.join('; '));
+  });
+  return L.join('\n');
+}
+function subject(){ const t=totals(); return `${TITLE} — ${(state.name||'').trim()||STUDENT} — ${t.score}/${t.total}`; }
+function shortBody(txt){ if(txt.length<=1500) return txt; return txt.slice(0,1500)+'\n…\n[Report cut. The full report is under “Copy text” in the homework. · Отчёт обрезан, полный текст — кнопка «Скопировать текст».]'; }
+function copyText(txt){
+  const fallback=()=>{ const ta=document.createElement('textarea'); ta.value=txt; ta.setAttribute('readonly',''); ta.style.position='fixed'; ta.style.opacity='0'; document.body.append(ta); ta.select(); let ok=false; try{ok=document.execCommand('copy');}catch(e){} ta.remove(); toast(ok?'Copied! · Скопировано!':'Select the text below and copy it · Выдели текст ниже и скопируй'); };
+  if(navigator.clipboard&&window.isSecureContext){ navigator.clipboard.writeText(txt).then(()=>toast('Copied! · Скопировано! 📋'),fallback); } else fallback();
+}
+function renderResults(){
+  const box=$('#resBody'); box.innerHTML='';
+  const t=totals(); const pct=t.total?Math.round(t.score/t.total*100):0; const b=band(pct);
+  const known=WORDS.filter((_,k)=>state.known[k]).length;
+  const head=h('div','card');
+  head.innerHTML=`<div class="score"><div class="ring" style="--p:${pct}"><div>${pct}%<small>${t.score}/${t.total}</small></div></div>
+    <div><h2 style="font-size:1.25rem">${b[0]}</h2><p class="ru">${b[1]}</p>
+    <p style="margin-top:8px">Answered · Сделано: <b>${t.done}/${t.total}</b><br>Flashcards known · Карточки: <b>${known}/${WORDS.length}</b></p></div></div>`;
+  box.append(head);
+  if(t.done<t.total) box.append(h('div','why',`You still have ${t.total-t.done} unanswered items. You can send the result now or finish first. · Осталось ${t.total-t.done} заданий без ответа. Можно отправить сейчас или сначала доделать.`));
+
+  const per=h('div','card');
+  per.innerHTML='<h3 style="font-size:1.05rem;margin-bottom:6px">By exercise · По упражнениям</h3>';
+  const tb=h('table'); tb.innerHTML='<tbody>'+t.per.map((x,k)=>`<tr><td>${k+1}. ${x.e.title}<br><span class="ru">${x.e.ru}</span></td><td class="n">${x.s}/${x.n}</td></tr>`).join('')+'</tbody>';
+  per.append(tb); box.append(per);
+
+  const ms=mistakes();
+  const mc=h('div','card');
+  mc.innerHTML=`<h3 style="font-size:1.05rem;margin-bottom:8px">Mistakes to review · Ошибки (${ms.length})</h3>`;
+  const ml=h('div','mist');
+  if(!ms.length) ml.innerHTML='<p>No mistakes yet! 🎉 · Ошибок нет!</p>';
+  ms.forEach(m=>ml.append(h('div',null,`<b>Ex ${m.n}</b> · ${esc(m.q)}<br>✗ ${esc(m.given)} &nbsp;→&nbsp; ✓ <b>${esc(m.right)}</b> <span class="ru">(${m.status})</span>`)));
+  mc.append(ml); box.append(mc);
+
+  const send=h('div','card');
+  send.innerHTML=`<h3 style="font-size:1.05rem">Send to your teacher · Отправь учителю</h3>
+    <p class="ru">Нажми одну из кнопок. Самый надёжный способ — «Поделиться» или «Скопировать текст», а потом вставить в сообщение.</p>
+    <p>Teacher’s email · Почта учителя: <span class="mail">${TEACHER}</span></p>`;
+  const grid=h('div','send');
+  const rep=buildReport(); const sub=subject(); const sb=shortBody(rep);
+  if(navigator.share){ const s=h('button','btn coral','📤 Share · Поделиться'); s.onclick=()=>{ navigator.share({title:sub,text:rep}).catch(()=>{}); }; grid.append(s); }
+  const gm=h('a','btn','✉️ Send in Gmail'); gm.href=`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(TEACHER)}&su=${encodeURIComponent(sub)}&body=${encodeURIComponent(sb)}`; gm.target='_blank'; gm.rel='noopener';
+  const tg=h('a','btn teal','✈️ Telegram'); tg.href=`https://t.me/share/url?url=${encodeURIComponent(sub)}&text=${encodeURIComponent(sb)}`; tg.target='_blank'; tg.rel='noopener';
+  const wa=h('a','btn','💬 WhatsApp'); wa.style.background='#25804f'; wa.href=`https://wa.me/?text=${encodeURIComponent(sub+'\n\n'+sb)}`; wa.target='_blank'; wa.rel='noopener';
+  const ml2=h('a','btn plum','📧 Email app · Почта'); ml2.href=`mailto:${TEACHER}?subject=${encodeURIComponent(sub)}&body=${encodeURIComponent(sb)}`;
+  const cp=h('button','btn alt','📋 Copy text · Скопировать текст'); cp.onclick=()=>copyText(rep);
+  grid.append(gm,tg,wa,ml2,cp);
+  send.append(grid);
+  const det=h('details'); det.style.marginTop='12px';
+  det.innerHTML='<summary style="cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:center">Show the report · Показать отчёт</summary>';
+  det.append(h('pre','report',esc(rep)));
+  send.append(det);
+  box.append(send);
+
+  const again=h('div','card');
+  again.innerHTML='<h3 style="font-size:1.05rem">Start again · Начать заново</h3><p class="ru">Удалит все ответы и прогресс карточек на этом устройстве.</p>';
+  const ab=h('button','btn soft','↺ Start again · Начать заново');
+  const conf=h('div','confirm'); conf.hidden=true;
+  conf.innerHTML='<p><b>Delete all answers? · Удалить все ответы?</b></p>';
+  const yes=h('button','btn coral','Yes, delete · Да, удалить'), no=h('button','btn alt','No · Нет');
+  const cr=h('div','row'); cr.append(yes,no); conf.append(cr);
+  ab.onclick=()=>{conf.hidden=false; ab.hidden=true; no.focus();};
+  no.onclick=()=>{conf.hidden=true; ab.hidden=false;};
+  yes.onclick=()=>{ const nm=state.name; state=blank(); state.name=nm; state.tab='results'; save(); setHello(); updateProgress(); renderResults(); toast('All answers deleted · Ответы удалены'); };
+  again.append(ab,conf); box.append(again);
+}
+
+/* ---------- init ---------- */
+setHello();
+renderWords();
+renderStory();
+updateProgress();
+showTab(['words','story','cards','ex','results'].includes(state.tab)?state.tab:'words');
+</script>
+</body>
+</html>
