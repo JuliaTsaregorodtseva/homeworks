@@ -1,0 +1,1149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Christmas markets · Present perfect — Misha · Upper-Intermediate</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f8f2e7; --card:#fffdf8; --ink:#1b2230; --soft:#5f6676; --line:#e8dcc6;
+  --night:#14213d; --pine:#1f5a45; --gold:#f2b134; --berry:#b8322a; --wood:#8a5a36; --cinnamon:#c46a2b; --snow:#eef3f8;
+  --simple:#1f7a5a; --simplebg:#e2f3ea; --cont:#b5651d; --contbg:#fdebd6;
+  --ok:#1f7a4a; --okbg:#e3f3e9; --bad:#b8322a; --badbg:#fbe7e5; --warn:#8a5a0b; --warnbg:#fff1d4;
+  --r:18px; --shadow:0 1px 0 rgba(20,33,61,.05),0 8px 22px rgba(20,33,61,.08);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:'Fraunces',Georgia,serif;line-height:1.15;margin:0;font-weight:800}
+p{margin:.35em 0}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px}
+.muted{color:var(--soft)}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:8px}
+[hidden]{display:none!important}
+
+/* hero */
+.hero{background:radial-gradient(120% 90% at 80% 0%,#24375f 0%,var(--night) 60%);color:#fff;position:relative;overflow:hidden;padding:34px 0 24px}
+.lights{position:absolute;left:0;right:0;top:0;height:46px;pointer-events:none}
+.lights svg{width:100%;height:100%}
+.bulb{animation:tw 2.4s ease-in-out infinite}
+.bulb:nth-child(3n){animation-delay:.8s}.bulb:nth-child(3n+1){animation-delay:1.6s}
+@keyframes tw{0%,100%{opacity:1}50%{opacity:.35}}
+.hero .wrap{position:relative}
+.kicker{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px}
+.kicker span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:99px;padding:3px 11px;font-size:.78em;font-weight:800;letter-spacing:.02em}
+.hero h1{font-size:clamp(1.9rem,7vw,3rem);letter-spacing:-.01em}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.hero .sub{color:#d6deee;margin-top:6px}
+.hi{margin-top:16px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.hi b{font-size:1.1em}
+.namebox{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);border-radius:12px;padding:6px 10px}
+.namebox label{font-size:.82em;color:#d6deee}
+.namebox input{background:#fff;border:0;border-radius:8px;padding:7px 10px;font:inherit;font-weight:800;color:var(--ink);width:140px;min-height:38px}
+.howto{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:6px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.howto li{background:rgba(255,255,255,.08);border-radius:12px;padding:8px 10px;font-size:.84em;line-height:1.35;color:#d6deee}
+.howto li b{display:block;color:#fff}
+.stalls{position:absolute;right:0;bottom:0;width:240px;height:90px;opacity:.9;pointer-events:none}
+
+/* tabs */
+.navbar{position:sticky;top:0;z-index:20;background:rgba(248,242,231,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.tabs{display:flex;gap:3px;padding:8px 0 6px}
+.tab{flex:1 1 0;min-width:0;min-height:48px;border:2px solid transparent;background:transparent;border-radius:14px;padding:5px 2px;line-height:1.15;text-align:center;font-weight:800;font-size:.9em}
+.tab .ic{display:block;font-size:1.05em}
+.tab .badge{display:inline-block;margin-top:2px;font-size:.7em;font-weight:800;background:var(--berry);color:#fff;border-radius:99px;padding:0 7px}
+.tab[aria-selected="true"]{background:var(--card);border-color:var(--night);box-shadow:var(--shadow)}
+.prog{display:flex;align-items:center;gap:10px;padding:0 0 8px;font-size:.82em;font-weight:800}
+.bar{flex:1;height:9px;background:#e7dcc6;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--berry),var(--gold),var(--pine));border-radius:99px;transition:width .4s}
+
+main{padding:20px 0 60px}
+section.panel{display:none}
+section.panel.on{display:block}
+.sechead{margin:6px 0 14px}
+.sechead h2{font-size:1.55rem}
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:16px;margin:0 0 14px}
+.card h3{font-size:1.2rem;margin-bottom:8px}
+
+/* reading */
+.story{font-size:1.04em;line-height:1.8}
+.story p{margin:0 0 12px}
+.gl{border:0;background:#fff3d6;border-bottom:3px solid var(--gold);border-radius:6px;padding:0 4px;font-weight:800;min-height:30px}
+.gloss{background:#eef0f6;color:#3b4255;border-radius:6px;padding:1px 6px;margin-left:3px;font-size:.86em;font-weight:700}
+.tn{border-radius:5px;padding:0 1px}
+.showt .tn.s{background:var(--simplebg);color:var(--simple);font-weight:800;box-shadow:inset 0 -2px 0 var(--simple)}
+.showt .tn.c{background:var(--contbg);color:var(--cont);font-weight:800;box-shadow:inset 0 -2px 0 var(--cont)}
+.legend{display:flex;gap:8px;flex-wrap:wrap;font-size:.85em;font-weight:800;margin-top:6px}
+.legend span{border-radius:99px;padding:2px 10px}
+.lg-s{background:var(--simplebg);color:var(--simple)} .lg-c{background:var(--contbg);color:var(--cont)}
+.storyhead{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.storyhead h3{margin:0 auto 0 0}
+
+/* words */
+.wgrid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.word{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:14px 14px 12px;border-left:6px solid var(--c);display:flex;flex-direction:column;gap:3px}
+.word .top{display:flex;align-items:center;gap:10px}
+.word .em{font-size:1.7em;line-height:1}
+.word .term{font-family:'Fraunces',serif;font-weight:800;font-size:1.15em;line-height:1.2}
+.word .pos{color:var(--soft);font-size:.82em;font-weight:700}
+.word .def{font-weight:700}
+.word .ex{border-top:1px dashed var(--line);margin-top:6px;padding-top:6px;font-size:.93em}
+.word .extra{font-size:.85em;color:var(--soft)}
+.say{border:0;background:#e9eef8;border-radius:12px;min-width:44px;min-height:44px;font-size:1.05em;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.say:hover{background:#dbe3f3}
+.say.sm{min-width:36px;min-height:36px;font-size:.92em;border-radius:10px;vertical-align:middle}
+.top .say{margin-left:auto}
+.careful{background:#fff6e2;border:2px solid #efd29a;border-radius:var(--r);padding:16px;margin-top:18px}
+.careful h3{font-size:1.15rem;margin-bottom:8px}
+.careful ol{margin:0;padding-left:1.25em;display:grid;gap:9px}
+.yes{color:var(--ok);font-weight:800}
+.no{color:var(--bad);font-weight:800;text-decoration:line-through;text-decoration-thickness:2px}
+
+/* buttons */
+.btn{border:0;border-radius:14px;min-height:46px;padding:9px 16px;font-weight:800;background:var(--night);color:#fff;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;line-height:1.2;text-align:center}
+.btn.alt{background:#fff;color:var(--night);border:2px solid var(--night)}
+.btn.soft{background:#ece2cf;color:var(--ink)}
+.btn.berry{background:var(--berry)} .btn.pine{background:var(--pine)} .btn.gold{background:var(--gold);color:var(--ink)}
+.btn.sm{min-height:44px;padding:6px 12px;font-size:.92em}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+
+/* flashcards */
+.fcwrap{max-width:540px;margin:0 auto}
+.fctop{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap;font-weight:800;font-size:.9em}
+.kbar{height:10px;background:#e7dcc6;border-radius:99px;overflow:hidden;margin:0 0 14px}
+.kbar i{display:block;height:100%;background:var(--pine);width:0;transition:width .3s}
+.flip{perspective:1200px;height:320px;cursor:pointer;margin-bottom:12px}
+.flip .inner{position:relative;width:100%;height:100%;transition:transform .55s;transform-style:preserve-3d}
+.flip.flipped .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:22px;box-shadow:var(--shadow);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px 18px 34px;background:var(--card);border:3px solid var(--c);overflow:hidden}
+.face.back{transform:rotateY(180deg);background:linear-gradient(180deg,#fffaf0,#fff)}
+.face .big{font-family:'Fraunces',serif;font-size:1.75rem;font-weight:800;margin:6px 0;line-height:1.15}
+.face .defbig{font-size:1.2rem;font-weight:800;margin:6px 0;line-height:1.35}
+.face .em{font-size:2.8rem;line-height:1}
+.face .exs{font-size:.93em;margin-top:8px}
+.face .hint{position:absolute;bottom:10px;font-size:.75em;color:var(--soft)}
+.face .say{position:absolute;top:10px;right:10px}
+.fcnav{display:grid;grid-template-columns:auto 1fr auto;gap:8px;margin-bottom:8px}
+.fcknow{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.fcknow .btn{width:100%}
+.fcopts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center}
+.check{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:700;font-size:.92em}
+.check input{width:22px;height:22px;accent-color:var(--pine)}
+.alldone{text-align:center;padding:40px 16px}
+
+/* grammar */
+.big-idea{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.gbox{border-radius:16px;padding:14px;border:2px solid}
+.gbox.s{background:var(--simplebg);border-color:#a7d8c0}
+.gbox.c{background:var(--contbg);border-color:#f0c493}
+.gbox h4{margin:0 0 4px;font-family:'Fraunces',serif;font-size:1.15rem}
+.gbox.s h4{color:var(--simple)} .gbox.c h4{color:var(--cont)}
+.gbox svg{width:100%;height:auto;display:block;margin:6px 0}
+.q-ask{font-weight:800;font-size:1.02em}
+.demo-item{border:2px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px;background:#fff}
+.seg{display:inline-flex;border:2px solid var(--night);border-radius:12px;overflow:hidden;margin:6px 0}
+.seg button{border:0;background:#fff;min-height:42px;padding:4px 12px;font-weight:800;font-size:.9em}
+.seg button[aria-pressed="true"]{background:var(--night);color:#fff}
+.demo-out{border-radius:10px;padding:8px 10px;margin-top:4px}
+.demo-out.s{background:var(--simplebg)} .demo-out.c{background:var(--contbg)}
+.demo-out .sent{font-weight:800;font-size:1.05em}
+.aux{color:var(--berry);font-weight:800}
+.pp{color:var(--simple);font-weight:800}
+.ing{color:var(--cont);font-weight:800}
+.tbl{width:100%;border-collapse:collapse;font-size:.93em;margin-top:6px}
+.tbl th,.tbl td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.tbl th{font-size:.8em;text-transform:uppercase;letter-spacing:.04em;color:var(--soft)}
+.uses{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.uses ul{margin:0;padding-left:1.1em;display:grid;gap:8px}
+.chipsline{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.sig{border-radius:99px;padding:2px 10px;font-weight:800;font-size:.86em}
+.sig.s{background:var(--simplebg);color:var(--simple)} .sig.c{background:var(--contbg);color:var(--cont)}
+.mist-tbl td:first-child{width:50%}
+.rulebox{background:#eef2fa;border-left:5px solid var(--night);border-radius:10px;padding:10px 12px;margin-top:10px;font-weight:700}
+
+/* exercises */
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.chip{border:2px solid var(--line);background:var(--card);border-radius:12px;min-height:44px;min-width:44px;padding:4px 10px;font-weight:800;font-size:.85em;line-height:1.1}
+.chip small{display:block;font-size:.72em;color:var(--soft);font-weight:700}
+.chip.g{border-style:dashed}
+.chip[aria-current="true"]{border-color:var(--night);background:var(--night);color:#fff;border-style:solid}
+.chip[aria-current="true"] small{color:#d6deee}
+.chip.full{border-color:var(--ok)}
+.exhead{margin-bottom:14px}
+.exnum{display:inline-block;background:var(--berry);color:#fff;font-weight:800;border-radius:99px;padding:1px 10px;font-size:.78em;margin-bottom:6px}
+.exnum.g{background:var(--pine)}
+.exhead h2{font-size:1.4rem}
+.instr{background:#ece4d3;border-radius:12px;padding:9px 12px;margin-top:10px;font-size:.95em}
+.item{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:14px;margin-bottom:12px;display:flex;gap:10px;align-items:flex-start}
+.qn{flex:none;width:30px;height:30px;border-radius:50%;background:var(--night);color:#fff;font-weight:800;font-size:.85em;display:flex;align-items:center;justify-content:center;margin-top:2px}
+.qb{flex:1;min-width:0}
+.q{font-weight:700;font-size:1.02em}
+.blank{display:inline-block;min-width:3.2em;border-bottom:2.5px solid var(--ink);margin:0 2px}
+.key{display:inline-block;background:var(--night);color:var(--gold);font-weight:800;letter-spacing:.06em;border-radius:8px;padding:1px 9px;font-size:.85em;margin:4px 0}
+.opts{display:grid;gap:8px;margin-top:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.opts.wide{grid-template-columns:1fr}
+.opt{border:2px solid var(--line);background:#fffefb;border-radius:14px;min-height:46px;padding:8px 12px;font-weight:700;text-align:left}
+.opt:hover:not(:disabled){border-color:var(--night)}
+.opt.right{background:var(--okbg);border-color:var(--ok);color:#145234}
+.opt.wrong{background:var(--badbg);border-color:var(--bad);color:#7f221c}
+.opt:disabled{cursor:default}
+.fb:empty{display:none}
+.fb{margin-top:10px}
+.fbmsg{border-radius:10px;padding:7px 11px;font-weight:800;display:inline-block}
+.fbmsg.ok{background:var(--okbg);color:var(--ok)}
+.fbmsg.bad{background:var(--badbg);color:var(--bad)}
+.fbmsg.warn{background:var(--warnbg);color:var(--warn)}
+.why{margin-top:6px;font-size:.92em;color:#2e3650;background:#eef1f8;border-radius:10px;padding:7px 11px}
+.selfbtn{margin-top:8px;border:2px dashed var(--pine);background:#fff;border-radius:12px;min-height:44px;padding:6px 12px;font-weight:800;color:var(--pine)}
+.tw{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.tw input{flex:1 1 200px;min-width:0;border:2px solid var(--line);border-radius:12px;min-height:46px;padding:8px 12px;font:inherit;font-weight:700;color:var(--ink);background:#fffefb}
+.tw input:focus{border-color:var(--night);outline:none;box-shadow:0 0 0 3px rgba(242,177,52,.4)}
+.tw .chk{border:0;border-radius:12px;min-height:46px;padding:6px 14px;background:var(--night);color:#fff;font-weight:800}
+.tw.ok input{border-color:var(--ok);background:var(--okbg)}
+.tw.bad input{border-color:var(--bad);background:var(--badbg)}
+.tw.try input{border-color:var(--gold);background:var(--warnbg)}
+.tw.inline{display:inline-flex;margin:3px 2px;gap:4px;flex-wrap:nowrap;vertical-align:middle;max-width:100%}
+.tw.inline input{flex:0 1 auto;min-height:40px;padding:4px 8px;max-width:calc(100vw - 110px)}
+.tw.inline .chk{min-height:40px;min-width:40px;padding:4px 10px}
+.gaptext{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:16px;line-height:2.3;font-size:1.02em}
+.gaptext h3{font-size:1.15rem;line-height:1.3;margin-bottom:6px}
+.gn{font-weight:800;color:var(--berry);font-size:.75em;margin-right:1px}
+.cue{color:var(--soft);font-size:.88em;font-weight:800;white-space:nowrap}
+.bank{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px;line-height:1.3}
+.bank button{border:2px solid #d9c9a8;background:#fff6e2;border-radius:10px;min-height:40px;padding:4px 10px;font-weight:800;font-size:.92em}
+.gapfb .fb{margin-top:6px}
+/* match */
+.match{display:grid;grid-template-columns:2fr 3fr;gap:10px}
+.mcol{display:flex;flex-direction:column;gap:8px}
+.mt{border:2px solid var(--line);background:var(--card);border-radius:14px;min-height:56px;padding:8px 10px;font-weight:800;text-align:left;font-size:.93em;line-height:1.25;box-shadow:var(--shadow)}
+.mt.r{font-weight:600;font-size:.86em}
+.mt.sel{border-color:var(--night);background:#e9eef8}
+.mt.done{border-color:var(--c);background:color-mix(in srgb,var(--c) 14%,#fff);cursor:default}
+.mt.shake{animation:shake .35s;border-color:var(--bad);background:var(--badbg)}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.mtip{margin-top:10px;font-weight:700}
+/* writing */
+.wq textarea{width:100%;min-height:170px;border:2px solid var(--line);border-radius:12px;padding:10px 12px;font:inherit;color:var(--ink);background:#fffefb;resize:vertical;margin-top:8px}
+.wq textarea:focus{border-color:var(--night);outline:none}
+.wmeta{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin-top:6px;font-size:.78em}
+.pvchip{border-radius:99px;padding:1px 8px;background:#ece5d6;color:#8b8476;font-weight:800}
+.pvchip.on{background:var(--pine);color:#fff}
+.pvchip.ts.on{background:var(--simple)} .pvchip.tc.on{background:var(--cont)}
+.exnav{display:flex;justify-content:space-between;gap:8px;margin-top:18px}
+/* results */
+.score{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.ring{width:118px;height:118px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--pine) calc(var(--p)*1%),#e7dcc6 0);flex:none}
+.ring div{width:92px;height:92px;border-radius:50%;background:#fff;display:grid;place-items:center;text-align:center;font-family:'Fraunces',serif;font-weight:800;font-size:1.35rem;line-height:1.1}
+.ring small{display:block;font-family:'Manrope';font-size:.55em;color:var(--soft)}
+table.res{width:100%;border-collapse:collapse;font-size:.93em}
+table.res td{padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+td.n{text-align:right;white-space:nowrap;font-weight:800}
+.mist{display:grid;gap:8px}
+.mist div{border-left:4px solid var(--berry);background:#fffaf4;border-radius:8px;padding:6px 10px;font-size:.92em}
+.send{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin-top:10px}
+.send .btn{width:100%}
+.mail{user-select:all;font-weight:800;background:#ece4d3;border-radius:8px;padding:2px 8px;word-break:break-all}
+.confirm{background:var(--badbg);border:2px solid var(--bad);border-radius:14px;padding:12px;margin-top:10px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--night);color:#fff;padding:10px 16px;border-radius:12px;font-weight:800;z-index:50;max-width:calc(100% - 32px);text-align:center}
+pre.report{white-space:pre-wrap;word-break:break-word;font:13px/1.45 ui-monospace,Menlo,Consolas,monospace;background:#f4eee2;border-radius:12px;padding:12px;max-height:300px;overflow:auto}
+footer{text-align:center;color:var(--soft);font-size:.8em;padding:10px 16px 30px}
+@media (max-width:420px){
+  body{font-size:16px}
+  .tab{font-size:.78em}
+  .match{gap:7px}
+  .mt{font-size:.86em;padding:7px 8px}
+  .mt.r{font-size:.8em}
+  .flip{height:330px}
+  .face .big{font-size:1.5rem}
+  .howto li{font-size:.8em;padding:6px 8px}
+  .stalls{width:160px;height:60px;opacity:.5}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="lights" aria-hidden="true">
+    <svg viewBox="0 0 900 46" preserveAspectRatio="none">
+      <path d="M0 6 Q 75 34 150 10 T 300 10 T 450 10 T 600 10 T 750 10 T 900 8" stroke="#3b4a6b" stroke-width="2" fill="none"/>
+      <g>
+        <circle class="bulb" cx="40" cy="18" r="5" fill="#f2b134"/><circle class="bulb" cx="95" cy="24" r="5" fill="#e85d4f"/><circle class="bulb" cx="150" cy="11" r="5" fill="#7fd1a8"/>
+        <circle class="bulb" cx="200" cy="22" r="5" fill="#f2b134"/><circle class="bulb" cx="255" cy="18" r="5" fill="#e85d4f"/><circle class="bulb" cx="310" cy="11" r="5" fill="#7fd1a8"/>
+        <circle class="bulb" cx="360" cy="22" r="5" fill="#f2b134"/><circle class="bulb" cx="410" cy="18" r="5" fill="#e85d4f"/><circle class="bulb" cx="460" cy="11" r="5" fill="#7fd1a8"/>
+        <circle class="bulb" cx="510" cy="22" r="5" fill="#f2b134"/><circle class="bulb" cx="560" cy="18" r="5" fill="#e85d4f"/><circle class="bulb" cx="610" cy="11" r="5" fill="#7fd1a8"/>
+        <circle class="bulb" cx="660" cy="22" r="5" fill="#f2b134"/><circle class="bulb" cx="710" cy="18" r="5" fill="#e85d4f"/><circle class="bulb" cx="760" cy="11" r="5" fill="#7fd1a8"/>
+        <circle class="bulb" cx="810" cy="22" r="5" fill="#f2b134"/><circle class="bulb" cx="860" cy="16" r="5" fill="#e85d4f"/>
+      </g>
+    </svg>
+  </div>
+  <svg class="stalls" viewBox="0 0 240 90" aria-hidden="true">
+    <g fill="#8a5a36"><rect x="12" y="44" width="62" height="46"/><rect x="92" y="38" width="66" height="52"/><rect x="174" y="46" width="58" height="44"/></g>
+    <g fill="#b8322a"><polygon points="4,46 43,18 82,46"/><polygon points="84,40 125,10 166,40"/><polygon points="166,48 203,22 240,48"/></g>
+    <g fill="#f2b134"><rect x="22" y="56" width="42" height="16" rx="3"/><rect x="102" y="52" width="46" height="18" rx="3"/><rect x="183" y="58" width="40" height="14" rx="3"/></g>
+  </svg>
+  <div class="wrap">
+    <div class="kicker"><span>Upper-Intermediate</span><span>Vocabulary &amp; Grammar</span><span>Have done vs have been doing</span></div>
+    <h1>Christmas <em>markets</em></h1>
+    <p class="sub">Festive vocabulary · present perfect simple vs continuous</p>
+    <div class="hi">
+      <b id="hello">Hi, Misha! 🎄</b>
+      <div class="namebox"><label for="nameIn">Your name</label><input id="nameIn" type="text" autocomplete="off"></div>
+    </div>
+    <ol class="howto">
+      <li><b>1 · Words</b>Read the blog post, then study the 17 words.</li>
+      <li><b>2 · Cards</b>Test yourself with flashcards.</li>
+      <li><b>3 · Grammar</b>Have done or have been doing?</li>
+      <li><b>4 · Practice</b>10 exercises with instant checking.</li>
+      <li><b>5 · Results</b>Send your result to your teacher.</li>
+    </ol>
+  </div>
+</header>
+
+<div class="navbar">
+  <div class="wrap">
+    <div class="tabs" role="tablist" aria-label="Sections">
+      <button class="tab" role="tab" data-tab="words"><span class="ic">📖</span>Words</button>
+      <button class="tab" role="tab" data-tab="cards"><span class="ic">🃏</span>Cards<span class="badge" id="cardBadge" hidden></span></button>
+      <button class="tab" role="tab" data-tab="grammar"><span class="ic">⏳</span>Grammar</button>
+      <button class="tab" role="tab" data-tab="ex"><span class="ic">✍️</span>Practice<span class="badge" id="exBadge" hidden></span></button>
+      <button class="tab" role="tab" data-tab="results"><span class="ic">⭐</span>Results</button>
+    </div>
+    <div class="prog"><span id="progTxt">0/0</span><div class="bar"><i id="progBar"></i></div><span id="scoreTxt">★ 0</span></div>
+  </div>
+</div>
+
+<main class="wrap">
+  <section class="panel" id="p-words" role="tabpanel">
+    <div class="sechead"><h2>Read first</h2><p class="muted">A visitor’s blog post. Tap the highlighted words to see what they mean.</p></div>
+    <div class="card" id="storyCard">
+      <div class="storyhead"><h3>Three days in Nuremberg</h3>
+        <button class="btn soft sm" id="readStory">🔊 Listen</button><button class="btn soft sm" id="stopStory">⏹ Stop</button>
+        <button class="btn gold sm" id="showTenses" aria-pressed="false">Show the tenses</button></div>
+      <div class="legend" id="legend" hidden><span class="lg-s">have done</span><span class="lg-c">have been doing</span></div>
+      <div class="story" id="story"></div>
+    </div>
+    <div class="sechead" style="margin-top:22px"><h2>17 words and phrases</h2><p class="muted">Press 🔊 to hear the word and the example.</p></div>
+    <div class="wgrid" id="wordGrid"></div>
+    <div class="careful" id="careful"></div>
+    <div class="row" style="margin-top:16px"><button class="btn" data-go="cards">Next: Flashcards →</button></div>
+  </section>
+
+  <section class="panel" id="p-cards" role="tabpanel">
+    <div class="sechead"><h2>Flashcards</h2><p class="muted">Tap the card to flip it. Mark each word “I know it” or “Still learning”.</p></div>
+    <div class="fcwrap">
+      <div class="fctop"><span id="fcCount">1 / 17</span><span id="fcKnown">Known: 0/17</span></div>
+      <div class="kbar"><i id="fcBar"></i></div>
+      <div id="fc"></div>
+      <div class="fcopts">
+        <button class="btn soft sm" id="fcShuffle">🔀 Shuffle</button>
+        <button class="btn soft sm" id="fcDir">Word → meaning</button>
+        <label class="check"><input type="checkbox" id="fcOnly"> Only words I’m learning</label>
+      </div>
+      <div class="row" style="justify-content:center;margin-top:16px"><button class="btn" data-go="grammar">Next: Grammar →</button></div>
+    </div>
+  </section>
+
+  <section class="panel" id="p-grammar" role="tabpanel">
+    <div id="grammarBody"></div>
+    <div class="row" style="margin-top:16px"><button class="btn" data-go="ex">Next: Practice →</button></div>
+  </section>
+
+  <section class="panel" id="p-ex" role="tabpanel">
+    <div class="chips" id="chips"></div>
+    <div id="exBody"></div>
+    <div class="exnav"><button class="btn alt" id="prevEx">← Back</button><button class="btn" id="nextEx">Next →</button></div>
+  </section>
+
+  <section class="panel" id="p-results" role="tabpanel"><div id="resBody"></div></section>
+</main>
+<footer>Homework for Misha · Frohe Weihnachten! 🎄</footer>
+
+<script>
+/* =========================================================
+   DATA — edit words, text, grammar and exercises here
+   ========================================================= */
+const STUDENT = 'Misha';
+const TEACHER = 'ulchik2211@gmail.com';
+const TITLE = 'Christmas markets: vocabulary & present perfect';
+const LEVEL = 'Upper-Intermediate';
+const KEY = 'misha-christmas-markets-present-perfect-v1';
+const COLORS = ['#b8322a','#7a2b4f','#8a5a36','#1f5a45','#2b5c8a','#c46a2b','#6b4fa0','#d49a1e','#3c7a8c','#9c3d54','#4a6b2f','#a34a1d','#2f4f7a','#7f5b12','#5d3a8a','#1d6f5c','#8a3b2c'];
+
+const WORDS = [
+  {t:'a stall', pos:'noun', ipa:'/stɔːl/', def:'a table or small shop where things are sold in a market', ex:'There are more than 200 wooden stalls in the main square.', extra:'Similar: a stand, a booth. Not a stool (a seat)!', emoji:'🛖', say:'stall'},
+  {t:'mulled wine', pos:'noun, uncountable', ipa:'/ˌmʌld ˈwaɪn/', def:'hot red wine with spices such as cinnamon and cloves', ex:'We warmed our hands on two mugs of mulled wine.', extra:'In German: Glühwein.', emoji:'🍷'},
+  {t:'handicrafts', pos:'noun, usually plural', ipa:'/ˈhændikrɑːfts/', def:'objects made skilfully by hand, e.g. wooden toys, candles, pottery', ex:'The stall sells handicrafts made by local artists.', extra:'Also: crafts, handmade goods.', emoji:'🧶'},
+  {t:'browse', pos:'verb', ipa:'/braʊz/', def:'look at things in a relaxed way, without a plan to buy', ex:'“Can I help you?” – “No thanks, I’m just browsing.”', extra:'browse (for) something; also: browse the internet.', emoji:'👀'},
+  {t:'stroll', pos:'verb / noun', ipa:'/strəʊl/', def:'walk slowly and in a relaxed way', ex:'We strolled between the stalls for hours.', extra:'Noun: go for a stroll, take a stroll.', emoji:'🚶'},
+  {t:'savour', pos:'verb', ipa:'/ˈseɪvə/', def:'eat or drink something slowly to enjoy it fully; enjoy a moment', ex:'Eat it slowly – savour every bite!', extra:'US spelling: savor.', emoji:'😋'},
+  {t:'bustling', pos:'adjective', ipa:'/ˈbʌslɪŋ/', def:'full of busy, noisy activity', ex:'The bustling square was full of families and tourists.', extra:'bustling with people; noun: the hustle and bustle.', emoji:'🏙️'},
+  {t:'twinkling lights', pos:'noun', ipa:'/ˈtwɪŋklɪŋ ˈlaɪts/', def:'small lights that shine on and off', ex:'Twinkling lights hung above the stalls.', extra:'Verb: twinkle (stars twinkle, eyes twinkle).', emoji:'✨'},
+  {t:'flock to (a place)', pos:'verb phrase', ipa:'/flɒk tə/', def:'go somewhere in large numbers', ex:'Every December, tourists flock to Strasbourg.', extra:'From a flock of sheep or birds.', emoji:'🐑', say:'flock to'},
+  {t:'be steeped in tradition', pos:'phrase', ipa:'/stiːpt ɪn trəˈdɪʃn/', def:'have a long history and many old customs', ex:'The little town is steeped in tradition.', extra:'Also: steeped in history.', emoji:'📜', say:'steeped in tradition'},
+  {t:'date back to (1434)', pos:'verb phrase', ipa:'/deɪt ˈbæk tə/', def:'have existed since a time in the past', ex:'Dresden’s Striezelmarkt dates back to 1434.', extra:'Used in the present simple: it dates back to…', emoji:'🗓️', say:'date back to fourteen thirty-four'},
+  {t:'soak up the atmosphere', pos:'phrase', ipa:'/ˌsəʊk ˈʌp ði ˈætməsfɪə/', def:'relax and enjoy the feeling of a place', ex:'Put your phone away and just soak up the atmosphere.', extra:'Also: soak up the sun.', emoji:'🧽'},
+  {t:'packed / jam-packed', pos:'adjective', ipa:'/pækt/', def:'extremely crowded', ex:'The market is always packed on Saturday evenings.', extra:'packed with people; packed out.', emoji:'👥', say:'packed. jam-packed'},
+  {t:'overpriced', pos:'adjective', ipa:'/ˌəʊvəˈpraɪst/', def:'more expensive than it should be', ex:'Nine euros for a small cup? That’s overpriced!', extra:'Opposite: good value, reasonably priced.', emoji:'💸'},
+  {t:'a tourist trap', pos:'noun', ipa:'/ˈtʊərɪst træp/', def:'a place that exists mainly to take tourists’ money', ex:'The main square has become a bit of a tourist trap.', extra:'Countable: a tourist trap, tourist traps.', emoji:'🪤', say:'a tourist trap'},
+  {t:'get into the festive spirit', pos:'phrase', ipa:'/ˈfestɪv ˈspɪrɪt/', def:'start to feel happy and excited about Christmas', ex:'The carols always help me get into the festive spirit.', extra:'Also: be in the festive spirit.', emoji:'🎄'},
+  {t:'a deposit', pos:'noun', ipa:'/dɪˈpɒzɪt/', def:'money you pay and get back when you return something', ex:'You pay a three-euro deposit on the mug.', extra:'pay a deposit; get your deposit back.', emoji:'🪙', say:'a deposit'}
+];
+
+const CAREFUL = `
+<h3>⚠️ Careful with these</h3>
+<ol>
+<li><b>Prepositions are fixed:</b> flock <b>to</b> a place · steeped <b>in</b> tradition · date <b>back to</b> 1434 · soak <b>up</b> the atmosphere · packed <b>with</b> people · get <b>into</b> the festive spirit.</li>
+<li><b>date back to</b> is a state – use the <b>present simple</b>, even though it’s about the past: <span class="yes">The market dates back to 1434.</span> <span class="no">The market has been dating back to 1434.</span></li>
+<li><b>a stall ≠ a stool.</b> A <i>stall</i> sells things at a market; a <i>stool</i> is a seat without a back.</li>
+<li><b>browse vs stroll:</b> you <i>browse</i> with your eyes (looking at things to buy); you <i>stroll</i> with your feet (walking slowly).</li>
+<li><b>overpriced</b> is one word and an adjective: <span class="yes">The food is overpriced.</span> <span class="no">The food is overpricing.</span> Don’t say <span class="no">too overpriced</span> – it already means “too expensive”.</li>
+<li><b>a deposit ≠ a tip ≠ a fee.</b> A <i>deposit</i> comes back to you; a <i>tip</i> is extra money for good service; a <i>fee</i> is money you pay for a service.</li>
+<li><b>Spelling:</b> savour (UK) / savor (US) · <i>bustling</i> – the t is silent: /ˈbʌslɪŋ/ · <i>handicrafts</i> is usually plural.</li>
+</ol>`;
+
+/* blog text: [[shown|meaning]] = vocabulary gloss · {{s:...}} = have done · {{c:...}} = have been doing */
+const STORY = [
+  "I{{s:’ve been}} in Nuremberg since Friday, and I{{s:’ve already fallen}} in love with its Christmas market. The Christkindlesmarkt is [[steeped in tradition|has a long history and many old customs]] – it [[dates back|has existed since a time in the past]] almost 400 years – and every December around two million people [[flock to|go somewhere in large numbers]] the city to see it.",
+  "I{{c:’ve been coming}} here every evening, because the market is at its best after dark, when [[twinkling lights|small lights that shine on and off]] hang over the [[bustling|full of busy, noisy activity]] square. I{{s:’ve}} [[strolled|walked slowly and in a relaxed way]] between the wooden [[stalls|tables or small shops in a market]], [[browsed|looked around with no plan to buy]] for [[handicrafts|objects made by hand]] and [[savoured|ate slowly to enjoy it fully]] more gingerbread than I’d like to admit. So far I{{s:’ve bought}} four wooden angels and a hand-painted candle.",
+  "The [[mulled wine|hot red wine with spices]] comes in a pretty red mug. You pay a three-euro [[deposit|money you get back when you return something]], which you get back when you return the mug – but I{{s:’ve kept}} all three of mine as souvenirs!",
+  "Is it perfect? Not quite. On Saturday the market was so [[packed|extremely crowded]] that I could hardly move, and a few of the stalls near the entrance are [[overpriced|more expensive than they should be]]. Some people call it a [[tourist trap|a place that exists to take tourists’ money]]. But honestly, I{{c:’ve been}} [[soaking up the atmosphere|enjoying the feeling of the place]] for three days now, and I{{s:’ve definitely}} [[got into the festive spirit|started to feel excited about Christmas]]."
+];
+
+/* grammar demo: same verb, two stories */
+const DEMO = [
+  {s:'I’ve painted the stall.', sm:'It’s finished. Come and see – it looks great! (result)', c:'I’ve been painting the stall.', cm:'That’s why I’ve got paint on my hands. Maybe it isn’t finished yet. (activity, evidence)'},
+  {s:'I’ve read the guidebook.', sm:'I finished it. I know all the markets now. (completed)', c:'I’ve been reading the guidebook.', cm:'I’m on page 40 – I haven’t finished it. (activity, not finished)'},
+  {s:'I’ve drunk three cups of mulled wine.', sm:'How many? Three. That’s enough! (a number)', c:'I’ve been drinking mulled wine all evening.', cm:'How long? All evening. (duration)'},
+  {s:'She’s made 200 gingerbread hearts.', sm:'The result: 200 hearts on the table. (quantity)', c:'She’s been making gingerbread hearts since dawn.', cm:'The activity started at dawn and continues up to now. (how long)'}
+];
+
+function S(t){ return `<button class="say sm" type="button" data-say="${t.replace(/"/g,'&quot;')}" aria-label="Listen">🔊</button>`; }
+
+const GRAMMAR = () => `
+<div class="sechead"><h2>Have done or have been doing?</h2><p class="muted">Present perfect simple vs present perfect continuous</p></div>
+
+<div class="card">
+  <h3>1 · The big idea</h3>
+  <p>Both tenses connect the <b>past</b> with <b>now</b>. To choose, ask yourself one question:</p>
+  <div class="big-idea" style="margin-top:10px">
+    <div class="gbox s">
+      <h4>have done · result</h4>
+      <p class="q-ask">What’s done? How many?</p>
+      <svg viewBox="0 0 300 70" role="img" aria-label="Timeline: completed actions before now">
+        <line x1="10" y1="40" x2="290" y2="40" stroke="#1f7a5a" stroke-width="3"/>
+        <line x1="250" y1="22" x2="250" y2="58" stroke="#1b2230" stroke-width="3"/><text x="250" y="16" text-anchor="middle" font-size="13" font-weight="800" fill="#1b2230">NOW</text>
+        <g fill="#1f7a5a"><circle cx="90" cy="40" r="8"/><circle cx="140" cy="40" r="8"/><circle cx="190" cy="40" r="8"/></g>
+        <g fill="#fff" font-size="11" font-weight="800" text-anchor="middle"><text x="90" y="44">✓</text><text x="140" y="44">✓</text><text x="190" y="44">✓</text></g>
+        <text x="140" y="66" text-anchor="middle" font-size="12" fill="#1f7a5a" font-weight="700">completed actions → result now</text>
+      </svg>
+      <p>I<span class="aux">’ve</span> <span class="pp">sold</span> forty wooden angels. ${S('I’ve sold forty wooden angels.')}</p>
+    </div>
+    <div class="gbox c">
+      <h4>have been doing · activity</h4>
+      <p class="q-ask">What’s been going on? How long?</p>
+      <svg viewBox="0 0 300 70" role="img" aria-label="Timeline: an activity continuing up to now">
+        <line x1="10" y1="40" x2="290" y2="40" stroke="#ddb995" stroke-width="3"/>
+        <path d="M60 40 q10 -14 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t10 0" stroke="#b5651d" stroke-width="6" fill="none" stroke-linecap="round"/>
+        <line x1="250" y1="22" x2="250" y2="58" stroke="#1b2230" stroke-width="3"/><text x="250" y="16" text-anchor="middle" font-size="13" font-weight="800" fill="#1b2230">NOW</text>
+        <text x="60" y="66" font-size="12" fill="#b5651d" font-weight="700">since 7 a.m. → up to now</text>
+      </svg>
+      <p>I<span class="aux">’ve been</span> <span class="ing">working</span> here since seven. ${S('I’ve been working here since seven.')}</p>
+    </div>
+  </div>
+  <div class="rulebox">How many? → have done &nbsp;·&nbsp; How long? → have been doing</div>
+</div>
+
+<div class="card">
+  <h3>2 · Same verb, different story</h3>
+  <p class="muted">Switch between the two forms and see how the meaning changes.</p>
+  <div id="demo"></div>
+</div>
+
+<div class="card">
+  <h3>3 · Form</h3>
+  <table class="tbl">
+    <thead><tr><th></th><th>have done</th><th>have been doing</th></tr></thead>
+    <tbody>
+      <tr><td><b>+</b></td><td>I<span class="aux">’ve</span> <span class="pp">sold</span> fifty nutcrackers.<br>She<span class="aux">’s</span> just <span class="pp">paid</span>.</td><td>We<span class="aux">’ve been</span> <span class="ing">queuing</span> for ages.<br>It<span class="aux">’s been</span> <span class="ing">snowing</span> all day.</td></tr>
+      <tr><td><b>−</b></td><td>I <span class="aux">haven’t</span> <span class="pp">tried</span> it yet.</td><td>I <span class="aux">haven’t been</span> <span class="ing">sleeping</span> well.</td></tr>
+      <tr><td><b>?</b></td><td><span class="aux">Have</span> you ever <span class="pp">been</span> to Nuremberg?</td><td>How long <span class="aux">have</span> you <span class="aux">been</span> <span class="ing">waiting</span>?</td></tr>
+      <tr><td><b>Short</b></td><td colspan="2">Yes, I have. / No, I haven’t. — Yes, she has. / No, she hasn’t.</td></tr>
+      <tr><td></td><td><b>have/has + past participle</b></td><td><b>have/has + been + -ing</b></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="card">
+  <h3>4 · When do we use them?</h3>
+  <div class="uses">
+    <div class="gbox s"><h4>have done</h4><ul>
+      <li><b>A result or a number:</b> I’ve bought three angels. How many have you bought? ${S('I’ve bought three angels. How many have you bought?')}</li>
+      <li><b>Experience</b> (ever, never): Have you ever tried mulled wine? ${S('Have you ever tried mulled wine?')}</li>
+      <li><b>Just finished / already / yet:</b> I’ve just paid. Have you finished yet? ${S('I’ve just paid. Have you finished yet?')}</li>
+      <li><b>State verbs</b> – even with for / since: I’ve known him for years. ${S('I’ve known him for years.')}</li>
+    </ul></div>
+    <div class="gbox c"><h4>have been doing</h4><ul>
+      <li><b>How long</b> an activity has been going on: I’ve been waiting for twenty minutes. ${S('I’ve been waiting for twenty minutes.')}</li>
+      <li><b>The activity itself</b> (finished or not): I’ve been wrapping presents all day. ${S('I’ve been wrapping presents all day.')}</li>
+      <li><b>Evidence now:</b> Your hands are sticky – have you been eating gingerbread? ${S('Your hands are sticky. Have you been eating gingerbread?')}</li>
+      <li><b>Repeated or temporary:</b> We’ve been coming here every year. I’ve been staying with friends. ${S('We’ve been coming here every year.')}</li>
+    </ul></div>
+  </div>
+</div>
+
+<div class="card">
+  <h3>5 · State verbs: no continuous</h3>
+  <p>Verbs that describe a <b>state</b>, not an action, normally stay in the simple form – even when we talk about <i>how long</i>:</p>
+  <div class="chipsline">${['know','like','love','hate','want','believe','understand','own','belong','have (= own)','be','exist','cost','seem','mean'].map(v=>`<span class="sig s">${v}</span>`).join('')}</div>
+  <p style="margin-top:10px"><span class="yes">We’ve known each other since school.</span> ${S('We’ve known each other since school.')} &nbsp;<span class="no">We’ve been knowing each other.</span></p>
+  <p><span class="yes">This market has existed since 1434.</span> ${S('This market has existed since 1434.')}</p>
+  <div class="rulebox">Both are fine with <b>live, work, study, teach</b>: I’ve lived / I’ve been living here for five years. The continuous can sound more temporary.</div>
+</div>
+
+<div class="card">
+  <h3>6 · Signal words</h3>
+  <p><b>Usually simple:</b></p>
+  <div class="chipsline">${['already','just','yet','ever','never','so far','how many / how much','… times','this week (+ a number)'].map(v=>`<span class="sig s">${v}</span>`).join('')}</div>
+  <p style="margin-top:10px"><b>Usually continuous:</b></p>
+  <div class="chipsline">${['how long','for','since','all day / all morning','lately','recently'].map(v=>`<span class="sig c">${v}</span>`).join('')}</div>
+  <p style="margin-top:10px" class="muted">“for / since” don’t decide on their own: with a state verb we still use the simple form (I’ve known her <b>for</b> years).</p>
+  <div class="rulebox">Don’t forget the past simple! With a <b>finished time</b> (yesterday, last year, on Saturday, in 2019, … ago) we use the past simple: <span class="yes">I bought it yesterday.</span> <span class="no">I’ve bought it yesterday.</span></div>
+</div>
+
+<div class="card">
+  <h3>7 · Typical mistakes</h3>
+  <table class="tbl mist-tbl">
+    <thead><tr><th>✗ Wrong</th><th>✓ Right</th></tr></thead>
+    <tbody>
+      <tr><td><span class="no">I wait for you since six.</span></td><td><span class="yes">I’ve been waiting for you since six.</span> ${S('I’ve been waiting for you since six.')}<br><span class="muted">An action from the past up to now needs a perfect tense, not the present simple.</span></td></tr>
+      <tr><td><span class="no">How long do you live here?</span></td><td><span class="yes">How long have you lived / been living here?</span></td></tr>
+      <tr><td><span class="no">We’ve been knowing each other for years.</span></td><td><span class="yes">We’ve known each other for years.</span> <span class="muted">(state verb)</span></td></tr>
+      <tr><td><span class="no">I’ve been buying five presents today.</span></td><td><span class="yes">I’ve bought five presents today.</span> <span class="muted">(a number = result)</span></td></tr>
+      <tr><td><span class="no">The market is here since 1434.</span></td><td><span class="yes">The market has been here since 1434.</span></td></tr>
+      <tr><td><span class="no">Have you ever been trying Lebkuchen?</span></td><td><span class="yes">Have you ever tried Lebkuchen?</span> <span class="muted">(experience)</span></td></tr>
+      <tr><td><span class="no">I’ve visited Dresden last year.</span></td><td><span class="yes">I visited Dresden last year.</span> <span class="muted">(finished time)</span></td></tr>
+    </tbody>
+  </table>
+</div>`;
+
+function expand(s){ const m=s.match(/\{([^{}]*)\}/); if(!m) return [s]; return m[1].split('|').flatMap(o=>expand(s.replace(m[0],o))); }
+
+const EXERCISES = [
+  /* ---------- VOCABULARY ---------- */
+  {id:'match', type:'match', part:'v', title:'Match the words to their meanings',
+   instr:'Tap a word on the left, then its meaning on the right.',
+   pairs: WORDS.slice(0,8).map(w=>({l:w.t, r:w.def}))},
+
+  {id:'tf', type:'mc', part:'v', noShuffle:true, title:'Blog check: true or false?',
+   instr:'Read “Three days in Nuremberg” (tab Words) again and decide.',
+   items:[
+    {q:'The writer arrived in Nuremberg this morning.', opts:['True','False'], a:'False', why:'“I’ve been in Nuremberg since Friday.”'},
+    {q:'The Christkindlesmarkt is more than 300 years old.', opts:['True','False'], a:'True', why:'It dates back almost 400 years.'},
+    {q:'The writer has bought only food at the market.', opts:['True','False'], a:'False', why:'So far they’ve bought four wooden angels and a hand-painted candle.'},
+    {q:'The writer has returned the mugs and got the deposits back.', opts:['True','False'], a:'False', why:'They’ve kept all three mugs as souvenirs.'},
+    {q:'Despite the crowds and prices, the writer has got into the festive spirit.', opts:['True','False'], a:'True', why:'“I’ve definitely got into the festive spirit.”'}
+   ]},
+
+  {id:'phrase', type:'mc', part:'v', title:'Which word or phrase fits?',
+   instr:'Choose the option that completes each sentence best.',
+   items:[
+    {q:'Every summer, crowds of tourists ___ the tiny fishing village.', opts:['flock to','date back to','soak up','browse'], a:'flock to', say:'Every summer, crowds of tourists flock to the tiny fishing village.', why:'flock to a place = go there in large numbers.'},
+    {q:'This bakery ___ 1890 and still uses the same recipe.', opts:['dates back to','flocks to','is packed with','soaks up'], a:'dates back to', say:'This bakery dates back to 1890 and still uses the same recipe.', why:'date back to + a time = has existed since then.'},
+    {q:'Don’t look at your phone – just sit here and ___ the atmosphere.', opts:['soak up','flock to','date back to','browse'], a:'soak up', say:'Don’t look at your phone. Just sit here and soak up the atmosphere.', why:'soak up the atmosphere = relax and enjoy the feeling of a place.'},
+    {q:'The tram was so ___ that I couldn’t move my arms.', opts:['packed','overpriced','twinkling','steeped'], a:'packed', say:'The tram was so packed that I couldn’t move my arms.', why:'packed = extremely crowded.'},
+    {q:'Twelve euros for one sausage? That’s ___!', opts:['overpriced','packed','bustling','steeped in tradition'], a:'overpriced', say:'Twelve euros for one sausage? That’s overpriced!', why:'overpriced = more expensive than it should be.'},
+    {q:'The shops near the cathedral sell cheap plastic souvenirs at crazy prices – it’s a real ___.', opts:['tourist trap','stall','deposit','handicraft'], a:'tourist trap', say:'It’s a real tourist trap.', why:'a tourist trap = a place that exists to take tourists’ money.'},
+    {q:'I don’t usually like December, but the snow and the carols finally helped me get into the ___.', opts:['festive spirit','festive deposit','holiday stall','twinkling lights'], a:'festive spirit', say:'The snow and the carols finally helped me get into the festive spirit.', why:'get into the festive spirit = start to feel excited about Christmas.'},
+    {q:'The village is ___: people still wear traditional costumes at the winter festival.', opts:['steeped in tradition','overpriced','jam-packed','a tourist trap'], a:'steeped in tradition', say:'The village is steeped in tradition.', why:'steeped in tradition = has a long history and many old customs.'}
+   ]},
+
+  {id:'colloc', type:'type', part:'v', title:'Complete the collocations',
+   instr:'Write ONE word in each gap.',
+   items:[
+    {q:'The old town is steeped ___ history.', accept:['in'], model:'in', hint:'A preposition: steeped … tradition / history.', say:'The old town is steeped in history.'},
+    {q:'Let’s sit by the fire and soak ___ the atmosphere.', accept:['up'], model:'up', hint:'A particle: soak … the atmosphere / the sun.', say:'Let’s sit by the fire and soak up the atmosphere.'},
+    {q:'The mug is free – you just pay a small ___ and get it back later.', accept:['deposit'], model:'deposit', hint:'It starts with d… and you get it back.', say:'You just pay a small deposit and get it back later.'},
+    {q:'Every year, thousands of fans flock ___ the festival.', accept:['to'], model:'to', hint:'A preposition of movement.', say:'Every year, thousands of fans flock to the festival.'},
+    {q:'The market is jam-___ on Saturday evenings.', accept:['packed'], model:'packed', hint:'jam-p…: extremely crowded.', say:'The market is jam-packed on Saturday evenings.'},
+    {q:'“Can I help you?” – “No, thanks. I’m just ___.”', accept:['browsing'], model:'browsing', hint:'Looking around with no plan to buy – in the -ing form.', say:'No, thanks. I’m just browsing.'}
+   ]},
+
+  {id:'vtext', type:'gaps', part:'v', title:'Complete the text',
+   instr:'Use the words from the box. Tap a word to put it in the gap you’re typing in, or type it. Two words are extra.',
+   heading:'A rainy evening in Vienna',
+   bank:['bustling','twinkling','stalls','handicrafts','browse','mulled wine','savour','overpriced','tourist trap','deposit'],
+   text:'Despite the rain, the square in front of the town hall was {0} with families and tourists. Hundreds of {1} lights were hanging in the trees. We spent an hour walking past the wooden {2}, which sold everything from candles to {3} made by local artists. I didn’t need anything, so I was happy just to {4}. Then we bought two mugs of {5} to warm our hands, and a bag of roasted almonds, which I tried to {6} slowly. The only problem? Some of the food was really {7} – fifteen euros for a sausage!',
+   gaps:[
+    {cue:'', accept:['bustling'], model:'bustling', hint:'An adjective: full of busy, noisy activity (… with families).'},
+    {cue:'', accept:['twinkling'], model:'twinkling', hint:'Lights that shine on and off.'},
+    {cue:'', accept:['stalls'], model:'stalls', hint:'Plural noun: small wooden shops in a market.'},
+    {cue:'', accept:['handicrafts'], model:'handicrafts', hint:'Things made by hand (plural).'},
+    {cue:'', accept:['browse'], model:'browse', hint:'Look around with no plan to buy.'},
+    {cue:'', accept:['mulled wine'], model:'mulled wine', hint:'A hot drink with spices.'},
+    {cue:'', accept:['savour','savor'], model:'savour', hint:'Eat slowly to enjoy it fully.'},
+    {cue:'', accept:['overpriced'], model:'overpriced', hint:'Too expensive.'}
+   ]},
+
+  {id:'transform', type:'type', part:'v', self:true, title:'Key word transformations',
+   instr:'Complete the second sentence so it means the same as the first. Use the word in CAPITALS and 2–4 words.',
+   items:[
+    {p:'Lots of tourists come to Prague every December.', key:'FLOCK', q:'Every December, tourists ________ Prague.', accept:['flock to'], model:'flock to', hint:'flock + preposition'},
+    {p:'The market first opened in 1434.', key:'BACK', q:'The market ________ 1434.', accept:['dates back to'], model:'dates back to', hint:'date … … – present simple, it’s a state.'},
+    {p:'The square was full of people.', key:'PACKED', q:'The square was ________ people.', accept:['packed with','jam-packed with','absolutely packed with','completely packed with'], model:'packed with', hint:'packed + preposition'},
+    {p:'The town has a lot of old customs.', key:'STEEPED', q:'The town is ________ tradition.', accept:['steeped in','deeply steeped in'], model:'steeped in', hint:'steeped + preposition'},
+    {p:'I started waiting for the tram twenty minutes ago and it still hasn’t come.', key:'BEEN', q:'I ________ for the tram for twenty minutes.', accept:['have been waiting'], model:'have been waiting', hint:'How long? → have been + -ing'},
+    {p:'This is my first time trying Lebkuchen.', key:'NEVER', q:'I ________ Lebkuchen before.', accept:['have never tried','have never eaten','have never had','have never tasted'], model:'have never tried', hint:'Experience → have + never + past participle'}
+   ]},
+
+  /* ---------- GRAMMAR ---------- */
+  {id:'choose', type:'mc', part:'g', title:'Have done or have been doing?',
+   instr:'Choose the more natural form. Read the explanation after each answer.',
+   items:[
+    {q:'We ___ for a parking space for half an hour – let’s give up.', opts:['have been looking','have looked'], a:'have been looking', say:'We have been looking for a parking space for half an hour.', why:'How long? An activity up to now → continuous.'},
+    {q:'Great news: I ___ all my Christmas presents!', opts:['have bought','have been buying'], a:'have bought', say:'Great news: I have bought all my Christmas presents!', why:'A completed result (all of them) → simple.'},
+    {q:'How many mugs ___ this evening?', opts:['have you sold','have you been selling'], a:'have you sold', say:'How many mugs have you sold this evening?', why:'How many? → a number → simple.'},
+    {q:'Why are your fingers so sticky? ___ candyfloss?', opts:['Have you been eating','Have you eaten'], a:'Have you been eating', say:'Why are your fingers so sticky? Have you been eating candyfloss?', why:'Evidence now (sticky fingers) of a recent activity → continuous.'},
+    {q:'I ___ this stallholder since we were at school together.', opts:['have known','have been knowing'], a:'have known', say:'I have known this stallholder since we were at school together.', why:'know is a state verb → simple, even with since.'},
+    {q:'It ___ all afternoon, so the market will be quieter tonight.', opts:['has been snowing','has snowed'], a:'has been snowing', say:'It has been snowing all afternoon.', why:'all afternoon → duration of an activity → continuous.'},
+    {q:'I ___ the guidebook, but I’m only on page 40.', opts:['have been reading','have read'], a:'have been reading', say:'I have been reading the guidebook, but I’m only on page 40.', why:'Not finished → continuous. “I’ve read it” would mean you finished it.'},
+    {q:'The town ___ a market in this square since the Middle Ages.', opts:['has had','has been having'], a:'has had', say:'The town has had a market in this square since the Middle Ages.', why:'have = own / possess is a state → simple.'}
+   ]},
+
+  {id:'gtext', type:'gaps', part:'g', title:'A message from Strasbourg',
+   instr:'Put the verbs in the correct form: present perfect simple, present perfect continuous – or past simple if the time is finished!',
+   heading:'Hi Anna! 👋',
+   text:'Greetings from Strasbourg! We {0} on Saturday, and we {1} the markets ever since. My feet are killing me – we {2} around all day! So far we {3} five different markets, and I {4} far too much money. Tom {5} for crêpes for twenty minutes, and he still {6} to the front! I {7} so many twinkling lights in one place. See you soon!',
+   gaps:[
+    {cue:'arrive', accept:['arrived'], model:'arrived', hint:'“on Saturday” is a finished time.', why:'Finished time (on Saturday) → past simple.'},
+    {cue:'explore', accept:['have been exploring'], model:'have been exploring', hint:'An activity from Saturday up to now – how long?', why:'Activity continuing up to now (ever since) → continuous.'},
+    {cue:'walk', accept:['have been walking'], model:'have been walking', hint:'The activity explains the result now (my feet hurt).', why:'Activity explains the present result (feet killing me), all day → continuous.'},
+    {cue:'visit', accept:['have visited'], model:'have visited', hint:'“So far” + a number.', why:'so far + a number (five) → simple.'},
+    {cue:'already / spend', accept:['have already spent','have spent already'], model:'have already spent', hint:'already → result; spend – spent – spent.', why:'already + a completed result → simple.'},
+    {cue:'queue', accept:['has been queuing','has been queueing'], model:'has been queuing', hint:'for twenty minutes → how long?', why:'Duration (for twenty minutes) of an activity → continuous.'},
+    {cue:'not / get', accept:['has not got','has not gotten'], model:'hasn’t got', hint:'A result that hasn’t happened (yet).', why:'A result that hasn’t happened → simple negative.'},
+    {cue:'never / see', accept:['have never seen'], model:'have never seen', hint:'never → experience.', why:'Experience (never) → simple.'}
+   ]},
+
+  {id:'questions', type:'type', part:'g', title:'Interview a stallholder',
+   instr:'Make questions from the prompts. Choose simple or continuous.',
+   items:[
+    {p:'how long / you / work / here today?', accept:expand('how long have you been working here{ today|}'), model:'How long have you been working here today?', hint:'How long + an activity → have you been + -ing', why:'Duration of an activity → continuous.'},
+    {p:'how many / mugs of mulled wine / you / sell / tonight?', accept:['how many mugs of mulled wine have you sold tonight'], model:'How many mugs of mulled wine have you sold tonight?', hint:'How many → simple: have you + past participle (sell – sold – sold).', why:'How many? → simple.'},
+    {p:'you / ever / try / roasted almonds?', accept:['have you ever tried roasted almonds'], model:'Have you ever tried roasted almonds?', hint:'Experience → Have you ever + past participle?', why:'Experience → simple.'},
+    {p:'Your boots are covered in snow! what / you / do?', accept:['what have you been doing'], model:'What have you been doing?', hint:'Evidence now → What have you been + -ing?', why:'Evidence of a recent activity → continuous.'},
+    {p:'how long / you / know / Klaus?', accept:['how long have you known klaus'], model:'How long have you known Klaus?', hint:'know is a state verb.', why:'State verb → simple, even with How long.'},
+    {p:'you / buy / any presents / yet?', accept:['have you bought any presents yet'], model:'Have you bought any presents yet?', hint:'yet → simple: Have you + past participle … yet?', why:'yet → result → simple.'}
+   ]},
+
+  {id:'correct', type:'type', part:'g', self:true, title:'Correct the mistakes',
+   instr:'Each sentence has ONE mistake. Write the whole correct sentence.',
+   items:[
+    {p:'I wait for my friend since half past six.', accept:expand('i have been waiting for my friend since {half past six|6 30}'), model:'I’ve been waiting for my friend since half past six.', hint:'Action from the past up to now – not the present simple.', why:'Activity from the past up to now → have been waiting.'},
+    {p:'We’ve been knowing each other for ten years.', accept:expand('we have known each other for {ten|10} years'), model:'We’ve known each other for ten years.', hint:'know is a state verb.', why:'State verb → simple.'},
+    {p:'How long are you living in Berlin?', accept:['how long have you been living in berlin','how long have you lived in berlin'], model:'How long have you been living in Berlin?', hint:'How long … up to now? → a perfect tense.', why:'With live, both forms are possible: have you lived / have you been living.'},
+    {p:'I’ve been eating four gingerbread hearts today.', accept:expand('i have eaten {four|4} gingerbread hearts today'), model:'I’ve eaten four gingerbread hearts today.', hint:'A number → result.', why:'A number (four) → simple.'},
+    {p:'This stall is here since 1965.', accept:['this stall has been here since 1965'], model:'This stall has been here since 1965.', hint:'since → a perfect tense.', why:'State up to now with since → present perfect simple of be.'},
+    {p:'Have you ever been visiting Strasbourg?', accept:['have you ever visited strasbourg','have you ever been to strasbourg'], model:'Have you ever visited Strasbourg?', hint:'ever → experience.', why:'Experience (ever) → simple.'}
+   ]},
+
+  /* ---------- WRITING ---------- */
+  {id:'write', type:'write', part:'w', title:'Your turn: write',
+   instr:'Write both texts. Use both tenses and as many new words as you can – the labels light up when you use them. Your teacher will check this part.',
+   items:[
+    {q:'A blog post: “My December so far” (100–150 words).', note:'What have you done this month? What have you been doing lately? Use both tenses and at least 6 words from this lesson.', min:100},
+    {q:'Your opinion (80–100 words): Have the most famous Christmas markets become tourist traps?', note:'Give reasons and an example. Think about crowds, prices, tradition and atmosphere.', min:80}
+   ]}
+];
+
+/* spot the new words and tenses in free writing */
+const VOCAB_RX = [/\bstalls?\b/i,/\bmulled wine\b/i,/\bhandicrafts?\b/i,/\bbrows(e|es|ed|ing)\b/i,/\bstroll(s|ed|ing)?\b/i,/\bsavou?r(s|ed|ing)?\b/i,/\bbustl(ing|e)\b/i,/\btwinkl(ing|e|es|ed)\b/i,/\bflock(s|ed|ing)?\s+to\b/i,/\bsteeped\s+in\b/i,/\bdat(e|es|ed|ing)\s+back\b/i,/\bsoak(s|ed|ing)?\s+up\b/i,/\b(jam-)?packed\b/i,/\boverpriced\b/i,/\btourist traps?\b/i,/\bfestive spirit\b/i,/\bdeposits?\b/i];
+const SHORT = ['stall','mulled wine','handicrafts','browse','stroll','savour','bustling','twinkling','flock to','steeped in','date back','soak up','packed','overpriced','tourist trap','festive spirit','deposit'];
+const RX_CONT = /\b(have|has|haven['’]t|hasn['’]t)\s+(\w+\s+)?been\s+\w+ing\b|['’](ve|s)\s+(\w+\s+)?been\s+\w+ing\b/i;
+const RX_SIMPLE = /(\b(have|has|haven['’]t|hasn['’]t)|['’]ve)\s+(already\s+|just\s+|never\s+|ever\s+|recently\s+|finally\s+|definitely\s+|not\s+)?(?!been\s+\w+ing)(\w+ed|been|seen|done|made|bought|had|got|known|tried|gone|eaten|drunk|spent|found|given|taken|written|met|heard|left|sent|told|thought|felt|kept|become|come|won|lost|sold|read|said|begun|fallen|forgotten|grown|chosen|spoken|worn|fought|caught|taught|brought|built|paid)\b/i;
+
+const PRAISE = ['Correct!','Great job!','Well done!','Exactly!','Spot on!','Perfect!','Nice one!','That’s right!'];
+const NOPE = ['Not quite – try again.','Almost! Have another go.','Hmm, not yet – check the hint.'];
+
+/* =========================================================
+   ENGINE
+   ========================================================= */
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+function h(tag,cls,html){const e=document.createElement(tag); if(cls) e.className=cls; if(html!=null) e.innerHTML=html; return e;}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function strip(s){return String(s).replace(/<[^>]+>/g,'');}
+
+function blank(){return {name:STUDENT, tab:'words', cur:0, ex:{}, known:{}, writing:{}, card:{dir:'w', only:false, pos:0, order:null}};}
+function load(){ try{ const s=localStorage.getItem(KEY); if(s){ const o=JSON.parse(s); const b=blank(); return Object.assign(b,o,{card:Object.assign(b.card,o.card||{})}); } }catch(e){} return blank(); }
+let state=load();
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+function getRec(id,i){ return state.ex[id] && state.ex[id][i]; }
+function rec(id,i){ state.ex[id]=state.ex[id]||{}; return state.ex[id][i]=state.ex[id][i]||{tries:[],done:false,correct:false}; }
+
+const TTS = typeof window!=='undefined' && 'speechSynthesis' in window && typeof SpeechSynthesisUtterance!=='undefined';
+let voice=null;
+function pickVoice(){ try{ const vs=speechSynthesis.getVoices(); voice=vs.find(v=>v.lang==='en-GB')||vs.find(v=>/^en[-_]GB/i.test(v.lang))||vs.find(v=>/^en/i.test(v.lang))||null; }catch(e){} }
+if(TTS){ pickVoice(); try{ speechSynthesis.onvoiceschanged=pickVoice; }catch(e){} }
+function speak(t,rate){ if(!TTS||!t) return; try{ speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(strip(t).replace(/_+/g,' ')); u.lang='en-GB'; if(voice) u.voice=voice; u.rate=rate||0.88; speechSynthesis.speak(u);}catch(e){} }
+function sayBtn(text,cls){ const b=h('button','say'+(cls?' '+cls:''),'🔊'); b.type='button'; b.setAttribute('aria-label','Listen: '+strip(text)); b.addEventListener('click',e=>{e.stopPropagation(); speak(text);}); if(!TTS) b.hidden=true; return b; }
+document.addEventListener('click',e=>{ const b=e.target.closest('[data-say]'); if(b){ e.stopPropagation(); speak(b.dataset.say); } });
+
+const CONTR={"i'm":"i am","you're":"you are","we're":"we are","they're":"they are","he's":"he has","she's":"she has","it's":"it has","that's":"that is","let's":"let us","don't":"do not","doesn't":"does not","didn't":"did not","can't":"cannot","won't":"will not","isn't":"is not","aren't":"are not","wasn't":"was not","weren't":"were not","haven't":"have not","hasn't":"has not","couldn't":"could not","wouldn't":"would not","i'll":"i will","you'll":"you will","we'll":"we will","they'll":"they will","i've":"i have","you've":"you have","we've":"we have","they've":"they have","i'd":"i would","'ve":"have","'s":"has","tom's":"tom has"};
+function norm(s){
+  s=String(s).toLowerCase().replace(/[’‘`´]/g,"'").replace(/[“”«»]/g,'"');
+  s=s.replace(/[.,!?;:"()—–]/g,' ').replace(/\s+-\s+/g,' ');
+  s=s.replace(/\s+/g,' ').trim();
+  s=s.split(' ').map(w=>CONTR[w]||w).join(' ');
+  s=s.replace(/\bcan not\b/g,'cannot');
+  return s;
+}
+/* "it's / he's" can be "is" or "has": compare both readings */
+function variants(n){ const out=new Set([n]); out.add(n.replace(/\b(he|she|it|tom) has\b/g,'$1 is')); return [...out]; }
+function accepts(it,v){ const vs=variants(norm(v)); return (it.accept||[]).some(a=>{ const an=norm(a); return vs.includes(an)||variants(an).some(x=>vs.includes(x)); }); }
+
+function hash(s){let x=2166136261; for(const c of s){x^=c.charCodeAt(0); x=Math.imul(x,16777619);} return x>>>0;}
+function sshuffle(arr,seed){ const a=arr.slice(); let x=hash(seed)||1; for(let i=a.length-1;i>0;i--){ x^=x<<13; x>>>=0; x^=x>>>17; x^=x<<5; x>>>=0; const j=x%(i+1); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function praise(i){return PRAISE[i%PRAISE.length];}
+function nope(i){return NOPE[i%NOPE.length];}
+function fmtQ(q){return esc(q).replace(/_{3,}/g,'<span class="blank"></span>');}
+function toast(msg){ const t=h('div','toast',msg); t.setAttribute('role','status'); document.body.append(t); setTimeout(()=>t.remove(),2200); }
+
+function exItems(ex){ return ex.type==='match'?ex.pairs:ex.type==='gaps'?ex.gaps:ex.type==='write'?[]:ex.items; }
+function exTotal(ex){ return exItems(ex).length; }
+function exScore(ex){ return exItems(ex).reduce((s,_,i)=>{const r=getRec(ex.id,i); return s+(r&&r.done&&r.correct?1:0);},0); }
+function exDone(ex){ return exItems(ex).reduce((s,_,i)=>{const r=getRec(ex.id,i); return s+(r&&r.done?1:0);},0); }
+function totals(){ let score=0,total=0,done=0; const per=EXERCISES.filter(e=>e.type!=='write').map(e=>{const n=exTotal(e),s=exScore(e),d=exDone(e); score+=s; total+=n; done+=d; return {e,n,s,d};}); return {score,total,done,per}; }
+function partScore(p){ let s=0,n=0; EXERCISES.filter(e=>e.part===p).forEach(e=>{s+=exScore(e); n+=exTotal(e);}); return [s,n]; }
+
+function updateProgress(){
+  const t=totals();
+  $('#progTxt').textContent=`Done ${t.done}/${t.total}`;
+  $('#progBar').style.width=(t.total?t.done/t.total*100:0)+'%';
+  $('#scoreTxt').textContent=`★ ${t.score}`;
+  const eb=$('#exBadge'); if(t.done){eb.hidden=false; eb.textContent=`${t.score}/${t.total}`;} else eb.hidden=true;
+  const k=WORDS.filter((_,i)=>state.known[i]).length; const cb=$('#cardBadge'); if(k){cb.hidden=false; cb.textContent=`${k}/${WORDS.length}`;} else cb.hidden=true;
+  renderChips();
+}
+
+/* tabs */
+function toTop(){ const y=$('.hero').offsetHeight; if(window.scrollY>y) window.scrollTo({top:y}); }
+function showTab(t){
+  state.tab=t; save();
+  $$('.tab').forEach(b=>b.setAttribute('aria-selected', b.dataset.tab===t?'true':'false'));
+  $$('section.panel').forEach(p=>p.classList.toggle('on', p.id==='p-'+t));
+  if(t==='results') renderResults();
+  if(t==='cards') renderCard();
+  if(t==='ex') renderEx();
+  if(TTS) try{speechSynthesis.cancel();}catch(e){}
+}
+$$('.tab').forEach(b=>b.addEventListener('click',()=>{showTab(b.dataset.tab); toTop();}));
+document.addEventListener('click',e=>{ const g=e.target.closest('[data-go]'); if(g){ showTab(g.dataset.go); toTop(); } });
+
+function setHello(){ const n=(state.name||'').trim()||STUDENT; $('#hello').textContent=`Hi, ${n}! 🎄`; }
+$('#nameIn').value=state.name||STUDENT;
+$('#nameIn').addEventListener('input',e=>{state.name=e.target.value; save(); setHello();});
+
+/* words */
+function renderWords(){
+  const g=$('#wordGrid'); g.innerHTML='';
+  WORDS.forEach((w,k)=>{
+    const c=h('article','word'); c.style.setProperty('--c',COLORS[k]);
+    const top=h('div','top'); top.append(h('span','em',w.emoji), h('span','term',esc(w.t)), sayBtn(w.say||w.t)); c.append(top);
+    c.append(h('div','pos',`${esc(w.pos)} · ${esc(w.ipa)}`));
+    c.append(h('div','def',esc(w.def)));
+    const ex=h('div','ex'); const line=h('div',null,esc(w.ex)+' '); line.append(sayBtn(w.ex,'sm')); ex.append(line); c.append(ex);
+    c.append(h('div','extra',esc(w.extra)));
+    g.append(c);
+  });
+  $('#careful').innerHTML=CAREFUL;
+}
+
+/* reading */
+function renderStory(){
+  const box=$('#story'); box.innerHTML='';
+  STORY.forEach(par=>{
+    const p=h('p');
+    par.split(/(\[\[[^\]]+\]\]|\{\{[sc]:[^}]+\}\})/).forEach(seg=>{
+      let m;
+      if((m=seg.match(/^\[\[([^|]+)\|([^\]]+)\]\]$/))){
+        const b=h('button','gl',esc(m[1])); b.type='button'; b.setAttribute('aria-expanded','false');
+        const gl=h('span','gloss',esc(m[2])); gl.hidden=true;
+        b.addEventListener('click',()=>{ gl.hidden=!gl.hidden; b.setAttribute('aria-expanded',String(!gl.hidden)); if(!gl.hidden) speak(m[1]); });
+        p.append(b,gl);
+      } else if((m=seg.match(/^\{\{([sc]):([^}]+)\}\}$/))){
+        p.append(h('span','tn '+m[1],esc(m[2])));
+      } else if(seg) p.append(document.createTextNode(seg));
+    });
+    box.append(p);
+  });
+  const full=STORY.map(s=>s.replace(/\[\[([^|]+)\|[^\]]+\]\]/g,'$1').replace(/\{\{[sc]:([^}]+)\}\}/g,'$1')).join(' ');
+  $('#readStory').onclick=()=>speak(full,0.88);
+  $('#stopStory').onclick=()=>{ if(TTS) try{speechSynthesis.cancel();}catch(e){} };
+  if(!TTS){ $('#readStory').hidden=true; $('#stopStory').hidden=true; }
+  $('#showTenses').onclick=e=>{ const on=!$('#storyCard').classList.contains('showt'); $('#storyCard').classList.toggle('showt',on); $('#legend').hidden=!on; e.currentTarget.setAttribute('aria-pressed',String(on)); e.currentTarget.textContent=on?'Hide the tenses':'Show the tenses'; };
+}
+
+/* grammar */
+function renderGrammar(){
+  $('#grammarBody').innerHTML=GRAMMAR();
+  const d=$('#demo');
+  DEMO.forEach((it,i)=>{
+    const box=h('div','demo-item');
+    const seg=h('div','seg'); seg.setAttribute('role','group'); seg.setAttribute('aria-label','Choose the form');
+    const bs=h('button',null,'have done'), bc=h('button',null,'have been doing'); bs.type=bc.type='button';
+    seg.append(bs,bc);
+    const out=h('div','demo-out'); out.setAttribute('aria-live','polite');
+    function show(k){
+      bs.setAttribute('aria-pressed',String(k==='s')); bc.setAttribute('aria-pressed',String(k==='c'));
+      out.className='demo-out '+k;
+      const sent=k==='s'?it.s:it.c, mean=k==='s'?it.sm:it.cm;
+      out.innerHTML=`<div class="sent">${esc(sent)} ${S(sent)}</div><div>${esc(mean)}</div>`;
+    }
+    bs.onclick=()=>{show('s'); speak(it.s);}; bc.onclick=()=>{show('c'); speak(it.c);};
+    show('s');
+    box.append(seg,out); d.append(box);
+  });
+}
+
+/* flashcards */
+function deck(){ let o=(state.card.order&&state.card.order.length===WORDS.length)?state.card.order:WORDS.map((_,k)=>k); if(state.card.only) o=o.filter(k=>!state.known[k]); return o; }
+function renderCard(){
+  const box=$('#fc'); box.innerHTML='';
+  const known=WORDS.filter((_,k)=>state.known[k]).length;
+  $('#fcKnown').textContent=`Known: ${known}/${WORDS.length}`;
+  $('#fcBar').style.width=(known/WORDS.length*100)+'%';
+  $('#fcDir').textContent=state.card.dir==='w'?'Word → meaning':'Meaning → word';
+  $('#fcOnly').checked=!!state.card.only;
+  const d=deck();
+  if(!d.length){ $('#fcCount').textContent='0 / 0'; box.append(h('div','card alldone','<div style="font-size:3rem">🎉</div><h3>You know all the words!</h3><p class="muted">Untick “Only words I’m learning” to review them all.</p>')); return; }
+  if(state.card.pos>=d.length||state.card.pos<0) state.card.pos=0;
+  const k=d[state.card.pos], w=WORDS[k], wFirst=state.card.dir==='w';
+  $('#fcCount').textContent=`${state.card.pos+1} / ${d.length}`;
+  const flip=h('div','flip'); flip.tabIndex=0; flip.setAttribute('role','button'); flip.setAttribute('aria-label','Flashcard. Press to flip.'); flip.style.setProperty('--c',COLORS[k]);
+  const inner=h('div','inner');
+  const wordFace=`<div class="em">${w.emoji}</div><div class="big">${esc(w.t)}</div><div class="muted">${esc(w.pos)}</div>`;
+  const defFace=`<div class="em">${w.emoji}</div><div class="defbig">${esc(w.def)}</div><div class="muted">${esc(w.pos)}</div>`;
+  const front=h('div','face front',(wFirst?wordFace:defFace)+'<div class="hint">tap to flip</div>');
+  const back=h('div','face back', wFirst
+    ? `<div class="defbig">${esc(w.def)}</div><div class="exs">“${esc(w.ex)}”</div><div class="exs muted">${esc(w.extra)}</div>`
+    : `<div class="big">${esc(w.t)}</div><div class="exs">“${esc(w.ex)}”</div><div class="exs muted">${esc(w.extra)}</div>`);
+  front.append(sayBtn(wFirst?(w.say||w.t):w.def)); back.append(sayBtn(w.ex));
+  inner.append(front,back); flip.append(inner);
+  const toggle=()=>flip.classList.toggle('flipped');
+  flip.addEventListener('click',toggle);
+  flip.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){e.preventDefault(); toggle();} });
+  box.append(flip);
+  const nav=h('div','fcnav');
+  const prev=h('button','btn alt','◀'); prev.setAttribute('aria-label','Previous card');
+  const fl=h('button','btn soft','Flip');
+  const next=h('button','btn alt','▶'); next.setAttribute('aria-label','Next card');
+  prev.onclick=()=>{ state.card.pos=(state.card.pos-1+d.length)%d.length; save(); renderCard(); };
+  next.onclick=()=>{ state.card.pos=(state.card.pos+1)%d.length; save(); renderCard(); };
+  fl.onclick=toggle; nav.append(prev,fl,next); box.append(nav);
+  const kn=h('div','fcknow');
+  const yes=h('button','btn pine',state.known[k]?'✓ Known':'✓ I know it'), no=h('button','btn gold','↻ Still learning');
+  yes.onclick=()=>{ state.known[k]=true; if(!state.card.only) state.card.pos=(state.card.pos+1)%d.length; save(); updateProgress(); renderCard(); };
+  no.onclick=()=>{ state.known[k]=false; state.card.pos=(state.card.pos+1)%(deck().length||1); save(); updateProgress(); renderCard(); };
+  kn.append(yes,no); box.append(kn);
+}
+$('#fcShuffle').onclick=()=>{ const a=WORDS.map((_,k)=>k); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]];} state.card.order=a; state.card.pos=0; save(); renderCard(); toast('Shuffled 🔀'); };
+$('#fcDir').onclick=()=>{ state.card.dir=state.card.dir==='w'?'d':'w'; save(); renderCard(); };
+$('#fcOnly').onchange=e=>{ state.card.only=e.target.checked; state.card.pos=0; save(); renderCard(); };
+
+/* exercises */
+function renderChips(){
+  const c=$('#chips'); if(!c) return; c.innerHTML='';
+  EXERCISES.forEach((ex,n)=>{
+    const tot=exTotal(ex), d=exDone(ex), s=exScore(ex);
+    const sub = ex.type==='write' ? (Object.values(state.writing).some(v=>v&&v.trim())?'✍️ ✓':'✍️') : (d?`${s}/${tot}`:`${tot}`);
+    const b=h('button','chip'+(ex.part==='g'?' g':'')+(tot&&d===tot?' full':''),`${n+1}<small>${sub}</small>`);
+    b.setAttribute('aria-label',`Exercise ${n+1}: ${ex.title}`);
+    if(n===state.cur) b.setAttribute('aria-current','true');
+    b.onclick=()=>{ state.cur=n; save(); renderEx(); toTop(); };
+    c.append(b);
+  });
+}
+const RENDER={};
+function renderEx(){
+  const n=Math.min(Math.max(state.cur||0,0),EXERCISES.length-1); state.cur=n;
+  const ex=EXERCISES[n]; renderChips();
+  const box=$('#exBody'); box.innerHTML='';
+  const tot=exTotal(ex);
+  const part={v:'Vocabulary',g:'Grammar',w:'Writing'}[ex.part];
+  box.append(h('div','exhead',`<span class="exnum${ex.part==='g'?' g':''}">${part} · Exercise ${n+1} of ${EXERCISES.length}${tot?` · ${tot} items`:''}</span><h2>${ex.title}</h2><div class="instr">${ex.instr}</div>`));
+  const body=h('div','exitems'); box.append(body);
+  RENDER[ex.type](ex,body);
+  $('#prevEx').disabled=n===0;
+  $('#nextEx').textContent= n===EXERCISES.length-1 ? 'Results →' : 'Next →';
+}
+$('#prevEx').onclick=()=>{ if(state.cur>0){state.cur--; save(); renderEx(); toTop();} };
+$('#nextEx').onclick=()=>{ if(state.cur<EXERCISES.length-1){state.cur++; save(); renderEx(); toTop();} else { showTab('results'); toTop(); } };
+
+RENDER.mc=(ex,box)=>{
+  ex.items.forEach((it,i)=>{
+    const c=h('div','item');
+    c.innerHTML=`<span class="qn">${i+1}</span><div class="qb"><p class="q">${fmtQ(it.q)}</p><div class="opts${ex.wide?' wide':''}"></div><div class="fb" aria-live="polite"></div></div>`;
+    const ob=$('.opts',c), fb=$('.fb',c);
+    (ex.noShuffle?it.opts:sshuffle(it.opts,ex.id+i)).forEach(o=>{
+      const b=h('button','opt',esc(o)); b.type='button'; b.dataset.v=o;
+      b.addEventListener('click',()=>{ const r=rec(ex.id,i); if(r.done) return; r.tries=[o]; r.done=true; r.correct=(o===it.a); save(); paint(true); updateProgress(); });
+      ob.append(b);
+    });
+    function paint(live){
+      const r=getRec(ex.id,i); if(!r||!r.done) return;
+      $$('.opt',ob).forEach(b=>{ b.disabled=true; if(b.dataset.v===it.a) b.classList.add('right'); else if(b.dataset.v===r.tries[0]) b.classList.add('wrong'); });
+      fb.innerHTML=(r.correct?`<div class="fbmsg ok">✓ ${praise(i)}</div>`:`<div class="fbmsg bad">✗ The answer is: ${esc(it.a)}</div>`)+(it.why?`<div class="why">${it.why}</div>`:'');
+      if(live&&r.correct&&it.say) speak(it.say);
+    }
+    paint(false); box.append(c);
+  });
+};
+
+function attempt(exId,i,it,v){
+  const r=rec(exId,i); if(r.done) return r;
+  r.tries.push(v);
+  if(accepts(it,v)){ r.done=true; r.correct=true; }
+  else if(r.tries.length>=2){ r.done=true; r.correct=false; }
+  save(); updateProgress(); return r;
+}
+function fbHTML(exId,i,it,pre){
+  const r=getRec(exId,i); if(!r||!r.tries.length) return '';
+  const last=r.tries[r.tries.length-1]; pre=pre||''; let x='';
+  if(r.done&&r.correct){
+    x=`<div class="fbmsg ok">${pre}✓ ${r.self?'Marked as correct':praise(i)}${r.tries.length>1&&!r.self?' (2nd try)':''}</div>`;
+    if(r.self) x+=`<div class="why">Model answer: <b>${esc(it.model)}</b></div>`;
+    else if(it.why) x+=`<div class="why">${it.why}</div>`;
+    if(/\?$/.test(it.model||'') && !/\?\s*$/.test(last) && !r.self) x+=`<div class="why">Don’t forget the question mark.</div>`;
+  } else if(r.done){
+    x=`<div class="fbmsg bad">${pre}✗ The answer is: <b>${esc(it.model)}</b></div>`;
+    x+=`<div class="why">${it.why||it.hint||''}</div>`;
+    if(it.selfOK) x+=`<button class="selfbtn" type="button">My answer is also correct ✓</button>`;
+  } else {
+    x=`<div class="fbmsg warn">${pre}${nope(i)}</div>${it.hint?`<div class="why">💡 ${it.hint}</div>`:''}`;
+  }
+  return x;
+}
+function bindSelf(fb,exId,i,after){ const sb=$('.selfbtn',fb); if(sb) sb.onclick=()=>{ const r=rec(exId,i); r.correct=true; r.self=true; save(); updateProgress(); after(); }; }
+
+let lastGap=null;
+function typedWidget(exId,i,it,opts){
+  opts=opts||{};
+  const w=h('span','tw'+(opts.inline?' inline':''));
+  const inp=h('input'); inp.type='text'; inp.autocomplete='off'; inp.spellcheck=false;
+  inp.setAttribute('autocapitalize','off'); inp.setAttribute('autocorrect','off');
+  inp.setAttribute('aria-label', opts.label||`Answer ${i+1}`);
+  if(opts.inline){ inp.style.width=(Math.max(10,(it.model||'').length+4))+'ch'; inp.addEventListener('focus',()=>{lastGap=inp;}); }
+  const btn=h('button','chk',opts.inline?'✓':'Check'); btn.type='button'; btn.setAttribute('aria-label','Check');
+  w.append(inp,btn);
+  const fb=opts.fbBox||h('div','fb'); fb.setAttribute('aria-live','polite');
+  function paint(live){
+    const r=getRec(exId,i); w.classList.remove('ok','bad','try');
+    if(!r||!r.tries.length){ fb.innerHTML=''; return; }
+    inp.value=r.tries[r.tries.length-1];
+    if(r.done){ inp.disabled=true; btn.disabled=true; w.classList.add(r.correct?'ok':'bad'); } else w.classList.add('try');
+    fb.innerHTML=fbHTML(exId,i,it,opts.inline?`(${i+1}) `:'');
+    bindSelf(fb,exId,i,()=>paint(false));
+    if(live&&r.done&&r.correct) speak(it.say||it.model);
+    if(live&&!r.done){ inp.focus(); inp.select(); }
+  }
+  function check(){ const v=inp.value.trim(); if(!v){inp.focus(); return;} attempt(exId,i,it,v); paint(true); }
+  btn.addEventListener('click',check);
+  inp.addEventListener('keydown',e=>{ if(e.key==='Enter'){e.preventDefault(); check();} });
+  paint(false);
+  return {w,fb,inp};
+}
+
+RENDER.type=(ex,box)=>{
+  ex.items.forEach((it,i)=>{
+    const item=Object.assign({},it,{selfOK:!!ex.self});
+    const c=h('div','item'); const qb=h('div','qb');
+    if(it.p) qb.append(h('p','q',esc(it.p)));
+    if(it.key) qb.append(h('span','key',esc(it.key)));
+    if(it.q) qb.append(h('p',it.p?null:'q',fmtQ(it.q)));
+    const t=typedWidget(ex.id,i,item,{label:'Answer '+(i+1)});
+    qb.append(t.w,t.fb);
+    c.append(h('span','qn',i+1),qb); box.append(c);
+  });
+};
+
+RENDER.gaps=(ex,box)=>{
+  const p=h('div','gaptext'); p.append(h('h3',null,esc(ex.heading)));
+  if(ex.bank){
+    const bk=h('div','bank'); bk.setAttribute('aria-label','Word box');
+    ex.bank.forEach(wd=>{ const b=h('button',null,esc(wd)); b.type='button'; b.onclick=()=>{ if(lastGap&&!lastGap.disabled&&lastGap.isConnected){ lastGap.value=wd; lastGap.focus(); } else toast('Tap a gap first, then a word'); }; bk.append(b); });
+    p.append(bk);
+  }
+  const fbl=h('div','gapfb'); const body=h('div');
+  ex.text.split(/\{(\d+)\}/).forEach((seg,n)=>{
+    if(n%2===0){ body.append(document.createTextNode(seg)); return; }
+    const g=+seg, it=ex.gaps[g];
+    const fb=h('div','fb'); fbl.append(fb);
+    const t=typedWidget(ex.id,g,it,{inline:true,fbBox:fb,label:`Gap ${g+1}${it.cue?': '+it.cue:''}`});
+    body.append(h('sup','gn',String(g+1)), t.w);
+    if(it.cue) body.append(h('span','cue',` (${esc(it.cue)})`));
+  });
+  p.append(body,fbl); box.append(p);
+};
+
+RENDER.match=(ex,box)=>{
+  const grid=h('div','match'), L=h('div','mcol'), R=h('div','mcol');
+  const tip=h('div','mtip'); tip.setAttribute('aria-live','polite');
+  let sel=null; const lB=[], rB={};
+  const rOrder=sshuffle(ex.pairs.map((_,k)=>k),'match-right');
+  ex.pairs.forEach((p,k)=>{ const b=h('button','mt l',esc(p.l)); b.style.setProperty('--c',COLORS[k]); b.onclick=()=>{ const r=getRec(ex.id,k); if(r&&r.done) return; sel=k; paint(); speak(p.l); }; lB[k]=b; L.append(b); });
+  rOrder.forEach(k=>{
+    const b=h('button','mt r',esc(ex.pairs[k].r)); b.style.setProperty('--c',COLORS[k]);
+    b.onclick=()=>{
+      const rk=getRec(ex.id,k); if(rk&&rk.done) return;
+      if(sel==null){ tip.innerHTML='👈 First tap a word on the left.'; return; }
+      const r=rec(ex.id,sel);
+      if(k===sel){ r.done=true; r.correct=r.tries.length===0; sel=null; save(); updateProgress(); paint(); }
+      else { r.tries.push(ex.pairs[k].r); save(); b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake'); tip.innerHTML='<span style="color:var(--bad)">Not this one – try again.</span>'; setTimeout(()=>b.classList.remove('shake'),400); }
+    };
+    rB[k]=b; R.append(b);
+  });
+  function paint(){
+    let done=0, ok=0;
+    ex.pairs.forEach((p,k)=>{ const r=getRec(ex.id,k); const d=r&&r.done; if(d){done++; if(r.correct) ok++;}
+      lB[k].classList.toggle('done',!!d); rB[k].classList.toggle('done',!!d); lB[k].classList.toggle('sel',sel===k);
+      lB[k].disabled=!!d; rB[k].disabled=!!d; lB[k].setAttribute('aria-pressed',String(sel===k)); });
+    tip.innerHTML = done===ex.pairs.length ? `<div class="fbmsg ok">✓ All matched! First try: ${ok}/${ex.pairs.length}</div>` : `Matched: ${done}/${ex.pairs.length}`;
+  }
+  grid.append(L,R); box.append(grid,tip); paint();
+};
+
+RENDER.write=(ex,box)=>{
+  ex.items.forEach((it,i)=>{
+    const c=h('div','item wq'); const qb=h('div','qb');
+    qb.append(h('p','q',esc(it.q)), h('p','muted',esc(it.note)));
+    const ta=h('textarea'); ta.value=state.writing[i]||''; ta.setAttribute('aria-label',it.q); ta.placeholder='Write here…';
+    const meta=h('div','wmeta');
+    function upd(){
+      const v=ta.value; const words=(v.trim().match(/\S+/g)||[]).length; const used=VOCAB_RX.filter(r=>r.test(v)).length;
+      meta.innerHTML=`<span style="font-weight:800;margin-right:4px">${words} words${words&&words<it.min?` (aim for ${it.min}+)`:''} · ${used} new words</span>`
+        +`<span class="pvchip ts${RX_SIMPLE.test(v)?' on':''}">have done</span><span class="pvchip tc${RX_CONT.test(v)?' on':''}">have been doing</span>`
+        +SHORT.map((s,k)=>`<span class="pvchip${VOCAB_RX[k].test(v)?' on':''}">${esc(s)}</span>`).join('');
+    }
+    ta.addEventListener('input',()=>{ state.writing[i]=ta.value; save(); upd(); renderChips(); });
+    upd(); qb.append(ta,meta);
+    c.append(h('span','qn',i+1),qb); box.append(c);
+  });
+};
+
+/* results & report */
+function qLabel(ex,i){
+  if(ex.type==='match') return ex.pairs[i].l;
+  if(ex.type==='gaps') return `gap ${i+1}${ex.gaps[i].cue?' ('+ex.gaps[i].cue+')':''}`;
+  const it=ex.items[i]; return strip(it.p?(it.p+(it.q?' → '+it.q:'')):it.q);
+}
+function correctOf(ex,i){ if(ex.type==='match') return ex.pairs[i].r; if(ex.type==='gaps') return ex.gaps[i].model; const it=ex.items[i]; return it.a||it.model; }
+function mistakes(){
+  const out=[];
+  EXERCISES.forEach((ex,n)=>{
+    if(ex.type==='write') return;
+    exItems(ex).forEach((_,i)=>{
+      const r=getRec(ex.id,i); if(!r||!r.done) return;
+      const it= ex.type==='match'?null: ex.type==='gaps'?ex.gaps[i]:ex.items[i];
+      const firstWrong = ex.type==='mc'? !r.correct : ex.type==='match'? r.tries.length>0 : !accepts(it,r.tries[0]);
+      if(!firstWrong) return;
+      const status = ex.type==='match'?'matched later':(r.self?'self-marked correct':(r.correct?'fixed on 2nd try':'wrong'));
+      out.push({n:n+1, q:qLabel(ex,i), given:r.tries.join(' → '), right:correctOf(ex,i), status});
+    });
+  });
+  return out;
+}
+function band(p){
+  if(p>=90) return ['🌟 Outstanding!','You really know the difference between have done and have been doing.'];
+  if(p>=75) return ['🎉 Great work!','Just a few things to review – look at the mistakes below.'];
+  if(p>=50) return ['👍 Good effort!','Re-read the grammar rules and go through the flashcards once more.'];
+  return ['💪 Keep going!','Review the words and the grammar tab, then try the exercises again.'];
+}
+function buildReport(){
+  const t=totals(); const pct=t.total?Math.round(t.score/t.total*100):0;
+  const name=(state.name||'').trim()||STUDENT; const known=WORDS.filter((_,k)=>state.known[k]).length;
+  const [vs,vn]=partScore('v'), [gs,gn]=partScore('g');
+  const L=[];
+  L.push(`Homework: ${TITLE} (${LEVEL})`);
+  L.push(`Student: ${name}`);
+  L.push(`Date: ${new Date().toLocaleDateString('en-GB')}`);
+  L.push(`Score: ${t.score}/${t.total} (${pct}%) · answered ${t.done}/${t.total}`);
+  L.push(`Vocabulary: ${vs}/${vn} · Grammar: ${gs}/${gn}`);
+  L.push(`Flashcards known: ${known}/${WORDS.length}`);
+  L.push('');
+  L.push('PER EXERCISE');
+  t.per.forEach(x=>L.push(`${EXERCISES.indexOf(x.e)+1}. ${x.e.title}: ${x.s}/${x.n}${x.d<x.n?` (answered ${x.d})`:''}`));
+  L.push('');
+  const ms=mistakes();
+  L.push(`MISTAKES (first try) — ${ms.length}`);
+  if(!ms.length) L.push('none 🎉');
+  ms.forEach(m=>L.push(`- Ex${m.n}: ${m.q} | wrote: ${m.given} | correct: ${m.right} [${m.status}]`));
+  L.push('');
+  L.push('WRITING');
+  const wr=EXERCISES.find(e=>e.type==='write');
+  wr.items.forEach((it,i)=>{ const v=(state.writing[i]||'').trim(); const words=(v.match(/\S+/g)||[]).length; L.push(`${i+1}) ${it.q} [${words} words]`); L.push(v||'—'); L.push(''); });
+  L.push('ALL ANSWERS');
+  EXERCISES.forEach((ex,n)=>{
+    if(ex.type==='write') return;
+    const parts=exItems(ex).map((_,i)=>{ const r=getRec(ex.id,i); if(!r||!r.done) return `${i+1}) —`; if(ex.type==='match') return `${i+1}) ${r.correct?'✓':'✓ after '+r.tries.length+' wrong'}`; return `${i+1}) ${r.tries[r.tries.length-1]}${r.correct?(r.self?' ✓(self)':' ✓'):' ✗'}`; });
+    L.push(`Ex${n+1}: `+parts.join('; '));
+  });
+  return L.join('\n');
+}
+function subject(){ const t=totals(); return `Christmas markets & present perfect — ${(state.name||'').trim()||STUDENT} — ${t.score}/${t.total}`; }
+function shortBody(txt){ return txt.length<=1500?txt:txt.slice(0,1500)+'\n…\n[Report cut here. The full report, including the writing, is under “Copy text” in the homework.]'; }
+function copyText(txt){
+  const fallback=()=>{ const ta=document.createElement('textarea'); ta.value=txt; ta.setAttribute('readonly',''); ta.style.position='fixed'; ta.style.opacity='0'; document.body.append(ta); ta.select(); let ok=false; try{ok=document.execCommand('copy');}catch(e){} ta.remove(); toast(ok?'Copied! 📋':'Select the report below and copy it.'); };
+  if(navigator.clipboard&&window.isSecureContext){ navigator.clipboard.writeText(txt).then(()=>toast('Copied! 📋'),fallback); } else fallback();
+}
+function renderResults(){
+  const box=$('#resBody'); box.innerHTML='';
+  const t=totals(); const pct=t.total?Math.round(t.score/t.total*100):0; const b=band(pct);
+  const known=WORDS.filter((_,k)=>state.known[k]).length; const [vs,vn]=partScore('v'), [gs,gn]=partScore('g');
+  const head=h('div','card');
+  head.innerHTML=`<div class="score"><div class="ring" style="--p:${pct}"><div>${pct}%<small>${t.score}/${t.total}</small></div></div>
+    <div><h2 style="font-size:1.4rem">${b[0]}</h2><p class="muted">${b[1]}</p>
+    <p style="margin-top:8px">Answered: <b>${t.done}/${t.total}</b> · Vocabulary <b>${vs}/${vn}</b> · Grammar <b>${gs}/${gn}</b><br>Flashcards known: <b>${known}/${WORDS.length}</b></p></div></div>`;
+  box.append(head);
+  if(t.done<t.total) box.append(h('div','why',`You still have ${t.total-t.done} unanswered items. You can send your result now or finish first.`));
+  const per=h('div','card'); per.innerHTML='<h3>By exercise</h3>';
+  const tb=h('table','res'); tb.innerHTML='<tbody>'+t.per.map(x=>`<tr><td>${EXERCISES.indexOf(x.e)+1}. ${x.e.title}</td><td class="n">${x.s}/${x.n}</td></tr>`).join('')+'</tbody>';
+  per.append(tb); box.append(per);
+  const ms=mistakes(); const mc=h('div','card'); mc.innerHTML=`<h3>Mistakes to review (${ms.length})</h3>`;
+  const ml=h('div','mist'); if(!ms.length) ml.innerHTML='<p>No mistakes so far! 🎉</p>';
+  ms.forEach(m=>ml.append(h('div',null,`<b>Ex ${m.n}</b> · ${esc(m.q)}<br>✗ ${esc(m.given)} &nbsp;→&nbsp; ✓ <b>${esc(m.right)}</b> <span class="muted">(${m.status})</span>`)));
+  mc.append(ml); box.append(mc);
+  const send=h('div','card');
+  send.innerHTML=`<h3>Send to your teacher</h3><p class="muted">“Share” or “Copy text” sends the full report, including your writing. The other buttons send a shorter version.</p><p>Teacher’s email: <span class="mail">${TEACHER}</span></p>`;
+  const grid=h('div','send'); const rep=buildReport(), sub=subject(), sb=shortBody(rep);
+  if(navigator.share){ const s=h('button','btn berry','📤 Share'); s.onclick=()=>{ navigator.share({title:sub,text:rep}).catch(()=>{}); }; grid.append(s); }
+  const gm=h('a','btn','✉️ Send in Gmail'); gm.href=`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(TEACHER)}&su=${encodeURIComponent(sub)}&body=${encodeURIComponent(sb)}`; gm.target='_blank'; gm.rel='noopener';
+  const tg=h('a','btn','✈️ Telegram'); tg.style.background='#2b7fc0'; tg.href=`https://t.me/share/url?url=${encodeURIComponent(sub)}&text=${encodeURIComponent(sb)}`; tg.target='_blank'; tg.rel='noopener';
+  const wa=h('a','btn pine','💬 WhatsApp'); wa.href=`https://wa.me/?text=${encodeURIComponent(sub+'\n\n'+sb)}`; wa.target='_blank'; wa.rel='noopener';
+  const ml2=h('a','btn','📧 Email app'); ml2.style.background='#7a2b4f'; ml2.href=`mailto:${TEACHER}?subject=${encodeURIComponent(sub)}&body=${encodeURIComponent(sb)}`;
+  const cp=h('button','btn alt','📋 Copy text'); cp.onclick=()=>copyText(rep);
+  grid.append(gm,tg,wa,ml2,cp); send.append(grid);
+  const det=h('details'); det.style.marginTop='12px';
+  det.innerHTML='<summary style="cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:center">Show the report</summary>';
+  det.append(h('pre','report',esc(rep))); send.append(det); box.append(send);
+  const again=h('div','card'); again.innerHTML='<h3>Start again</h3><p class="muted">This deletes all your answers and flashcard progress on this device.</p>';
+  const ab=h('button','btn soft','↺ Start again'); const conf=h('div','confirm'); conf.hidden=true;
+  conf.innerHTML='<p><b>Delete all answers?</b></p>';
+  const yes=h('button','btn berry','Yes, delete'), no=h('button','btn alt','No'); const cr=h('div','row'); cr.append(yes,no); conf.append(cr);
+  ab.onclick=()=>{conf.hidden=false; ab.hidden=true; no.focus();}; no.onclick=()=>{conf.hidden=true; ab.hidden=false;};
+  yes.onclick=()=>{ const nm=state.name; state=blank(); state.name=nm; state.tab='results'; save(); setHello(); updateProgress(); renderResults(); toast('All answers deleted'); };
+  again.append(ab,conf); box.append(again);
+}
+
+/* init */
+setHello(); renderWords(); renderStory(); renderGrammar(); updateProgress();
+showTab(['words','cards','grammar','ex','results'].includes(state.tab)?state.tab:'words');
+</script>
+</body>
+</html>
