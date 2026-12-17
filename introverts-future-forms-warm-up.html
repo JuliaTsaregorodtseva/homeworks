@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>I'm an introvert and I love it! · Future forms warm-up</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--coral:#E9645E;--coral2:#C9473F;--peach:#F6C9A0;--sand:#FCEBDD;--cream:#FFF8F1;--ink:#3A2620;--muted:#7D6459;--choc:#5B2A24;--will:#3E7CB1;--going:#E9645E;--cont:#4E9A6B;--gold:#F2B544;--red:#D2423C;--green:#3E9A5C}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--cream);color:var(--ink);font-family:Nunito,system-ui,sans-serif;font-size:17px;line-height:1.45}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px 40px}
+header.hero{background:var(--sand);border-bottom:5px solid var(--coral);padding:22px 16px 18px;overflow:hidden}
+.hero .in{max-width:900px;margin:0 auto;display:flex;gap:18px;align-items:center}
+.hero h1{font-family:Fredoka,Nunito,sans-serif;color:var(--coral);font-size:2rem;line-height:1.1;margin:4px 0 8px}
+.hero .kick{font-weight:900;font-size:.8rem;letter-spacing:1px;text-transform:uppercase;color:var(--choc)}
+.hero p{margin:0}
+.bubbleart{flex:0 0 150px;height:150px;border-radius:50%;background:var(--peach);display:grid;place-items:center;font-size:2.6rem;position:relative}
+.bubbleart span{position:absolute}
+nav.tabs{position:sticky;top:0;z-index:10;background:var(--cream);padding:8px 0 6px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:thin}
+nav.tabs button{flex:0 0 auto;border:2px solid var(--choc);background:#fff;color:var(--choc);border-radius:999px;padding:8px 13px;font:800 .9rem Nunito,sans-serif;min-height:44px;cursor:pointer}
+nav.tabs button.on{background:var(--choc);color:#fff}
+nav.tabs .sc{font-weight:600;font-size:.8rem;opacity:.85}
+.bar{height:8px;background:var(--sand);border-radius:9px;overflow:hidden;margin:4px 0 2px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--will),var(--coral),var(--cont));transition:width .4s}
+.stat{font-size:.85rem;font-weight:800;color:var(--choc);text-align:right}
+.card{background:#fff;border-radius:22px;padding:18px;margin:14px 0;box-shadow:0 2px 0 rgba(91,42,36,.07),0 8px 24px rgba(91,42,36,.06)}
+.card h2{font-family:Fredoka,Nunito,sans-serif;font-size:1.35rem;margin:4px 0 6px;color:var(--choc)}
+.muted{color:var(--muted)}
+.tag{display:inline-block;background:var(--coral);color:#fff;font-weight:900;font-size:.72rem;letter-spacing:1px;text-transform:uppercase;border-radius:8px;padding:3px 9px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:14px;background:var(--choc);color:#fff;font:800 1rem Nunito,sans-serif;padding:10px 16px;min-height:44px;cursor:pointer;text-decoration:none}
+.btn.alt{background:#fff;color:var(--choc);border:2px solid var(--choc)}
+.btn.coral{background:var(--coral)}
+.btn.gold{background:var(--gold);color:var(--ink)}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.panel{display:none}.panel.on{display:block}
+.nextrow{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin-top:12px}
+.fb{min-height:1.4em;margin-top:10px;font-weight:700}
+.why{background:#FFF4DD;border-radius:12px;padding:8px 12px;margin-top:8px;font-size:.95rem;font-weight:600}
+.x{text-decoration:line-through;color:var(--red)}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:800;color:var(--choc);flex-wrap:wrap}
+.dots{display:flex;gap:4px;flex-wrap:wrap}.dots i{width:10px;height:10px;border-radius:50%;background:var(--sand)}
+.dots i.g{background:var(--green)}.dots i.b{background:var(--red)}
+.opts{display:grid;gap:8px;margin-top:10px}
+.opt{border:2px solid var(--choc);background:#fff;color:var(--choc);border-radius:14px;padding:11px 14px;min-height:48px;font:700 1rem Nunito,sans-serif;cursor:pointer;text-align:left}
+.opt.good{background:var(--green);border-color:var(--green);color:#fff}
+.opt.bad{background:var(--red);border-color:var(--red);color:#fff}
+.opt:disabled{cursor:default}
+.sent{font-size:1.2rem;font-weight:800;color:var(--ink);background:var(--sand);border-radius:16px;padding:14px;margin-top:10px}
+.sent .gap{display:inline-block;min-width:80px;border-bottom:3px dashed var(--coral);margin:0 3px}
+.sent .ctx{display:block;font-size:.92rem;font-weight:600;color:var(--muted);margin-bottom:6px}
+/* rules */
+.rules{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+.rule{border-radius:18px;padding:14px;color:#fff}
+.rule h3{font-family:Fredoka,Nunito,sans-serif;margin:0 0 2px;font-size:1.25rem}
+.rule .f{font-weight:800;background:rgba(255,255,255,.2);border-radius:10px;padding:4px 8px;display:inline-block;margin:4px 0 8px;font-size:.92rem}
+.rule ul{margin:0;padding-left:18px}.rule li{margin:6px 0;font-size:.95rem}
+.rule li i{display:block;opacity:.92}
+.r1{background:var(--will)}.r2{background:var(--going)}.r3{background:var(--cont)}
+.tw{background:var(--sand);border-radius:16px;padding:12px 14px;margin-top:12px}
+.tw b.w{color:var(--will)}.tw b.g{color:var(--going)}.tw b.c{color:var(--cont)}
+/* chat */
+.chat{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.msg{max-width:88%;border-radius:18px;padding:10px 14px;font-weight:600}
+.msg .who{display:block;font-size:.78rem;font-weight:900;letter-spacing:.5px;text-transform:uppercase;margin-bottom:2px}
+.msg.e{align-self:flex-start;background:#FFE3DC;border-bottom-left-radius:4px}.msg.e .who{color:var(--coral2)}
+.msg.i{align-self:flex-end;background:#E6EFE6;border-bottom-right-radius:4px}.msg.i .who{color:var(--cont)}
+.slot{display:inline-flex;flex-wrap:wrap;gap:4px;vertical-align:middle;margin:2px 0}
+.slot button{border:2px solid var(--choc);background:#fff;color:var(--choc);border-radius:10px;padding:4px 9px;min-height:40px;font:800 .92rem Nunito,sans-serif;cursor:pointer}
+.slot button.good{background:var(--green);border-color:var(--green);color:#fff}
+.slot button.bad{background:var(--red);border-color:var(--red);color:#fff}
+.slot .done{background:var(--green);color:#fff;border-radius:10px;padding:4px 9px;font-weight:800}
+.slot .done.wr{background:var(--gold);color:var(--ink)}
+.msg .w2{display:block;font-size:.85rem;color:var(--muted);margin-top:4px}
+/* quiz */
+.qcard{text-align:center}
+.qcard .big{font-size:3rem}
+.res{border-radius:20px;padding:18px;text-align:center;color:#fff;background:var(--coral)}
+.res h3{font-family:Fredoka,Nunito,sans-serif;font-size:1.6rem;margin:4px 0}
+.meter{height:14px;background:rgba(255,255,255,.35);border-radius:9px;overflow:hidden;margin:10px auto;max-width:360px;position:relative}
+.meter i{position:absolute;top:-4px;width:6px;height:22px;background:#fff;border-radius:3px}
+.formtag{display:inline-block;border-radius:8px;padding:2px 8px;font-size:.78rem;font-weight:900;color:#fff;margin-left:6px;vertical-align:middle}
+.ft-w{background:var(--will)}.ft-g{background:var(--going)}.ft-c{background:var(--cont)}
+/* talk */
+.talk{background:var(--choc);color:#fff;border-radius:22px;padding:22px 18px;text-align:center;min-height:190px;display:flex;flex-direction:column;justify-content:center;gap:8px}
+.talk .q{font-family:Fredoka,Nunito,sans-serif;font-size:1.45rem;line-height:1.25}
+.talk .hint{font-size:.9rem;opacity:.9}
+.spin{animation:pop .35s ease}
+@keyframes pop{0%{transform:scale(.92);opacity:.3}100%{transform:scale(1);opacity:1}}
+/* clock */
+.timer{font-family:Fredoka,Nunito,sans-serif;font-size:2rem;color:var(--coral)}
+.pts{font-family:Fredoka,Nunito,sans-serif;font-size:1.3rem;color:var(--choc)}
+.hl{background:var(--gold);border-radius:6px;padding:0 4px}
+/* results */
+.bignum{font-family:Fredoka,Nunito,sans-serif;font-size:2.4rem;color:var(--choc);margin:6px 0}
+.rlist{list-style:none;padding:0;margin:8px 0}.rlist li{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid var(--sand)}
+.mist{border-left:4px solid var(--coral);padding:6px 10px;margin:8px 0;background:#FFF6F3;border-radius:0 10px 10px 0}
+.send{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.email{font-weight:800;user-select:all}
+.namebox{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.namebox input{font:700 1rem Nunito,sans-serif;padding:8px 12px;border-radius:12px;border:2px solid var(--peach);min-height:44px;width:190px}
+.confirm{display:none;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px}.confirm.on{display:flex}
+footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:20px}
+@media(max-width:700px){.rules{grid-template-columns:1fr}.bubbleart{display:none}.hero h1{font-size:1.6rem}}
+@media(max-width:420px){.msg{max-width:96%}.sent{font-size:1.08rem}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="in">
+ <div style="flex:1">
+  <div class="kick">Intermediate · Grammar warm-up</div>
+  <h1>I'm an introvert<br>and I love it! 🪴</h1>
+  <p><b>will</b> vs <b>be going to</b> vs <b>present continuous</b> – talking about the future, quiet weekends and noisy parties.</p>
+  <p class="muted" style="margin-top:6px">Start with the quiz, read the rules, then play the games.</p>
+  <div class="namebox"><label for="sname"><b>Name:</b></label><input id="sname" placeholder="Your name"></div>
+ </div>
+ <div class="bubbleart" aria-hidden="true"><span style="left:22px;top:30px">🎉</span><span style="right:20px;top:40px">📚</span><span style="left:52px;bottom:24px">🫖</span></div>
+</div></header>
+<div class="wrap">
+ <nav class="tabs" id="tabs" aria-label="Sections"></nav>
+ <div class="bar"><i id="barfill"></i></div>
+ <div class="stat" id="stat"></div>
+ <main id="main"></main>
+ <footer>Quiet or loud – your future is yours! 🪴🎉</footer>
+</div>
+<script>
+/* ===================== DATA ===================== */
+const TEACHER="ulchik2211@gmail.com";
+const TITLE="I'm an introvert and I love it! — future forms warm-up";
+const KEY="introverts-future-warm-up-v1";
+
+/* Personality quiz: p = points (0 introvert … 2 extrovert); f = form used */
+const QUIZ=[
+ {q:"It's Friday evening. What are you doing tonight?", em:"🌙", a:[
+  ["I'm meeting ten friends at a new bar.",2,"c","an arrangement"],
+  ["I'm having dinner with one close friend.",1,"c","an arrangement"],
+  ["I'm staying in with a book and a cup of tea.",0,"c","an arrangement"]]},
+ {q:"Your phone rings. It's an unknown number.", em:"📞", a:[
+  ["I'll answer it – it might be fun!",2,"w","a decision made right now"],
+  ["I'll let it ring and send a text later.",0,"w","a decision made right now"]]},
+ {q:"What about your next summer holiday?", em:"🏖️", a:[
+  ["I'm going to join a group tour with thirty people.",2,"g","a plan / intention"],
+  ["I'm going to travel with my best friend.",1,"g","a plan / intention"],
+  ["I'm going to rent a quiet cabin in the mountains.",0,"g","a plan / intention"]]},
+ {q:"There's a big team meeting tomorrow. What's your prediction?", em:"💼", a:[
+  ["I'll probably talk a lot and enjoy it.",2,"w","a prediction (opinion)"],
+  ["I'll probably listen more than I speak.",0,"w","a prediction (opinion)"]]},
+ {q:"A friend invites you to a karaoke party tonight.", em:"🎤", a:[
+  ["Great – I'll sing first!",2,"w","a decision made right now"],
+  ["Maybe I'll come for an hour.",1,"w","a decision made right now"],
+  ["Thanks, but I think I'll stay at home.",0,"w","a decision made right now"]]},
+ {q:"What are your plans for this weekend?", em:"📅", a:[
+  ["We're having a huge barbecue on Saturday!",2,"c","an arrangement"],
+  ["I'm going to finish my 1,000-piece puzzle.",0,"g","a plan / intention"]]},
+];
+const FORMNAME={w:"will",g:"going to",c:"present continuous"};
+
+/* 2 · Best future (choice) */
+const BEST=[
+ {ctx:"At a noisy party:", q:"“Wait here – I ___ you a glass of water.”", opts:["'ll get","'m getting","get"], a:0, why:"An offer / decision at the moment of speaking → <b>will</b>."},
+ {ctx:"You look out of the window:", q:"“Look at those dark clouds. It ___ rain – let's stay in.”", opts:["rains","'s going to","is raining"], a:1, why:"A prediction based on what you can see now → <b>be going to</b>."},
+ {ctx:"It's in your calendar:", q:"“I ___ my best friend for coffee at 4 pm tomorrow.”", opts:["'m meeting","'ll meet","meet"], a:0, why:"A fixed arrangement with a time and another person → <b>present continuous</b>."},
+ {ctx:"Your opinion:", q:"“I think introverts ___ happier working from home.”", opts:["are being","will be","be going to"], a:1, why:"A prediction based on opinion (I think…, probably) → <b>will</b>."},
+ {ctx:"You decided this last month:", q:"“Next year I ___ celebrate my birthday with just two friends.”", opts:["'m going to","will to","celebrating"], a:0, why:"An intention decided before speaking → <b>be going to</b>."},
+ {ctx:"A promise:", q:"“Don't worry, I ___ tell anyone your secret.”", opts:["am not telling","won't","don't going to"], a:1, why:"Promises → <b>will / won't</b>."},
+ {ctx:"Anna invited you last week:", q:"“We ___ a quiet dinner at Anna's flat on Friday.”", opts:["'re having","have had","had"], a:0, why:"An arrangement already made with other people → <b>present continuous</b>."},
+ {ctx:"Your friend asks:", q:"“What ___ this evening?” – “Nothing much. Just staying in.”", opts:["will you doing","are you doing","do you going"], a:1, why:"Asking about arrangements → <b>present continuous</b>: What are you doing tonight?"},
+ {ctx:"Tom has talked to everyone at the party for five hours:", q:"“He ___ be exhausted tomorrow!”", opts:["'s going to","is being","goes to"], a:0, why:"A prediction based on present evidence → <b>be going to</b>."},
+ {ctx:"Your phone buzzes. It's your boss:", q:"“Oh no, a video call! I ___ it in the other room.”", opts:["take","'m going to taking","'ll take"], a:2, why:"A quick decision made right now → <b>will</b>."},
+];
+
+/* 3 · Inty & Exy chat. s = speaker (e/i), t = text with {} for the gap */
+const CHAT=[
+ {s:"e", t:"Hey! What {} on Saturday night? 🎉", o:["are you doing","do you do","will you doing"], a:0, why:"Asking about plans/arrangements → present continuous."},
+ {s:"i", t:"Nothing special. I {} in and finish my puzzle – I decided this morning.", o:["stay","'m going to stay","'ll staying"], a:1, why:"An intention decided earlier → going to."},
+ {s:"e", t:"Boring! Max {} a huge party at his flat – he sent the invitations last week.", o:["has had","will has","is having"], a:2, why:"A fixed arrangement → present continuous."},
+ {s:"i", t:"A huge party? I think I {} very tired after an hour. 😅", o:["'ll feel","'m feeling","feel"], a:0, why:"A prediction with I think → will."},
+ {s:"e", t:"Come on! I {} with you the whole time. Promise!", o:["stay","'ll stay","am staying"], a:1, why:"A promise → will."},
+ {s:"i", t:"Hmm… But look at the sky – it {} any minute. ❄️", o:["'s going to snow","snows","snowing"], a:0, why:"A prediction with evidence you can see → going to."},
+ {s:"e", t:"No problem – I {} you up in my car!", o:["'m pick","'ll pick","picking"], a:1, why:"An offer made right now → will."},
+ {s:"i", t:"Fine. But I {} at 10:30 – I've already booked a taxi home! 🚕", o:["'m leaving","leave","will to leave"], a:0, why:"An arrangement (the taxi is booked) → present continuous."},
+];
+
+/* 4 · Right or wrong */
+const RW=[
+ {opts:["I going to stay home tonight.","I'm going to stay home tonight."],a:1,why:"Don't forget <b>be</b>: I <b>am</b> going to…"},
+ {opts:["Do you will come to the party?","Will you come to the party?"],a:1,why:"Questions with will: <b>Will</b> + subject + verb. No <i>do</i>."},
+ {opts:["She's meeting her friends tomorrow.","She is meet her friends tomorrow."],a:0,why:"Present continuous = be + <b>-ing</b>: she's meet<b>ing</b>."},
+ {opts:["I willn't go out tonight.","I won't go out tonight."],a:1,why:"will not = <b>won't</b>."},
+ {opts:["The phone's ringing! I'll get it!","The phone's ringing! I get it!"],a:0,why:"A decision at the moment of speaking → <b>I'll</b> get it."},
+ {opts:["I think it will be a quiet evening.","I think it is being a quiet evening."],a:0,why:"Opinion prediction with <i>I think</i> → <b>will</b>."},
+ {opts:["We will to be late – look at the traffic!","We're going to be late – look at the traffic!"],a:1,why:"Evidence (the traffic) → <b>going to</b>. And never <span class='x'>will to</span>."},
+ {opts:["Are you do anything this weekend?","Are you doing anything this weekend?"],a:1,why:"Present continuous question: <b>Are</b> you do<b>ing</b>…?"},
+];
+
+/* 5 · Beat the clock: what's the use? (labels of other forms are used as distractors) */
+const USES={dec:["⚡ decision now","w"],off:["🤝 promise / offer","w"],op:["💭 opinion prediction","w"],int:["🎯 plan / intention","g"],ev:["👀 prediction with evidence","g"],arr:["📅 arrangement","c"]};
+const CLOCK=[
+ ["I'm tired. I think I'll go home now.","'ll go","dec"],
+ ["I'll text you when I get home, I promise.","'ll text","off"],
+ ["Introverts will probably love the new quiet office.","will probably love","op"],
+ ["I'm going to learn to say no to parties this year.","'m going to learn","int"],
+ ["Look at Mia's face – she's going to cry.","'s going to cry","ev"],
+ ["We're flying to Oslo on Monday. The tickets are booked.","'re flying","arr"],
+ ["That bag looks heavy. I'll carry it for you.","'ll carry","off"],
+ ["I'm seeing the dentist at 9 tomorrow.","'m seeing","arr"],
+ ["He's going to start a book club next month.","'s going to start","int"],
+ ["There are 200 people inside! It's going to be so loud.","'s going to be","ev"],
+ ["Hmm, the blue one or the red one? I'll take the blue one.","'ll take","dec"],
+ ["I don't think she'll come – she hates big crowds.","'ll come","op"],
+ ["My sister's having a small birthday dinner on Sunday.","'s having","arr"],
+ ["I'm going to switch off my phone this weekend.","'m going to switch off","int"],
+];
+
+/* 6 · Talk time */
+const TALK=[
+ ["What are you doing this weekend?","present continuous"],
+ ["Are you meeting anyone after work this week?","present continuous"],
+ ["What are you going to do to recharge after a busy week?","going to"],
+ ["Are you going to try anything new next year? What?","going to"],
+ ["Do you think offices will be quieter in ten years? Why?","will"],
+ ["Do you think you'll ever live alone in a cabin in the woods?","will"],
+ ["Your friend invites you to a party with 50 people tonight. What will you say?","will"],
+ ["What's the next social event you're going to? Are you looking forward to it?","present continuous / going to"],
+ ["What are you going to do differently to protect your 'me time'?","going to"],
+ ["Look at your week. When are you having some quiet time?","present continuous"],
+ ["Introvert or extrovert – who do you think will be happier in the future?","will"],
+ ["Promise yourself one thing for next month. Start with 'I will…'","will"],
+];
+
+const TABS=[
+ {id:"quiz",t:"1 · Personality quiz"},
+ {id:"rules",t:"2 · The rules"},
+ {id:"best",t:"3 · Best future"},
+ {id:"chat",t:"4 · Inty & Exy"},
+ {id:"rw",t:"5 · Right or wrong?"},
+ {id:"clock",t:"6 · Beat the clock"},
+ {id:"talk",t:"7 · Talk time"},
+ {id:"results",t:"Results"},
+];
+
+/* ===================== HELPERS ===================== */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const PRAISE=["✅ Spot on!","✅ Exactly!","✅ Nice one!","✅ Correct!","✅ Brilliant!"];
+const praise=()=>PRAISE[Math.floor(Math.random()*PRAISE.length)];
+
+/* ===================== STATE ===================== */
+let mem={a:{},best:0,name:"",quiz:{}};
+let memStore=null;
+function load(){ try{ const s=localStorage.getItem(KEY); if(s) mem=Object.assign(mem,JSON.parse(s)); }catch(e){ if(memStore) mem=memStore; } }
+function save(){ try{ localStorage.setItem(KEY,JSON.stringify(mem)); }catch(e){ memStore=mem; } updateTop(); }
+const SECTIONS={best:BEST.length,chat:CHAT.length,rw:RW.length};
+const SECNAMES={best:"3. Best future",chat:"4. Inty & Exy",rw:"5. Right or wrong?"};
+function secScore(s){ let ok=0,d=0; Object.keys(mem.a).forEach(k=>{ if(k.startsWith(s+"-")){ d++; if(mem.a[k].ok) ok++; } }); return {ok,d,t:SECTIONS[s]}; }
+function totals(){ let s=0,t=0,d=0; Object.keys(SECTIONS).forEach(k=>{ const r=secScore(k); s+=r.ok; t+=r.t; d+=r.d; }); return {s,t,d}; }
+function record(key,ok,given,correct,q){ if(mem.a[key]) return; mem.a[key]={ok,given,correct,q}; save(); }
+const sname=()=>($("#sname").value.trim()||"Student");
+function dots(sec,n){ let h=""; for(let i=0;i<n;i++){ const a=mem.a[sec+"-"+i]; h+=`<i class="${a?(a.ok?"g":"b"):""}"></i>`; } return `<div class="dots">${h}</div>`; }
+
+/* ===================== UI ===================== */
+let cur="quiz";
+function buildTabs(){
+ $("#tabs").innerHTML=TABS.map(t=>`<button type="button" id="tab-${t.id}" data-tab="${t.id}">${t.t} <span class="sc" id="sc-${t.id}"></span></button>`).join("");
+ $("#main").innerHTML=TABS.map(t=>`<section class="panel" id="p-${t.id}"></section>`).join("");
+ $("#tabs").addEventListener("click",e=>{ const b=e.target.closest("[data-tab]"); if(b) show(b.dataset.tab); });
+}
+document.addEventListener("click",e=>{ const b=e.target.closest("[data-go]"); if(b) show(b.dataset.go); });
+function show(id){
+ cur=id; stopClock();
+ TABS.forEach(t=>{ $("#tab-"+t.id).classList.toggle("on",t.id===id); $("#p-"+t.id).classList.toggle("on",t.id===id); });
+ ({quiz:renderQuiz,rules:renderRules,best:renderBest,chat:renderChat,rw:renderRW,clock:renderClock,talk:renderTalk,results:renderResults})[id]();
+ const tb=$("#tab-"+id); if(tb&&tb.scrollIntoView) tb.scrollIntoView({block:"nearest",inline:"center"});
+ try{ window.scrollTo({top:Math.min(window.scrollY,$("#tabs").offsetTop),behavior:"auto"}); }catch(e){}
+}
+function updateTop(){
+ const {s,t,d}=totals(); $("#barfill").style.width=(t?d/t*100:0)+"%"; $("#stat").textContent=`Done ${d}/${t} · Score ${s}`;
+ Object.keys(SECTIONS).forEach(k=>{ const r=secScore(k), el=$("#sc-"+k); if(el) el.textContent=r.d===r.t?`✓ ${r.ok}/${r.t}`:(r.d?`${r.d}/${r.t}`:""); });
+ const c=$("#sc-clock"); if(c) c.textContent=mem.best?`🏆 ${mem.best}`:"";
+ const q=$("#sc-quiz"); if(q) q.textContent=Object.keys(mem.quiz).length===QUIZ.length?"✓":"";
+}
+const head=(tag,title,sub)=>`<div class="card"><span class="tag">${tag}</span><h2>${title}</h2><p class="muted" style="margin:0">${sub}</p></div>`;
+
+/* ---------- 1 quiz ---------- */
+let qz=0;
+function quizResult(){
+ const pts=QUIZ.reduce((s,q,i)=>s+(mem.quiz[i]!=null?q.a[mem.quiz[i]][1]:0),0), max=QUIZ.length*2, pct=pts/max;
+ const R= pct<=.35?["🪴 You're an introvert!","You recharge in quiet places and you love deep conversations with a few people.","#4E9A6B"]
+        : pct>=.65?["🎉 You're an extrovert!","You get energy from people, noise and new faces.","#E9645E"]
+        : ["⚖️ You're an ambivert!","A bit of both: a party on Friday, a book on Saturday.","#3E7CB1"];
+ return {R,pct};
+}
+function renderQuiz(){
+ const p=$("#p-quiz");
+ if(Object.keys(mem.quiz).length===QUIZ.length && qz>=QUIZ.length){
+  const {R,pct}=quizResult();
+  p.innerHTML=head("1 · Personality quiz","Introvert, extrovert or ambivert?","Your answers – and the future forms in them.")+
+  `<div class="res" style="background:${R[2]}"><h3>${R[0]}</h3><p style="margin:0">${R[1]}</p><div class="meter"><i style="left:calc(${Math.round(pct*100)}% - 3px)"></i></div><div style="display:flex;justify-content:space-between;max-width:360px;margin:0 auto;font-weight:800;font-size:.85rem"><span>introvert</span><span>extrovert</span></div></div>
+  <div class="card"><h2 style="font-size:1.1rem">Look at the future forms in your answers 👀</h2>${QUIZ.map((q,i)=>{ const a=q.a[mem.quiz[i]]; return `<p style="margin:8px 0">${q.em} <b>${esc(a[0])}</b><span class="formtag ft-${a[2]}">${FORMNAME[a[2]]}</span><br><span class="muted">→ ${a[3]}</span></p>`; }).join("")}
+  <div class="nextrow"><button class="btn alt" type="button" id="qagain">↻ Take the quiz again</button><button class="btn" type="button" data-go="rules">The rules →</button></div></div>`;
+  $("#qagain").onclick=()=>{ mem.quiz={}; save(); qz=0; renderQuiz(); };
+  return;
+ }
+ if(qz>=QUIZ.length) qz=0;
+ const q=QUIZ[qz];
+ p.innerHTML=head("1 · Personality quiz","Are you an introvert or an extrovert? 🤔","Choose the answer that is most true for you. There are no wrong answers here!")+
+ `<div class="card qcard"><div class="qhead"><span>${qz+1} / ${QUIZ.length}</span></div><div class="big">${q.em}</div><h2>${esc(q.q)}</h2>
+  <div class="opts">${q.a.map((a,j)=>`<button class="opt" type="button" data-qa="${j}" style="text-align:center">${esc(a[0])}</button>`).join("")}</div></div>`;
+ p.querySelectorAll("[data-qa]").forEach(b=>b.onclick=()=>{ mem.quiz[qz]=+b.dataset.qa; save(); qz++; renderQuiz(); });
+}
+
+/* ---------- 2 rules ---------- */
+function renderRules(){
+ $("#p-rules").innerHTML=head("2 · The rules","Three ways to talk about the future","Which one you choose depends on <b>when you decided</b> and <b>how sure</b> you are.")+
+ `<div class="rules">
+  <div class="rule r1"><h3>⚡ will</h3><span class="f">will / 'll / won't + verb</span><ul>
+   <li>decisions <b>at the moment</b> of speaking<i>“It's too loud. I'll go outside.”</i></li>
+   <li>promises and offers<i>“I'll call you later, I promise.”</i></li>
+   <li>predictions based on <b>opinion</b> (I think, probably)<i>“I think she'll love it.”</i></li></ul></div>
+  <div class="rule r2"><h3>🎯 be going to</h3><span class="f">am / is / are going to + verb</span><ul>
+   <li>plans and intentions <b>decided before</b><i>“I'm going to stay in this weekend.”</i></li>
+   <li>predictions based on <b>evidence</b> you can see now<i>“Look at the queue! We're going to wait for ages.”</i></li></ul></div>
+  <div class="rule r3"><h3>📅 present continuous</h3><span class="f">am / is / are + verb-ing</span><ul>
+   <li><b>fixed arrangements</b> – with a time, a place, other people; it's in your diary<i>“I'm meeting Sam at 7 tonight.”</i></li>
+   <li>common question: <i>“What are you doing this weekend?”</i></li></ul></div>
+ </div>
+ <div class="tw"><b>One situation, three futures:</b><br>
+  📞 Your friend asks you to a party. You answer: “OK, <b class="w">I'll come</b>!” (decision now)<br>
+  🧠 The next day: “<b class="g">I'm going to wear</b> my green dress.” (your plan)<br>
+  🚕 Later: “<b class="c">I'm going</b> with Tom – he's picking me up at 8.” (arranged)</div>
+ <div class="card" style="margin-top:12px"><h2 style="font-size:1.1rem">Careful! 🚧</h2><ul style="margin:0;padding-left:20px">
+  <li><span class="x">I will to go</span> → I will go · <span class="x">I going to go</span> → I'm going to go</li>
+  <li><span class="x">Do you will…?</span> → Will you…? · <span class="x">I willn't</span> → I won't</li>
+  <li>For arrangements, don't use the present simple: <span class="x">I meet Sam tonight</span> → I'm meeting Sam tonight.</li>
+  <li>Plans and arrangements are close: <i>I'm going to see / I'm seeing Anna on Friday</i> – both are fine when it's planned.</li>
+ </ul><div class="nextrow"><button class="btn" type="button" data-go="best">Play → </button></div></div>`;
+}
+
+/* ---------- generic choice section ---------- */
+function sectionDone(p,sec,again,next){
+ const r=secScore(sec);
+ p.innerHTML=`<div class="card" style="text-align:center"><span class="tag">${SECNAMES[sec]}</span><div class="bignum">${r.ok} / ${r.t}</div><p>${r.ok===r.t?"🌟 Perfect!":r.ok>=r.t*.7?"👏 Very good!":"👍 Good try – read the rules again!"}</p>
+ <div class="nextrow" style="justify-content:center"><button class="btn alt" type="button" id="rev">Look again</button><button class="btn" type="button" data-go="${next}">Next →</button></div></div>`;
+ $("#rev").onclick=again;
+}
+
+/* ---------- 3 best future ---------- */
+let bi=0, bReview=false;
+function renderBest(){
+ const p=$("#p-best");
+ if(secScore("best").d>=BEST.length && !bReview) return sectionDone(p,"best",()=>{bReview=true;bi=0;renderBest();},"chat");
+ if(bi>=BEST.length) bi=0;
+ const it=BEST[bi], a=mem.a["best-"+bi];
+ p.innerHTML=head("3 · Best future","Which future fits best? 🎯","Read the situation. Your first answer counts.")+
+ `<div class="card"><div class="qhead"><span>${bi+1} / ${BEST.length}</span>${dots("best",BEST.length)}</div>
+  <div class="sent"><span class="ctx">${esc(it.ctx)}</span>${esc(it.q).replace("___",'<span class="gap"></span>')}</div>
+  <div class="opts" style="grid-template-columns:repeat(3,1fr)">${it.opts.map((o,j)=>`<button class="opt" type="button" data-o="${j}" style="text-align:center">${esc(o)}</button>`).join("")}</div>
+  <div class="fb" id="bfb"></div>
+  <div class="nextrow"><button class="btn alt" type="button" id="bprev">←</button><button class="btn" type="button" id="bnext">Next →</button></div></div>`;
+ const lock=(j,ok)=>{ p.querySelectorAll("[data-o]").forEach(b=>{ const k=+b.dataset.o; b.disabled=true; if(k===it.a) b.classList.add("good"); else if(k===j) b.classList.add("bad"); });
+  $("#bfb").innerHTML=(ok==null?"":(ok?praise():"❌ Not quite."))+`<div class="why">💡 ${it.why}</div>`; };
+ if(a) lock(it.opts.indexOf(a.given),null);
+ p.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{ const j=+b.dataset.o, ok=j===it.a; record("best-"+bi,ok,it.opts[j],it.opts[it.a],it.q); lock(j,ok); p.querySelector(".dots").outerHTML=dots("best",BEST.length); });
+ $("#bnext").onclick=()=>{ bi++; if(bi>=BEST.length){ bi=0; bReview=false; } renderBest(); };
+ $("#bprev").onclick=()=>{ bi=Math.max(0,bi-1); renderBest(); };
+}
+
+/* ---------- 4 chat ---------- */
+function renderChat(){
+ const p=$("#p-chat");
+ const r=secScore("chat");
+ p.innerHTML=head("4 · Inty & Exy","Saturday night plans 💬","Exy 🎉 is an extrovert. Inty 🪴 is an introvert. Tap the right future form in each message. Your first answer counts.")+
+ `<div class="card"><div class="qhead"><span>${r.d} / ${CHAT.length}</span>${dots("chat",CHAT.length)}</div><div class="chat">${CHAT.map((m,i)=>{
+   const a=mem.a["chat-"+i]; const parts=m.t.split("{}");
+   const slot=a?`<span class="slot"><span class="done ${a.ok?"":"wr"}">${esc(m.o[m.a])}</span></span>`
+     :`<span class="slot">${m.o.map((o,j)=>`<button type="button" data-c="${i}" data-j="${j}">${esc(o)}</button>`).join("")}</span>`;
+   return `<div class="msg ${m.s}"><span class="who">${m.s==="e"?"Exy 🎉":"Inty 🪴"}</span>${esc(parts[0])}${slot}${esc(parts[1])}${a?`<span class="w2">${a.ok?"✅":"❌ you chose “"+esc(a.given)+"”."} ${esc(m.why)}</span>`:""}</div>`;
+  }).join("")}</div>
+  ${r.d===CHAT.length?`<div class="fb" style="text-align:center">🎉 Score: ${r.ok}/${r.t}. Did Inty go to the party? You decide! 😄</div><div class="nextrow"><button class="btn" type="button" data-go="rw">Next →</button></div>`:""}</div>`;
+ p.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{ const i=+b.dataset.c, j=+b.dataset.j, m=CHAT[i]; record("chat-"+i,j===m.a,m.o[j],m.o[m.a],m.t.replace("{}","___")); renderChat(); });
+}
+
+/* ---------- 5 right or wrong ---------- */
+let ri=0, rReview=false;
+function renderRW(){
+ const p=$("#p-rw");
+ if(secScore("rw").d>=RW.length && !rReview) return sectionDone(p,"rw",()=>{rReview=true;ri=0;renderRW();},"clock");
+ if(ri>=RW.length) ri=0;
+ const it=RW[ri], a=mem.a["rw-"+ri];
+ p.innerHTML=head("5 · Right or wrong?","Which sentence is correct? ✔️","One sentence in each pair has a mistake. Your first answer counts.")+
+ `<div class="card"><div class="qhead"><span>${ri+1} / ${RW.length}</span>${dots("rw",RW.length)}</div>
+  <div class="opts">${it.opts.map((o,j)=>`<button class="opt" type="button" data-r="${j}">${esc(o)}</button>`).join("")}</div>
+  <div class="fb" id="rfb"></div>
+  <div class="nextrow"><button class="btn alt" type="button" id="rprev">←</button><button class="btn" type="button" id="rnext">Next →</button></div></div>`;
+ const lock=(j,ok)=>{ p.querySelectorAll("[data-r]").forEach(b=>{ const k=+b.dataset.r; b.disabled=true; if(k===it.a) b.classList.add("good"); else if(k===j) b.classList.add("bad"); });
+  $("#rfb").innerHTML=(ok==null?"":(ok?praise():"❌ Not quite."))+`<div class="why">💡 ${it.why}</div>`; };
+ if(a) lock(it.opts.indexOf(a.given),null);
+ p.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{ const j=+b.dataset.r, ok=j===it.a; record("rw-"+ri,ok,it.opts[j],it.opts[it.a],"Correct sentence?"); lock(j,ok); p.querySelector(".dots").outerHTML=dots("rw",RW.length); });
+ $("#rnext").onclick=()=>{ ri++; if(ri>=RW.length){ ri=0; rReview=false; } renderRW(); };
+ $("#rprev").onclick=()=>{ ri=Math.max(0,ri-1); renderRW(); };
+}
+
+/* ---------- 6 beat the clock ---------- */
+let clk=null;
+function stopClock(){ if(clk&&clk.t) clearInterval(clk.t); clk=null; }
+function renderClock(){
+ $("#p-clock").innerHTML=head("6 · Beat the clock","Why this future? ⏱️","60 seconds. Read the sentence and choose WHY we use that form. A wrong answer costs 3 seconds.")+
+ `<div class="card" id="clkcard" style="text-align:center"><p>Your best: <b>${mem.best||0}</b></p><button class="btn coral" type="button" id="clkgo">▶ Start</button></div>`;
+ $("#clkgo").onclick=startClock;
+}
+function startClock(){
+ stopClock(); clk={left:60,pts:0,last:-1,bag:[]};
+ const card=$("#clkcard");
+ const ask=()=>{ if(!clk.bag.length) clk.bag=shuffle(CLOCK.map((_,i)=>i)).filter(i=>i!==clk.last);
+  const i=clk.bag.pop(); clk.last=i; const [s,hl,use]=CLOCK[i];
+  const others=shuffle(Object.keys(USES).filter(k=>USES[k][1]!==USES[use][1])).slice(0,2);
+  const opts=shuffle([use,...others]);
+  card.innerHTML=`<div class="qhead"><span class="timer" id="tm">${clk.left}</span><span class="pts">⭐ ${clk.pts}</span></div>
+   <div class="sent" style="text-align:left">${esc(s).replace(esc(hl),`<span class="hl">${esc(hl)}</span>`)}</div>
+   <div class="opts">${opts.map(k=>`<button class="opt" type="button" data-u="${k}" style="text-align:center">${USES[k][0]}</button>`).join("")}</div>`;
+  card.querySelectorAll("[data-u]").forEach(b=>b.onclick=()=>{ if(!clk) return; const ok=b.dataset.u===use;
+   if(ok){ clk.pts++; b.classList.add("good"); } else { clk.left=Math.max(0,clk.left-3); b.classList.add("bad"); card.querySelector(`[data-u="${use}"]`).classList.add("good"); }
+   card.querySelectorAll("[data-u]").forEach(x=>x.disabled=true);
+   setTimeout(()=>{ if(clk&&clk.left>0) ask(); },ok?300:900); });
+ };
+ ask();
+ clk.t=setInterval(()=>{ if(!clk) return; clk.left--; const tm=$("#tm"); if(tm) tm.textContent=Math.max(0,clk.left); if(clk.left<=0) endClock(); },1000);
+}
+function endClock(){
+ const pts=clk.pts; stopClock(); const rec=pts>(mem.best||0); if(rec){ mem.best=pts; save(); }
+ $("#clkcard").innerHTML=`<div class="bignum">⭐ ${pts}</div><p>${rec?"🏆 New record!":"Your best: "+mem.best}</p><div class="nextrow" style="justify-content:center"><button class="btn coral" type="button" id="clkgo">↻ Again</button><button class="btn" type="button" data-go="talk">Talk time →</button></div>`;
+ $("#clkgo").onclick=startClock;
+}
+
+/* ---------- 7 talk time ---------- */
+let ti=-1, tOrder=[];
+function renderTalk(){
+ const p=$("#p-talk");
+ if(ti<0){ tOrder=shuffle(TALK.map((_,i)=>i)); ti=0; }
+ const [q,form]=TALK[tOrder[ti]];
+ p.innerHTML=head("7 · Talk time","Let's talk! 🗣️","Answer the question out loud in 3–4 sentences. Then tap for a new one.")+
+ `<div class="talk spin"><div style="font-size:2rem">${["🪴","🎉","🫖","📚","🎧","🌙"][ti%6]}</div><div class="q">${esc(q)}</div><div class="hint">Try: <b>${esc(form)}</b></div></div>
+  <div class="nextrow" style="justify-content:center"><button class="btn gold" type="button" id="tnext">🎲 New question (${ti+1}/${TALK.length})</button></div>`;
+ $("#tnext").onclick=()=>{ ti=(ti+1)%TALK.length; renderTalk(); };
+}
+
+/* ---------- results ---------- */
+function mistakes(){ return Object.keys(mem.a).filter(k=>!mem.a[k].ok).map(k=>mem.a[k]); }
+function report(){
+ const {s,t,d}=totals(), pct=t?Math.round(s/t*100):0, L=[];
+ L.push(`WARM-UP: ${TITLE}`,`Student: ${sname()}`,`Date: ${new Date().toLocaleString("en-GB")}`,`Score: ${s} / ${t} (${pct}%) · answered ${d}/${t}`,`Beat the clock – best: ${mem.best||0}`);
+ if(Object.keys(mem.quiz).length===QUIZ.length) L.push(`Personality quiz: ${quizResult().R[0].replace(/^\S+\s/,"")}`);
+ L.push("","BY ACTIVITY:"); Object.keys(SECTIONS).forEach(k=>{ const r=secScore(k); L.push(`- ${SECNAMES[k]}: ${r.ok}/${r.t}${r.d<r.t?` (not finished: ${r.d}/${r.t})`:""}`); });
+ const m=mistakes(); L.push("",`MISTAKES (${m.length}):`); m.forEach(x=>L.push(`• ${x.q}\n   answer: ${x.given}\n   correct: ${x.correct}`));
+ return L.join("\n");
+}
+function renderResults(){
+ const p=$("#p-results"), {s,t,d}=totals(), pct=t?Math.round(s/t*100):0, m=mistakes();
+ const band=pct>=90?"🌟 Excellent – you know your futures!":pct>=70?"👏 Very good – just a few slips.":pct>=50?"👍 Good work. Check the rules and your mistakes.":"💪 Keep going – read the rules and play again!";
+ const subj=`Future forms warm-up — ${sname()} — ${s}/${t}`, full=report();
+ const short=full.length>1500?full.slice(0,1500)+"\n…\n(Full report: use “Copy text”)":full, enc=encodeURIComponent;
+ p.innerHTML=`<div class="card"><span class="tag">Results</span><div class="bignum">${s} / ${t} <span style="font-size:1.1rem">· ${pct}%</span></div><p><b>${band}</b></p>
+  <p class="muted">Answered: ${d}/${t} · Beat the clock best: ${mem.best||0}${Object.keys(mem.quiz).length===QUIZ.length?" · Quiz: "+quizResult().R[0]:""}</p>
+  <ul class="rlist">${Object.keys(SECTIONS).map(k=>{ const r=secScore(k); return `<li><span>${SECNAMES[k]}</span><b>${r.ok}/${r.t}</b></li>`; }).join("")}</ul></div>
+ <div class="card"><h2 style="font-size:1.1rem">Mistakes to review (${m.length})</h2>${m.length?m.map(x=>`<div class="mist"><b>${esc(x.q)}</b><br>✗ ${esc(x.given)}<br>✓ <b style="color:var(--green)">${esc(x.correct)}</b></div>`).join(""):"<p>No mistakes! 🎉</p>"}</div>
+ <div class="card"><h2 style="font-size:1.1rem">Send to your teacher</h2><p class="muted">Teacher's email: <span class="email">${TEACHER}</span></p>
+  <div class="send">${navigator.share?`<button class="btn gold" type="button" id="bshare">📤 Share</button>`:""}
+  <a class="btn" target="_blank" rel="noopener" href="https://mail.google.com/mail/?view=cm&fs=1&to=${enc(TEACHER)}&su=${enc(subj)}&body=${enc(short)}">Gmail</a>
+  <a class="btn" target="_blank" rel="noopener" href="https://t.me/share/url?url=${enc(subj)}&text=${enc(short)}">Telegram</a>
+  <a class="btn" target="_blank" rel="noopener" href="https://wa.me/?text=${enc(subj+"\n\n"+short)}">WhatsApp</a>
+  <a class="btn" href="mailto:${TEACHER}?subject=${enc(subj)}&body=${enc(short)}">Email app</a>
+  <button class="btn alt" type="button" id="bcopy">📋 Copy text</button></div><div class="fb" id="cfb"></div></div>
+ <div class="card"><h2 style="font-size:1.1rem">Start again</h2><button class="btn alt" type="button" id="breset">↺ Start again</button>
+  <div class="confirm" id="conf"><span>Delete all answers?</span><button class="btn coral" type="button" id="cyes">Yes</button><button class="btn alt" type="button" id="cno">No</button></div></div>`;
+ const sh=$("#bshare"); if(sh) sh.onclick=()=>{ try{ navigator.share({title:subj,text:full}).catch(()=>{}); }catch(e){} };
+ $("#bcopy").onclick=()=>copyText(full);
+ $("#breset").onclick=()=>$("#conf").classList.add("on");
+ $("#cno").onclick=()=>$("#conf").classList.remove("on");
+ $("#cyes").onclick=()=>{ mem={a:{},best:0,name:mem.name,quiz:{}}; save(); qz=bi=ri=0; bReview=rReview=false; show("quiz"); };
+}
+function copyText(t){
+ const ok=()=>{ $("#cfb").textContent="✅ Copied! Paste it into a message."; };
+ const fallback=()=>{ const ta=document.createElement("textarea"); ta.value=t; ta.style.position="fixed"; ta.style.opacity="0"; document.body.appendChild(ta); ta.select(); try{ document.execCommand("copy"); ok(); }catch(e){ $("#cfb").textContent="Select and copy manually."; } ta.remove(); };
+ try{ if(navigator.clipboard&&window.isSecureContext) navigator.clipboard.writeText(t).then(ok,fallback); else fallback(); }catch(e){ fallback(); }
+}
+
+/* ===================== START ===================== */
+load();
+buildTabs();
+$("#sname").value=mem.name||"";
+$("#sname").addEventListener("input",e=>{ mem.name=e.target.value; save(); });
+if(Object.keys(mem.quiz).length===QUIZ.length) qz=QUIZ.length;
+updateTop();
+show("quiz");
+</script>
+</body>
+</html>
