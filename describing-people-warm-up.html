@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who's who? · Describing people warm-up</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800;900&family=Unbounded:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#1B1856;--navy2:#120F3D;--ink:#1B1A33;--muted:#615F7E;--paper:#F5F4FB;--white:#fff;--green:#4FB85E;--lime:#7ED66F;--pink:#E0456F;--rose:#FDE7EE;--lilac:#ECEAF8;--gold:#F4C24A;--red:#D8434B}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--paper);color:var(--ink);font-family:Nunito,system-ui,sans-serif;font-size:17px;line-height:1.45}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px 40px}
+header.hero{background:var(--navy);color:#fff;border-bottom:6px solid var(--pink);padding:22px 16px 18px}
+header.hero .in{max-width:900px;margin:0 auto;display:flex;gap:16px;align-items:center}
+.hero h1{font-family:Unbounded,Nunito,sans-serif;font-size:1.7rem;margin:4px 0 6px;letter-spacing:.5px;color:var(--lime)}
+.hero p{margin:0;opacity:.92}
+.hero .kick{font-weight:800;font-size:.85rem;text-transform:uppercase;letter-spacing:1px;color:#C9C5F5}
+.hero .ru{color:#B9B5E8}
+.hero svg{flex:0 0 auto}
+.ru{color:var(--muted);font-size:.93em}
+nav.tabs{position:sticky;top:0;z-index:10;background:var(--paper);padding:8px 0 6px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:thin}
+nav.tabs button{flex:0 0 auto;border:2px solid var(--navy);background:#fff;color:var(--navy);border-radius:999px;padding:8px 13px;font:800 .9rem Nunito,sans-serif;min-height:44px;cursor:pointer}
+nav.tabs button.on{background:var(--navy);color:#fff}
+nav.tabs button .sc{font-weight:600;opacity:.8;font-size:.8rem}
+.bar{height:8px;background:var(--lilac);border-radius:9px;overflow:hidden;margin:4px 0 2px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--pink),var(--gold),var(--lime));width:0;transition:width .4s}
+.stat{font-size:.85rem;font-weight:800;color:var(--navy);text-align:right}
+.card{background:#fff;border-radius:20px;padding:18px;margin:14px 0;box-shadow:0 2px 0 rgba(27,24,86,.08),0 6px 22px rgba(27,24,86,.06)}
+.card h2{font-family:Unbounded,Nunito,sans-serif;font-size:1.2rem;margin:4px 0 6px;color:var(--navy)}
+.tag{display:inline-block;background:var(--navy);color:var(--lime);font-weight:900;font-size:.75rem;letter-spacing:1px;text-transform:uppercase;border-radius:8px;padding:3px 9px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:14px;background:var(--navy);color:#fff;font:800 1rem Nunito,sans-serif;padding:10px 16px;min-height:44px;cursor:pointer;text-decoration:none}
+.btn.alt{background:#fff;color:var(--navy);border:2px solid var(--navy)}
+.btn.gold{background:var(--gold);color:var(--ink)}
+.btn.pink{background:var(--pink)}
+.btn:disabled{opacity:.45;cursor:default}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.say{border:0;background:var(--lilac);border-radius:50%;width:36px;height:36px;cursor:pointer;font-size:1rem;vertical-align:middle;flex:0 0 auto}
+.panel{display:none}.panel.on{display:block}
+/* words */
+.wgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:10px}
+.wc{background:var(--navy);color:#fff;border-radius:16px;padding:10px 8px 12px;text-align:center}
+.wc svg{width:100%;height:110px;display:block}
+.wc .w{font-weight:900;font-size:1.08rem;margin-top:4px}
+.wc .r{color:#C9C5F5;font-size:.88rem}
+.wc .e{font-size:.82rem;color:#E4E2FA;margin-top:4px;font-style:italic}
+.wc .say{background:#2E2A78;color:#fff;width:32px;height:32px;margin-top:6px}
+.careful{background:var(--rose);border-radius:20px;padding:16px 18px;margin:14px 0}
+.careful h2{color:var(--pink)}
+.careful li{margin:6px 0}
+.x{text-decoration:line-through;color:var(--red)}
+.ok{color:var(--green);font-weight:800}
+/* quiz */
+.qpic{background:var(--navy);border-radius:18px;display:flex;justify-content:center;padding:10px;margin:10px 0}
+.qpic svg{height:170px;width:auto;max-width:100%}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.opt{border:2px solid var(--navy);background:#fff;color:var(--navy);border-radius:14px;padding:10px 6px;min-height:52px;font:800 1rem Nunito,sans-serif;cursor:pointer}
+.opt.good{background:var(--green);border-color:var(--green);color:#fff}
+.opt.bad{background:var(--red);border-color:var(--red);color:#fff}
+.opt:disabled{cursor:default}
+.fb{min-height:1.5em;margin-top:8px;font-weight:700}
+.fb .ru{font-weight:600}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:800;color:var(--navy)}
+.dots{display:flex;gap:4px;flex-wrap:wrap}
+.dots i{width:10px;height:10px;border-radius:50%;background:var(--lilac)}
+.dots i.g{background:var(--green)}.dots i.b{background:var(--red)}.dots i.c{background:var(--gold)}
+.nextrow{display:flex;justify-content:flex-end;margin-top:10px;gap:8px;flex-wrap:wrap}
+/* sort */
+.chip{font-family:Unbounded,Nunito,sans-serif;font-size:1.5rem;color:var(--navy);text-align:center;padding:18px 10px;background:var(--lilac);border-radius:16px;margin:10px 0}
+.bins{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.bin{border:3px dashed var(--navy);border-radius:16px;background:#fff;padding:10px 6px;min-height:120px;cursor:pointer;text-align:center;font:inherit;color:inherit}
+.bin b{display:block;font-family:Unbounded,Nunito,sans-serif;color:var(--navy);font-size:1rem}
+.bin .in{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;margin-top:6px}
+.bin .in span{background:var(--navy);color:#fff;border-radius:8px;padding:2px 7px;font-size:.8rem;font-weight:700}
+.bin.flash{background:#E5F6E7}.bin.flashbad{background:#FBE3E4}
+/* maker */
+.maker{display:grid;grid-template-columns:240px 1fr;gap:16px;align-items:start}
+.stage{background:var(--navy);border-radius:18px;padding:10px;display:flex;justify-content:center;align-items:flex-end;position:relative}
+.stage svg{width:100%;max-width:220px;height:auto}
+.ctrl h3{margin:10px 0 4px;font-size:.95rem;color:var(--navy)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{border:2px solid var(--navy);background:#fff;color:var(--navy);border-radius:999px;padding:6px 12px;min-height:40px;font:800 .9rem Nunito,sans-serif;cursor:pointer}
+.chips button.on{background:var(--navy);color:var(--lime)}
+.chips button:disabled{opacity:.35;cursor:default}
+.sentence{background:var(--lilac);border-radius:14px;padding:12px 14px;font-weight:800;font-size:1.1rem;color:var(--navy);margin-top:12px;display:flex;gap:10px;align-items:center;justify-content:space-between}
+.sentence.hide span{filter:blur(7px);user-select:none}
+/* guess who */
+.crowd{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:var(--navy);border-radius:18px;padding:8px}
+.person{background:transparent;border:2px solid transparent;border-radius:12px;padding:2px 2px 4px;cursor:pointer;color:#fff;font:800 .82rem Nunito,sans-serif}
+.person svg{width:100%;height:auto;display:block}
+.person.good{border-color:var(--lime);background:rgba(126,214,111,.18)}
+.person.bad{border-color:var(--red);background:rgba(216,67,75,.25)}
+.person.dim{opacity:.35}
+.clue{font-size:1.1rem;font-weight:800;color:var(--navy);background:var(--lilac);border-radius:14px;padding:12px 14px;margin:10px 0;display:flex;gap:10px;align-items:center;justify-content:space-between}
+/* right or wrong */
+.rw .opt{text-align:left;padding:12px 14px;font-weight:700}
+.rw .opts{grid-template-columns:1fr}
+.why{background:#FFF7DF;border-radius:12px;padding:8px 12px;margin-top:8px;font-size:.95rem}
+/* clock */
+.clock{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.timer{font-family:Unbounded,Nunito,sans-serif;font-size:2rem;color:var(--pink)}
+.pts{font-family:Unbounded,Nunito,sans-serif;font-size:1.3rem;color:var(--navy)}
+/* results */
+.big{font-family:Unbounded,Nunito,sans-serif;font-size:2.2rem;color:var(--navy);margin:6px 0}
+.rlist{list-style:none;padding:0;margin:8px 0}.rlist li{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid var(--lilac)}
+.mist{border-left:4px solid var(--pink);padding:6px 10px;margin:8px 0;background:#FFF8FA;border-radius:0 10px 10px 0}
+.send{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.email{font-weight:800;user-select:all}
+.namebox{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.namebox input{font:700 1rem Nunito,sans-serif;padding:8px 12px;border-radius:12px;border:2px solid #fff;min-height:44px;width:180px}
+.confirm{display:none;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px}.confirm.on{display:flex}
+footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:20px}
+@media(max-width:620px){.maker{grid-template-columns:1fr}.stage svg{max-width:180px}.hero h1{font-size:1.35rem}.hero svg{display:none}}
+@media(max-width:420px){.opts{grid-template-columns:1fr}.bins{gap:5px}.bin b{font-size:.85rem}.chip{font-size:1.25rem}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="in">
+ <div style="flex:1">
+  <div class="kick">Elementary · Vocabulary warm-up</div>
+  <h1>Who's who? 🕵️</h1>
+  <p>Describing people: hair, body and height. <span class="ru">Описываем внешность: волосы, фигура и рост.</span></p>
+  <p class="ru" style="margin-top:6px">Work in order: Words → 1 → 2 → 3 → 4 → 5 → 6 → Results · Работай по порядку.</p>
+  <div class="namebox"><label for="sname">Name · Имя:</label><input id="sname" placeholder="Your name"></div>
+ </div>
+ <svg id="heroFig" width="150" height="130" viewBox="0 0 300 200" aria-hidden="true"></svg>
+</div></header>
+<div class="wrap">
+ <nav class="tabs" id="tabs" aria-label="Sections"></nav>
+ <div class="bar"><i id="barfill"></i></div>
+ <div class="stat" id="stat"></div>
+ <main id="main"></main>
+ <footer>Who's who? · Describing people · Have fun! 🎉</footer>
+</div>
+<script>
+/* ===================== DATA ===================== */
+const TEACHER="ulchik2211@gmail.com";
+const TITLE="Who's who? Describing people (hair, body, height) — warm-up";
+const KEY="describing-people-warm-up-v1";
+
+/* f = how to draw the picture for this word */
+const WORDS=[
+ {id:"hshort", g:"hair", w:"short", ru:"короткие (волосы)", e:"He has short hair.", f:{hl:"short",ht:"straight"}},
+ {id:"long", g:"hair", w:"long", ru:"длинные", e:"She has long hair.", f:{hl:"long",ht:"straight"}},
+ {id:"shoulder", g:"hair", w:"shoulder-length", ru:"до плеч", e:"Her hair is shoulder-length.", f:{hl:"shoulder",ht:"straight"}},
+ {id:"medium", g:"hair", w:"medium-length", ru:"средней длины", e:"She has medium-length hair.", f:{hl:"medium",ht:"straight"}},
+ {id:"bald", g:"hair", w:"bald", ru:"лысый", e:"My grandad is bald.", f:{hl:"bald"}},
+ {id:"straight", g:"hair", w:"straight", ru:"прямые", e:"She has long straight hair.", f:{hl:"medium",ht:"straight",fringe:1}},
+ {id:"curly", g:"hair", w:"curly", ru:"кудрявые", e:"She has curly hair.", f:{hl:"shoulder",ht:"curly"}},
+ {id:"wavy", g:"hair", w:"wavy", ru:"волнистые", e:"Her hair is long and wavy.", f:{hl:"medium",ht:"wavy"}},
+ {id:"plump", g:"body", w:"plump", ru:"полный, пухленький", e:"The baby is plump and happy.", f:{body:"plump"}},
+ {id:"slim", g:"body", w:"slim", ru:"стройный", e:"My sister is tall and slim.", f:{body:"slim"}},
+ {id:"muscular", g:"body", w:"muscular", ru:"мускулистый", e:"He goes to the gym. He's very muscular.", f:{body:"muscular"}},
+ {id:"tall", g:"height", w:"tall", ru:"высокий", e:"My dad is very tall.", f:{pick:"tall"}},
+ {id:"tshort", g:"height", w:"short", ru:"невысокий, низкий", e:"I'm short – only 1 metre 55.", f:{pick:"short"}},
+ {id:"mheight", g:"height", w:"medium height", ru:"среднего роста", e:"She's of medium height.", f:{pick:"medium"}},
+];
+const GROUPS={hair:["Hair","Волосы","💇"],body:["Body","Фигура","💪"],height:["Height","Рост","📏"]};
+
+/* 1 · picture quiz: word id + options (word ids) */
+const QUIZ=[
+ ["curly",["curly","wavy","straight"]],["tall",["tall","tshort","mheight"]],["bald",["bald","hshort","long"]],["slim",["slim","plump","muscular"]],
+ ["shoulder",["long","shoulder","hshort"]],["muscular",["plump","muscular","slim"]],["wavy",["straight","curly","wavy"]],["tshort",["tall","mheight","tshort"]],
+ ["long",["medium","long","shoulder"]],["plump",["plump","slim","muscular"]],["hshort",["bald","long","hshort"]],["mheight",["mheight","tall","tshort"]],
+ ["straight",["wavy","straight","curly"]],["medium",["shoulder","medium","long"]],
+];
+
+/* 3 · people for "Guess who" */
+const PEOPLE=[
+ {n:"Anna", s:"she", h:"tall", body:"slim", hl:"long", ht:"straight"},
+ {n:"Kate", s:"she", h:"short", body:"plump", hl:"shoulder", ht:"curly"},
+ {n:"Tom", s:"he", h:"tall", body:"muscular", hl:"bald"},
+ {n:"Ben", s:"he", h:"short", body:"slim", hl:"short", ht:"curly"},
+ {n:"Lucy", s:"she", h:"medium", body:"slim", hl:"medium", ht:"wavy"},
+ {n:"Sam", s:"he", h:"medium", body:"plump", hl:"short", ht:"straight"},
+ {n:"Mia", s:"she", h:"tall", body:"plump", hl:"long", ht:"wavy"},
+ {n:"Dan", s:"he", h:"short", body:"muscular", hl:"bald"},
+];
+const GUESS_ORDER=[4,2,1,6,3,0,7,5];
+
+/* 5 · right or wrong */
+const RW=[
+ {opts:["She has long hair.","She is long hair."],a:0,why:"We <b>have</b> hair: <i>She has long hair.</i>",ru:"Про волосы – <b>have</b>: у неё длинные волосы = she <b>has</b> long hair."},
+ {opts:["He has tall.","He is tall."],a:1,why:"Height and body: <b>be</b> + adjective: <i>He is tall. She's slim.</i>",ru:"Рост и фигура – глагол <b>be</b>: он высокий = he <b>is</b> tall."},
+ {opts:["She has curly long hair.","She has long curly hair."],a:1,why:"Order: <b>length</b> first, then <b>type</b>: long curly hair, short straight hair.",ru:"Порядок: сначала <b>длина</b>, потом <b>тип</b>: long curly hair."},
+ {opts:["She has a short hair.","She has short hair."],a:1,why:"<b>hair</b> is uncountable – no <i>a</i>.",ru:"<b>hair</b> – неисчисляемое: без <i>a</i>."},
+ {opts:["Her hairs are wavy.","Her hair is wavy."],a:1,why:"<b>hair</b> is singular: <i>hair <b>is</b></i>, not <span class='x'>hairs are</span>.",ru:"Волосы (на голове) = <b>hair</b>, единственное число: hair <b>is</b>."},
+ {opts:["My grandad is bald.","My grandad has bald hair."],a:0,why:"<b>bald</b> means <i>no hair</i>, so: <i>He is bald.</i>",ru:"<b>bald</b> = лысый, без волос: he <b>is</b> bald."},
+ {opts:["He is of medium height.","He has a medium height."],a:0,why:"We say <i>He's <b>(of) medium height</b></i>.",ru:"Среднего роста = <b>(of) medium height</b>, с глаголом be."},
+ {opts:["My brother is muscular.","My brother has muscular."],a:0,why:"<b>muscular</b> is an adjective: <b>be</b> + muscular.",ru:"<b>muscular</b> – прилагательное, нужен глагол <b>be</b>."},
+];
+
+const TABS=[
+ {id:"words",en:"Words",ru:"Слова"},
+ {id:"quiz",en:"1 · Picture quiz",ru:"Картинки"},
+ {id:"sort",en:"2 · Sort it",ru:"Сортировка"},
+ {id:"guess",en:"3 · Guess who",ru:"Угадай"},
+ {id:"maker",en:"4 · Make a person",ru:"Создай"},
+ {id:"rw",en:"5 · Right or wrong?",ru:"Верно?"},
+ {id:"clock",en:"6 · Beat the clock",ru:"На время"},
+ {id:"results",en:"Results",ru:"Итог"},
+];
+
+/* ===================== HELPERS ===================== */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const W=id=>WORDS.find(w=>w.id===id);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+let voice=null;
+function pickVoice(){ if(!("speechSynthesis" in window)) return; const v=speechSynthesis.getVoices(); voice=v.find(x=>/en-GB/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null; }
+if("speechSynthesis" in window){ pickVoice(); speechSynthesis.onvoiceschanged=pickVoice; }
+function say(t){ if(!("speechSynthesis" in window)) return; try{ speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(t); u.lang="en-GB"; if(voice) u.voice=voice; u.rate=.88; speechSynthesis.speak(u);}catch(e){} }
+const sayBtn=t=>("speechSynthesis" in window)?`<button class="say" type="button" aria-label="Listen" data-say="${esc(t)}">🔊</button>`:"";
+document.addEventListener("click",e=>{ const b=e.target.closest("[data-say]"); if(b) say(b.dataset.say); });
+
+/* ===================== DRAWING ===================== */
+/* figure in a 120 x 200 box, ground at y=196. o = {h, body, hl, ht, fringe, head(only), col} */
+function hairSVG(o,c){
+ const hl=o.hl||"short", ht=o.ht||"straight"; if(hl==="bald") return {back:"",front:""};
+ const end={short:38,shoulder:66,medium:82,long:104}[hl];
+ let back="",front="";
+ if(ht==="curly"){
+  for(let a=190;a<=350;a+=20){ const r=a*Math.PI/180; back+=`<circle cx="${60+21*Math.cos(r)}" cy="${38+21*Math.sin(r)}" r="8.5" fill="${c}"/>`; }
+  if(end>40) for(let y=44;y<=end;y+=10){ back+=`<circle cx="40" cy="${y}" r="8" fill="${c}"/><circle cx="80" cy="${y}" r="8" fill="${c}"/>`; }
+  front=`<circle cx="52" cy="27" r="6" fill="${c}"/><circle cx="61" cy="25" r="6.5" fill="${c}"/><circle cx="69" cy="28" r="5.5" fill="${c}"/>`;
+ } else {
+  back=`<ellipse cx="60" cy="37" rx="20" ry="17" fill="${c}"/>`;
+  if(end>40){
+   if(ht==="wavy"){
+    let L=`M47,36 L40,36`, R=`M73,36 L80,36`;
+    for(let y=36,k=0;y<end;y+=8,k++){ const dx=k%2?-5:3; L+=` Q${40+dx},${y+4} 40,${y+8}`; R+=` Q${80-dx},${y+4} 80,${y+8}`; }
+    const ey=36+Math.ceil((end-36)/8)*8;
+    back+=`<path d="${L} L47,${ey} Z" fill="${c}"/><path d="${R} L73,${ey} Z" fill="${c}"/>`;
+   } else back+=`<path d="M40,36 L47,36 L47,${end} L38,${end} Z" fill="${c}"/><path d="M80,36 L73,36 L73,${end} L82,${end} Z" fill="${c}"/>`;
+  }
+  front = o.fringe? `<path d="M45,38 C44,22 76,22 75,38 L75,34 L45,34 Z" fill="${c}"/>`
+        : ht==="wavy" ? `<path d="M45,37 C45,22 75,22 75,37 C70,29 64,33 59,28 C55,32 50,31 45,37 Z" fill="${c}"/>`
+        : `<path d="M45,37 C45,22 75,22 75,37 C70,31 64,30 61,27 L58,33 C54,30 49,31 45,37 Z" fill="${c}"/>`;
+ }
+ return {back,front};
+}
+function figure(o){
+ const c=o.col||"#fff", bg=o.bg||"#1B1856", sw=3;
+ const H=o.hair||hairSVG(o,c);
+ const ears=`<ellipse cx="45" cy="45" rx="4" ry="5" fill="${bg}" stroke="${c}" stroke-width="2.5"/><ellipse cx="75" cy="45" rx="4" ry="5" fill="${bg}" stroke="${c}" stroke-width="2.5"/>`;
+ const head=`${H.back}${ears}<ellipse cx="60" cy="43" rx="15" ry="18" fill="${bg}" stroke="${c}" stroke-width="${sw}"/>${H.front}`;
+ if(o.head) return head;
+ const b=o.body||"normal";
+ let torso, arms, legs;
+ const st=`fill="${bg}" stroke="${c}" stroke-width="${sw}" stroke-linejoin="round"`;
+ if(b==="plump"){
+  torso=`<path d="M44,66 C26,70 24,96 30,118 C34,128 86,128 90,118 C96,96 94,70 76,66 Z" ${st}/>`;
+  arms=`<path d="M30,80 C20,92 20,108 24,118" fill="none" stroke="${c}" stroke-width="7" stroke-linecap="round"/><path d="M90,80 C100,92 100,108 96,118" fill="none" stroke="${c}" stroke-width="7" stroke-linecap="round"/>`;
+  legs=`<path d="M40,124 L40,192 L57,192 L58,128 M62,128 L63,192 L80,192 L80,124" ${st}/>`;
+ } else if(b==="muscular"){
+  torso=`<path d="M30,68 L90,68 L78,122 L42,122 Z" ${st}/>`;
+  arms=`<path d="M30,70 C18,74 16,92 22,104 L26,120" fill="none" stroke="${c}" stroke-width="7" stroke-linecap="round"/><circle cx="21" cy="86" r="7" fill="${c}"/><path d="M90,70 C102,74 104,92 98,104 L94,120" fill="none" stroke="${c}" stroke-width="7" stroke-linecap="round"/><circle cx="99" cy="86" r="7" fill="${c}"/>`;
+  legs=`<path d="M44,122 L45,192 L58,192 L59,128 M61,128 L62,192 L75,192 L76,122" ${st}/>`;
+ } else {
+  const hw=b==="slim"?12:17;
+  torso=`<path d="M${60-hw-4},66 L${60+hw+4},66 L${60+hw},122 L${60-hw},122 Z" ${st}/>`;
+  arms=`<path d="M${60-hw-6},70 L${60-hw-11},120" fill="none" stroke="${c}" stroke-width="6" stroke-linecap="round"/><path d="M${60+hw+6},70 L${60+hw+11},120" fill="none" stroke="${c}" stroke-width="6" stroke-linecap="round"/>`;
+  legs=`<path d="M${60-hw},122 L${60-hw+1},192 L58,192 L59,128 M61,128 L62,192 L${60+hw-1},192 L${60+hw},122" ${st}/>`;
+ }
+ const neck=`<rect x="55" y="58" width="10" height="10" fill="${bg}" stroke="${c}" stroke-width="2.5"/>`;
+ const s={tall:1,medium:.86,short:.72}[o.h||"medium"];
+ return `<g transform="translate(${60*(1-s)},${196*(1-s)}) scale(${s})">${legs}${arms}${neck}${torso}${head}</g>`;
+}
+function svgFigure(o,vb){ return `<svg viewBox="${vb||"0 0 120 200"}" role="img" aria-label="picture">${figure(o)}</svg>`; }
+function wordPic(w){
+ const f=w.f;
+ if(w.g==="hair") return `<svg viewBox="22 10 76 98" role="img" aria-label="${esc(w.w)}">${figure(Object.assign({head:1},f))}</svg>`;
+ if(w.g==="body") return `<svg viewBox="0 0 120 200" role="img" aria-label="${esc(w.w)}">${figure({h:"tall",body:f.body,hl:"short",ht:"straight"})}</svg>`;
+ const hs=["short","medium","tall"]; let g="";
+ hs.forEach((h,i)=>{ const on=h===f.pick; g+=`<g transform="translate(${i*95},0)">${figure({h,body:"normal",hl:"short",ht:"straight",col:on?"#7ED66F":"#8E8AC8"})}</g>`; });
+ return `<svg viewBox="0 0 310 200" role="img" aria-label="${esc(w.w)}"><line x1="0" y1="197" x2="310" y2="197" stroke="#8E8AC8" stroke-width="2"/>${g}</svg>`;
+}
+
+/* ===================== STATE ===================== */
+let mem={a:{},best:0,name:""};
+let memStore=null;
+function load(){ try{ const s=localStorage.getItem(KEY); if(s) mem=Object.assign(mem,JSON.parse(s)); }catch(e){ if(memStore) mem=memStore; } }
+function save(){ try{ localStorage.setItem(KEY,JSON.stringify(mem)); }catch(e){ memStore=mem; } updateTop(); }
+/* answers: mem.a["quiz-3"]={ok:true/false, given, correct, q} */
+const SECTIONS={quiz:QUIZ.length, sort:WORDS.length-1, guess:PEOPLE.length, rw:RW.length};
+const SECNAMES={quiz:"1. Picture quiz",sort:"2. Sort it",guess:"3. Guess who",rw:"5. Right or wrong?"};
+function secScore(s){ let ok=0,d=0; Object.keys(mem.a).forEach(k=>{ if(k.startsWith(s+"-")){ d++; if(mem.a[k].ok) ok++; } }); return {ok,d,t:SECTIONS[s]}; }
+function totals(){ let s=0,t=0,d=0; Object.keys(SECTIONS).forEach(k=>{ const r=secScore(k); s+=r.ok; t+=r.t; d+=r.d; }); return {s,t,d}; }
+function record(key,ok,given,correct,q){ if(mem.a[key]) return false; mem.a[key]={ok,given,correct,q}; save(); return true; }
+const sname=()=>($("#sname").value.trim()||"Student");
+
+/* ===================== UI ===================== */
+let cur="words";
+function buildTabs(){
+ $("#tabs").innerHTML=TABS.map(t=>`<button type="button" id="tab-${t.id}" data-tab="${t.id}">${t.en} <span class="sc" id="sc-${t.id}"></span></button>`).join("");
+ $("#main").innerHTML=TABS.map(t=>`<section class="panel" id="p-${t.id}"></section>`).join("");
+ $("#tabs").addEventListener("click",e=>{ const b=e.target.closest("[data-tab]"); if(b) show(b.dataset.tab); });
+}
+function show(id){
+ cur=id; stopClock();
+ TABS.forEach(t=>{ $("#tab-"+t.id).classList.toggle("on",t.id===id); $("#p-"+t.id).classList.toggle("on",t.id===id); });
+ const r={words:renderWords,quiz:renderQuiz,sort:renderSort,guess:renderGuess,maker:renderMaker,rw:renderRW,clock:renderClock,results:renderResults}[id]; r();
+ const tb=$("#tab-"+id); if(tb&&tb.scrollIntoView) tb.scrollIntoView({block:"nearest",inline:"center"});
+ try{ window.scrollTo({top:Math.min(window.scrollY,$("#tabs").offsetTop),behavior:"auto"}); }catch(e){}
+}
+function updateTop(){
+ const {s,t,d}=totals(); $("#barfill").style.width=(t?d/t*100:0)+"%"; $("#stat").textContent=`Done ${d}/${t} · Score ${s}`;
+ Object.keys(SECTIONS).forEach(k=>{ const r=secScore(k); const el=$("#sc-"+k); if(el) el.textContent=r.d===r.t?`✓ ${r.ok}/${r.t}`:(r.d?`${r.d}/${r.t}`:""); });
+ const c=$("#sc-clock"); if(c) c.textContent=mem.best?`🏆 ${mem.best}`:"";
+}
+const intro=(tag,en,ru)=>`<div class="card"><span class="tag">${tag}</span><h2>${en}</h2><p class="ru">${ru}</p></div>`;
+const PRAISE=[["Great!","Отлично!"],["Yes!","Да!"],["Correct!","Верно!"],["Brilliant!","Супер!"],["Well done!","Молодец!"]];
+const praise=()=>{ const p=PRAISE[Math.floor(Math.random()*PRAISE.length)]; return `✅ ${p[0]} <span class="ru">${p[1]}</span>`; };
+
+/* ---------- words ---------- */
+function renderWords(){
+ let h=`<div class="card"><span class="tag">Let's start · Начнём</span><h2>How do they look? 👀</h2><p>${WORDS.length} words to describe people. Look, listen and say them. <span class="ru">Посмотри, послушай и повтори слова.</span></p></div>`;
+ Object.keys(GROUPS).forEach(g=>{ const [en,ru,em]=GROUPS[g];
+  h+=`<div class="card"><span class="tag">${em} ${en}</span><h2>${en} · <span class="ru" style="font-size:1rem">${ru}</span></h2><div class="wgrid">${WORDS.filter(w=>w.g===g).map(w=>`<div class="wc">${wordPic(w)}<div class="w">${esc(w.w)}</div><div class="r">${esc(w.ru)}</div><div class="e">${esc(w.e)}</div>${sayBtn(w.e)}</div>`).join("")}</div></div>`;
+ });
+ h+=`<div class="careful"><span class="tag" style="background:var(--pink);color:#fff">Traps · Ловушки</span><h2>Careful! 🚧</h2><ul>
+ <li>Hair → <b>have</b>: <i>She <b>has</b> long hair.</i> <span class="ru">Волосы – с глаголом have.</span></li>
+ <li>Height and body → <b>be</b>: <i>He <b>is</b> tall and slim.</i> <span class="ru">Рост и фигура – с глаголом be.</span></li>
+ <li><b>hair</b> = волосы, no <i>s</i>, no <i>a</i>: <span class="x">a long hair</span>, <span class="x">hairs</span> → <span class="ok">long hair</span>.</li>
+ <li>Order: <b>length → type</b>: <span class="ok">long curly hair</span>, not <span class="x">curly long hair</span>.</li>
+ <li><b>short</b> is for hair and for height: <i>short hair</i> (короткие волосы), <i>a short man</i> (невысокий мужчина).</li>
+ <li><b>bald</b>: <i>He is bald.</i> – not <span class="x">He has bald hair</span>.</li>
+ <li><b>plump</b> is a polite word. <span class="ru">plump – вежливое слово; fat звучит грубо.</span></li>
+ </ul></div><div class="nextrow"><button class="btn" type="button" data-go="quiz">Start the games → · Играть</button></div>`;
+ $("#p-words").innerHTML=h;
+}
+document.addEventListener("click",e=>{ const b=e.target.closest("[data-go]"); if(b) show(b.dataset.go); });
+
+/* ---------- 1 picture quiz ---------- */
+let qi=0;
+function dots(sec,n){ let h=""; for(let i=0;i<n;i++){ const a=mem.a[sec+"-"+i]; h+=`<i class="${a?(a.ok?"g":"b"):""}"></i>`; } return `<div class="dots">${h}</div>`; }
+function renderQuiz(){
+ const p=$("#p-quiz"); const done=secScore("quiz").d;
+ if(qi>=QUIZ.length) qi=0;
+ if(done>=QUIZ.length && !p.dataset.review){ return sectionDone(p,"quiz","renderQuiz"); }
+ const [id,opts]=QUIZ[qi], w=W(id), a=mem.a["quiz-"+qi];
+ p.innerHTML=intro("1 · Picture quiz","What's the word? 🖼️","Что на картинке? Выбери слово. Считается первая попытка.")+
+ `<div class="card"><div class="qhead"><span>${qi+1} / ${QUIZ.length}</span>${dots("quiz",QUIZ.length)}</div>
+  <div class="qpic">${wordPic(w)}</div>
+  <p style="text-align:center;margin:4px 0 8px;font-weight:700;color:var(--muted)">${w.g==="height"?"Look at the green person. · Смотри на зелёного человечка.":w.g==="hair"?"Hair · Волосы":"Body · Фигура"}</p>
+  <div class="opts">${opts.map(o=>`<button class="opt" type="button" data-q="${o}">${esc(W(o).w)}</button>`).join("")}</div>
+  <div class="fb" id="qfb"></div>
+  <div class="nextrow"><button class="btn alt" type="button" id="qprev">←</button><button class="btn" type="button" id="qnext">Next → · Дальше</button></div></div>`;
+ if(a) markOpts(p,id,a.given);
+ p.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>{
+  const ok=b.dataset.q===id; record("quiz-"+qi,ok,W(b.dataset.q).w,w.w,"Picture: "+w.w+" ("+w.g+")");
+  markOpts(p,id,null,b.dataset.q);
+  $("#qfb").innerHTML=ok?praise():`❌ It's <b>${esc(w.w)}</b>. <span class="ru">Это ${esc(w.ru)}.</span>`;
+  if(ok) say(w.w);
+  p.querySelector(".dots").outerHTML=dots("quiz",QUIZ.length);
+ });
+ $("#qnext").onclick=()=>{ qi++; if(qi>=QUIZ.length){ qi=0; delete p.dataset.review; } renderQuiz(); };
+ $("#qprev").onclick=()=>{ qi=Math.max(0,qi-1); renderQuiz(); };
+}
+function markOpts(p,id,given,clicked){ p.querySelectorAll("[data-q]").forEach(b=>{ b.disabled=true; if(b.dataset.q===id) b.classList.add("good"); else if(b.dataset.q===clicked || W(b.dataset.q).w===given&&b.dataset.q!==id&&given) b.classList.add("bad"); }); }
+function sectionDone(p,sec,fn){
+ const r=secScore(sec); const next={quiz:"sort",sort:"guess",guess:"maker",rw:"clock"}[sec];
+ p.innerHTML=`<div class="card" style="text-align:center"><span class="tag">${SECNAMES[sec]}</span><div class="big">${r.ok} / ${r.t}</div><p>${r.ok===r.t?"🌟 Perfect! · Идеально!":r.ok>=r.t*.7?"👏 Very good! · Очень хорошо!":"👍 Good try! · Хорошая попытка!"}</p>
+ <div class="nextrow" style="justify-content:center"><button class="btn alt" type="button" id="rev">Look again · Посмотреть ещё раз</button><button class="btn" type="button" data-go="${next}">Next game → · Дальше</button></div></div>`;
+ $("#rev").onclick=()=>{ p.dataset.review=1; if(sec==="quiz") qi=0; if(sec==="rw") ri=0; if(sec==="guess") gi=0; window[fn](); };
+}
+
+/* ---------- 2 sort ---------- */
+const SORT_ORDER=["curly","tall","plump","long","hshort","wavy","muscular","bald","mheight","shoulder","slim","straight","medium"];
+function renderSort(){
+ const p=$("#p-sort");
+ const next=SORT_ORDER.findIndex((id,i)=>!mem.a["sort-"+i]);
+ const bins=Object.keys(GROUPS).map(g=>{ const placed=SORT_ORDER.map((id,i)=>mem.a["sort-"+i]?W(id):null).filter(w=>w&&(w.g===g||(w.id==="hshort"&&g==="height")));
+   return `<button class="bin" type="button" data-bin="${g}"><b>${GROUPS[g][2]} ${GROUPS[g][0]}</b><span class="ru">${GROUPS[g][1]}</span><div class="in">${placed.map(w=>`<span>${esc(w.w)}</span>`).join("")}</div></button>`; }).join("");
+ const word=next>=0?W(SORT_ORDER[next]):null;
+ p.innerHTML=intro("2 · Sort it","Hair, body or height? 🗂️","Волосы, фигура или рост? Нажми на правильную коробку.")+
+ `<div class="card"><div class="qhead"><span>${next>=0?next+1:SORT_ORDER.length} / ${SORT_ORDER.length}</span>${dots("sort",SORT_ORDER.length)}</div>
+  ${word?`<div class="chip">${esc(word.w)}</div>`:`<div class="chip">🎉 All sorted! · Всё разложено!</div>`}
+  <div class="bins">${bins}</div><div class="fb" id="sfb"></div>
+  ${word?"":`<div class="nextrow"><button class="btn" type="button" data-go="guess">Next game → · Дальше</button></div>`}</div>`;
+ if(!word) return;
+ p.querySelectorAll("[data-bin]").forEach(b=>b.onclick=()=>{
+  const g=b.dataset.bin, ok=g===word.g||(word.id==="hshort"&&g==="height");
+  record("sort-"+next,ok,`${word.w} → ${GROUPS[g][0]}`,`${word.w} → ${GROUPS[word.g][0]}${word.id==="hshort"?" / Height":""}`,"Sort: "+word.w);
+  b.classList.add(ok?"flash":"flashbad");
+  const msg = word.id==="hshort" ? `✅ Yes! <b>short</b> works for <b>hair</b> AND <b>height</b>. <span class="ru">short – и про волосы, и про рост!</span>`
+   : ok? praise() : `❌ <b>${esc(word.w)}</b> → ${GROUPS[word.g][2]} ${GROUPS[word.g][0]}. <span class="ru">${GROUPS[word.g][1]}.</span>`;
+  setTimeout(()=>{ renderSort(); $("#sfb").innerHTML=msg; },ok?350:700);
+ });
+}
+
+/* ---------- 3 guess who ---------- */
+let gi=0;
+function describe(P,name){
+ const S=P.s==="he"?"He":"She";
+ const hpart={tall:"tall",short:"short",medium:"of medium height"}[P.h];
+ const hair=P.hl==="bald"?"bald":`${{short:"short",shoulder:"shoulder-length",medium:"medium-length",long:"long"}[P.hl]} ${P.ht} hair`;
+ if(P.hl==="bald") return `${name?P.n+" is":S+"'s"} ${hpart}, ${P.body} and bald.`;
+ return `${name?P.n+" is":S+"'s"} ${hpart} and ${P.body}. ${name?(P.s==="he"?"He":"She"):S} has ${hair}.`;
+}
+function renderGuess(){
+ const p=$("#p-guess"); const done=secScore("guess").d;
+ if(done>=PEOPLE.length && !p.dataset.review) return sectionDone(p,"guess","renderGuess");
+ if(gi>=PEOPLE.length) gi=0;
+ const target=GUESS_ORDER[gi], P=PEOPLE[target], a=mem.a["guess-"+gi], clue=describe(P,false);
+ p.innerHTML=intro("3 · Guess who","Who is it? 🕵️","Кто это? Прочитай описание и найди человека.")+
+ `<div class="card"><div class="qhead"><span>${gi+1} / ${PEOPLE.length}</span>${dots("guess",PEOPLE.length)}</div>
+ <div class="clue"><span>${esc(clue)}</span>${sayBtn(clue)}</div>
+ <div class="crowd">${PEOPLE.map((x,i)=>`<button class="person" type="button" data-p="${i}" aria-label="${x.n}">${svgFigure(x)}${x.n}</button>`).join("")}</div>
+ <div class="fb" id="gfb"></div>
+ <div class="nextrow"><button class="btn alt" type="button" id="gprev">←</button><button class="btn" type="button" id="gnext">Next → · Дальше</button></div></div>`;
+ const lock=(picked)=>{ p.querySelectorAll("[data-p]").forEach(b=>{ const i=+b.dataset.p; b.disabled=true; if(i===target) b.classList.add("good"); else if(i===picked) b.classList.add("bad"); else b.classList.add("dim"); }); };
+ if(a) lock(PEOPLE.findIndex(x=>x.n===a.given));
+ p.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{
+  const i=+b.dataset.p, ok=i===target; record("guess-"+gi,ok,PEOPLE[i].n,P.n,clue); lock(i);
+  $("#gfb").innerHTML=ok?`${praise()} It's <b>${P.n}</b>!`:`❌ It's <b>${P.n}</b>. <span class="ru">Это ${P.n}.</span> ${esc(describe(PEOPLE[i],true))}`;
+  p.querySelector(".dots").outerHTML=dots("guess",PEOPLE.length);
+ });
+ $("#gnext").onclick=()=>{ gi++; if(gi>=PEOPLE.length){ gi=0; delete p.dataset.review; } renderGuess(); };
+ $("#gprev").onclick=()=>{ gi=Math.max(0,gi-1); renderGuess(); };
+}
+
+/* ---------- 4 make a person ---------- */
+let mk={s:"she",h:"medium",body:"slim",hl:"long",ht:"curly"}, mkHide=false;
+const MK=[
+ ["s","He or she? · Он или она?",[["she","she"],["he","he"]]],
+ ["h","Height · Рост",[["tall","tall"],["medium","medium height"],["short","short"]]],
+ ["body","Body · Фигура",[["slim","slim"],["plump","plump"],["muscular","muscular"]]],
+ ["hl","Hair length · Длина",[["short","short"],["shoulder","shoulder-length"],["medium","medium-length"],["long","long"],["bald","bald"]]],
+ ["ht","Hair type · Тип",[["straight","straight"],["wavy","wavy"],["curly","curly"]]],
+];
+function renderMaker(){
+ const p=$("#p-maker");
+ const sent=describe(mk,false);
+ p.innerHTML=intro("4 · Make a person","Create a person 🎨","Создай человека: выбирай рост, фигуру и волосы – и читай описание. Потом нажми «Random» и опиши человека сам!")+
+ `<div class="card"><div class="maker"><div class="stage"><svg viewBox="0 0 120 200" role="img" aria-label="${esc(sent)}"><line x1="0" y1="197" x2="120" y2="197" stroke="#8E8AC8" stroke-width="2"/>${figure(mk)}</svg></div>
+ <div class="ctrl">${MK.map(([k,lab,opts])=>`<h3>${lab}</h3><div class="chips">${opts.map(([v,t])=>`<button type="button" data-k="${k}" data-v="${v}" class="${mk[k]===v?"on":""}" ${k==="ht"&&mk.hl==="bald"?"disabled":""}>${t}</button>`).join("")}</div>`).join("")}
+ </div></div>
+ <div class="sentence ${mkHide?"hide":""}"><span>${esc(sent)}</span>${mkHide?"":sayBtn(sent)}</div>
+ <div class="nextrow"><button class="btn gold" type="button" id="mkrand">🎲 Random person · Случайный</button>${mkHide?`<button class="btn" type="button" id="mkshow">👀 Show the answer · Ответ</button>`:""}</div>
+ <p class="ru" id="mktip">${mkHide?"Describe this person out loud, then check. · Опиши человека вслух, потом проверь.":"Change anything – the sentence changes too. · Меняй что хочешь – предложение тоже меняется."}</p></div>`;
+ p.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{ mk[b.dataset.k]=b.dataset.v; mkHide=false; renderMaker(); });
+ $("#mkrand").onclick=()=>{ const r=a=>a[Math.floor(Math.random()*a.length)][0]; MK.forEach(([k,,o])=>mk[k]=r(o)); mkHide=true; renderMaker(); };
+ const sh=$("#mkshow"); if(sh) sh.onclick=()=>{ mkHide=false; renderMaker(); say(sent); };
+}
+
+/* ---------- 5 right or wrong ---------- */
+let ri=0, rwOrder=null;
+function renderRW(){
+ const p=$("#p-rw"); const done=secScore("rw").d;
+ if(done>=RW.length && !p.dataset.review) return sectionDone(p,"rw","renderRW");
+ if(ri>=RW.length) ri=0;
+ const it=RW[ri], a=mem.a["rw-"+ri];
+ p.innerHTML=intro("5 · Right or wrong?","Which sentence is correct? ✔️","Какое предложение правильное? Считается первая попытка.")+
+ `<div class="card rw"><div class="qhead"><span>${ri+1} / ${RW.length}</span>${dots("rw",RW.length)}</div>
+ <div class="opts" style="margin-top:10px">${it.opts.map((o,j)=>`<button class="opt" type="button" data-r="${j}">${esc(o)}</button>`).join("")}</div>
+ <div class="fb" id="rfb"></div>
+ <div class="nextrow"><button class="btn alt" type="button" id="rprev">←</button><button class="btn" type="button" id="rnext">Next → · Дальше</button></div></div>`;
+ const lock=(j)=>{ p.querySelectorAll("[data-r]").forEach(b=>{ const k=+b.dataset.r; b.disabled=true; if(k===it.a) b.classList.add("good"); else if(k===j) b.classList.add("bad"); }); $("#rfb").innerHTML=`<div class="why">💡 ${it.why}<br><span class="ru">${it.ru}</span></div>`; };
+ if(a) lock(it.opts.indexOf(a.given));
+ p.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{
+  const j=+b.dataset.r, ok=j===it.a; record("rw-"+ri,ok,it.opts[j],it.opts[it.a],"Correct sentence?"); lock(j);
+  $("#rfb").insertAdjacentHTML("afterbegin",ok?praise():"❌ Not quite. · Не совсем.");
+  if(ok) say(it.opts[it.a]);
+  p.querySelector(".dots").outerHTML=dots("rw",RW.length);
+ });
+ $("#rnext").onclick=()=>{ ri++; if(ri>=RW.length){ ri=0; delete p.dataset.review; } renderRW(); };
+ $("#rprev").onclick=()=>{ ri=Math.max(0,ri-1); renderRW(); };
+}
+
+/* ---------- 6 beat the clock ---------- */
+let clk=null;
+function stopClock(){ if(clk&&clk.t){ clearInterval(clk.t); } clk=null; }
+function renderClock(){
+ const p=$("#p-clock");
+ p.innerHTML=intro("6 · Beat the clock","45 seconds! ⏱️","45 секунд: сколько картинок ты угадаешь? Неправильный ответ – минус 3 секунды.")+
+ `<div class="card" id="clkcard"><p style="text-align:center">Your best · Твой рекорд: <b>${mem.best||0}</b></p><div class="nextrow" style="justify-content:center"><button class="btn pink" type="button" id="clkgo">▶ Start · Старт</button></div></div>`;
+ $("#clkgo").onclick=startClock;
+}
+function startClock(){
+ stopClock(); clk={left:45,pts:0,last:null};
+ const card=$("#clkcard");
+ const ask=()=>{ let w; do{ w=WORDS[Math.floor(Math.random()*WORDS.length)]; }while(clk.last===w.id); clk.last=w.id;
+  const same=WORDS.filter(x=>x.g===w.g&&x.id!==w.id&&x.w!==w.w); const others=shuffle(same).slice(0,2); const opts=shuffle([w,...others]);
+  card.innerHTML=`<div class="clock"><span class="timer" id="tm">${clk.left}</span><span class="pts">⭐ ${clk.pts}</span></div><div class="qpic">${wordPic(w)}</div><div class="opts">${opts.map(o=>`<button class="opt" type="button" data-c="${o.id}">${esc(o.w)}</button>`).join("")}</div>`;
+  card.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{ if(!clk) return; if(b.dataset.c===w.id){ clk.pts++; b.classList.add("good"); } else { clk.left=Math.max(0,clk.left-3); b.classList.add("bad"); card.querySelector(`[data-c="${w.id}"]`).classList.add("good"); }
+   card.querySelectorAll("[data-c]").forEach(x=>x.disabled=true); setTimeout(()=>{ if(clk&&clk.left>0) ask(); },b.dataset.c===w.id?250:700); });
+ };
+ ask();
+ clk.t=setInterval(()=>{ if(!clk) return; clk.left--; const tm=$("#tm"); if(tm) tm.textContent=Math.max(0,clk.left); if(clk.left<=0) endClock(); },1000);
+}
+function endClock(){
+ const pts=clk.pts; stopClock(); const rec=pts>(mem.best||0); if(rec){ mem.best=pts; save(); }
+ $("#clkcard").innerHTML=`<div style="text-align:center"><div class="big">⭐ ${pts}</div><p>${rec?"🏆 New record! · Новый рекорд!":"Your best · Твой рекорд: "+mem.best}</p><div class="nextrow" style="justify-content:center"><button class="btn pink" type="button" id="clkgo">↻ Again · Ещё раз</button><button class="btn" type="button" data-go="results">Results → · Итог</button></div></div>`;
+ $("#clkgo").onclick=startClock;
+}
+
+/* ---------- results ---------- */
+function mistakes(){ return Object.keys(mem.a).filter(k=>!mem.a[k].ok).map(k=>mem.a[k]); }
+function band(p){ if(p>=90) return ["🌟 Excellent! You can describe anyone!","Отлично! Ты можешь описать кого угодно!"]; if(p>=70) return ["👏 Very good – just a few slips.","Очень хорошо – всего пара ошибок."]; if(p>=50) return ["👍 Good work. Look at your mistakes below.","Хорошо. Посмотри на ошибки ниже."]; return ["💪 Keep practising – try the games again!","Тренируйся – пройди игры ещё раз!"]; }
+function report(){
+ const {s,t,d}=totals(), pct=t?Math.round(s/t*100):0, L=[];
+ L.push(`WARM-UP: ${TITLE}`,`Student: ${sname()}`,`Date: ${new Date().toLocaleString("en-GB")}`,`Score: ${s} / ${t} (${pct}%) · answered ${d}/${t}`,`Beat the clock – best: ${mem.best||0}`,"","BY GAME:");
+ Object.keys(SECTIONS).forEach(k=>{ const r=secScore(k); L.push(`- ${SECNAMES[k]}: ${r.ok}/${r.t}${r.d<r.t?` (not finished: ${r.d}/${r.t})`:""}`); });
+ const m=mistakes(); L.push("",`MISTAKES (${m.length}):`); m.forEach(x=>L.push(`• ${x.q}\n   answer: ${x.given}\n   correct: ${x.correct}`));
+ return L.join("\n");
+}
+function renderResults(){
+ const p=$("#p-results"), {s,t,d}=totals(), pct=t?Math.round(s/t*100):0, [en,ru]=band(pct), m=mistakes();
+ const subj=`Describing people warm-up — ${sname()} — ${s}/${t}`, full=report();
+ const short=full.length>1500?full.slice(0,1500)+"\n…\n(Full report: use “Copy text” · Полный отчёт — кнопка «Скопировать»)":full;
+ const enc=encodeURIComponent;
+ p.innerHTML=`<div class="card"><span class="tag">Results · Результаты</span><div class="big">${s} / ${t} <span style="font-size:1.1rem">· ${pct}%</span></div>
+  <p><b>${en}</b><br><span class="ru">${ru}</span></p><p class="ru">Answered · Отвечено: ${d}/${t} · Beat the clock · Рекорд: ${mem.best||0}</p>
+  <ul class="rlist">${Object.keys(SECTIONS).map(k=>{ const r=secScore(k); return `<li><span>${SECNAMES[k]}</span><b>${r.ok}/${r.t}</b></li>`; }).join("")}</ul></div>
+ <div class="card"><h2 style="font-size:1.1rem">Mistakes to review · Ошибки (${m.length})</h2>${m.length?m.map(x=>`<div class="mist"><b>${esc(x.q)}</b><br>✗ ${esc(x.given)}<br>✓ <b style="color:var(--green)">${esc(x.correct)}</b></div>`).join(""):"<p>No mistakes! · Ошибок нет! 🎉</p>"}</div>
+ <div class="card"><h2 style="font-size:1.1rem">Send to your teacher · Отправь учителю</h2><p class="ru">Teacher's email: <span class="email">${TEACHER}</span></p>
+  <div class="send">${navigator.share?`<button class="btn gold" type="button" id="bshare">📤 Share · Поделиться</button>`:""}
+  <a class="btn" target="_blank" rel="noopener" href="https://mail.google.com/mail/?view=cm&fs=1&to=${enc(TEACHER)}&su=${enc(subj)}&body=${enc(short)}">Gmail</a>
+  <a class="btn" target="_blank" rel="noopener" href="https://t.me/share/url?url=${enc(subj)}&text=${enc(short)}">Telegram</a>
+  <a class="btn" target="_blank" rel="noopener" href="https://wa.me/?text=${enc(subj+"\n\n"+short)}">WhatsApp</a>
+  <a class="btn" href="mailto:${TEACHER}?subject=${enc(subj)}&body=${enc(short)}">Email app · Почта</a>
+  <button class="btn alt" type="button" id="bcopy">📋 Copy text · Скопировать</button></div><div class="fb" id="cfb"></div></div>
+ <div class="card"><h2 style="font-size:1.1rem">Start again · Начать заново</h2><button class="btn alt" type="button" id="breset">↺ Start again</button>
+  <div class="confirm" id="conf"><span>Delete all answers? · Удалить все ответы?</span><button class="btn pink" type="button" id="cyes">Yes · Да</button><button class="btn alt" type="button" id="cno">No · Нет</button></div></div>`;
+ const sh=$("#bshare"); if(sh) sh.onclick=()=>{ try{ navigator.share({title:subj,text:full}).catch(()=>{}); }catch(e){} };
+ $("#bcopy").onclick=()=>copyText(full);
+ $("#breset").onclick=()=>$("#conf").classList.add("on");
+ $("#cno").onclick=()=>$("#conf").classList.remove("on");
+ $("#cyes").onclick=()=>{ mem={a:{},best:0,name:mem.name}; save(); qi=gi=ri=0; ["quiz","guess","rw"].forEach(k=>delete $("#p-"+k).dataset.review); show("words"); };
+}
+function copyText(t){
+ const ok=()=>{ $("#cfb").innerHTML="✅ Copied! Paste it into a message. · Скопировано!"; };
+ const fallback=()=>{ const ta=document.createElement("textarea"); ta.value=t; ta.style.position="fixed"; ta.style.opacity="0"; document.body.appendChild(ta); ta.select(); try{ document.execCommand("copy"); ok(); }catch(e){ $("#cfb").textContent="Select and copy manually."; } ta.remove(); };
+ try{ if(navigator.clipboard&&window.isSecureContext) navigator.clipboard.writeText(t).then(ok,fallback); else fallback(); }catch(e){ fallback(); }
+}
+
+/* ===================== START ===================== */
+load();
+buildTabs();
+$("#sname").value=mem.name||"";
+$("#sname").addEventListener("input",e=>{ mem.name=e.target.value; save(); });
+$("#heroFig").innerHTML=`<g transform="translate(0,0)">${figure({h:"tall",body:"slim",hl:"long",ht:"wavy",col:"#7ED66F"})}</g><g transform="translate(90,0)">${figure({h:"short",body:"plump",hl:"bald"})}</g><g transform="translate(180,0)">${figure({h:"medium",body:"muscular",hl:"short",ht:"curly",col:"#F4C24A"})}</g>`;
+updateTop();
+show("words");
+</script>
+</body>
+</html>
