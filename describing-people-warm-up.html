@@ -35,7 +35,6 @@ nav.tabs button .sc{font-weight:600;opacity:.8;font-size:.8rem}
 .btn.pink{background:var(--pink)}
 .btn:disabled{opacity:.45;cursor:default}
 button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.say{border:0;background:var(--lilac);border-radius:50%;width:36px;height:36px;cursor:pointer;font-size:1rem;vertical-align:middle;flex:0 0 auto}
 .panel{display:none}.panel.on{display:block}
 /* words */
 .wgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:10px}
@@ -44,7 +43,6 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 .wc .w{font-weight:900;font-size:1.08rem;margin-top:4px}
 .wc .r{color:#C9C5F5;font-size:.88rem}
 .wc .e{font-size:.82rem;color:#E4E2FA;margin-top:4px;font-style:italic}
-.wc .say{background:#2E2A78;color:#fff;width:32px;height:32px;margin-top:6px}
 .careful{background:var(--rose);border-radius:20px;padding:16px 18px;margin:14px 0}
 .careful h2{color:var(--pink)}
 .careful li{margin:6px 0}
@@ -207,13 +205,6 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const W=id=>WORDS.find(w=>w.id===id);
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
-let voice=null;
-function pickVoice(){ if(!("speechSynthesis" in window)) return; const v=speechSynthesis.getVoices(); voice=v.find(x=>/en-GB/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null; }
-if("speechSynthesis" in window){ pickVoice(); speechSynthesis.onvoiceschanged=pickVoice; }
-function say(t){ if(!("speechSynthesis" in window)) return; try{ speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(t); u.lang="en-GB"; if(voice) u.voice=voice; u.rate=.88; speechSynthesis.speak(u);}catch(e){} }
-const sayBtn=t=>("speechSynthesis" in window)?`<button class="say" type="button" aria-label="Listen" data-say="${esc(t)}">🔊</button>`:"";
-document.addEventListener("click",e=>{ const b=e.target.closest("[data-say]"); if(b) say(b.dataset.say); });
-
 /* ===================== DRAWING ===================== */
 /* figure in a 120 x 200 box, ground at y=196. o = {h, body, hl, ht, fringe, head(only), col} */
 function hairSVG(o,c){
@@ -315,9 +306,9 @@ const praise=()=>{ const p=PRAISE[Math.floor(Math.random()*PRAISE.length)]; retu
 
 /* ---------- words ---------- */
 function renderWords(){
- let h=`<div class="card"><span class="tag">Let's start · Начнём</span><h2>How do they look? 👀</h2><p>${WORDS.length} words to describe people. Look, listen and say them. <span class="ru">Посмотри, послушай и повтори слова.</span></p></div>`;
+ let h=`<div class="card"><span class="tag">Let's start · Начнём</span><h2>How do they look? 👀</h2><p>${WORDS.length} words to describe people. Look and say them. <span class="ru">Посмотри и повтори слова.</span></p></div>`;
  Object.keys(GROUPS).forEach(g=>{ const [en,ru,em]=GROUPS[g];
-  h+=`<div class="card"><span class="tag">${em} ${en}</span><h2>${en} · <span class="ru" style="font-size:1rem">${ru}</span></h2><div class="wgrid">${WORDS.filter(w=>w.g===g).map(w=>`<div class="wc">${wordPic(w)}<div class="w">${esc(w.w)}</div><div class="r">${esc(w.ru)}</div><div class="e">${esc(w.e)}</div>${sayBtn(w.e)}</div>`).join("")}</div></div>`;
+  h+=`<div class="card"><span class="tag">${em} ${en}</span><h2>${en} · <span class="ru" style="font-size:1rem">${ru}</span></h2><div class="wgrid">${WORDS.filter(w=>w.g===g).map(w=>`<div class="wc">${wordPic(w)}<div class="w">${esc(w.w)}</div><div class="r">${esc(w.ru)}</div><div class="e">${esc(w.e)}</div></div>`).join("")}</div></div>`;
  });
  h+=`<div class="careful"><span class="tag" style="background:var(--pink);color:#fff">Traps · Ловушки</span><h2>Careful! 🚧</h2><ul>
  <li>Hair → <b>have</b>: <i>She <b>has</b> long hair.</i> <span class="ru">Волосы – с глаголом have.</span></li>
@@ -352,7 +343,6 @@ function renderQuiz(){
   const ok=b.dataset.q===id; record("quiz-"+qi,ok,W(b.dataset.q).w,w.w,"Picture: "+w.w+" ("+w.g+")");
   markOpts(p,id,null,b.dataset.q);
   $("#qfb").innerHTML=ok?praise():`❌ It's <b>${esc(w.w)}</b>. <span class="ru">Это ${esc(w.ru)}.</span>`;
-  if(ok) say(w.w);
   p.querySelector(".dots").outerHTML=dots("quiz",QUIZ.length);
  });
  $("#qnext").onclick=()=>{ qi++; if(qi>=QUIZ.length){ qi=0; delete p.dataset.review; } renderQuiz(); };
@@ -406,7 +396,7 @@ function renderGuess(){
  const target=GUESS_ORDER[gi], P=PEOPLE[target], a=mem.a["guess-"+gi], clue=describe(P,false);
  p.innerHTML=intro("3 · Guess who","Who is it? 🕵️","Кто это? Прочитай описание и найди человека.")+
  `<div class="card"><div class="qhead"><span>${gi+1} / ${PEOPLE.length}</span>${dots("guess",PEOPLE.length)}</div>
- <div class="clue"><span>${esc(clue)}</span>${sayBtn(clue)}</div>
+ <div class="clue"><span>${esc(clue)}</span></div>
  <div class="crowd">${PEOPLE.map((x,i)=>`<button class="person" type="button" data-p="${i}" aria-label="${x.n}">${svgFigure(x)}${x.n}</button>`).join("")}</div>
  <div class="fb" id="gfb"></div>
  <div class="nextrow"><button class="btn alt" type="button" id="gprev">←</button><button class="btn" type="button" id="gnext">Next → · Дальше</button></div></div>`;
@@ -437,12 +427,12 @@ function renderMaker(){
  `<div class="card"><div class="maker"><div class="stage"><svg viewBox="0 0 120 200" role="img" aria-label="${esc(sent)}"><line x1="0" y1="197" x2="120" y2="197" stroke="#8E8AC8" stroke-width="2"/>${figure(mk)}</svg></div>
  <div class="ctrl">${MK.map(([k,lab,opts])=>`<h3>${lab}</h3><div class="chips">${opts.map(([v,t])=>`<button type="button" data-k="${k}" data-v="${v}" class="${mk[k]===v?"on":""}" ${k==="ht"&&mk.hl==="bald"?"disabled":""}>${t}</button>`).join("")}</div>`).join("")}
  </div></div>
- <div class="sentence ${mkHide?"hide":""}"><span>${esc(sent)}</span>${mkHide?"":sayBtn(sent)}</div>
+ <div class="sentence ${mkHide?"hide":""}"><span>${esc(sent)}</span></div>
  <div class="nextrow"><button class="btn gold" type="button" id="mkrand">🎲 Random person · Случайный</button>${mkHide?`<button class="btn" type="button" id="mkshow">👀 Show the answer · Ответ</button>`:""}</div>
  <p class="ru" id="mktip">${mkHide?"Describe this person out loud, then check. · Опиши человека вслух, потом проверь.":"Change anything – the sentence changes too. · Меняй что хочешь – предложение тоже меняется."}</p></div>`;
  p.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{ mk[b.dataset.k]=b.dataset.v; mkHide=false; renderMaker(); });
  $("#mkrand").onclick=()=>{ const r=a=>a[Math.floor(Math.random()*a.length)][0]; MK.forEach(([k,,o])=>mk[k]=r(o)); mkHide=true; renderMaker(); };
- const sh=$("#mkshow"); if(sh) sh.onclick=()=>{ mkHide=false; renderMaker(); say(sent); };
+ const sh=$("#mkshow"); if(sh) sh.onclick=()=>{ mkHide=false; renderMaker(); };
 }
 
 /* ---------- 5 right or wrong ---------- */
@@ -462,7 +452,6 @@ function renderRW(){
  p.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{
   const j=+b.dataset.r, ok=j===it.a; record("rw-"+ri,ok,it.opts[j],it.opts[it.a],"Correct sentence?"); lock(j);
   $("#rfb").insertAdjacentHTML("afterbegin",ok?praise():"❌ Not quite. · Не совсем.");
-  if(ok) say(it.opts[it.a]);
   p.querySelector(".dots").outerHTML=dots("rw",RW.length);
  });
  $("#rnext").onclick=()=>{ ri++; if(ri>=RW.length){ ri=0; delete p.dataset.review; } renderRW(); };
