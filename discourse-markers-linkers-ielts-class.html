@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Link it up! · discourse markers for IELTS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#17264A;--navy2:#0F1A36;--teal:#1F9E95;--orange:#F07C3A;--berry:#C2417A;--gold:#F4B740;--paper:#F5F7FB;--white:#fff;--ink:#16213B;--muted:#62708C;--line:#DDE3EF;
+ --res:#1F9E95;--rea:#3D6FD8;--pur:#E0912E;--con:#C2417A;--ok:#2E9B62;--bad:#D2483F}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--paper);color:var(--ink);font-family:Manrope,system-ui,sans-serif;font-size:17px;line-height:1.5}
+.wrap{max-width:920px;margin:0 auto;padding:0 16px 40px}
+header.hero{background:var(--navy);color:#fff;padding:24px 16px 20px;position:relative;overflow:hidden}
+header.hero:after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:linear-gradient(90deg,var(--res) 0 25%,var(--rea) 25% 50%,var(--pur) 50% 75%,var(--con) 75%)}
+.hero .in{max-width:920px;margin:0 auto;display:flex;gap:20px;align-items:center}
+.kick{font-weight:800;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+h1{font-family:Fraunces,Georgia,serif;font-size:2.1rem;line-height:1.08;margin:6px 0 8px}
+h1 em{font-style:normal;color:var(--gold)}
+.hero p{margin:0;color:#D9E0F2}
+.namebox{margin-top:12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.namebox input{font:inherit;border:0;border-radius:12px;padding:9px 12px;min-height:44px;width:220px;max-width:100%}
+.bridge{flex:0 0 190px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.bridge span{border-radius:14px;padding:10px 8px;text-align:center;font-weight:800;font-size:.85rem;color:#fff}
+nav.tabs{position:sticky;top:0;z-index:10;background:var(--paper);padding:10px 0 6px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:thin}
+nav.tabs button{flex:0 0 auto;border:2px solid var(--navy);background:#fff;color:var(--navy);border-radius:999px;padding:8px 14px;font:800 .9rem Manrope,sans-serif;min-height:44px;cursor:pointer}
+nav.tabs button.on{background:var(--navy);color:#fff}
+nav.tabs .sc{font-weight:600;font-size:.78rem;opacity:.85}
+.bar{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin:4px 0 2px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--res),var(--rea),var(--pur),var(--con));transition:width .4s}
+.stat{font-size:.85rem;font-weight:800;color:var(--muted);text-align:right}
+.card{background:#fff;border-radius:22px;padding:18px;margin:14px 0;box-shadow:0 2px 0 rgba(23,38,74,.05),0 10px 26px rgba(23,38,74,.07)}
+.card h2{font-family:Fraunces,Georgia,serif;font-size:1.4rem;margin:6px 0 6px;color:var(--navy)}
+.card h3{margin:8px 0 4px;font-size:1.05rem}
+.muted{color:var(--muted)}
+.tag{display:inline-block;background:var(--navy);color:#fff;font-weight:800;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;border-radius:8px;padding:3px 9px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:14px;background:var(--navy);color:#fff;font:800 1rem Manrope,sans-serif;padding:10px 16px;min-height:44px;cursor:pointer}
+.btn.alt{background:#fff;color:var(--navy);border:2px solid var(--navy)}
+.btn.small{padding:6px 12px;min-height:38px;font-size:.9rem}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.fgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.fcard{border-radius:18px;padding:14px;color:#fff}
+.fcard h3{margin:0 0 4px;font-size:1.2rem}
+.fcard .q{font-weight:700;opacity:.92;font-size:.92rem}
+.fcard ul{margin:8px 0 0;padding-left:18px}
+.fcard li{margin:4px 0}
+.fcard .ex{display:block;font-size:.88rem;opacity:.95;font-style:italic}
+.c-res{background:var(--res)}.c-rea{background:var(--rea)}.c-pur{background:var(--pur)}.c-con{background:var(--con)}
+.regcols{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+.regcols>div{border-radius:16px;padding:10px;background:#FFE7D4}.regcols>div:nth-child(2){background:#EEF0F7}.regcols>div:nth-child(3){background:#E3ECFF}
+.regcols h4{margin:0 0 6px;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--navy)}
+.regcols span{display:inline-block;background:#fff;border-radius:999px;padding:3px 10px;margin:3px 3px 0 0;font-weight:800;font-size:.85rem}
+.meter{margin:10px 0 4px}
+.meter .scale{display:flex;justify-content:space-between;font-size:.78rem;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.meter .track{position:relative;height:46px;background:linear-gradient(90deg,#FFE7D4,#E3ECFF);border-radius:12px;margin-top:4px}
+.meter .chip{position:absolute;top:50%;transform:translate(-50%,-50%);background:#fff;border-radius:999px;padding:3px 9px;font-size:.8rem;font-weight:800;white-space:nowrap;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+table.ft{width:100%;border-collapse:collapse;font-size:.95rem}
+table.ft th{text-align:left;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:6px;border-bottom:2px solid var(--line)}
+table.ft td{padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:middle}
+.careful{background:#FFF4E8;border:2px dashed var(--orange);border-radius:20px;padding:14px 18px;margin:14px 0}
+.careful ul{margin:6px 0 0;padding-left:20px}.careful li{margin:6px 0}
+.x{color:var(--bad);text-decoration:line-through}
+.v{color:var(--ok);font-weight:800}
+.frame{display:grid;gap:8px;margin-top:8px}
+.frame div{border-left:6px solid var(--navy);background:var(--paper);border-radius:10px;padding:8px 12px}
+.frame b{display:block;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+/* exercises */
+.item{border-top:1px dashed var(--line);padding:14px 0}
+.item:first-of-type{border-top:0}
+.q{font-weight:700;font-size:1.06rem}
+.ctx{display:inline-block;font-size:.75rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;border-radius:7px;padding:2px 8px;margin-bottom:4px;background:var(--line);color:var(--navy)}
+.ctx.w{background:#E3ECFF}.ctx.s{background:#FFE7D4}.ctx.a{background:#F3E3FF}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.opt{border:2px solid var(--line);background:#fff;border-radius:14px;padding:8px 14px;min-height:44px;font:700 1rem Manrope,sans-serif;cursor:pointer;color:var(--ink)}
+.opt:hover{border-color:var(--navy)}
+.opt.right{background:#E4F6EC;border-color:var(--ok)}
+.opt.wrong{background:#FDE8E6;border-color:var(--bad)}
+.opt[disabled]{cursor:default}
+.fb{margin-top:8px;font-size:.95rem;border-radius:12px;padding:8px 12px;display:none}
+.fb.show{display:block}
+.fb.ok{background:#E4F6EC}.fb.no{background:#FDE8E6}.fb.info{background:#EEF2FA}
+.inrow{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.inrow input{flex:1 1 260px;font:inherit;border:2px solid var(--line);border-radius:12px;padding:9px 12px;min-height:44px;min-width:0}
+.inrow input.ok{border-color:var(--ok);background:#F2FBF6}.inrow input.no{border-color:var(--bad)}
+/* sort */
+.pool{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.lk{border:2px solid var(--navy);background:#fff;border-radius:999px;padding:7px 14px;min-height:44px;font:800 .95rem Manrope,sans-serif;cursor:pointer;color:var(--navy)}
+.lk.sel{background:var(--navy);color:#fff}
+.bins{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.bin{border-radius:16px;padding:10px;min-height:130px;border:3px solid;background:#fff;cursor:pointer;text-align:left;font:inherit;color:var(--ink)}
+.bin h4{margin:0 0 6px;font-size:1rem}
+.bin .got{display:flex;flex-wrap:wrap;gap:4px}
+.bin .got span{font-size:.82rem;font-weight:800;border-radius:999px;padding:2px 8px;color:#fff}
+.b-res{border-color:var(--res)}.b-res h4{color:var(--res)}.b-res .got span{background:var(--res)}
+.b-rea{border-color:var(--rea)}.b-rea h4{color:var(--rea)}.b-rea .got span{background:var(--rea)}
+.b-pur{border-color:var(--pur)}.b-pur h4{color:var(--pur)}.b-pur .got span{background:var(--pur)}
+.b-con{border-color:var(--con)}.b-con h4{color:var(--con)}.b-con .got span{background:var(--con)}
+.shake{animation:sh .35s}
+@keyframes sh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+/* speaking */
+.qcard{background:var(--navy);color:#fff;border-radius:20px;padding:18px}
+.qcard .part{color:var(--gold);font-weight:800;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase}
+.qcard .qq{font-family:Fraunces,Georgia,serif;font-size:1.45rem;line-height:1.25;margin:6px 0 10px}
+.qcard .target{font-size:.92rem;color:#D9E0F2}
+.timer{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.clock{font-family:Fraunces,Georgia,serif;font-size:2rem;min-width:90px}
+.clock.low{color:var(--orange)}
+.heard{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+.heard .col h4{margin:0 0 6px;font-size:.85rem;text-transform:uppercase;letter-spacing:.08em}
+.heard button{display:block;width:100%;margin:0 0 5px;border:2px solid var(--line);background:#fff;border-radius:10px;padding:6px 8px;min-height:38px;font:700 .85rem Manrope,sans-serif;cursor:pointer;text-align:left;color:var(--ink)}
+.heard button.on{color:#fff}
+.heard .col.res button.on{background:var(--res);border-color:var(--res)}
+.heard .col.rea button.on{background:var(--rea);border-color:var(--rea)}
+.heard .col.pur button.on{background:var(--pur);border-color:var(--pur)}
+.heard .col.con button.on{background:var(--con);border-color:var(--con)}
+.badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.badge{border-radius:999px;padding:5px 12px;font-weight:800;font-size:.85rem;background:var(--line);color:var(--muted)}
+.badge.got{color:#fff}
+.bingo{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.bingo button{min-width:0;overflow-wrap:anywhere;hyphens:auto;aspect-ratio:1.6/1;border:3px solid var(--navy);border-radius:16px;background:#fff;font:800 1rem Manrope,sans-serif;cursor:pointer;color:var(--navy);padding:6px}
+.bingo button.on{background:var(--navy);color:#fff}
+.bingo button.win{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+.big{font-family:Fraunces,Georgia,serif;font-size:2.6rem;color:var(--navy)}
+footer{text-align:center;color:var(--muted);font-size:.9rem;margin-top:24px}
+@media (max-width:700px){
+ h1{font-size:1.65rem}.bridge{display:none}.regcols{grid-template-columns:1fr}.bingo button{font-size:.82rem;aspect-ratio:1.2/1}
+ .fgrid{grid-template-columns:1fr}.bins{grid-template-columns:repeat(2,1fr)}.heard{grid-template-columns:repeat(2,1fr)}
+ table.ft thead{display:none} table.ft tr{display:block;border-bottom:1px solid var(--line);padding:6px 0} table.ft td{display:block;border:0;padding:2px 0}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="in">
+ <div style="flex:1">
+  <div class="kick">Upper-Intermediate · IELTS · Discourse markers (1)</div>
+  <h1>Link it up – <em>so</em>, <em>because</em>, <em>in order to</em>, <em>however</em></h1>
+  <p>Linkers of <b>result</b>, <b>reason</b>, <b>purpose</b> and <b>contrast</b>: what they mean, what follows them, how formal they are – and how to use them in your IELTS answers.</p>
+  <div class="namebox"><label for="sname"><b>Name:</b></label><input id="sname" placeholder="Your name" autocomplete="off"></div>
+ </div>
+ <div class="bridge" aria-hidden="true"><span class="c-res">result</span><span class="c-rea">reason</span><span class="c-pur">purpose</span><span class="c-con">contrast</span></div>
+</div></header>
+<div class="wrap">
+ <nav class="tabs" id="tabs" aria-label="Sections"></nav>
+ <div class="bar"><i id="barfill"></i></div>
+ <div class="stat" id="stat"></div>
+ <main id="main"></main>
+ <footer>However hard it seems, keep linking – your band score will thank you! 🌉</footer>
+</div>
+<script>
+/* ===================== DATA ===================== */
+const KEY="linkers-ielts-class-v1";
+const FN={res:"result",rea:"reason",pur:"purpose",con:"contrast"};
+
+const SORT=[
+ ["so","res"],["as a result","res"],["therefore","res"],["consequently","res"],
+ ["because","rea"],["since","rea"],["seeing as","rea"],["because of","rea"],["due to","rea"],["owing to","rea"],
+ ["in order to","pur"],["so as to","pur"],["so that","pur"],["in case","pur"],
+ ["yet","con"],["however","con"],["nevertheless","con"],["even though","con"],["despite","con"],["in spite of","con"]
+];
+
+/* 2 · What follows? (grammar) */
+const FOLLOW=[
+ {q:"The match was cancelled ___ the storm.", o:["because","because of"], a:1, why:"<b>because of</b> + noun (the storm). <b>because</b> + clause (subject + verb)."},
+ {q:"The match was cancelled ___ it was raining heavily.", o:["due to","because"], a:1, why:"After the gap comes a clause (it was raining) → <b>because</b>. <i>due to</i> + noun."},
+ {q:"___ being exhausted, she finished the marathon.", o:["Although","Despite"], a:1, why:"<b>Despite</b> + -ing. <i>Although</i> + clause."},
+ {q:"___ she was exhausted, she finished the marathon.", o:["In spite of","Although"], a:1, why:"<b>Although</b> + clause. <i>In spite of</i> + noun / -ing / the fact that…"},
+ {q:"I'm saving money ___ buy a flat.", o:["so that","in order to"], a:1, why:"<b>in order to</b> + infinitive. <i>so that</i> + clause."},
+ {q:"I'm saving money ___ my family can live more comfortably.", o:["so as to","so that"], a:1, why:"New subject (my family) → <b>so that</b> + can / could."},
+ {q:"I left early so as ___ miss the train.", o:["to not","not to"], a:1, why:"Negative purpose: <b>so as not to</b> / in order not to."},
+ {q:"Take an umbrella ___ it rains.", o:["in case","so that"], a:0, why:"<b>in case</b> = to be ready for a possible future problem."},
+ {q:"Flights were delayed ___ the fact that air traffic controllers were on strike.", o:["since","owing to"], a:1, why:"<b>owing to / due to / because of</b> + the fact that + clause."},
+ {q:"___ you're here, could you help me move this table?", o:["Due to","Seeing as"], a:1, why:"<b>Seeing as</b> + clause gives a reason for what we're saying (informal)."},
+ {q:"In spite of ___, he got the job.", o:["he had no experience","having no experience"], a:1, why:"After <b>in spite of</b>: -ing / noun / the fact that + clause – never a clause on its own."},
+ {q:"I'll write it down ___ I forget.", o:["in case","so as"], a:0, why:"<b>in case</b> + present simple – to avoid a possible problem."},
+];
+
+/* 3 · Register */
+const REG=[
+ {c:"w", q:"The cost of living has risen sharply. ___, many families are struggling.", o:["So","As a result"], a:1, why:"Essay style: <b>As a result</b> at the start of a sentence. <i>So</i> there is too informal."},
+ {c:"s", q:"I love living in the city. It's a bit noisy, ___.", o:["though","nevertheless"], a:0, why:"Speaking: <b>though</b> at the end of a sentence is natural and informal."},
+ {c:"w", q:"Public transport is cheap and efficient. ___, many people still prefer to drive.", o:["But","Nevertheless"], a:1, why:"Formal writing: <b>Nevertheless,</b> starts a new sentence. Avoid starting essay sentences with <i>But</i>."},
+ {c:"a", q:"All trains to the airport are delayed ___ a signal failure.", o:["because of","owing to"], a:1, why:"Official announcement → formal <b>owing to / due to</b>."},
+ {c:"s", q:"I started running ___ get fit, to be honest.", o:["to","so as to"], a:0, why:"Relaxed speaking → simple <b>to</b>."},
+ {c:"w", q:"Governments should invest in renewable energy ___ reduce carbon emissions.", o:["to","in order to"], a:1, why:"Both are correct, but <b>in order to</b> sounds more academic in Task 2."},
+ {c:"s", q:"Shall we grab a coffee, ___ we're early?", o:["seeing as","consequently"], a:0, why:"<b>seeing as</b> + clause: an informal reason for a suggestion."},
+ {c:"w", q:"Many students work part-time. ___, they have less time to study.", o:["Consequently","So"], a:0, why:"<b>Consequently,</b> / <b>Therefore,</b> / <b>As a result,</b> are typical essay linkers."},
+];
+
+/* 4 · Join it (typed + self-check) */
+const JOIN=[
+ {q:"I took a taxi. I didn't want to be late.", k:"so as", acc:["I took a taxi so as not to be late"], model:"I took a taxi so as not to be late.", hint:"so as not to + verb"},
+ {q:"The flight was cancelled. There was fog.", k:"due to", acc:["The flight was cancelled due to fog","The flight was cancelled due to the fog","Due to the fog, the flight was cancelled","Due to fog, the flight was cancelled"], model:"The flight was cancelled due to the fog.", hint:"due to + noun"},
+ {q:"He's very rich. He isn't happy.", k:"Despite", acc:["Despite being very rich, he isn't happy","Despite being very rich, he is not happy","Despite being rich, he isn't happy","Despite being rich, he is not happy","Despite the fact that he's very rich, he isn't happy","Despite the fact that he is very rich, he is not happy","Despite the fact that he's very rich, he's not happy","Despite being very rich, he's not happy"], model:"Despite being very rich, he isn't happy.", hint:"Despite + -ing"},
+ {q:"Write down my number. You might get lost.", k:"in case", acc:["Write down my number in case you get lost","Write my number down in case you get lost"], model:"Write down my number in case you get lost.", hint:"in case + present simple"},
+ {q:"She spoke slowly. Everyone could understand her.", k:"so that", acc:["She spoke slowly so that everyone could understand her","She spoke slowly so everyone could understand her"], model:"She spoke slowly so that everyone could understand her.", hint:"so that + subject + could"},
+ {q:"It was a public holiday. The shops were closed.", k:"As a result", acc:["It was a public holiday. As a result, the shops were closed","It was a public holiday, as a result the shops were closed"], model:"It was a public holiday. As a result, the shops were closed.", hint:"New sentence: As a result, …"},
+ {q:"The tickets were expensive. We went to the concert.", k:"even though", acc:["We went to the concert even though the tickets were expensive","Even though the tickets were expensive, we went to the concert"], model:"We went to the concert even though the tickets were expensive.", hint:"even though + clause"},
+ {q:"There's nothing on TV. Let's go out.", k:"seeing as", acc:["Let's go out, seeing as there's nothing on TV","Seeing as there's nothing on TV, let's go out","Let's go out seeing as there's nothing on TV","Seeing as there is nothing on TV, let's go out","Let's go out, seeing as there is nothing on TV"], model:"Let's go out, seeing as there's nothing on TV.", hint:"seeing as + clause"},
+];
+
+/* 5 · Fix it */
+const FIX=[
+ {q:"Despite of the rain, we went out.", acc:["Despite the rain, we went out","In spite of the rain, we went out"], model:"Despite the rain, we went out.", hint:"despite – no of"},
+ {q:"Although it was late, but we kept working.", acc:["Although it was late, we kept working","It was late, but we kept working","Even though it was late, we kept working"], model:"Although it was late, we kept working.", hint:"although and but – only one!"},
+ {q:"I'll take a jacket in case it will get cold.", acc:["I'll take a jacket in case it gets cold"], model:"I'll take a jacket in case it gets cold.", hint:"in case + present"},
+ {q:"She whispered so as to not wake the baby.", acc:["She whispered so as not to wake the baby","She whispered in order not to wake the baby"], model:"She whispered so as not to wake the baby.", hint:"not goes before to"},
+ {q:"The match was postponed due to it was raining.", acc:["The match was postponed due to the rain","The match was postponed because it was raining","The match was postponed due to the fact that it was raining","The match was postponed because of the rain","The match was postponed owing to the rain"], model:"The match was postponed due to the rain.", hint:"due to + noun"},
+ {q:"I went to the shop for buy some milk.", acc:["I went to the shop to buy some milk","I went to the shop in order to buy some milk"], model:"I went to the shop to buy some milk.", hint:"purpose: to + infinitive"},
+ {q:"In spite of he was tired, he drove home.", acc:["In spite of being tired, he drove home","Although he was tired, he drove home","In spite of the fact that he was tired, he drove home","Even though he was tired, he drove home","Despite being tired, he drove home"], model:"In spite of being tired, he drove home.", hint:"in spite of + -ing"},
+];
+
+/* 6 · Speaking lab (IELTS-style) */
+const SPEAK=[
+ {p:"Part 1", t:30, q:"Do you prefer studying in the morning or in the evening?", target:"1 reason + 1 contrast"},
+ {p:"Part 1", t:30, q:"Do you usually plan your weekends, or are you more spontaneous?", target:"1 reason + 1 purpose"},
+ {p:"Part 1", t:30, q:"Do you like cooking? Why / why not?", target:"1 reason + 1 contrast"},
+ {p:"Part 3", t:90, q:"Why do so many young people move to big cities?", target:"2 reasons + 1 result + 1 contrast"},
+ {p:"Part 3", t:90, q:"Should cars be banned from city centres?", target:"1 reason + 1 result + 1 contrast"},
+ {p:"Part 3", t:90, q:"Is it better to learn a language at school or by living abroad?", target:"1 reason + 1 purpose + 1 contrast"},
+ {p:"Part 3", t:90, q:"Why do people change jobs more often nowadays than in the past?", target:"2 reasons + 1 result"},
+ {p:"Part 3", t:90, q:"Does technology make people less sociable?", target:"1 contrast (formal!) + 1 result + 1 reason"},
+ {p:"Part 3", t:90, q:"What can individuals do to reduce air pollution?", target:"2 purposes + 1 result"},
+ {p:"Part 3", t:90, q:"Do you think working from home will become the norm?", target:"1 reason + 1 contrast + 1 result"},
+];
+const HEARD={
+ res:["so","as a result","therefore","consequently"],
+ rea:["because","as","since","seeing as","because of","due to","owing to"],
+ pur:["to","in order to","so as (not) to","so that","in case"],
+ con:["but","yet","however","nevertheless","although","even though","though","despite / in spite of"],
+};
+const BINGO_POOL=["so","as a result","therefore","consequently","since","seeing as","because of","due to","owing to","in order to","so as not to","so that","in case","yet","however","nevertheless","even though","though","despite","in spite of"];
+
+/* ===================== ENGINE ===================== */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let mem={};
+try{ mem=JSON.parse(localStorage.getItem(KEY)||"{}"); }catch(e){ mem={}; }
+const save=()=>{ try{ localStorage.setItem(KEY,JSON.stringify(mem)); }catch(e){} };
+mem.ans=mem.ans||{}; mem.sort=mem.sort||{}; mem.speak=mem.speak||{}; mem.bingo=mem.bingo||null;
+
+const CONTR=[[/\bwon't\b/g,"will not"],[/\bcan't\b/g,"cannot"],[/\bn't\b/g," not"],[/\b(i|you|we|they)'re\b/g,"$1 are"],[/\b(he|she|it|that|there|what)'s\b/g,"$1 is"],[/\bi'm\b/g,"i am"],[/\blet's\b/g,"let us"],[/'ll\b/g," will"],[/'d\b/g," would"],[/'ve\b/g," have"]];
+function norm(s){ let t=String(s).toLowerCase().replace(/[’‘`]/g,"'").replace(/[“”]/g,'"').trim();
+  CONTR.forEach(([r,v])=>t=t.replace(r,v)); return t.replace(/[.,!?;:"]/g," ").replace(/\s+/g," ").trim(); }
+const matches=(v,acc)=>acc.some(a=>norm(a)===norm(v));
+
+const TABS=[
+ {id:"rules",t:"Rules"},
+ {id:"sort",t:"1 · Sort it"},
+ {id:"follow",t:"2 · What follows?"},
+ {id:"reg",t:"3 · Register"},
+ {id:"join",t:"4 · Join it"},
+ {id:"fix",t:"5 · Fix it"},
+ {id:"speak",t:"6 · Speaking lab"},
+ {id:"bingo",t:"7 · Linker bingo"},
+ {id:"results",t:"Results"},
+];
+const SETS={follow:FOLLOW,reg:REG,join:JOIN,fix:FIX};
+function totals(){ let done=0,score=0,all=0; const per={};
+  per.sort={d:Object.keys(mem.sort).length,s:Object.values(mem.sort).filter(x=>x===1).length,n:SORT.length};
+  Object.entries(SETS).forEach(([k,arr])=>{ let d=0,s=0; arr.forEach((_,i)=>{ const a=mem.ans[k+i]; if(a){d++; if(a.ok) s++;} }); per[k]={d,s,n:arr.length}; });
+  Object.values(per).forEach(p=>{done+=p.d;score+=p.s;all+=p.n;}); return {per,done,score,all}; }
+function updStat(){ const t=totals(); $("#barfill").style.width=(t.all?100*t.done/t.all:0)+"%";
+  $("#stat").textContent=`Done ${t.done}/${t.all} · Score ${t.score}`;
+  TABS.forEach(tb=>{ const b=document.getElementById("tab-"+tb.id); if(!b) return; const p=t.per[tb.id];
+    b.innerHTML=esc(tb.t)+(p&&p.d===p.n?` <span class="sc">✓ ${p.s}/${p.n}</span>`:""); }); }
+let cur="rules";
+function show(id){ cur=id; document.querySelectorAll("nav.tabs button").forEach(b=>b.classList.toggle("on",b.dataset.id===id));
+  stopTimer(); const m=$("#main"); m.innerHTML=VIEWS[id](); (AFTER[id]||(()=>{}))(); updStat(); window.scrollTo({top:0}); }
+
+/* ---------- rules ---------- */
+const MET_UNUSED=[["so",8],["but",14],["to",20],["though",27],["because",36],["seeing as",30],["as",45],["since",58],["yet",62],["however",55],["as a result",66],["in order to",74],["therefore",82],["consequently",90],["nevertheless",86],["owing to",94],["due to",78]];
+function rulesHTML(){
+ return `
+ <div class="card"><span class="tag">The big picture</span><h2>Four jobs a linker can do</h2>
+  <p class="muted">Ask two questions: <b>What job does it do?</b> and <b>What comes after it?</b> (a clause, a noun / -ing, or an infinitive).</p>
+  <div class="fgrid">
+   <div class="fcard c-res"><h3>Result</h3><div class="q">What happened because of it?</div><ul>
+    <li><b>so</b> + clause <span class="ex">I missed the bus, so I took a taxi.</span></li>
+    <li><b>As a result, / Therefore, / Consequently,</b> + clause <span class="ex">Rents rose. As a result, many people moved out.</span></li>
+    <li>also before the main verb: <span class="ex">We have therefore decided to wait.</span></li></ul></div>
+   <div class="fcard c-rea"><h3>Reason</h3><div class="q">Why?</div><ul>
+    <li><b>because / as / since / seeing as</b> + clause <span class="ex">Since nobody objected, we went ahead.</span></li>
+    <li><b>because of / due to / owing to</b> + noun, -ing, the fact that… <span class="ex">The event was cancelled owing to low demand.</span></li></ul></div>
+   <div class="fcard c-pur"><h3>Purpose</h3><div class="q">What for?</div><ul>
+    <li><b>to / in order to / so as to</b> + infinitive <span class="ex">I joined a club in order to meet people.</span></li>
+    <li><b>so as not to / in order not to</b> <span class="ex">I set two alarms so as not to oversleep.</span></li>
+    <li><b>so (that)</b> + can / could / will / would <span class="ex">I'll text you so that you know where we are.</span></li>
+    <li><b>in case</b> + present = to be ready <span class="ex">Take some cash in case the card machine isn't working.</span></li></ul></div>
+   <div class="fcard c-con"><h3>Contrast</h3><div class="q">What's surprising or different?</div><ul>
+    <li><b>but / yet</b> join two clauses <span class="ex">It was cheap, yet it worked perfectly.</span></li>
+    <li><b>However, / Nevertheless,</b> start a new sentence</li>
+    <li><b>although / even though / though</b> + clause</li>
+    <li><b>despite / in spite of</b> + noun, -ing, the fact that… <span class="ex">Despite the cold, we swam.</span></li></ul></div>
+  </div></div>
+ <div class="card"><span class="tag">Register</span><h2>Informal ↔ formal</h2>
+  <p class="muted">IELTS Speaking: natural, mostly informal-neutral. IELTS Writing Task 2: neutral-formal. Don't use the most formal linkers in a chatty Part 1 answer!</p>
+  <div class="regcols">
+   <div><h4>Informal · speaking</h4><span>so</span><span>but</span><span>to</span><span>though</span><span>because</span><span>seeing as</span><span>because of</span></div>
+   <div><h4>Neutral · both</h4><span>as</span><span>since</span><span>so that</span><span>in case</span><span>although</span><span>even though</span><span>however</span><span>as a result</span><span>in order to</span><span>despite</span></div>
+   <div><h4>Formal · writing</h4><span>therefore</span><span>consequently</span><span>yet</span><span>nevertheless</span><span>so as to</span><span>due to</span><span>owing to</span></div>
+  </div>
+ </div>
+ <div class="card"><span class="tag">Cheat sheet</span><h2>What comes after it?</h2>
+  <table class="ft"><thead><tr><th>Linker</th><th>Job</th><th>Followed by</th><th>Position · register</th></tr></thead><tbody>
+   ${[["so","res","clause","mid-sentence · informal"],["as a result / therefore / consequently","res","clause","start of sentence + comma · formal"],
+      ["because / as / since","rea","clause","as / since often at the start · since more formal"],["seeing as / seeing that","rea","clause","informal"],
+      ["because of / due to / owing to","rea","noun · -ing · the fact that + clause","due to / owing to more formal"],
+      ["to / in order to / so as to","pur","infinitive","to is the most informal"],["so (that)","pur","clause with can / could / will / would","use when the subject changes"],
+      ["in case","pur","clause (present simple)","to be ready for a problem"],["but / yet","con","clause","mid-sentence · yet more formal"],
+      ["however / nevertheless","con","clause","start of sentence + comma · nevertheless more formal"],
+      ["although / even though / though","con","clause","though also at the end (speaking)"],["despite / in spite of","con","noun · -ing · the fact that + clause","no of after despite!"]]
+     .map(r=>`<tr><td><b>${r[0]}</b></td><td><span class="dot" style="background:var(--${r[1]})"></span>${FN[r[1]]}</td><td>${r[2]}</td><td class="muted">${r[3]}</td></tr>`).join("")}
+  </tbody></table></div>
+ <div class="card"><span class="tag">IELTS Speaking</span><h2>Answer builder for Part 3</h2>
+  <p class="muted">A longer answer = an opinion + linked ideas. Aim for 3–4 different linkers per answer.</p>
+  <div class="frame">
+   <div style="border-color:var(--navy)"><b>Opinion</b>I'd say that…</div>
+   <div style="border-color:var(--rea)"><b>Reason</b>…mainly <u>because</u> / <u>since</u>… · <u>due to</u> + noun</div>
+   <div style="border-color:var(--pur)"><b>Purpose / example</b>For instance, people move <u>in order to</u>… / <u>so that</u> they can…</div>
+   <div style="border-color:var(--con)"><b>Contrast</b><u>Having said that</u>… / <u>However</u>, … / <u>even though</u>…</div>
+   <div style="border-color:var(--res)"><b>Result / conclusion</b>…<u>so</u> overall… / <u>As a result</u>, …</div>
+  </div></div>
+ <div class="careful"><span class="tag" style="background:var(--orange)">Careful</span><h2 style="font-family:Fraunces,serif;color:var(--navy);margin:6px 0">Typical mistakes</h2><ul>
+  <li><span class="x">despite of the rain</span> → despite the rain / in spite of the rain</li>
+  <li><span class="x">Although it was late, but we…</span> → one linker only: Although it was late, we…</li>
+  <li><span class="x">due to it was raining</span> → due to the rain / because it was raining</li>
+  <li><span class="x">in case it will rain</span> → in case it rains</li>
+  <li><span class="x">so as to not</span> → so as not to · <span class="x">for buy</span> → to buy</li>
+  <li><span class="x">However the results were good.</span> → However<b>,</b> the results were good. (comma!)</li>
+ </ul></div>`;
+}
+
+/* ---------- 1 sort ---------- */
+let sel=null;
+function sortHTML(){ const left=SORT.filter(([w])=>mem.sort[w]==null);
+ return `<div class="card"><span class="tag">Activity 1</span><h2>Sort it</h2>
+  <p class="muted">Tap a linker, then tap its job. One wrong try counts as a mistake.</p>
+  <div class="pool" id="pool">${left.map(([w])=>`<button type="button" class="lk${sel===w?" sel":""}" data-w="${esc(w)}">${esc(w)}</button>`).join("")||"<b>All sorted! 🎉</b>"}</div>
+  <div class="bins">${Object.keys(FN).map(k=>`<button type="button" class="bin b-${k}" data-b="${k}"><h4>${FN[k]}</h4><div class="got">${SORT.filter(([w,c])=>c===k&&mem.sort[w]!=null).map(([w])=>`<span>${esc(w)}${mem.sort[w]===0?" *":""}</span>`).join("")}</div></button>`).join("")}</div>
+  <div class="fb info show" id="sortfb">* = needed a second try. <b>since</b> and <b>as</b> can also be about time – here they mean <i>because</i>.</div>
+  <p style="margin-top:12px"><button type="button" class="btn alt small" id="sortreset">Reset sorting</button></p></div>`; }
+const tries={};
+function sortAfter(){
+ $("#pool").addEventListener("click",e=>{ const b=e.target.closest("[data-w]"); if(!b) return; sel=b.dataset.w; document.querySelectorAll(".lk").forEach(x=>x.classList.toggle("sel",x===b)); });
+ document.querySelectorAll(".bin").forEach(bin=>bin.addEventListener("click",()=>{ if(!sel) return; const right=SORT.find(([w])=>w===sel)[1];
+   if(bin.dataset.b===right){ mem.sort[sel]=tries[sel]?0:1; sel=null; save(); show("sort"); }
+   else{ tries[sel]=1; bin.classList.remove("shake"); void bin.offsetWidth; bin.classList.add("shake"); $("#sortfb").className="fb no show"; $("#sortfb").innerHTML=`Not <b>${FN[bin.dataset.b]}</b> – try again!`; } }));
+ $("#sortreset").addEventListener("click",()=>{ mem.sort={}; save(); show("sort"); });
+}
+
+/* ---------- choice sets ---------- */
+const CTX={w:"IELTS Writing",s:"IELTS Speaking",a:"Announcement"};
+function choiceHTML(k,title,intro,arr){
+ return `<div class="card"><span class="tag">${title}</span><h2>${intro[0]}</h2><p class="muted">${intro[1]}</p>
+  ${arr.map((it,i)=>{ const a=mem.ans[k+i];
+   return `<div class="item" id="it-${k}-${i}">${it.c?`<span class="ctx ${it.c}">${CTX[it.c]}</span><br>`:""}<div class="q">${i+1}. ${esc(it.q)}</div>
+    <div class="opts">${it.o.map((o,j)=>`<button type="button" class="opt${a?(j===it.a?" right":(a.pick===j?" wrong":"")):""}" data-k="${k}" data-i="${i}" data-j="${j}"${a?" disabled":""}>${esc(o)}</button>`).join("")}</div>
+    <div class="fb ${a?(a.ok?"ok":"no")+" show":""}">${a?(a.ok?"✅ ":"❌ ")+it.why:""}</div></div>`; }).join("")}</div>`; }
+function choiceAfter(){ document.querySelectorAll(".opt").forEach(b=>b.addEventListener("click",()=>{
+  const k=b.dataset.k,i=+b.dataset.i,j=+b.dataset.j,it=SETS[k][i]; if(mem.ans[k+i]) return;
+  mem.ans[k+i]={ok:j===it.a,pick:j}; save(); const box=document.getElementById(`it-${k}-${i}`);
+  box.querySelectorAll(".opt").forEach((x,jj)=>{ x.disabled=true; if(jj===it.a) x.classList.add("right"); else if(jj===j) x.classList.add("wrong"); });
+  const fb=box.querySelector(".fb"); fb.className="fb show "+(j===it.a?"ok":"no"); fb.innerHTML=(j===it.a?"✅ ":"❌ ")+it.why; updStat(); })); }
+
+/* ---------- typed sets ---------- */
+function typedHTML(k,title,intro,arr){
+ return `<div class="card"><span class="tag">${title}</span><h2>${intro[0]}</h2><p class="muted">${intro[1]}</p>
+  ${arr.map((it,i)=>{ const a=mem.ans[k+i]||{};
+   return `<div class="item" id="it-${k}-${i}"><div class="q">${i+1}. ${esc(it.q)}${it.k?` <span class="ctx">${esc(it.k)}</span>`:""}</div>
+    <div class="inrow"><input type="text" autocomplete="off" spellcheck="false" value="${esc(a.v||"")}" ${a.done?"disabled":""} class="${a.done?(a.ok?"ok":"no"):""}" aria-label="answer ${i+1}"><button type="button" class="btn small" data-chk="${k}|${i}" ${a.done?"disabled":""}>Check</button></div>
+    <div class="fb ${a.msg?"show "+a.cls:""}">${a.msg||""}</div></div>`; }).join("")}</div>`; }
+function typedAfter(){ document.querySelectorAll("[data-chk]").forEach(b=>b.addEventListener("click",()=>{
+  const [k,ii]=b.dataset.chk.split("|"), i=+ii, it=SETS[k][i], box=document.getElementById(`it-${k}-${i}`), inp=box.querySelector("input"), fb=box.querySelector(".fb");
+  const v=inp.value.trim(); if(!v) return; const a=mem.ans[k+i]||{tries:0};
+  if(matches(v,it.acc)){ Object.assign(a,{v,done:1,ok:a.tries===0,cls:"ok",msg:"✅ Correct!"+(a.tries?" (second try)":"")+(v.replace(/[.!]$/,"")!==it.model.replace(/[.!]$/,"")?`<br>Model: <i>${esc(it.model)}</i>`:"")}); }
+  else if(a.tries===0){ a.tries=1; Object.assign(a,{v,cls:"no",msg:`❌ Not quite. Hint: <b>${esc(it.hint)}</b> – try again.`}); }
+  else { Object.assign(a,{v,done:1,ok:false,cls:"no",msg:`❌ Model answer: <b>${esc(it.model)}</b> <button type="button" class="btn alt small" data-self="${k}|${i}">My answer is also correct ✓</button>`}); }
+  mem.ans[k+i]=a; save(); inp.className=a.done?(a.ok?"ok":"no"):"no"; if(a.done){inp.disabled=true;b.disabled=true;}
+  fb.className="fb show "+a.cls; fb.innerHTML=a.msg; bindSelf(); updStat(); }));
+ document.querySelectorAll(".inrow input").forEach(inp=>inp.addEventListener("keydown",e=>{ if(e.key==="Enter") inp.parentNode.querySelector("[data-chk]").click(); }));
+ bindSelf(); }
+function bindSelf(){ document.querySelectorAll("[data-self]").forEach(b=>{ b.onclick=()=>{ const [k,i]=b.dataset.self.split("|"); const a=mem.ans[k+i]; a.ok=true; a.self=1; a.cls="ok"; a.msg=`✅ Marked correct by you. Model: <i>${esc(SETS[k][+i].model)}</i>`; save(); show(cur); }; }); }
+
+/* ---------- 6 speaking lab ---------- */
+let sp=0, tLeft=0, tId=null;
+function stopTimer(){ if(tId){clearInterval(tId); tId=null;} }
+function spHTML(){ const c=SPEAK[sp], h=mem.speak[sp]||[];
+ const got=Object.keys(HEARD).filter(f=>HEARD[f].some(w=>h.includes(w)));
+ return `<div class="card"><span class="tag">Activity 6</span><h2>Speaking lab</h2>
+  <p class="muted">Read the question, start the timer and answer. The teacher taps every linker she hears. Try to use the target – and all four jobs!</p>
+  <div class="qcard"><div class="part">${c.p} · question ${sp+1} of ${SPEAK.length}</div><div class="qq">${esc(c.q)}</div>
+   <div class="target">🎯 Target: <b>${esc(c.target)}</b> · ⏱️ ${c.t} seconds</div>
+   <div class="timer"><span class="clock" id="clock">${fmt(c.t)}</span><button type="button" class="btn small" id="tgo" style="background:var(--gold);color:var(--navy)">Start</button><button type="button" class="btn small alt" id="treset" style="background:transparent;color:#fff;border-color:#fff">Reset</button></div></div>
+  <div class="heard">${Object.keys(HEARD).map(f=>`<div class="col ${f}"><h4 style="color:var(--${f})">${FN[f]}</h4>${HEARD[f].map(w=>`<button type="button" class="${h.includes(w)?"on":""}" data-h="${esc(w)}">${esc(w)}</button>`).join("")}</div>`).join("")}</div>
+  <div class="badges">${Object.keys(FN).map(f=>`<span class="badge${got.includes(f)?" got":""}" style="${got.includes(f)?`background:var(--${f})`:""}">${got.includes(f)?"✓ ":""}${FN[f]}</span>`).join("")}<span class="badge" style="background:var(--navy);color:#fff">${h.length} linker${h.length===1?"":"s"}</span></div>
+  <p style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><button type="button" class="btn alt" id="sprev">← Previous</button><button type="button" class="btn" id="snext">Next question →</button><button type="button" class="btn alt" id="sclear">Clear this question</button></p></div>`; }
+const fmt=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`;
+function spAfter(){ const c=SPEAK[sp]; tLeft=c.t;
+ $("#tgo").onclick=()=>{ if(tId){ stopTimer(); $("#tgo").textContent="Start"; return; } $("#tgo").textContent="Pause";
+   tId=setInterval(()=>{ tLeft--; const el=$("#clock"); if(!el){stopTimer();return;} el.textContent=fmt(Math.max(0,tLeft)); el.classList.toggle("low",tLeft<=10); if(tLeft<=0){ stopTimer(); el.textContent="Time!"; $("#tgo").textContent="Start"; tLeft=c.t; } },1000); };
+ $("#treset").onclick=()=>{ stopTimer(); tLeft=c.t; $("#clock").textContent=fmt(c.t); $("#clock").classList.remove("low"); $("#tgo").textContent="Start"; };
+ document.querySelectorAll("[data-h]").forEach(b=>b.onclick=()=>{ const h=mem.speak[sp]||[]; const w=b.dataset.h; const i=h.indexOf(w); if(i<0) h.push(w); else h.splice(i,1); mem.speak[sp]=h; save(); const keep=tLeft, run=!!tId; stopTimer(); $("#main").innerHTML=spHTML(); spAfter(); tLeft=keep; $("#clock").textContent=fmt(keep); if(run) $("#tgo").click(); });
+ $("#sprev").onclick=()=>{ sp=(sp+SPEAK.length-1)%SPEAK.length; show("speak"); };
+ $("#snext").onclick=()=>{ sp=(sp+1)%SPEAK.length; show("speak"); };
+ $("#sclear").onclick=()=>{ mem.speak[sp]=[]; save(); show("speak"); };
+}
+
+/* ---------- 7 bingo ---------- */
+function newBingo(){ const p=[...BINGO_POOL].sort(()=>Math.random()-.5).slice(0,9); mem.bingo={w:p,on:[]}; save(); }
+const LINES=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+function bingoHTML(){ if(!mem.bingo) newBingo(); const B=mem.bingo; const win=LINES.filter(l=>l.every(i=>B.on.includes(i))).flat();
+ return `<div class="card"><span class="tag">Activity 7</span><h2>Linker bingo</h2>
+  <p class="muted">Free conversation (your weekend, work, travel, the news…). Every time the student uses a linker on the card <b>correctly and naturally</b>, tap it. Three in a row = BINGO!</p>
+  <div class="bingo">${B.w.map((w,i)=>`<button type="button" class="${win.includes(i)?"win":(B.on.includes(i)?"on":"")}" data-bi="${i}">${esc(w)}</button>`).join("")}</div>
+  ${win.length?`<div class="fb ok show" style="font-size:1.1rem;text-align:center">🎉 <b>BINGO!</b> ${B.on.length}/9 linkers used.</div>`:""}
+  <p style="margin-top:12px"><button type="button" class="btn" id="bnew">New card</button></p>
+  <p class="muted" style="font-size:.9rem">Conversation starters: <i>What did you do last weekend – and why? · Tell me about a plan that went wrong. · Why are you taking IELTS? · What would make your city a better place to live?</i></p></div>`; }
+function bingoAfter(){ document.querySelectorAll("[data-bi]").forEach(b=>b.onclick=()=>{ const i=+b.dataset.bi, on=mem.bingo.on, k=on.indexOf(i); if(k<0) on.push(i); else on.splice(k,1); save(); show("bingo"); });
+ $("#bnew").onclick=()=>{ newBingo(); show("bingo"); }; }
+
+/* ---------- results ---------- */
+function resHTML(){ const t=totals(); const pct=t.all?Math.round(100*t.score/t.all):0;
+ const names={sort:"1 · Sort it",follow:"2 · What follows?",reg:"3 · Register",join:"4 · Join it",fix:"5 · Fix it"};
+ const used=new Set(); Object.values(mem.speak).forEach(a=>a.forEach(w=>used.add(w)));
+ const fnUsed=Object.keys(HEARD).filter(f=>HEARD[f].some(w=>used.has(w)));
+ const mist=[]; Object.entries(SETS).forEach(([k,arr])=>arr.forEach((it,i)=>{ const a=mem.ans[k+i]; if(a&&!a.ok) mist.push(`${esc(it.q)} → <b>${esc(it.model||it.o[it.a])}</b>`); }));
+ const msg=pct>=90?"🌟 Outstanding – that's band-score linking!":pct>=70?"👏 Strong work – check the few mistakes below.":pct>=40?"🔁 Good start – go back to the cheat sheet and try the tricky ones again.":"💪 Keep going – read the rules again and redo the activities.";
+ return `<div class="card"><span class="tag">Results</span><div class="big">${t.score} / ${t.all} <span style="font-size:1.1rem">· ${pct}%</span></div>
+  <p><b>${msg}</b></p><p class="muted">Answered ${t.done}/${t.all}.</p>
+  <table class="ft"><tbody>${Object.entries(names).map(([k,n])=>`<tr><td>${n}</td><td><b>${t.per[k].s}/${t.per[k].n}</b> <span class="muted">(done ${t.per[k].d})</span></td></tr>`).join("")}</tbody></table></div>
+ <div class="card"><span class="tag">Speaking</span><h2>Linkers used in speaking</h2>
+  <p>${used.size} different linkers · jobs covered: ${fnUsed.length}/4</p>
+  <div class="badges">${[...used].map(w=>{ const f=Object.keys(HEARD).find(f=>HEARD[f].includes(w)); return `<span class="badge got" style="background:var(--${f})">${esc(w)}</span>`; }).join("")||"<span class='muted'>None yet – try the Speaking lab.</span>"}</div>
+  ${Object.keys(HEARD).filter(f=>!fnUsed.includes(f)).length&&used.size?`<p class="muted">Next time, add some <b>${Object.keys(HEARD).filter(f=>!fnUsed.includes(f)).map(f=>FN[f]).join(" and ")}</b> linkers.</p>`:""}</div>
+ ${mist.length?`<div class="card"><span class="tag">To review</span><h2>Mistakes</h2><ul>${mist.map(m=>`<li style="margin:6px 0">${m}</li>`).join("")}</ul></div>`:""}
+ <div class="card"><h2>Copy a summary</h2><p class="muted">Paste it into your notes or send it to your student.</p>
+  <p style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn" id="copy">Copy summary</button><button type="button" class="btn alt" id="restart">Start again</button></p>
+  <div id="restartbox"></div><div class="fb" id="copyfb"></div></div>`; }
+function summary(){ const t=totals(); const used=new Set(); Object.values(mem.speak).forEach(a=>a.forEach(w=>used.add(w)));
+ return [`Link it up! Discourse markers (result, reason, purpose, contrast)`,`Student: ${$("#sname").value||"-"}`,`Date: ${new Date().toLocaleDateString("en-GB")}`,`Score: ${t.score}/${t.all}`,
+  ...Object.entries({sort:"Sort it",follow:"What follows?",reg:"Register",join:"Join it",fix:"Fix it"}).map(([k,n])=>`- ${n}: ${t.per[k].s}/${t.per[k].n}`),
+  `Linkers used in speaking (${used.size}): ${[...used].join(", ")||"-"}`].join("\n"); }
+function resAfter(){ $("#copy").onclick=()=>{ const txt=summary(); const done=()=>{ const f=$("#copyfb"); f.className="fb ok show"; f.textContent="Copied!"; };
+  if(navigator.clipboard) navigator.clipboard.writeText(txt).then(done,()=>fallback(txt,done)); else fallback(txt,done); };
+ $("#restart").onclick=()=>{ $("#restartbox").innerHTML=`<div class="fb no show">Delete all answers? <button type="button" class="btn small" id="ry">Yes</button> <button type="button" class="btn small alt" id="rn">No</button></div>`;
+  $("#ry").onclick=()=>{ mem={ans:{},sort:{},speak:{},bingo:null,name:$("#sname").value}; save(); show("rules"); }; $("#rn").onclick=()=>{$("#restartbox").innerHTML="";}; }; }
+function fallback(t,cb){ const ta=document.createElement("textarea"); ta.value=t; document.body.appendChild(ta); ta.select(); try{document.execCommand("copy");}catch(e){} ta.remove(); cb(); }
+
+const VIEWS={rules:rulesHTML, sort:sortHTML,
+ follow:()=>choiceHTML("follow","Activity 2",["What follows?","Look after the gap: a clause, a noun / -ing, or an infinitive? Your first answer counts."],FOLLOW),
+ reg:()=>choiceHTML("reg","Activity 3",["Register: speaking or writing?","Both options may be grammatical – choose the one that fits the situation best."],REG),
+ join:()=>typedHTML("join","Activity 4",["Join it","Join the sentences with the linker given. Make any changes you need. If your answer is different but correct, mark it yourself."],JOIN),
+ fix:()=>typedHTML("fix","Activity 5",["Fix it","Each sentence has one mistake. Write the correct sentence."],FIX),
+ speak:spHTML, bingo:bingoHTML, results:resHTML};
+const AFTER={sort:sortAfter,follow:choiceAfter,reg:choiceAfter,join:typedAfter,fix:typedAfter,speak:spAfter,bingo:bingoAfter,results:resAfter};
+
+$("#tabs").innerHTML=TABS.map(t=>`<button type="button" id="tab-${t.id}" data-id="${t.id}">${esc(t.t)}</button>`).join("");
+$("#tabs").addEventListener("click",e=>{ const b=e.target.closest("button"); if(b) show(b.dataset.id); });
+const nm=$("#sname"); nm.value=mem.name||""; nm.addEventListener("input",()=>{ mem.name=nm.value; save(); });
+show("rules");
+</script>
+</body>
+</html>
