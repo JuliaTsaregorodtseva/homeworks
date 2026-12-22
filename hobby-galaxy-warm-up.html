@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hobby Galaxy · free-time activities warm-up</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--space:#16124A;--space2:#221C78;--card:#2A2391;--card2:#3A31B8;--star:#FFD447;--pink:#FF6FA8;--mint:#3EE0B5;--sky:#6FC3FF;--violet:#9B8CFF;--white:#fff;--soft:#CFCBFF;--bad:#FF7A7A;--radius:22px}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:Nunito,system-ui,sans-serif;color:var(--white);background:var(--space);min-height:100vh;
+ background-image:radial-gradient(2px 2px at 8% 12%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 22% 64%,var(--star) 50%,transparent 51%),radial-gradient(2px 2px at 41% 30%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 63% 82%,#fff 50%,transparent 51%),radial-gradient(2px 2px at 78% 18%,var(--star) 50%,transparent 51%),radial-gradient(1.5px 1.5px at 91% 56%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 52% 95%,var(--violet) 50%,transparent 51%),radial-gradient(2px 2px at 5% 88%,var(--violet) 50%,transparent 51%);
+ background-attachment:fixed}
+.wrap{max-width:900px;margin:0 auto;padding:16px 16px 40px}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.logo{display:flex;align-items:center;gap:10px}
+.logo .rk{font-size:2.2rem;animation:float 3s ease-in-out infinite}
+.logo h1{margin:0;font-size:1.55rem;font-weight:900;line-height:1.1}
+.logo h1 small{display:block;font-size:.8rem;font-weight:700;color:var(--soft);letter-spacing:.06em}
+.stars{background:var(--card);border:2px solid var(--star);border-radius:999px;padding:8px 14px;font-weight:900;font-size:1.1rem;white-space:nowrap}
+.stars span{color:var(--star)}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-6px) rotate(8deg)}}
+.ru{display:block;color:var(--soft);font-weight:600;font-size:.88em}
+button{font-family:inherit;cursor:pointer}
+button:focus-visible,.tile:focus-visible{outline:3px solid var(--star);outline-offset:3px}
+.btn{border:0;border-radius:16px;padding:12px 18px;min-height:48px;font-weight:900;font-size:1rem;background:var(--star);color:var(--space)}
+.btn.ghost{background:transparent;color:var(--white);border:2px solid var(--soft)}
+.btn.small{min-height:42px;padding:8px 14px;font-size:.92rem}
+/* home */
+.intro{background:linear-gradient(135deg,var(--space2),var(--card));border-radius:var(--radius);padding:16px 18px;margin-bottom:14px}
+.intro b{color:var(--star)}
+.planets{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.planet{border:0;border-radius:var(--radius);padding:16px 14px;min-height:150px;color:var(--white);text-align:left;position:relative;overflow:hidden;background:var(--card);box-shadow:0 6px 0 rgba(0,0,0,.25);transition:transform .15s}
+.planet:hover{transform:translateY(-3px)}
+.planet .ic{font-size:2.4rem;display:block}
+.planet .t{font-weight:900;font-size:1.15rem;display:block;margin-top:6px}
+.planet .d{font-size:.86rem;color:var(--soft);display:block;margin-top:2px}
+.planet .done{position:absolute;top:10px;right:12px;font-size:.85rem;font-weight:900;color:var(--star)}
+.planet::after{content:"";position:absolute;right:-30px;bottom:-30px;width:110px;height:110px;border-radius:50%;opacity:.25;background:var(--c,var(--pink))}
+/* game screen */
+.screen{display:none}
+.screen.on{display:block}
+.gtop{display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.gtop h2{margin:0;font-size:1.35rem;font-weight:900;flex:1;min-width:180px}
+.panel{background:var(--space2);border-radius:var(--radius);padding:16px}
+.dots{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 12px}
+.dots i{width:14px;height:14px;border-radius:50%;background:var(--card2);display:block}
+.dots i.ok{background:var(--mint)}.dots i.no{background:var(--bad)}.dots i.cur{outline:2px solid var(--star)}
+.big{font-size:5rem;text-align:center;line-height:1.1;margin:6px 0}
+.prompt{text-align:center;font-size:1.5rem;font-weight:900;margin:6px 0 14px}
+.gap{display:inline-block;min-width:90px;border-bottom:4px dashed var(--star);color:var(--star)}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.opt{border:0;border-radius:18px;padding:14px;min-height:60px;font-weight:900;font-size:1.12rem;background:var(--card2);color:var(--white);box-shadow:0 4px 0 rgba(0,0,0,.25)}
+.opt.ok{background:var(--mint);color:var(--space)}
+.opt.no{background:var(--bad);animation:shake .35s}
+.opt:disabled{cursor:default}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.fb{text-align:center;font-weight:900;font-size:1.15rem;min-height:1.6em;margin-top:12px}
+.fb.good{color:var(--mint)}.fb.bad{color:var(--bad)}
+.next{display:flex;justify-content:center;margin-top:12px}
+/* meet cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.flip{perspective:800px;border:0;background:none;padding:0;min-height:150px;color:var(--white)}
+.flip .in{position:relative;width:100%;height:150px;transition:transform .5s;transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.flip .f,.flip .b{position:absolute;inset:0;border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;backface-visibility:hidden;padding:10px;text-align:center}
+.flip .f{background:var(--card);font-size:3.6rem;box-shadow:0 4px 0 rgba(0,0,0,.25)}
+.flip .f small{font-size:.75rem;color:var(--soft);font-weight:800;margin-top:4px}
+.flip .b{background:var(--card2);transform:rotateY(180deg);font-weight:900;font-size:1.15rem;border:2px solid var(--star)}
+.flip .b .ru{font-size:.82rem;margin-top:4px}
+.toggle{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+/* memory */
+.mem{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.mc{border:0;border-radius:16px;min-height:92px;font-weight:900;font-size:1rem;background:var(--card);color:var(--white);padding:6px;box-shadow:0 4px 0 rgba(0,0,0,.25);line-height:1.15}
+.mc.back{background:repeating-linear-gradient(45deg,var(--card) 0 10px,var(--card2) 10px 20px);font-size:1.6rem}
+.mc.emo{font-size:2.6rem}
+.mc.up{background:var(--card2);outline:3px solid var(--star)}
+.mc.got{background:var(--mint);color:var(--space);outline:0}
+.mc.got.emo{background:#B8F5E4}
+@media(max-width:480px){.mem{grid-template-columns:repeat(3,1fr)}.mc{font-size:.9rem}}
+/* spell */
+.built{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;min-height:64px;margin:6px 0 10px}
+.slot{width:48px;height:58px;border-radius:12px;border:3px dashed var(--soft);display:grid;place-items:center;font-size:1.6rem;font-weight:900}
+.slot.fill{border-style:solid;border-color:var(--star);color:var(--star)}
+.tiles{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.tile{width:52px;height:58px;border:0;border-radius:14px;background:var(--pink);color:var(--white);font-size:1.6rem;font-weight:900;box-shadow:0 4px 0 rgba(0,0,0,.25)}
+.tile:disabled{opacity:.25}
+.built.ok .slot{border-color:var(--mint);color:var(--mint)}
+.built.no{animation:shake .35s}
+/* spin */
+.slotm{background:var(--card);border:4px solid var(--star);border-radius:26px;padding:14px;text-align:center;max-width:420px;margin:0 auto}
+.slotm .big{font-size:5.5rem}
+.slotm .ph{font-size:1.5rem;font-weight:900;min-height:1.6em}
+.qcard{margin:14px auto 0;max-width:520px;background:var(--pink);color:var(--white);border-radius:20px;padding:14px 16px;text-align:center;font-weight:900;font-size:1.25rem;min-height:70px;display:flex;flex-direction:column;justify-content:center}
+.qcard .ru{color:#FFE3EF}
+/* finish */
+.finish{text-align:center;padding:16px 8px}
+.finish .big{font-size:4.5rem}
+.finish h3{font-size:1.6rem;margin:6px 0;font-weight:900}
+.conf{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:20}
+.conf i{position:absolute;top:-20px;width:10px;height:14px;border-radius:3px;animation:fall 1.6s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+footer{text-align:center;color:var(--soft);font-size:.85rem;margin-top:22px}
+.confirm{display:none;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center;margin-top:8px}
+.confirm.on{display:flex}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <header>
+  <div class="logo"><span class="rk" aria-hidden="true">🚀</span><h1>Hobby Galaxy<small>FREE-TIME ACTIVITIES · WARM-UP</small></h1></div>
+  <div class="stars" aria-live="polite">⭐ <span id="stars">0</span></div>
+ </header>
+
+ <!-- HOME -->
+ <section class="screen on" id="home">
+  <div class="intro">Fly to a planet and play! Collect <b>stars ⭐</b> for every right answer.<span class="ru">Лети на планету и играй! Собирай звёзды за правильные ответы.</span></div>
+  <div class="planets" id="planets"></div>
+  <div style="text-align:center;margin-top:16px">
+   <button class="btn ghost small" id="resetBtn">↺ Start again · Начать заново</button>
+   <div class="confirm" id="confirm"><span>Delete all stars? · Удалить все звёзды?</span><button class="btn small" id="yes">Yes · Да</button><button class="btn ghost small" id="no">No · Нет</button></div>
+  </div>
+ </section>
+
+ <!-- GAME -->
+ <section class="screen" id="game">
+  <div class="gtop"><button class="btn ghost small" id="back">← Planets</button><h2 id="gtitle"></h2></div>
+  <div class="panel" id="gbody"></div>
+ </section>
+
+ <footer>Hobby Galaxy 🚀 · What's your favourite hobby? · Какое у тебя любимое хобби?</footer>
+</div>
+<div class="conf" id="conf" aria-hidden="true"></div>
+
+<script>
+/* ===================== DATA ===================== */
+const KEY = "hobby-galaxy-warm-up-v1";
+const H = [
+ {em:"🎤", p:"sing songs", v:"sing", n:"songs", ru:"петь песни", opts:["sing","read","ride"]},
+ {em:"📚", p:"read books", v:"read", n:"books", ru:"читать книги", opts:["read","cook","dance"]},
+ {em:"🖍️", p:"draw cartoons", v:"draw", n:"cartoons", ru:"рисовать мультяшки", opts:["draw","listen","text"]},
+ {em:"✈️", p:"make models", v:"make", n:"models", ru:"собирать модели", opts:["make","sing","go"]},
+ {em:"🃏", p:"collect cards", v:"collect", n:"cards", ru:"собирать карточки", opts:["collect","ride","speak"]},
+ {em:"🛼", p:"go rollerblading", v:"go", n:"rollerblading", ru:"кататься на роликах", opts:["go","read","cook"]},
+ {em:"🚲", p:"ride a bike", v:"ride", n:"a bike", ru:"кататься на велосипеде", opts:["ride","sing","text"]},
+ {em:"🎧", p:"listen to music", v:"listen to", n:"music", ru:"слушать музыку", opts:["listen to","read","draw"]},
+ {em:"📱", p:"text friends", v:"text", n:"friends", ru:"переписываться с друзьями", opts:["text","cook","ride"]},
+ {em:"🎲", p:"play board games", v:"play", n:"board games", ru:"играть в настольные игры", opts:["play","sing","speak"]},
+ {em:"💃", p:"dance", v:"", n:"", ru:"танцевать", opts:[]},
+ {em:"🍲", p:"cook meals", v:"cook", n:"meals", ru:"готовить еду", opts:["cook","collect","go"]},
+ {em:"🇬🇧", p:"speak a foreign language", v:"speak", n:"a foreign language", ru:"говорить на иностранном языке", opts:["speak","draw","make"]},
+ {em:"🎮", p:"play computer games", v:"play", n:"computer games", ru:"играть в компьютерные игры", opts:["play","listen to","read"]},
+];
+/* words for the spelling game: [phrase start, word to spell, emoji] */
+const SPELL = [["ride a","bike","🚲"],["collect","cards","🃏"],["read","books","📚"],["sing","songs","🎤"],["","dance","💃"],["listen to","music","🎧"],["cook","meals","🍲"],["play board","games","🎲"],["make","models","✈️"],["text","friends","📱"]];
+const QUESTIONS = [
+ ["Can you ___?","Ты умеешь …?"],
+ ["Do you ___ at the weekend?","Ты делаешь это в выходные?"],
+ ["Act it out! Your teacher guesses.","Покажи без слов! Учитель угадывает."],
+ ["Do you like it? Say: I like it! / I don't like it.","Тебе нравится? Скажи: I like it! / I don't like it."],
+ ["Who in your family can ___?","Кто в твоей семье умеет …?"],
+ ["Do you ___ every day?","Ты делаешь это каждый день?"],
+];
+const GAMES = [
+ {id:"meet", ic:"🔭", t:"Meet the words", ru:"Вспомни слова", c:"var(--sky)"},
+ {id:"flash", ic:"⚡", t:"Flash!", ru:"Что на картинке?", c:"var(--star)"},
+ {id:"memory", ic:"🧠", t:"Memory", ru:"Найди пары", c:"var(--pink)"},
+ {id:"verb", ic:"🧩", t:"Missing word", ru:"Какое слово пропущено?", c:"var(--mint)"},
+ {id:"spell", ic:"🔤", t:"Spell it", ru:"Собери слово", c:"var(--violet)"},
+ {id:"spin", ic:"🎰", t:"Spin & speak", ru:"Крути и говори", c:"var(--pink)"},
+];
+const PRAISE = ["Super! ⭐","Great job! 🚀","Yes! Well done! 🌟","Awesome! 🎉","Correct! 👏"];
+
+/* ===================== STATE ===================== */
+let mem = {stars:0, done:{}};
+const store = {get(){try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return null}}, set(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}, del(){try{localStorage.removeItem(KEY)}catch(e){}}};
+const saved = store.get(); if(saved && typeof saved==="object") mem = Object.assign(mem, saved);
+const save = ()=>store.set(mem);
+const $ = s=>document.querySelector(s);
+const esc = s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const shuf = a=>{a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]];} return a;};
+const pick = a=>a[Math.floor(Math.random()*a.length)];
+const addStar = (n=1)=>{ mem.stars+=n; $("#stars").textContent=mem.stars; save(); };
+const reduced = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+function confetti(){ if(reduced) return; const c=$("#conf"); const cols=["#FFD447","#FF6FA8","#3EE0B5","#6FC3FF","#9B8CFF"];
+  for(let i=0;i<40;i++){ const e=document.createElement("i"); e.style.left=Math.random()*100+"vw"; e.style.background=cols[i%5]; e.style.animationDelay=(Math.random()*.5)+"s"; c.appendChild(e); }
+  setTimeout(()=>c.innerHTML="",2300); }
+function finish(body, emoji, title, sub, gameId, again){
+  mem.done[gameId]=true; save(); confetti();
+  body.innerHTML=`<div class="finish"><div class="big">${emoji}</div><h3>${esc(title)}</h3><div class="ru" style="font-size:1rem">${esc(sub)}</div>
+   <div class="next" style="gap:10px;flex-wrap:wrap"><button class="btn" id="again">Play again · Ещё раз</button><button class="btn ghost" id="home2">Planets · Планеты</button></div></div>`;
+  $("#again").onclick=again; $("#home2").onclick=goHome;
+}
+
+/* ===================== HOME ===================== */
+function drawHome(){
+  $("#stars").textContent=mem.stars;
+  $("#planets").innerHTML=GAMES.map(g=>`<button class="planet" style="--c:${g.c}" data-g="${g.id}"><span class="ic">${g.ic}</span><span class="t">${esc(g.t)}</span><span class="d">${esc(g.ru)}</span>${mem.done[g.id]?'<span class="done">✓ played</span>':""}</button>`).join("");
+}
+$("#planets").addEventListener("click",e=>{ const b=e.target.closest("[data-g]"); if(b) openGame(b.dataset.g); });
+function goHome(){ $("#game").classList.remove("on"); $("#home").classList.add("on"); drawHome(); scrollTo(0,0); }
+$("#back").onclick=goHome;
+$("#resetBtn").onclick=()=>$("#confirm").classList.add("on");
+$("#no").onclick=()=>$("#confirm").classList.remove("on");
+$("#yes").onclick=()=>{ mem={stars:0,done:{}}; store.del(); $("#confirm").classList.remove("on"); drawHome(); };
+function openGame(id){
+  const g=GAMES.find(x=>x.id===id); $("#gtitle").innerHTML=`${g.ic} ${esc(g.t)} <span class="ru" style="display:inline;font-size:.75em">· ${esc(g.ru)}</span>`;
+  $("#home").classList.remove("on"); $("#game").classList.add("on"); scrollTo(0,0);
+  ({meet:gMeet, flash:gFlash, memory:gMemory, verb:gVerb, spell:gSpell, spin:gSpin})[id]();
+}
+
+/* ===================== GAMES ===================== */
+function gMeet(){
+  const body=$("#gbody"); let hide=true;
+  const draw=()=>{ body.innerHTML=`<div class="toggle"><button class="btn small" id="flipAll">${hide?"Show all · Показать все":"Hide all · Спрятать все"}</button><button class="btn ghost small" id="mix">🔀 Mix · Перемешать</button></div>
+    <p style="margin:0 0 10px">Look at the picture. Say the words. Then tap to check!<span class="ru">Посмотри на картинку и назови хобби. Потом нажми и проверь!</span></p>
+    <div class="grid">${order.map(i=>`<button class="flip${hide?"":" on"}" aria-label="card"><div class="in"><div class="f">${H[i].em}<small>tap · нажми</small></div><div class="b">${esc(H[i].p)}<span class="ru">${esc(H[i].ru)}</span></div></div></button>`).join("")}</div>
+    <div class="next"><button class="btn" id="meetDone">I know them all! · Я всё знаю! ⭐</button></div>`;
+    body.querySelectorAll(".flip").forEach(b=>b.onclick=()=>b.classList.toggle("on"));
+    $("#flipAll").onclick=()=>{ hide=!hide; draw(); };
+    $("#mix").onclick=()=>{ order=shuf(order); draw(); };
+    $("#meetDone").onclick=()=>{ addStar(2); finish(body,"🔭","You know the hobbies!","Ты знаешь все хобби! +2 ⭐","meet",gMeet); };
+  };
+  let order=shuf(H.map((_,i)=>i)); draw();
+}
+function quiz(body, rounds, render, gameId, endEmoji, again){
+  let r=0, res=[];
+  const step=()=>{
+    if(r>=rounds.length){ const ok=res.filter(Boolean).length; finish(body,endEmoji,`${ok} / ${rounds.length}`, ok===rounds.length?"Perfect! Отлично!":ok>=rounds.length*0.7?"Great job! Молодец!":"Good try! Попробуй ещё раз!", gameId, again); return; }
+    const dots=`<div class="dots">${rounds.map((_,i)=>`<i class="${i<r?(res[i]?"ok":"no"):i===r?"cur":""}"></i>`).join("")}</div>`;
+    const {html, opts, answer, after} = render(rounds[r]);
+    body.innerHTML = dots + html + `<div class="opts">${opts.map(o=>`<button class="opt">${esc(o)}</button>`).join("")}</div><div class="fb" id="fb" aria-live="polite"></div><div class="next" id="nx"></div>`;
+    let first=true;
+    body.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+      if(b.textContent===answer){ b.classList.add("ok"); body.querySelectorAll(".opt").forEach(x=>x.disabled=true);
+        if(first) addStar(1); res[r]=first; $("#fb").className="fb good"; $("#fb").textContent=pick(PRAISE)+(after?"  "+after:"");
+        $("#nx").innerHTML=`<button class="btn" id="go">${r===rounds.length-1?"Finish · Готово":"Next · Дальше"} →</button>`; $("#go").onclick=()=>{ r++; step(); }; $("#go").focus(); }
+      else { b.classList.add("no"); b.disabled=true; first=false; $("#fb").className="fb bad"; $("#fb").textContent="Try again! · Попробуй ещё!"; }
+    });
+  };
+  step();
+}
+function gFlash(){
+  const rounds=shuf(H).slice(0,10);
+  quiz($("#gbody"), rounds, h=>{
+    const others=shuf(H.filter(x=>x!==h)).slice(0,2);
+    return {html:`<p style="margin:0;text-align:center">What's the hobby? · Что это за хобби?</p><div class="big">${h.em}</div>`, opts:shuf([h,...others]).map(x=>x.p), answer:h.p};
+  }, "flash", "⚡", gFlash);
+}
+function gVerb(){
+  const rounds=shuf(H.filter(h=>h.opts.length)).slice(0,10);
+  quiz($("#gbody"), rounds, h=>({
+    html:`<p style="margin:0;text-align:center">Which word is missing? · Какое слово пропущено?</p><div class="big">${h.em}</div><div class="prompt"><span class="gap">&nbsp;?&nbsp;</span> ${esc(h.n)}</div>`,
+    opts:shuf(h.opts), answer:h.v, after:`→ ${h.p}` }), "verb", "🧩", gVerb);
+}
+function gMemory(){
+  const body=$("#gbody"); const set=shuf(H).slice(0,6);
+  let cards=shuf(set.flatMap((h,i)=>[{k:i,t:"e",s:h.em},{k:i,t:"w",s:h.p}]));
+  let up=[], got=new Set(), moves=0, lock=false;
+  const draw=()=>{ body.innerHTML=`<p style="margin:0 0 10px">Find the pairs: a picture + its words.<span class="ru">Найди пары: картинка + слова. Ходов: ${moves}</span></p>
+    <div class="mem">${cards.map((c,i)=>{ const open=up.includes(i)||got.has(c.k); return `<button class="mc ${open?(c.t==="e"?"emo ":"")+(got.has(c.k)?"got":"up"):"back"}" data-i="${i}" aria-label="${open?esc(c.s):"card"}">${open?esc(c.s):"⭐"}</button>`; }).join("")}</div>`;
+    body.querySelectorAll(".mc").forEach(b=>b.onclick=()=>tap(+b.dataset.i)); };
+  const tap=i=>{ if(lock||up.includes(i)||got.has(cards[i].k)) return; up.push(i); draw();
+    if(up.length===2){ moves++; const [a,b]=up;
+      if(cards[a].k===cards[b].k && cards[a].t!==cards[b].t){ got.add(cards[a].k); up=[]; addStar(1); draw();
+        if(got.size===set.length) setTimeout(()=>finish(body,"🧠",`All pairs in ${moves} moves!`,`Все пары за ${moves} ходов!`,"memory",gMemory),500); }
+      else { lock=true; setTimeout(()=>{ up=[]; lock=false; draw(); },1000); } } };
+  draw();
+}
+function gSpell(){
+  const body=$("#gbody"); const rounds=shuf(SPELL).slice(0,6); let r=0, res=[];
+  const step=()=>{
+    if(r>=rounds.length){ const ok=res.filter(Boolean).length; finish(body,"🔤",`${ok} / ${rounds.length}`,ok===rounds.length?"Perfect spelling! Отлично!":"Good try! Молодец!","spell",gSpell); return; }
+    const [start,word,em]=rounds[r]; let letters=shuf(word.split("").map((ch,i)=>({ch,i}))); if(letters.map(x=>x.ch).join("")===word) letters=letters.reverse();
+    let built=[], tries=0;
+    const draw=(state)=>{ body.innerHTML=`<div class="dots">${rounds.map((_,i)=>`<i class="${i<r?(res[i]?"ok":"no"):i===r?"cur":""}"></i>`).join("")}</div>
+      <p style="margin:0;text-align:center">Tap the letters in order. · Нажимай на буквы по порядку.</p><div class="big">${em}</div>
+      <div class="prompt">${esc(start)} <span class="gap">${built.length?esc(built.map(j=>letters[j].ch).join("")):"&nbsp;"}</span></div>
+      <div class="built ${state||""}">${word.split("").map((_,k)=>`<span class="slot ${built[k]!==undefined?"fill":""}">${built[k]!==undefined?esc(letters[built[k]].ch):""}</span>`).join("")}</div>
+      <div class="tiles">${letters.map((l,j)=>`<button class="tile" data-j="${j}" ${built.includes(j)||state==="ok"?"disabled":""}>${esc(l.ch)}</button>`).join("")}</div>
+      <div class="fb ${state==="ok"?"good":state==="no"?"bad":""}" id="fb" aria-live="polite">${state==="ok"?pick(PRAISE):state==="no"?(tries>=2?"The word is: "+esc(word):"Not quite – try again! · Попробуй ещё!"):""}</div>
+      <div class="next" style="gap:8px">${state==="ok"||tries>=2?`<button class="btn" id="go">${r===rounds.length-1?"Finish · Готово":"Next · Дальше"} →</button>`:`<button class="btn ghost small" id="undo">⌫ Undo · Стереть</button>`}</div>`;
+      body.querySelectorAll(".tile").forEach(t=>t.onclick=()=>{ built.push(+t.dataset.j);
+        if(built.length===word.length){ const w=built.map(j=>letters[j].ch).join("");
+          if(w===word){ if(tries===0) addStar(1); res[r]=tries===0; draw("ok"); }
+          else { tries++; res[r]=false; if(tries>=2){ built=[]; const used=new Set(); word.split("").forEach(ch=>{ const j=letters.findIndex((l,jj)=>l.ch===ch&&!used.has(jj)); used.add(j); built.push(j); }); draw("no"); } else { built=[]; draw("no"); } } }
+        else draw(); });
+      const u=$("#undo"); if(u) u.onclick=()=>{ built.pop(); draw(); };
+      const g=$("#go"); if(g){ g.onclick=()=>{ r++; step(); }; g.focus(); }
+    };
+    draw();
+  };
+  step();
+}
+function gSpin(){
+  const body=$("#gbody");
+  body.innerHTML=`<p style="margin:0 0 12px;text-align:center">Press SPIN! Answer the question with your teacher.<span class="ru">Нажми SPIN и ответь на вопрос вместе с учителем.</span></p>
+   <div class="slotm"><div class="big" id="sEm">🎰</div><div class="ph" id="sPh">Ready? · Готов?</div></div>
+   <div class="qcard" id="qc">Your question will be here · Здесь будет вопрос</div>
+   <div class="next"><button class="btn" id="spinBtn">🎰 SPIN!</button></div>
+   <p class="ru" style="text-align:center;margin-top:10px">Every answer = ⭐ (your teacher presses the star) · Каждый ответ = звезда</p>
+   <div class="next"><button class="btn ghost small" id="starBtn">⭐ +1 star for a good answer</button></div>`;
+  let busy=false, spins=0;
+  $("#spinBtn").onclick=()=>{ if(busy) return; busy=true; const target=pick(H), q=pick(QUESTIONS);
+    let n=0; const total=reduced?1:14;
+    const tick=()=>{ const h=n<total-1?pick(H):target; $("#sEm").textContent=h.em; $("#sPh").textContent=h.p; n++;
+      if(n<total) setTimeout(tick,60+n*12); else { busy=false; spins++; if(spins>=3) { mem.done.spin=true; save(); }
+        const phrase=target.p; const qq=q[0].replace("___",phrase);
+        $("#qc").innerHTML=`${esc(qq)}<span class="ru">${esc(q[1].replace("…",target.ru))}</span>`; } };
+    tick(); };
+  $("#starBtn").onclick=()=>{ addStar(1); confetti(); };
+}
+
+drawHome();
+</script>
+</body>
+</html>
