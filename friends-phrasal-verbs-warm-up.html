@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Friends Forever · phrasal verbs warm-up</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--space:#2A1640;--space2:#3D1F5C;--card:#552A7E;--card2:#6E37A3;--star:#FFD447;--pink:#FF6FA8;--mint:#3EE0B5;--sky:#6FC3FF;--violet:#9B8CFF;--white:#fff;--soft:#CFCBFF;--bad:#FF7A7A;--radius:22px}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:Nunito,system-ui,sans-serif;color:var(--white);background:var(--space);min-height:100vh;
+ background-image:radial-gradient(2px 2px at 8% 12%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 22% 64%,var(--star) 50%,transparent 51%),radial-gradient(2px 2px at 41% 30%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 63% 82%,#fff 50%,transparent 51%),radial-gradient(2px 2px at 78% 18%,var(--star) 50%,transparent 51%),radial-gradient(1.5px 1.5px at 91% 56%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 52% 95%,var(--violet) 50%,transparent 51%),radial-gradient(2px 2px at 5% 88%,var(--violet) 50%,transparent 51%);
+ background-attachment:fixed}
+.wrap{max-width:900px;margin:0 auto;padding:16px 16px 40px}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.logo{display:flex;align-items:center;gap:10px}
+.logo .rk{font-size:2.2rem;animation:float 3s ease-in-out infinite}
+.logo h1{margin:0;font-size:1.55rem;font-weight:900;line-height:1.1}
+.logo h1 small{display:block;font-size:.8rem;font-weight:700;color:var(--soft);letter-spacing:.06em}
+.stars{background:var(--card);border:2px solid var(--star);border-radius:999px;padding:8px 14px;font-weight:900;font-size:1.1rem;white-space:nowrap}
+.stars span{color:var(--star)}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-6px) rotate(8deg)}}
+.ru{display:block;color:var(--soft);font-weight:600;font-size:.88em}
+button{font-family:inherit;cursor:pointer}
+button:focus-visible,.tile:focus-visible{outline:3px solid var(--star);outline-offset:3px}
+.btn{border:0;border-radius:16px;padding:12px 18px;min-height:48px;font-weight:900;font-size:1rem;background:var(--star);color:var(--space)}
+.btn.ghost{background:transparent;color:var(--white);border:2px solid var(--soft)}
+.btn.small{min-height:42px;padding:8px 14px;font-size:.92rem}
+/* home */
+.intro{background:linear-gradient(135deg,var(--space2),var(--card));border-radius:var(--radius);padding:16px 18px;margin-bottom:14px}
+.intro b{color:var(--star)}
+.planets{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.planet{border:0;border-radius:var(--radius);padding:16px 14px;min-height:150px;color:var(--white);text-align:left;position:relative;overflow:hidden;background:var(--card);box-shadow:0 6px 0 rgba(0,0,0,.25);transition:transform .15s}
+.planet:hover{transform:translateY(-3px)}
+.planet .ic{font-size:2.4rem;display:block}
+.planet .t{font-weight:900;font-size:1.15rem;display:block;margin-top:6px}
+.planet .d{font-size:.86rem;color:var(--soft);display:block;margin-top:2px}
+.planet .done{position:absolute;top:10px;right:12px;font-size:.85rem;font-weight:900;color:var(--star)}
+.planet::after{content:"";position:absolute;right:-30px;bottom:-30px;width:110px;height:110px;border-radius:50%;opacity:.25;background:var(--c,var(--pink))}
+/* game screen */
+.screen{display:none}
+.screen.on{display:block}
+.gtop{display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.gtop h2{margin:0;font-size:1.35rem;font-weight:900;flex:1;min-width:180px}
+.panel{background:var(--space2);border-radius:var(--radius);padding:16px}
+.dots{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 12px}
+.dots i{width:14px;height:14px;border-radius:50%;background:var(--card2);display:block}
+.dots i.ok{background:var(--mint)}.dots i.no{background:var(--bad)}.dots i.cur{outline:2px solid var(--star)}
+.big{font-size:5rem;text-align:center;line-height:1.1;margin:6px 0}
+.prompt{text-align:center;font-size:1.5rem;font-weight:900;margin:6px 0 14px}
+.gap{display:inline-block;min-width:90px;border-bottom:4px dashed var(--star);color:var(--star)}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.opt{border:0;border-radius:18px;padding:14px;min-height:60px;font-weight:900;font-size:1.12rem;background:var(--card2);color:var(--white);box-shadow:0 4px 0 rgba(0,0,0,.25)}
+.opt.ok{background:var(--mint);color:var(--space)}
+.opt.no{background:var(--bad);animation:shake .35s}
+.opt:disabled{cursor:default}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.fb{text-align:center;font-weight:900;font-size:1.15rem;min-height:1.6em;margin-top:12px}
+.fb.good{color:var(--mint)}.fb.bad{color:var(--bad)}
+.next{display:flex;justify-content:center;margin-top:12px}
+/* meet cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.flip{perspective:800px;border:0;background:none;padding:0;min-height:150px;color:var(--white)}
+.flip .in{position:relative;width:100%;height:150px;transition:transform .5s;transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.flip .f,.flip .b{position:absolute;inset:0;border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;backface-visibility:hidden;padding:10px;text-align:center}
+.flip .f{background:var(--card);font-size:3.6rem;box-shadow:0 4px 0 rgba(0,0,0,.25)}
+.flip .f small{font-size:.75rem;color:var(--soft);font-weight:800;margin-top:4px}
+.flip .b{background:var(--card2);transform:rotateY(180deg);font-weight:900;font-size:1.15rem;border:2px solid var(--star)}
+.flip .b .ru{font-size:.82rem;margin-top:4px}
+.toggle{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+/* memory */
+.mem{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.mc{border:0;border-radius:16px;min-height:92px;font-weight:900;font-size:1rem;background:var(--card);color:var(--white);padding:6px;box-shadow:0 4px 0 rgba(0,0,0,.25);line-height:1.15}
+.mc.back{background:repeating-linear-gradient(45deg,var(--card) 0 10px,var(--card2) 10px 20px);font-size:1.6rem}
+.mc.emo{font-size:2.6rem}
+.mc.up{background:var(--card2);outline:3px solid var(--star)}
+.mc.got{background:var(--mint);color:var(--space);outline:0}
+.mc.got.emo{background:#B8F5E4}
+@media(max-width:480px){.mem{grid-template-columns:repeat(3,1fr)}.mc{font-size:.9rem}}
+/* spell */
+.built{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;min-height:64px;margin:6px 0 10px}
+.slot{width:48px;height:58px;border-radius:12px;border:3px dashed var(--soft);display:grid;place-items:center;font-size:1.6rem;font-weight:900}
+.slot.fill{border-style:solid;border-color:var(--star);color:var(--star)}
+.tiles{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.tile{width:52px;height:58px;border:0;border-radius:14px;background:var(--pink);color:var(--white);font-size:1.6rem;font-weight:900;box-shadow:0 4px 0 rgba(0,0,0,.25)}
+.tile:disabled{opacity:.25}
+.built.ok .slot{border-color:var(--mint);color:var(--mint)}
+.built.no{animation:shake .35s}
+/* spin */
+.slotm{background:var(--card);border:4px solid var(--star);border-radius:26px;padding:14px;text-align:center;max-width:420px;margin:0 auto}
+.slotm .big{font-size:5.5rem}
+.slotm .ph{font-size:1.5rem;font-weight:900;min-height:1.6em}
+.qcard{margin:14px auto 0;max-width:520px;background:var(--pink);color:var(--white);border-radius:20px;padding:14px 16px;text-align:center;font-weight:900;font-size:1.25rem;min-height:70px;display:flex;flex-direction:column;justify-content:center}
+.qcard .ru{color:#FFE3EF}
+/* finish */
+.finish{text-align:center;padding:16px 8px}
+.finish .big{font-size:4.5rem}
+.finish h3{font-size:1.6rem;margin:6px 0;font-weight:900}
+.conf{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:20}
+.conf i{position:absolute;top:-20px;width:10px;height:14px;border-radius:3px;animation:fall 1.6s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+footer{text-align:center;color:var(--soft);font-size:.85rem;margin-top:22px}
+.confirm{display:none;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center;margin-top:8px}
+.confirm.on{display:flex}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:600px){.two{grid-template-columns:1fr}}
+.pl{border-radius:20px;padding:14px}
+.pl.ps{background:linear-gradient(160deg,#1F3488,#2C46B0);border:3px solid var(--sky)}
+.pl.pc{background:linear-gradient(160deg,#3A1F7A,#5B2FA8);border:3px solid var(--pink)}
+.ph2{font-weight:900;font-size:1.2rem}
+.pl .ex{background:rgba(255,255,255,.1);border-radius:12px;padding:8px 10px;margin-top:8px;font-size:1.08rem;font-weight:700}
+.pl .ex b{color:var(--star)}
+.pl .sw{margin-top:10px;font-size:.9rem;color:var(--soft);font-weight:800}
+.pl .tip{margin-top:8px;font-size:.95rem;background:rgba(0,0,0,.2);border-radius:10px;padding:6px 10px}
+.sent{text-align:center;font-size:1.45rem;font-weight:900;margin:14px 0 16px;line-height:1.35}
+.factory{display:flex;align-items:center;justify-content:center;gap:14px;margin:16px 0}
+.factory .in1{background:var(--card2);border-radius:16px;padding:12px 18px;font-size:1.6rem;font-weight:900}
+.factory .q{color:var(--star)}
+.factory .arrow{font-size:2.6rem}
+.bline{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;min-height:64px;border:3px dashed var(--soft);border-radius:16px;padding:8px;margin-bottom:12px;align-items:center}
+.bline.ok{border-color:var(--mint);border-style:solid}
+.bline.no{border-color:var(--bad);animation:shake .35s}
+.ph3{color:var(--soft)}
+.wt{border:0;border-radius:14px;padding:10px 14px;min-height:48px;font-weight:900;font-size:1.1rem;background:var(--pink);color:#fff;box-shadow:0 4px 0 rgba(0,0,0,.25)}
+.wt.in{background:var(--star);color:var(--space)}
+.btn:disabled{opacity:.45;cursor:default}
+.reels{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:560px;margin:0 auto}
+.reel{background:var(--card);border:3px solid var(--star);border-radius:20px;padding:10px 6px;text-align:center;min-height:130px}
+.reel .re{font-size:3rem;line-height:1.2}
+.reel .rt{font-weight:900;font-size:1rem;margin-top:4px;word-break:break-word}
+.fb .ru{display:block;font-size:.85rem}
+.flip .f{gap:4px}
+.tipbox{margin-top:14px;background:rgba(255,212,71,.12);border:2px solid var(--star);border-radius:16px;padding:12px 14px;line-height:1.5}
+.tipbox b{color:var(--star)}
+.mc.rusc{font-size:.85rem}
+.deck{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:520px;margin:0 auto}
+.dc{border:0;border-radius:16px;min-height:72px;font-size:1.8rem;background:repeating-linear-gradient(45deg,var(--card) 0 10px,var(--card2) 10px 20px);color:#fff;box-shadow:0 4px 0 rgba(0,0,0,.25)}
+.dc.used{background:var(--space2);font-size:1.2rem;color:var(--mint);box-shadow:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <header>
+  <div class="logo"><span class="rk" aria-hidden="true">🤝</span><h1>Friends Forever<small>PHRASAL VERBS · WARM-UP</small></h1></div>
+  <div class="stars" aria-live="polite">⭐ <span id="stars">0</span></div>
+ </header>
+
+ <!-- HOME -->
+ <section class="screen on" id="home">
+  <div class="intro">Good friends <b>cheer you up</b>, <b>help you out</b> and <b>pick you up</b>! Play the games and collect <b>stars ⭐</b>. Start with “Meet the verbs”.<span class="ru">Хорошие друзья поддержат и помогут! Играй и собирай звёзды. Начни с «Meet the verbs».</span></div>
+  <div class="planets" id="planets"></div>
+  <div style="text-align:center;margin-top:16px">
+   <button class="btn ghost small" id="resetBtn">↺ Start again · Начать заново</button>
+   <div class="confirm" id="confirm"><span>Delete all stars? · Удалить все звёзды?</span><button class="btn small" id="yes">Yes · Да</button><button class="btn ghost small" id="no">No · Нет</button></div>
+  </div>
+ </section>
+
+ <!-- GAME -->
+ <section class="screen" id="game">
+  <div class="gtop"><button class="btn ghost small" id="back">← Games · Игры</button><h2 id="gtitle"></h2></div>
+  <div class="panel" id="gbody"></div>
+ </section>
+
+ <footer>Friends Forever 🤝 · Who can you always depend on? · На кого ты всегда можешь положиться?</footer>
+</div>
+<div class="conf" id="conf" aria-hidden="true"></div>
+
+<script>
+/* ===================== DATA ===================== */
+const KEY = "friendship-phrasal-verbs-warm-up-v1";
+const PV = [
+ {em:"🤝", p:"depend on", pat:"depend on someone", ru:"полагаться на кого-то", ex:"You can always depend on me."},
+ {em:"🛍️", p:"help out", pat:"help someone out", ru:"помочь (в трудной ситуации)", ex:"My neighbour helped me out when I was ill."},
+ {em:"😊", p:"cheer up", pat:"cheer someone up", ru:"подбодрить, развеселить", ex:"Funny films always cheer me up."},
+ {em:"🚗", p:"pick up", pat:"pick someone up", ru:"забрать, заехать за кем-то", ex:"Can you pick me up at six?"},
+ {em:"😤", p:"fall out", pat:"fall out (with someone)", ru:"поссориться", ex:"They fell out about money."},
+ {em:"🧘", p:"calm down", pat:"calm (someone) down", ru:"успокоить(ся)", ex:"Take a deep breath and calm down."},
+ {em:"🌟", p:"look up to", pat:"look up to someone", ru:"восхищаться, брать пример с кого-то", ex:"I've always looked up to my grandma."},
+ {em:"🏠", p:"invite over", pat:"invite someone over", ru:"пригласить к себе домой", ex:"Let's invite our friends over on Friday."},
+];
+const PART = [
+ ["Ann was sad, so I bought her flowers to cheer her ___ .",["up","down","out"],"up","cheer someone up"],
+ ["Can you pick me ___ from the station at six?",["over","up","on"],"up","pick someone up"],
+ ["My brother is very stressed. Let's calm him ___ .",["up","out","down"],"down","calm someone down"],
+ ["I really look up ___ my grandfather. He's so wise.",["on","to","with"],"to","look up to someone"],
+ ["You can always depend ___ me!",["on","to","up"],"on","depend on someone"],
+ ["Tom and Jack fell ___ about a football match.",["down","over","out"],"out","fall out"],
+ ["Why don't you invite your neighbours ___ for dinner?",["over","up","down"],"over","invite someone over"],
+ ["My mum is moving house, so I'm going to help her ___ .",["on","out","to"],"out","help someone out"],
+ ["Max fell out ___ his best friend last week.",["to","on","with"],"with","fall out with someone"],
+ ["Listen to some music – it will help you calm ___ .",["down","up","over"],"down","calm down"],
+];
+const SIT = [
+ ["Your friend failed an exam and feels terrible. You send her a funny video.",["cheer her up","pick her up","fall out with her"],"cheer her up"],
+ ["Your sister's car broke down. You drive there and take her home.",["look up to her","pick her up","calm her down"],"pick her up"],
+ ["Your friends come to your flat for pizza and a film.",["invite them over","depend on them","fall out with them"],"invite them over"],
+ ["Two colleagues had an argument. Now they don't speak to each other.",["they cheered up","they fell out","they looked up"],"they fell out"],
+ ["Your dad is very angry. You speak quietly and make him a cup of tea.",["calm him down","invite him over","pick him up"],"calm him down"],
+ ["Your old neighbour can't carry her shopping, so you carry it for her.",["help her out","look up to her","fall out with her"],"help her out"],
+ ["You admire your coach and want to be like him one day.",["depend on him","look up to him","cheer him up"],"look up to him"],
+ ["Your best friend always keeps your secrets and is there for you.",["you can depend on her","you fall out with her","you pick her up"],"you can depend on her"],
+];
+const BUILD = [
+ [["She","always","cheers","me","up."],["she always cheers me up"]],
+ [["Can","you","pick","me","up","at","five?"],["can you pick me up at five"]],
+ [["We","fell","out","last","week."],["we fell out last week","last week we fell out"]],
+ [["I","look","up","to","my","mum."],["i look up to my mum"]],
+ [["Let's","invite","them","over","tonight."],["let's invite them over tonight","tonight let's invite them over"]],
+ [["My","friends","helped","me","out."],["my friends helped me out"]],
+ [["You","can","depend","on","Anna."],["you can depend on anna"]],
+];
+const QUESTIONS = [
+ ["Who do you look up to? Why?","Кем ты восхищаешься? Почему?"],
+ ["Who can you always depend on?","На кого ты всегда можешь положиться?"],
+ ["What cheers you up when you're sad?","Что поднимает тебе настроение, когда грустно?"],
+ ["When did you last fall out with someone? What happened?","Когда ты в последний раз с кем-то ссорился(ась)? Что случилось?"],
+ ["How do you calm down when you're angry or stressed?","Как ты успокаиваешься, когда злишься или нервничаешь?"],
+ ["Do you often invite friends over? What do you do together?","Ты часто приглашаешь друзей к себе? Что вы делаете?"],
+ ["Who picked you up from school when you were a child?","Кто забирал тебя из школы в детстве?"],
+ ["When did you last help someone out? How?","Когда ты в последний раз кому-то помог(ла)? Как?"],
+];
+const GAMES = [
+ {id:"meet", ic:"🃏", t:"Meet the verbs", ru:"Вспомни фразовые глаголы", c:"var(--sky)"},
+ {id:"part", ic:"🎯", t:"Particle pop", ru:"Какая частица?", c:"var(--star)"},
+ {id:"sit", ic:"🎭", t:"What happened?", ru:"Что произошло?", c:"var(--mint)"},
+ {id:"memory", ic:"🧠", t:"Memory", ru:"Найди пары", c:"var(--pink)"},
+ {id:"build", ic:"🧱", t:"Build it", ru:"Собери предложение", c:"var(--violet)"},
+ {id:"spin", ic:"💬", t:"Talk about you", ru:"Поговорим о тебе", c:"var(--pink)"},
+];
+const PRAISE = ["Super! ⭐","Great job! 🙌","Yes! Well done! 🌟","Awesome! 🎉","Correct! 👏"];
+
+/* ===================== STATE ===================== */
+let mem = {stars:0, done:{}};
+const store = {get(){try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return null}}, set(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}, del(){try{localStorage.removeItem(KEY)}catch(e){}}};
+const saved = store.get(); if(saved && typeof saved==="object") mem = Object.assign(mem, saved);
+const save = ()=>store.set(mem);
+const $ = s=>document.querySelector(s);
+const esc = s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const shuf = a=>{a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]];} return a;};
+const pick = a=>a[Math.floor(Math.random()*a.length)];
+const addStar = (n=1)=>{ mem.stars+=n; $("#stars").textContent=mem.stars; save(); };
+const reduced = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+function confetti(){ if(reduced) return; const c=$("#conf"); const cols=["#FFD447","#FF6FA8","#3EE0B5","#6FC3FF","#9B8CFF"];
+  for(let i=0;i<40;i++){ const e=document.createElement("i"); e.style.left=Math.random()*100+"vw"; e.style.background=cols[i%5]; e.style.animationDelay=(Math.random()*.5)+"s"; c.appendChild(e); }
+  setTimeout(()=>c.innerHTML="",2300); }
+const band = (ok,n)=> ok===n?"Perfect! Отлично!":ok>=n*0.7?"Great job! Молодец!":"Good try! Попробуй ещё раз!";
+function finish(body, emoji, title, sub, gameId, again){
+  mem.done[gameId]=true; save(); confetti();
+  body.innerHTML=`<div class="finish"><div class="big">${emoji}</div><h3>${esc(title)}</h3><div class="ru" style="font-size:1rem">${esc(sub)}</div>
+   <div class="next" style="gap:10px;flex-wrap:wrap"><button class="btn" id="again">Play again · Ещё раз</button><button class="btn ghost" id="home2">Games · Игры</button></div></div>`;
+  $("#again").onclick=again; $("#home2").onclick=goHome;
+}
+
+/* ===================== HOME ===================== */
+function drawHome(){
+  $("#stars").textContent=mem.stars;
+  $("#planets").innerHTML=GAMES.map(g=>`<button class="planet" style="--c:${g.c}" data-g="${g.id}"><span class="ic">${g.ic}</span><span class="t">${esc(g.t)}</span><span class="d">${esc(g.ru)}</span>${mem.done[g.id]?'<span class="done">✓ played</span>':""}</button>`).join("");
+}
+$("#planets").addEventListener("click",e=>{ const b=e.target.closest("[data-g]"); if(b) openGame(b.dataset.g); });
+function goHome(){ $("#game").classList.remove("on"); $("#home").classList.add("on"); drawHome(); scrollTo(0,0); }
+$("#back").onclick=goHome;
+$("#resetBtn").onclick=()=>$("#confirm").classList.add("on");
+$("#no").onclick=()=>$("#confirm").classList.remove("on");
+$("#yes").onclick=()=>{ mem={stars:0,done:{}}; store.del(); $("#confirm").classList.remove("on"); drawHome(); };
+function openGame(id){
+  const g=GAMES.find(x=>x.id===id); $("#gtitle").innerHTML=`${g.ic} ${esc(g.t)} <span class="ru" style="display:inline;font-size:.75em">· ${esc(g.ru)}</span>`;
+  $("#home").classList.remove("on"); $("#game").classList.add("on"); scrollTo(0,0);
+  ({meet:gMeet, part:gPart, sit:gSit, memory:gMemory, build:gBuild, spin:gSpin})[id]();
+}
+
+/* ===================== GAMES ===================== */
+function gMeet(){
+  const body=$("#gbody"); let order=shuf(PV.map((_,i)=>i));
+  const draw=()=>{ body.innerHTML=`<p style="margin:0 0 10px">Look at the picture and the Russian. Say the phrasal verb, then tap to check!<span class="ru">Посмотри на картинку и перевод, назови фразовый глагол и нажми, чтобы проверить!</span></p>
+    <div class="toggle"><button class="btn ghost small" id="mix">🔀 Mix · Перемешать</button></div>
+    <div class="grid">${order.map(i=>`<button class="flip"><div class="in"><div class="f">${PV[i].em}<small style="font-size:.85rem;color:#fff;margin-top:6px">${esc(PV[i].ru)}</small></div><div class="b">${esc(PV[i].pat)}<span class="ru">${esc(PV[i].ex)}</span></div></div></button>`).join("")}</div>
+    <div class="tipbox"><b>💡 Where does the person go? · Куда ставить «кого-то»?</b><br>cheer <b>her</b> up · pick <b>me</b> up · calm <b>him</b> down · help <b>them</b> out · invite <b>us</b> over<br>but: depend <b>on</b> me · look up <b>to</b> him · fall out <b>with</b> her<span class="ru">Местоимение (me, her, him…) стоит между глаголом и частицей: cheer her up, а не cheer up her.</span></div>
+    <div class="next"><button class="btn" id="meetDone">I know them all! · Я все знаю! ⭐</button></div>`;
+    body.querySelectorAll(".flip").forEach(b=>b.onclick=()=>b.classList.toggle("on"));
+    $("#mix").onclick=()=>{ order=shuf(order); draw(); };
+    $("#meetDone").onclick=()=>{ addStar(2); finish(body,"🃏","You know the verbs!","Ты знаешь все глаголы! +2 ⭐","meet",gMeet); };
+  };
+  draw();
+}
+function quiz(body, rounds, render, gameId, endEmoji, again){
+  let r=0, res=[];
+  const step=()=>{
+    if(r>=rounds.length){ const ok=res.filter(Boolean).length; finish(body,endEmoji,`${ok} / ${rounds.length}`, band(ok,rounds.length), gameId, again); return; }
+    const dots=`<div class="dots">${rounds.map((_,i)=>`<i class="${i<r?(res[i]?"ok":"no"):i===r?"cur":""}"></i>`).join("")}</div>`;
+    const {html, opts, answer, after} = render(rounds[r]);
+    body.innerHTML = dots + html + `<div class="opts">${opts.map(o=>`<button class="opt" data-v="${esc(o)}">${esc(o)}</button>`).join("")}</div><div class="fb" id="fb" aria-live="polite"></div><div class="next" id="nx"></div>`;
+    let first=true;
+    body.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+      if(b.dataset.v===answer){ b.classList.add("ok"); body.querySelectorAll(".opt").forEach(x=>x.disabled=true);
+        if(first) addStar(1); res[r]=first; $("#fb").className="fb good"; $("#fb").innerHTML=esc(pick(PRAISE))+(after?`<span class="ru">${esc(after)}</span>`:"");
+        $("#nx").innerHTML=`<button class="btn" id="go">${r===rounds.length-1?"Finish · Готово":"Next · Дальше"} →</button>`; $("#go").onclick=()=>{ r++; step(); }; $("#go").focus(); }
+      else { b.classList.add("no"); b.disabled=true; first=false; $("#fb").className="fb bad"; $("#fb").textContent="Try again! · Попробуй ещё!"; }
+    });
+  };
+  step();
+}
+function gPart(){
+  quiz($("#gbody"), shuf(PART).slice(0,8), it=>({
+    html:`<p style="margin:0;text-align:center">Which little word is missing? · Какое слово пропущено?</p><div class="sent">${esc(it[0]).replace("___",'<span class="gap">&nbsp;?&nbsp;</span>')}</div>`,
+    opts:shuf(it[1]), answer:it[2], after:"→ "+it[3] }), "part", "🎯", gPart);
+}
+function gSit(){
+  quiz($("#gbody"), shuf(SIT), it=>({
+    html:`<p style="margin:0;text-align:center">What do you do? What happened? · Что ты делаешь? Что случилось?</p><div class="sent" style="font-size:1.25rem">${esc(it[0])}</div>`,
+    opts:shuf(it[1]), answer:it[2] }), "sit", "🎭", gSit);
+}
+function gMemory(){
+  const body=$("#gbody"); const set=shuf(PV).slice(0,6);
+  let cards=shuf(set.flatMap((h,i)=>[{k:i,t:"e",s:h.p},{k:i,t:"w",s:h.ru}]));
+  let up=[], got=new Set(), moves=0, lock=false;
+  const draw=()=>{ body.innerHTML=`<p style="margin:0 0 10px">Find the pairs: English + Russian.<span class="ru">Найди пары: английский + русский. Ходов: ${moves}</span></p>
+    <div class="mem">${cards.map((c,i)=>{ const open=up.includes(i)||got.has(c.k); return `<button class="mc ${open?(got.has(c.k)?"got":"up"):"back"} ${c.t==="w"&&open?"rusc":""}" data-i="${i}">${open?esc(c.s):"🤝"}</button>`; }).join("")}</div>`;
+    body.querySelectorAll(".mc").forEach(b=>b.onclick=()=>tap(+b.dataset.i)); };
+  const tap=i=>{ if(lock||up.includes(i)||got.has(cards[i].k)) return; up.push(i); draw();
+    if(up.length===2){ moves++; const [a,b]=up;
+      if(cards[a].k===cards[b].k && cards[a].t!==cards[b].t){ got.add(cards[a].k); up=[]; addStar(1); draw();
+        if(got.size===set.length) setTimeout(()=>finish(body,"🧠",`All pairs in ${moves} moves!`,`Все пары за ${moves} ходов!`,"memory",gMemory),500); }
+      else { lock=true; setTimeout(()=>{ up=[]; lock=false; draw(); },1100); } } };
+  draw();
+}
+function gBuild(){
+  const body=$("#gbody"); const rounds=shuf(BUILD).slice(0,6); let r=0, res=[];
+  const norm=s=>s.toLowerCase().replace(/[.!?,]/g,"").replace(/\s+/g," ").trim();
+  const step=()=>{
+    if(r>=rounds.length){ const ok=res.filter(Boolean).length; finish(body,"🧱",`${ok} / ${rounds.length}`,band(ok,rounds.length),"build",gBuild); return; }
+    const [words,acc]=rounds[r]; let pool=shuf(words.map((w,i)=>i)); if(pool.every((v,i)=>v===i)) pool.reverse();
+    let built=[], tries=0, state="";
+    const draw=()=>{ body.innerHTML=`<div class="dots">${rounds.map((_,i)=>`<i class="${i<r?(res[i]?"ok":"no"):i===r?"cur":""}"></i>`).join("")}</div>
+      <p style="margin:0 0 10px;text-align:center">Tap the words in the right order. · Нажимай на слова по порядку.</p>
+      <div class="bline ${state}">${built.map((j,k)=>`<button class="wt in" data-k="${k}" ${state==="ok"?"disabled":""}>${esc(words[j])}</button>`).join("")||'<span class="ph3">…</span>'}</div>
+      <div class="tiles">${pool.filter(j=>!built.includes(j)).map(j=>`<button class="wt" data-j="${j}" ${state==="ok"?"disabled":""}>${esc(words[j])}</button>`).join("")}</div>
+      <div class="fb ${state==="ok"?"good":state==="no"?"bad":""}" aria-live="polite">${state==="ok"?esc(pick(PRAISE)):state==="no"?(tries>=2?"Answer: "+esc(words.join(" ")):"Not quite – try again! · Попробуй ещё!"):""}</div>
+      <div class="next" style="gap:8px">${state==="ok"||tries>=2?`<button class="btn" id="go">${r===rounds.length-1?"Finish · Готово":"Next · Дальше"} →</button>`:`<button class="btn small" id="chk" ${built.length===words.length?"":"disabled"}>Check · Проверить</button><button class="btn ghost small" id="clr">↺ Clear</button>`}</div>`;
+      body.querySelectorAll("[data-j]").forEach(b=>b.onclick=()=>{ if(state==="no") state=""; built.push(+b.dataset.j); draw(); });
+      body.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{ if(state==="no") state=""; built.splice(+b.dataset.k,1); draw(); });
+      const c=$("#chk"); if(c) c.onclick=()=>{ const s=norm(built.map(j=>words[j]).join(" "));
+        if(acc.includes(s)){ state="ok"; if(tries===0) addStar(1); res[r]=tries===0; }
+        else { tries++; res[r]=false; state="no"; if(tries>=2) built=words.map((_,i)=>i); }
+        draw(); };
+      const cl=$("#clr"); if(cl) cl.onclick=()=>{ built=[]; state=""; draw(); };
+      const g=$("#go"); if(g){ g.onclick=()=>{ r++; step(); }; g.focus(); }
+    };
+    draw();
+  };
+  step();
+}
+function gSpin(){
+  const body=$("#gbody"); let left=shuf(QUESTIONS.map((_,i)=>i)), asked=0;
+  body.innerHTML=`<p style="margin:0 0 12px;text-align:center">Pick a card and answer with your teacher. Then ask your teacher the same question!<span class="ru">Вытяни карточку и ответь вместе с учителем. Потом задай этот вопрос учителю!</span></p>
+   <div class="deck" id="deck"></div>
+   <div class="qcard" id="qc">Tap a card! · Нажми на карточку!</div>
+   <div class="next" style="gap:8px;flex-wrap:wrap"><button class="btn ghost small" id="starBtn">⭐ +1 star for a good answer</button></div>`;
+  const drawDeck=()=>{ $("#deck").innerHTML=QUESTIONS.map((q,i)=>`<button class="dc ${left.includes(i)?"":"used"}" data-i="${i}" ${left.includes(i)?"":"disabled"}>${left.includes(i)?"💬":"✓"}</button>`).join(""); };
+  drawDeck();
+  $("#deck").addEventListener("click",e=>{ const b=e.target.closest("[data-i]"); if(!b) return; const i=+b.dataset.i; left=left.filter(x=>x!==i); asked++;
+    $("#qc").innerHTML=`${esc(QUESTIONS[i][0])}<span class="ru">${esc(QUESTIONS[i][1])}</span>`; drawDeck(); if(asked>=3){ mem.done.spin=true; save(); }
+    if(!left.length) $("#qc").innerHTML+=`<span class="ru" style="margin-top:6px">🎉 All cards done! · Все карточки!</span>`; });
+  $("#starBtn").onclick=()=>{ addStar(1); confetti(); };
+}
+
+drawHome();
+</script>
+</body>
+</html>
