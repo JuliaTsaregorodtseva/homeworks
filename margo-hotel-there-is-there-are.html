@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>At a hotel · there is / there are — Margo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600;700;800&family=Yeseva+One&display=swap" rel="stylesheet">
+<style>
+:root{
+  --wine:#1D4B46; --wine2:#123330; --rose:#BF4A36; --blush:#E4F1EC; --cream:#F5F7F2; --navy:#143A36;
+  --gold:#F4C95D; --green:#2F8A5E; --red:#C23B34; --ink:#1B2A28; --muted:#5C6F6B; --line:#D5E3DD; --white:#fff;
+  --radius:16px; --shadow:0 4px 18px rgba(18,51,48,.10);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:Onest,system-ui,sans-serif;color:var(--ink);background:var(--cream);font-size:17px;line-height:1.5}
+h1,h2,h3{font-family:"Yeseva One",Georgia,serif;font-weight:400;line-height:1.2;margin:0}
+button{font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px}
+.ru{color:var(--muted);font-size:.93em}
+.rub{display:block;color:var(--muted);font-size:.92em;margin-top:2px}
+
+/* header: airmail envelope */
+header.hero{background:var(--wine);color:#fff;padding:30px 0 24px;position:relative;overflow:hidden}
+header.hero::before{content:"";position:absolute;width:260px;height:260px;border-radius:50%;background:rgba(255,255,255,.06);right:-60px;bottom:-120px}
+.hero .wrap{position:relative;z-index:1}
+.kicker{color:var(--gold);font-weight:800;letter-spacing:.12em;font-size:.76rem;text-transform:uppercase}
+.hero h1{font-size:clamp(1.55rem,5.5vw,2.4rem);margin:8px 0 6px;max-width:66%}
+.hero p{margin:4px 0;max-width:66%;color:#D3E8E1}
+.namebox{margin-top:12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.namebox input{border:0;border-radius:10px;padding:8px 12px;font:inherit;width:180px}
+.stamp{position:absolute;right:28px;top:30px;width:140px;height:190px;background:var(--gold);border-radius:18px 18px 70px 70px;transform:rotate(-8deg);display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--wine);box-shadow:0 8px 20px rgba(0,0,0,.25);font-family:"Yeseva One",serif}
+.stamp .h{font-size:58px;line-height:1}
+.stamp::before{content:"";position:absolute;top:16px;width:22px;height:22px;border-radius:50%;background:var(--wine)}
+.stamp .t{font-size:.9rem;margin-top:6px}
+@media(max-width:640px){.hero h1,.hero p{max-width:100%}.stamp{display:none}}
+
+.bar{position:sticky;top:0;z-index:20;background:rgba(245,247,242,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:10px 0 8px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;border:0;background:var(--white);border-radius:999px;padding:9px 14px;font-weight:700;color:var(--wine);box-shadow:var(--shadow);min-height:44px;white-space:nowrap}
+.tab.active{background:var(--wine);color:#fff}
+.tab .sc{font-size:.8em;opacity:.85;margin-left:4px}
+.prog{display:flex;align-items:center;gap:10px;padding-bottom:10px;font-size:.88rem;font-weight:700}
+.track{flex:1;height:10px;background:var(--line);border-radius:99px;overflow:hidden}
+.fill{height:100%;width:0;background:linear-gradient(90deg,var(--rose),var(--gold));transition:width .4s}
+
+main{padding:18px 0 60px}
+.panel{display:none}.panel.active{display:block}
+.card{background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;margin:14px 0}
+.tag{display:inline-block;font-weight:800;font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--rose);margin-bottom:6px}
+.card h2{font-size:1.3rem;margin-bottom:6px}
+.letter{background:#FFFDF8;border:1px solid var(--line);border-radius:14px;padding:16px 18px;position:relative}
+.letter::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;border-radius:14px 14px 0 0;background:repeating-linear-gradient(135deg,var(--navy) 0 10px,#fff 10px 20px,var(--rose) 20px 30px,#fff 30px 40px)}
+.gl{border-bottom:2px dotted var(--rose);cursor:pointer;background:none;border-top:0;border-left:0;border-right:0;padding:0;color:inherit;font:inherit}
+.gl .tr{display:none;color:var(--wine);font-size:.85em;font-weight:700}
+.gl.open .tr{display:inline}
+.say{border:0;background:var(--blush);border-radius:50%;width:38px;height:38px;flex:0 0 38px;font-size:16px;display:inline-flex;align-items:center;justify-content:center;color:var(--wine)}
+.btn{border:0;border-radius:12px;padding:10px 16px;font-weight:800;min-height:44px;background:var(--wine);color:#fff}
+.btn.gold{background:var(--gold);color:var(--wine2)}
+.btn.ghost{background:var(--blush);color:var(--wine)}
+.btn.green{background:var(--green)}
+.next{display:flex;justify-content:flex-end;margin-top:10px}
+
+.word{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-top:1px solid var(--line)}
+.word:first-child{border-top:0}
+.word .em{font-size:26px;width:38px;flex:0 0 38px;text-align:center}
+.word .w{font-weight:800;font-size:1.05rem}
+.word .pos{color:var(--muted);font-size:.85rem;font-weight:600;margin-left:6px}
+.word .r{color:var(--wine);font-weight:700}
+.word .e{color:var(--navy);font-style:italic;font-size:.95rem}
+.careful{background:#FFF3D9;border-radius:var(--radius);padding:16px 18px;margin:14px 0}
+.careful h2{font-size:1.15rem}
+.careful ul{margin:8px 0 0;padding-left:20px}
+.careful li{margin:7px 0}
+.x{color:var(--red);text-decoration:line-through}
+.v{color:var(--green);font-weight:800}
+.k{color:var(--rose);font-weight:800}
+table.form{width:100%;border-collapse:separate;border-spacing:0 6px;margin:8px 0}
+table.form td{background:var(--blush);padding:10px 12px;vertical-align:middle}
+table.form td:first-child{border-radius:10px 0 0 10px;font-weight:800;width:32%}
+table.form td:last-child{border-radius:0 10px 10px 0}
+.ex-line{display:block;padding:5px 0}
+.ex-line .say{vertical-align:middle;margin-right:6px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:8px}
+@media(max-width:700px){.grid3{grid-template-columns:1fr}}
+.box{border-radius:14px;padding:12px 14px;background:var(--blush)}
+.box b.h{display:block;font-family:"Yeseva One",serif;font-weight:400;font-size:1.1rem;color:var(--wine)}
+.note{background:#FFF3D9;border-radius:12px;padding:10px 14px;margin-top:10px}
+
+/* demo */
+.machine{background:var(--navy);color:#fff;border-radius:var(--radius);padding:18px;margin:14px 0}
+.machine .sit{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.machine .sit button{border:0;border-radius:12px;padding:9px 13px;min-height:44px;font-weight:800;background:#fff;color:var(--navy)}
+.machine .sit button.on{background:var(--gold)}
+.machine .rub{color:#D3E8E1}.machine .tag{color:var(--gold)}
+.machine .sit button .ic{width:26px;height:26px;vertical-align:middle;margin-right:6px}
+.machine .screen{background:#fff;color:var(--ink);border-radius:12px;padding:14px;margin-top:12px;min-height:88px}
+.machine .screen .l{font-size:.78rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--rose)}
+.machine .screen .s{font-size:1.2rem;font-weight:800;margin:4px 0;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+
+/* flashcards */
+.fc-wrap{display:flex;flex-direction:column;align-items:center;gap:12px}
+.fc-top{width:100%;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.fc-top .btn{padding:8px 12px;font-size:.9rem}
+.fc-top .btn.on{background:var(--rose);color:#fff}
+.flip{perspective:1200px;width:100%;max-width:520px;height:290px}
+.flip-in{position:relative;width:100%;height:100%;transition:transform .55s;transform-style:preserve-3d;cursor:pointer}
+.flip.flipped .flip-in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:22px;box-shadow:var(--shadow);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:22px}
+.front{background:var(--white);border:3px solid var(--blush)}
+.back{background:var(--wine);color:#fff;transform:rotateY(180deg)}
+.face .big-em{font-size:52px;line-height:1}
+.face .fw{font-family:"Yeseva One",serif;font-size:1.6rem;margin-top:10px}
+.face .fd{font-size:1.1rem;margin-top:8px}
+.back .fe{color:var(--gold);font-style:italic;margin-top:10px}
+.face .say{position:absolute;right:14px;top:14px}
+.face .hint{position:absolute;bottom:12px;font-size:.8rem;color:var(--muted)}
+.back .hint{color:#D3E8E1}
+.fc-nav{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center}
+.fc-count{font-weight:800;min-width:70px;text-align:center}
+.known{width:100%;max-width:520px}
+.known .fill{background:var(--green)}
+
+/* exercises */
+.ex{background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;margin:18px 0}
+.ex-head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.ex-head h3{font-size:1.1rem}
+.ex-score{font-weight:800;color:var(--wine);background:var(--blush);border-radius:999px;padding:4px 10px;font-size:.85rem;white-space:nowrap}
+.instr{margin:4px 0 6px}
+.bank{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.bank span{background:var(--blush);border-radius:999px;padding:4px 12px;font-weight:700;font-size:.92rem;color:var(--wine)}
+.item{border-top:1px solid var(--line);padding:12px 0}
+.item:first-of-type{border-top:0}
+.q{font-weight:700}
+.qn{display:inline-flex;width:28px;height:28px;border-radius:50%;background:var(--rose);color:#fff;font-size:.85rem;align-items:center;justify-content:center;margin-right:8px;flex:0 0 28px}
+.qrow{display:flex;align-items:flex-start}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.opt{border:2px solid var(--line);background:#fff;border-radius:12px;padding:9px 14px;min-height:44px;font-weight:700;color:var(--ink);text-align:left}
+.opt.right{border-color:var(--green);background:#E6F4EC}
+.opt.wrong{border-color:var(--red);background:#FBE9E8}
+.opt[disabled]{cursor:default}
+.inrow{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.inrow input{flex:1 1 220px;min-width:0;border:2px solid var(--line);border-radius:12px;padding:10px 12px;font:inherit;min-height:46px}
+.inrow input.ok,.gap.ok{border-color:var(--green);background:#E6F4EC}
+.inrow input.bad,.gap.bad{border-color:var(--red);background:#FBE9E8}
+.fb{margin-top:8px;border-radius:12px;padding:10px 12px;font-size:.95rem;display:none}
+.fb.show{display:block}
+.fb.good{background:#E6F4EC}.fb.bad{background:#FBE9E8}.fb.hint{background:#FFF3D9}
+.fb .why{display:block;margin-top:4px}
+.match{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.mcol{display:flex;flex-direction:column;gap:8px}
+.mbtn{border:2px solid var(--line);background:#fff;border-radius:12px;padding:10px 12px;min-height:48px;text-align:left;font-weight:700;color:var(--ink);font-size:.95rem}
+.mbtn.sel{border-color:var(--rose);background:var(--blush)}
+.mbtn.done{border-color:var(--green);background:#E6F4EC;cursor:default}
+.mbtn.miss{border-color:var(--red);background:#FBE9E8}
+@media(max-width:420px){.mbtn{font-size:.88rem;padding:8px 9px}}
+.gaptext{line-height:2.35}
+.gap{border:2px solid var(--line);border-radius:10px;padding:3px 8px;font:inherit;line-height:1.3;height:40px;width:160px;max-width:100%;vertical-align:middle}
+.gnum{font-size:.75rem;font-weight:800;color:var(--rose);vertical-align:super;margin-right:2px}
+.gh{font-size:.85rem;color:var(--muted)}
+.who{display:inline-block;font-weight:800;border-radius:8px;padding:0 8px;color:#fff;margin-right:6px;line-height:1.6}
+.who.r{background:var(--navy)}.who.g{background:var(--rose)}
+.q.emq{font-size:2.4rem;line-height:1.2}
+.hotels{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:10px}
+.hotel{background:var(--blush);border-radius:14px;padding:12px 14px}
+.hotel .n{display:inline-flex;width:30px;height:30px;border-radius:50%;background:var(--wine);color:#fff;font-weight:800;align-items:center;justify-content:center;margin-right:6px}
+.hotel .pic{font-size:2rem;margin:4px 0}
+@media(max-width:520px){.hotels{grid-template-columns:1fr}}
+.tiles{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.tile{border:0;border-radius:10px;padding:8px 12px;min-height:44px;font-weight:800;background:var(--blush);color:var(--wine)}
+.tile.used{opacity:.25}
+.built{min-height:52px;border:2px dashed var(--line);border-radius:12px;padding:6px;display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;align-items:center}
+.built .tile{background:var(--gold);color:var(--wine2)}
+textarea{width:100%;min-height:120px;border:2px solid var(--line);border-radius:12px;padding:12px;font:inherit;resize:vertical}
+.wc{font-size:.85rem;color:var(--muted);margin-top:4px}
+
+.big{font-family:"Yeseva One",serif;font-size:2.4rem;color:var(--wine)}
+.rlist{list-style:none;padding:0;margin:0}
+.rlist li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.mist{background:var(--cream);border-radius:12px;padding:10px 12px;margin:8px 0;font-size:.95rem}
+.send{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.send a{text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.confirm{display:none;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.confirm.show{display:flex}
+.email{user-select:all;font-weight:800}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:20px 0 40px}
+.ic{width:38px;height:38px;display:block}
+.emq .ic{width:92px;height:92px}
+.big-em .ic{width:88px;height:88px;margin:0 auto}
+.emj{font-size:28px;line-height:1}
+.word .wd{flex:1;min-width:0}
+.word .pos{margin-left:2px}
+h3.grp{font-size:1.1rem;color:var(--rose);margin:20px 0 4px}
+.hero .facade{position:absolute;right:16px;bottom:-24px;width:250px;height:auto}
+@media(max-width:760px){.hero h1,.hero p{max-width:100%}.hero .facade{display:none}}
+.hero .ru{color:#D3E8E1}
+.tab .ru{color:inherit;opacity:.75;font-weight:600}
+table.form th{text-align:left;padding:4px 12px;font-size:.9rem;color:var(--muted)}
+table.form td:first-child{width:24%}
+.scroll{overflow-x:auto}
+@media(max-width:480px){table.form td{padding:9px 8px;font-size:.93rem}table.form th{padding:4px 8px}}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.cmp>div{background:var(--blush);border-radius:12px;padding:12px 14px}
+.cmp small{display:block;color:var(--muted);margin-bottom:4px}
+@media(max-width:520px){.cmp{grid-template-columns:1fr}}
+.tips{padding-left:20px;margin:10px 0 0}.tips li{margin:6px 0}
+.pair{display:flex;flex-direction:column;padding:10px 0;border-top:1px solid var(--line)}
+.pair:first-of-type{border-top:0}
+.board{background:var(--navy);color:#fff;border-radius:14px;padding:14px;margin:12px 0}
+.bname{font-family:"Yeseva One",Georgia,serif;font-size:1.2rem;color:var(--gold);margin-bottom:10px}
+.brow{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+@media(max-width:560px){.brow{grid-template-columns:repeat(2,1fr)}}
+.bcell{background:#fff;color:var(--ink);border-radius:10px;padding:8px;display:flex;align-items:center;gap:6px;min-width:0}
+.bcell .ic{width:32px;height:32px;flex:0 0 32px}
+.bl{flex:1;min-width:0;font-size:.86rem;font-weight:700;line-height:1.15}
+.bn{font-weight:800;font-size:1.15rem;color:var(--green)}
+.bcell.no .bn{color:var(--red)}.bcell.no .ic{opacity:.4}
+.helpline{background:var(--blush);border-radius:10px;padding:8px 12px;margin-top:8px;font-weight:600;color:var(--wine)}
+textarea{margin-top:8px}
+.bcell .bl{font-size:.84rem}
+@media(max-width:560px){.board{padding:12px 10px}.bcell{padding:8px 6px;gap:4px}.bcell .ic{width:26px;height:26px;flex-basis:26px}.bl{font-size:.8rem!important}.brow{gap:6px}}
+.opt,.mbtn,.tile{overflow-wrap:anywhere}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <svg class="facade" viewBox="0 0 250 250" aria-hidden="true"><rect x="22" y="54" width="206" height="196" rx="6" fill="#E98A74"/><rect x="66" y="8" width="118" height="38" rx="8" fill="#F4C95D"/><path d="M86 46v8M164 46v8" stroke="#F4C95D" stroke-width="5"/><text x="125" y="35" text-anchor="middle" font-family="Yeseva One,Georgia,serif" font-size="24" fill="#123330">HOTEL</text><rect x="38" y="70" width="22" height="24" rx="2" fill="#F4C95D"/><rect x="76" y="70" width="22" height="24" rx="2" fill="#F4C95D"/><rect x="114" y="70" width="22" height="24" rx="2" fill="#F4C95D"/><rect x="152" y="70" width="22" height="24" rx="2" fill="#123330"/><rect x="190" y="70" width="22" height="24" rx="2" fill="#F4C95D"/><rect x="38" y="106" width="22" height="24" rx="2" fill="#123330"/><rect x="76" y="106" width="22" height="24" rx="2" fill="#F4C95D"/><rect x="114" y="106" width="22" height="24" rx="2" fill="#F4C95D"/><rect x="152" y="106" width="22" height="24" rx="2" fill="#F4C95D"/><rect x="190" y="106" width="22" height="24" rx="2" fill="#123330"/><rect x="38" y="142" width="22" height="24" rx="2" fill="#F4C95D"/><rect x="76" y="142" width="22" height="24" rx="2" fill="#123330"/><rect x="114" y="142" width="22" height="24" rx="2" fill="#F4C95D"/><rect x="152" y="142" width="22" height="24" rx="2" fill="#F4C95D"/><rect x="190" y="142" width="22" height="24" rx="2" fill="#F4C95D"/><rect x="38" y="178" width="22" height="24" rx="2" fill="#F4C95D"/><rect x="76" y="178" width="22" height="24" rx="2" fill="#F4C95D"/><rect x="152" y="178" width="22" height="24" rx="2" fill="#F4C95D"/><rect x="190" y="178" width="22" height="24" rx="2" fill="#F4C95D"/><path d="M104 250v-32a21 21 0 0 1 42 0v32z" fill="#123330"/></svg>
+    <div class="kicker">Beginner · Words + Grammar · Домашнее задание</div>
+    <h1>At a hotel</h1>
+    <p><b>Hotel words + there is / there are</b><br>Слова про отель и конструкция «есть / нет»</p>
+    <p class="ru">For Margo. Work in order: Words → Flashcards → 1 → Rule → 2–6 → Results. Your answers are saved.<br>Делай по порядку. Можно сделать перерыв: ответы сохраняются.</p>
+    <div class="namebox"><label for="sname">Name · Имя:</label><input id="sname" value="Margo" autocomplete="off"></div>
+  </div>
+</header>
+
+<div class="bar"><div class="wrap">
+  <nav class="tabs" id="tabs" aria-label="Sections"></nav>
+  <div class="prog"><div class="track"><div class="fill" id="fill"></div></div><span id="ptext"></span></div>
+</div></div>
+<main class="wrap" id="main"></main>
+<footer>Made for Margo · Have a nice stay! Приятного отдыха!</footer>
+
+<script>
+/* ===================== DATA ===================== */
+const TEACHER = "ulchik2211@gmail.com";
+const TITLE = "At a hotel — words + there is / there are";
+const KEY = "margo-hotel-there-is-there-are-v1";
+
+/* simple pictures (inline SVG) */
+const svg = b=>`<svg class="ic" viewBox="0 0 64 64" role="img" aria-label="picture" fill="none" stroke="#1D4B46" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">${b}</svg>`;
+const IC = {
+ pool: svg('<rect x="4" y="36" width="56" height="22" rx="4" fill="#8FD3E8"/><path d="M10 45q5-4 10 0t10 0 10 0 10 0M10 53q5-4 10 0t10 0 10 0 10 0" stroke="#fff"/><path d="M22 44V14a6 6 0 0 1 12 0M42 44V14a6 6 0 0 1 12 0M22 22h20M22 31h20"/>'),
+ gym: svg('<path d="M20 32h24" stroke-width="5"/><rect x="11" y="16" width="9" height="32" rx="3" fill="#E98A74"/><rect x="44" y="16" width="9" height="32" rx="3" fill="#E98A74"/><path d="M6 25v14M58 25v14"/>'),
+ lift: svg('<rect x="8" y="6" width="36" height="52" rx="3" fill="#E4F1EC"/><path d="M26 16v42M8 16h36" /><path d="M52 28l4-7 4 7zM52 38l4 7 4-7z" fill="#F4C95D" stroke-width="2"/><path d="M20 36v5M32 36v5"/>'),
+ balcony: svg('<rect x="18" y="5" width="28" height="33" fill="#CBE7F2"/><path d="M32 5v33M6 38h52M10 38v18M18 38v18M26 38v18M38 38v18M46 38v18M54 38v18M6 57h52"/><circle cx="10" cy="31" r="5" fill="#7DBB8C" stroke-width="2"/>'),
+ single: svg('<path d="M20 34V12a4 4 0 0 1 4-4h16a4 4 0 0 1 4 4v22" fill="#D9B48F"/><rect x="25" y="20" width="14" height="10" rx="3" fill="#fff"/><rect x="16" y="30" width="32" height="22" rx="4" fill="#E98A74"/><path d="M20 52v6M44 52v6M16 39h32"/>'),
+ double: svg('<path d="M8 34V12a4 4 0 0 1 4-4h40a4 4 0 0 1 4 4v22" fill="#D9B48F"/><rect x="13" y="20" width="17" height="10" rx="3" fill="#fff"/><rect x="34" y="20" width="17" height="10" rx="3" fill="#fff"/><rect x="4" y="30" width="56" height="22" rx="4" fill="#8FC7B8"/><path d="M8 52v6M56 52v6M4 39h56"/>'),
+ towels: svg('<rect x="8" y="12" width="48" height="13" rx="6" fill="#fff"/><rect x="8" y="26" width="48" height="13" rx="6" fill="#F4C95D"/><rect x="8" y="40" width="48" height="13" rx="6" fill="#fff"/><path d="M16 18.500h28M16 32.500h28M16 46.500h28" stroke-width="2"/>'),
+ wifi: svg('<path d="M7 26a36 36 0 0 1 50 0M15 35a24 24 0 0 1 34 0M23 44a13 13 0 0 1 18 0" stroke-width="5"/><circle cx="32" cy="53" r="3" fill="#1D4B46"/>'),
+ breakfast: svg('<circle cx="32" cy="32" r="26" fill="#fff"/><path d="M18 30c0-9 9-12 16-9s13 6 11 14-10 12-18 10-9-7-9-15z" fill="#FFF8E6"/><circle cx="30" cy="33" r="6" fill="#F4C95D"/><path d="M39 47q8-3 11-12" stroke="#C94F3B" stroke-width="6"/>'),
+ bar: svg('<path d="M10 12h44L32 36z" fill="#F7B9A8"/><path d="M32 36v20M20 57h24M40 20l10-15"/><circle cx="27" cy="20" r="3" fill="#7DBB8C" stroke-width="2"/>'),
+ golf: svg('<path d="M4 52q28-16 56 0v6H4z" fill="#7DBB8C"/><path d="M34 46V8"/><path d="M34 8l18 8-18 8z" fill="#E98A74"/><circle cx="18" cy="43" r="4" fill="#fff"/>'),
+ bath: svg('<path d="M6 34h52v6a14 14 0 0 1-14 14H20A14 14 0 0 1 6 40z" fill="#fff"/><path d="M14 34V13a6 6 0 0 1 12 0M20 14h12M18 54v5M46 54v5"/><circle cx="38" cy="26" r="4" fill="#CBE7F2" stroke-width="2"/><circle cx="47" cy="20" r="3" fill="#CBE7F2" stroke-width="2"/>'),
+ guest: svg('<circle cx="24" cy="14" r="8" fill="#F1C4A5"/><path d="M12 56V36a12 12 0 0 1 24 0v20z" fill="#E98A74"/><rect x="42" y="36" width="16" height="20" rx="3" fill="#F4C95D"/><path d="M47 36v-8h6v8M36 40l8-6"/>'),
+ recep: svg('<circle cx="32" cy="14" r="8" fill="#F1C4A5"/><path d="M18 40v-4a14 12 0 0 1 28 0v4z" fill="#1D4B46"/><path d="M29 26l3 4 3-4" stroke="#F4C95D"/><rect x="4" y="40" width="56" height="18" rx="2" fill="#D9B48F"/><path d="M46 40a5 5 0 0 1 10 0z" fill="#F4C95D" stroke-width="2"/>'),
+};
+
+const WORDS = [
+ {g:"In a hotel · В отеле"},
+ {ic:"pool", w:"pool", ipa:"/puːl/", ru:"бассейн", e:"There is a big pool in the hotel."},
+ {ic:"gym", w:"gym = fitness centre", ipa:"/dʒɪm/ = /ˈfɪtnəs ˌsentə/", ru:"спортзал = фитнес-центр", e:"There is a gym on the first floor."},
+ {ic:"lift", w:"lift", ipa:"/lɪft/", ru:"лифт", e:"There are two lifts in the hotel."},
+ {ic:"balcony", w:"balcony", ipa:"/ˈbælkəni/", ru:"балкон", e:"There is a balcony in my room."},
+ {ic:"single", w:"single bed", ipa:"/ˌsɪŋɡl ˈbed/", ru:"односпальная кровать", e:"There are two single beds in the room."},
+ {ic:"double", w:"double bed", ipa:"/ˌdʌbl ˈbed/", ru:"двуспальная кровать", e:"Is there a double bed in the room?"},
+ {ic:"towels", w:"towels", ipa:"/ˈtaʊəlz/", ru:"полотенца", e:"There are clean towels in the bathroom."},
+ {ic:"wifi", w:"free Wi-Fi", ipa:"/ˌfriː ˈwaɪ faɪ/", ru:"бесплатный вайфай", e:"There is free Wi-Fi in the rooms."},
+ {ic:"breakfast", w:"free breakfast", ipa:"/ˌfriː ˈbrekfəst/", ru:"бесплатный завтрак", e:"Is there free breakfast at the hotel?"},
+ {ic:"bar", w:"bar", ipa:"/bɑː/", ru:"бар", e:"There is a bar next to the pool."},
+ {ic:"golf", w:"golf course", ipa:"/ˈɡɒlf kɔːs/", ru:"поле для гольфа", e:"There is a golf course near the hotel."},
+ {ic:"bath", w:"bathroom", ipa:"/ˈbɑːθruːm/", ru:"ванная комната", e:"The bathroom is small but clean."},
+ {em:"🏢", w:"floor", ipa:"/flɔː/", ru:"этаж", e:"My room is on the fourth floor."},
+ {g:"People and travel · Люди и поездки"},
+ {ic:"guest", w:"guest", ipa:"/ɡest/", ru:"гость", e:"There are ten guests in the bar."},
+ {ic:"recep", w:"receptionist", ipa:"/rɪˈsepʃənɪst/", ru:"администратор (в отеле)", e:"The receptionist is very nice."},
+ {em:"🏨", w:"stay at a hotel", ipa:"/ˌsteɪ ət ə həʊˈtel/", ru:"останавливаться, жить в отеле", e:"We stay at a hotel for a week."},
+ {em:"🔑", w:"check in", ipa:"/ˌtʃek ˈɪn/", ru:"заселяться в отель", e:"Guests check in in the afternoon."},
+ {em:"💼", w:"business trip", ipa:"/ˈbɪznəs trɪp/", ru:"командировка", e:"This hotel is good for a business trip."},
+ {em:"🚶‍♀️", w:"travel alone", ipa:"/ˌtrævl əˈləʊn/", ru:"путешествовать в одиночку", e:"I like to travel alone."},
+ {em:"👫", w:"partner", ipa:"/ˈpɑːtnə/", ru:"партнёр (муж, жена, парень, девушка)", e:"Anna travels with her partner."},
+ {em:"🏃‍♀️", w:"exercise", ipa:"/ˈeksəsaɪz/", ru:"заниматься спортом, тренироваться", e:"I exercise in the gym."},
+ {g:"Useful words · Полезные слова"},
+ {em:"🚪", w:"inside / outside", ipa:"/ˌɪnˈsaɪd/, /ˌaʊtˈsaɪd/", ru:"внутри / снаружи, на улице", e:"The bar is inside. The pool is outside."},
+ {em:"🏆", w:"the best / the worst", ipa:"/best/, /wɜːst/", ru:"самый лучший / самый худший", e:"This is the best hotel in the city!"},
+ {em:"🥇", w:"the first / the last", ipa:"/fɜːst/, /lɑːst/", ru:"первый / последний", e:"It is the first day of our trip."},
+ {em:"💛", w:"prefer", ipa:"/prɪˈfɜː/", ru:"предпочитать", e:"I prefer hotels with a pool."},
+ {em:"🌅", w:"in the morning / afternoon / evening", ipa:"/ˈmɔːnɪŋ/, /ˌɑːftəˈnuːn/, /ˈiːvnɪŋ/", ru:"утром / днём / вечером", e:"I exercise in the morning."},
+ {em:"💬", w:"because", ipa:"/bɪˈkɒz/", ru:"потому что", e:"I like this hotel because there is a pool."},
+];
+const DECK = WORDS.filter(w=>w.w);
+
+const TABS = [
+ {id:"words", en:"Words", ru:"Слова"},
+ {id:"cards", en:"Flashcards", ru:"Карточки"},
+ {id:"vocab", en:"1 · Word practice", ru:"Тренируем слова"},
+ {id:"rule", en:"Rule", ru:"Правило"},
+ {id:"plus", en:"2 · There is / are", ru:"Есть"},
+ {id:"minus", en:"3 · isn't / aren't", ru:"Нет"},
+ {id:"quest", en:"4 · Questions", ru:"Вопросы"},
+ {id:"mix", en:"5 · All together", ru:"Всё вместе"},
+ {id:"write", en:"6 · Your turn", ru:"Твоя очередь"},
+ {id:"results", en:"Results", ru:"Результаты"},
+];
+
+/* hotels for the picture exercises: [icon, label, number shown] */
+const SUN = {name:"Hotel Sun ☀️", rows:[["pool","pool","1"],["lift","lifts","2"],["gym","gym","0"],["balcony","balconies","0"],["golf","golf course","0"],["towels","towels","0"],["wifi","free Wi-Fi","✗"],["bar","bars","3"]]};
+const PINE = {name:"Hotel Pine 🌲", rows:[["pool","pool","0"],["gym","gym","1"],["balcony","balconies","20"],["bar","bars","0"],["wifi","free Wi-Fi","✓"],["golf","golf course","0"],["lift","lift","1"],["towels","towels","40"]]};
+
+const EX = [
+ /* ---------- 1 · WORDS ---------- */
+ {id:"v1", todo:"Look at the picture and choose the word.", step:"vocab", type:"choice", en:"1. What is it?", ru:"Что это? Посмотри на картинку и выбери слово",
+  items:[
+   {ic:"pool", opts:["gym","pool","lift"], a:1, why:"pool = бассейн"},
+   {ic:"lift", opts:["lift","balcony","bar"], a:0, why:"lift = лифт"},
+   {ic:"towels", opts:["guests","beds","towels"], a:2, why:"towels = полотенца"},
+   {ic:"gym", opts:["gym","bathroom","pool"], a:0, why:"gym = спортзал (ещё: fitness centre)"},
+   {ic:"double", opts:["single bed","double bed","balcony"], a:1, why:"double bed = большая кровать для двоих"},
+   {ic:"breakfast", opts:["free Wi-Fi","golf course","breakfast"], a:2, why:"breakfast = завтрак"},
+   {ic:"balcony", opts:["balcony","lift","bathroom"], a:0, why:"balcony = балкон"},
+   {ic:"golf", opts:["pool","golf course","gym"], a:1, why:"golf course = поле для гольфа"},
+   {ic:"single", opts:["double bed","towels","single bed"], a:2, why:"single bed = кровать для одного человека"},
+  ]},
+ {id:"v2", todo:"Tap a word on the left, then its translation on the right.", step:"vocab", type:"match", en:"2. Match the words and translations", ru:"Нажми на слово слева, потом на перевод справа",
+  pairs:[["guest","гость"],["receptionist","администратор"],["floor","этаж"],["bathroom","ванная"],["business trip","командировка"],["check in","заселяться"],["exercise","заниматься спортом"]]},
+ {id:"v3", todo:"Choose the best word.", step:"vocab", type:"choice", en:"3. Complete the sentences", ru:"Выбери слово, которое подходит по смыслу",
+  items:[
+   {q:"Our room is on floor nine. Let's take the ___ .", opts:["lift","pool","towel"], a:0, why:"Девятый этаж — едем на лифте: take the lift."},
+   {q:"I want to swim. Where is the ___ ?", opts:["bar","pool","balcony"], a:1, why:"swim = плавать → pool"},
+   {q:"My hands are wet. I need a ___ .", opts:["lift","golf course","towel"], a:2, why:"wet = мокрый → нужно полотенце, towel"},
+   {q:"I can read my emails in my room because there is ___ .", opts:["free Wi-Fi","free breakfast","a balcony"], a:0, why:"emails = электронные письма → нужен Wi-Fi"},
+   {q:"The ___ gives you the key to your room.", opts:["partner","receptionist","towel"], a:1, why:"Ключ от номера даёт администратор — receptionist."},
+   {q:"I sit on the ___ and look at the sea.", opts:["breakfast","Wi-Fi","balcony"], a:2, why:"sit on the balcony = сидеть на балконе"},
+  ]},
+ {id:"v4", todo:"Tap 🔊, listen and choose.", step:"vocab", type:"choice", en:"4. Listen and choose", ru:"Нажми 🔊, послушай и выбери слово. Нет звука? Открой ссылку в Chrome или Safari",
+  items:[
+   {q:"Word 1 · Слово 1", say:"towels", opts:["towels","tables","hotels"], a:0, why:"towels = полотенца, читается «ТАУ-элз»"},
+   {q:"Word 2 · Слово 2", say:"balcony", opts:["bathroom","breakfast","balcony"], a:2, why:"balcony: ударение на первый слог — BALcony"},
+   {q:"Word 3 · Слово 3", say:"floor", opts:["four","floor","door"], a:1, why:"floor = этаж (four = четыре, door = дверь)"},
+   {q:"Word 4 · Слово 4", say:"guest", opts:["guest","best","first"], a:0, why:"guest = гость, буква u не читается"},
+  ]},
+ {id:"v5", todo:"One line = one letter.", step:"vocab", type:"type", en:"5. Write the word", ru:"Напиши слово по-английски. Одна черта — одна буква",
+  items:[
+   {q:"бассейн → p _ _ _", accept:["pool"], model:"pool", hint:"Внутри две одинаковые буквы: oo.", why:"p-o-o-l"},
+   {q:"гость → g _ _ _ _", accept:["guest"], model:"guest", hint:"После g идёт u, хотя она не читается.", why:"g-u-e-s-t"},
+   {q:"балкон → b _ _ _ _ _ _", accept:["balcony"], model:"balcony", hint:"В середине буква c, в конце y.", why:"b-a-l-c-o-n-y"},
+   {q:"полотенца → t _ _ _ _ s", accept:["towels"], model:"towels", hint:"tow… + els", why:"t-o-w-e-l-s"},
+  ]},
+
+ /* ---------- 2 · POSITIVE ---------- */
+ {id:"p1", todo:"Choose the correct beginning.", step:"plus", type:"choice", en:"6. There is or There are?", ru:"Выбери правильное начало предложения",
+  items:[
+   {q:"___ a pool in the hotel.", opts:["There is","There are"], a:0, why:"a pool — один бассейн → There is"},
+   {q:"___ two single beds in my room.", opts:["There is","There are"], a:1, why:"two beds — две кровати → There are"},
+   {q:"___ ten floors in this hotel.", opts:["There is","There are"], a:1, why:"ten floors — много этажей → There are"},
+   {q:"___ a bar next to the gym.", opts:["There is","There are"], a:0, why:"a bar — один бар → There is"},
+   {q:"___ free Wi-Fi in the rooms.", opts:["There is","There are"], a:0, why:"Wi-Fi нельзя посчитать (один вайфай, два вайфая) → There is, без a"},
+   {q:"___ white towels in the bathroom.", opts:["There is","There are"], a:1, why:"towels — на конце s, их несколько → There are"},
+  ]},
+ {id:"p2", todo:"Tap the words in order.", step:"plus", type:"order", en:"7. Make sentences", ru:"Собери предложения: нажимай на слова по порядку",
+  items:[
+   {words:["There","is","a","balcony","in","my","room."], accept:["there is a balcony in my room"], model:"There is a balcony in my room.", why:"There is + что + где"},
+   {words:["There","are","three","towels","in","the","bathroom."], accept:["there are three towels in the bathroom"], model:"There are three towels in the bathroom.", why:"There are + сколько + что + где"},
+   {words:["There","is","a","golf","course","near","the","hotel."], accept:["there is a golf course near the hotel"], model:"There is a golf course near the hotel.", why:"There is + что (a golf course) + где (near the hotel)"},
+  ]},
+
+ /* ---------- 3 · NEGATIVE ---------- */
+ {id:"n1", todo:"What is in the hotel? Complete the sentences. 0 and ✗ = no.", step:"minus", type:"choice", en:"8. Look at Hotel Sun", ru:"Посмотри, что есть в отеле, и закончи предложения. 0 и ✗ = нет", board:SUN,
+  items:[
+   {q:"___ a gym.", opts:["There is","There isn't","There aren't"], a:1, why:"0 спортзалов, после пропуска a gym (один) → There isn't a…"},
+   {q:"___ any balconies.", opts:["There are","There isn't","There aren't"], a:2, why:"0 балконов, balconies — много → There aren't any…"},
+   {q:"___ two lifts.", opts:["There are","There is","There aren't"], a:0, why:"Лифта два, они есть → There are"},
+   {q:"___ a golf course.", opts:["There aren't","There isn't","There is"], a:1, why:"Поля для гольфа нет, a golf course — одно → There isn't"},
+   {q:"___ any towels.", opts:["There isn't","There are","There aren't"], a:2, why:"Полотенец нет, towels — много → There aren't any…"},
+   {q:"___ free Wi-Fi.", opts:["There isn't","There aren't","There is"], a:0, why:"Вайфая нет. Wi-Fi не считаем → There isn't"},
+   {q:"___ a pool.", opts:["There isn't","There is","There are"], a:1, why:"Бассейн есть, он один → There is"},
+  ]},
+
+ /* ---------- 4 · QUESTIONS ---------- */
+ {id:"q1", todo:"Choose the beginning of the question.", step:"quest", type:"choice", en:"9. Is there or Are there?", ru:"Выбери начало вопроса",
+  items:[
+   {q:"___ a lift in the hotel?", opts:["Is there","Are there"], a:0, why:"a lift — один → Is there a…?"},
+   {q:"___ any towels in the bathroom?", opts:["Is there","Are there"], a:1, why:"towels — много → Are there any…?"},
+   {q:"___ free Wi-Fi in the room?", opts:["Is there","Are there"], a:0, why:"Wi-Fi не считаем → Is there…?"},
+   {q:"___ two beds in the room?", opts:["Is there","Are there"], a:1, why:"two beds → Are there…?"},
+  ]},
+ {id:"q2", todo:"Choose the correct short answer.", step:"quest", type:"choice", en:"10. Look at Hotel Pine and answer", ru:"Посмотри, что есть в отеле, и выбери короткий ответ", board:PINE,
+  items:[
+   {q:"Is there a pool?", opts:["Yes, there is.","No, there isn't.","No, there aren't."], a:1, why:"0 бассейнов. Вопрос с Is → ответ с isn't"},
+   {q:"Is there a gym?", opts:["Yes, there is.","Yes, it is.","Yes, there are."], a:0, why:"Спортзал есть. Is there…? → Yes, there is. (не it is)"},
+   {q:"Are there any balconies?", opts:["Yes, there is.","No, there aren't.","Yes, there are."], a:2, why:"20 балконов. Are there…? → Yes, there are."},
+   {q:"Are there any bars?", opts:["No, there aren't.","No, there isn't.","Yes, there are."], a:0, why:"0 баров. Are there…? → No, there aren't."},
+   {q:"Is there free Wi-Fi?", opts:["Yes, there are.","No, there isn't.","Yes, there is."], a:2, why:"Вайфай есть. Is there…? → Yes, there is."},
+  ]},
+ {id:"q3", todo:"Tap the words in order.", step:"quest", type:"order", en:"11. Make questions", ru:"Собери вопросы: нажимай на слова по порядку",
+  items:[
+   {words:["Is","there","a","gym","in","the","hotel?"], accept:["is there a gym in the hotel"], model:"Is there a gym in the hotel?", why:"В вопросе is стоит первым: Is + there + a…?"},
+   {words:["Are","there","any","towels","in","the","bathroom?"], accept:["are there any towels in the bathroom"], model:"Are there any towels in the bathroom?", why:"Are + there + any + много предметов?"},
+   {words:["Is","there","free","Wi-Fi","in","my","room?"], accept:["is there free wi-fi in my room"], model:"Is there free Wi-Fi in my room?", why:"Is + there + free Wi-Fi + где?"},
+  ]},
+
+ /* ---------- 5 · MIXED ---------- */
+ {id:"m1", todo:"Write the words from the list. Use each word once.", step:"mix", type:"text", en:"12. A phone call to a hotel", ru:"Звонок в отель. Впиши слова из списка, каждое один раз",
+  bank:["are","Are there","balcony","free","is","Is there","isn't","lift"],
+  parts:[
+   {who:"r"},"Good morning! Hotel Riverside.",{br:1},
+   {who:"g"},"Good morning! I'd like to stay at your hotel for a week. ",{accept:["is there"]}," a pool?",{br:1},
+   {who:"r"},"Yes, there ",{accept:["is"]},". It's very big!",{br:1},
+   {who:"g"},"Great! ",{accept:["are there"]}," any towels at the pool?",{br:1},
+   {who:"r"},"Yes, there ",{accept:["are"]},". The towels are clean and white.",{br:1},
+   {who:"g"},"And is there a gym?",{br:1},
+   {who:"r"},"No, there ",{accept:["isn't"]},". I'm sorry.",{br:1},
+   {who:"g"},"That's OK. I'd like a room on floor eight. Is there a ",{accept:["lift"]},"?",{br:1},
+   {who:"r"},"Of course! And there is a ",{accept:["balcony"]}," in the room. You can sit outside and look at the sea.",{br:1},
+   {who:"g"},"Fantastic! Do I pay for breakfast?",{br:1},
+   {who:"r"},"No, you don't. Breakfast is ",{accept:["free"]},".",
+  ]},
+ {id:"m2", todo:"There is one mistake in each sentence. Write the correct sentence.", step:"mix", type:"type", en:"13. Correct the mistake", ru:"В каждом предложении одна ошибка. Напиши предложение правильно",
+  items:[
+   {q:"✗ There is two lifts in the hotel.", accept:["there are two lifts in the hotel"], model:"There are two lifts in the hotel.", hint:"Лифтов два. is или are?", why:"two lifts → There are"},
+   {q:"✗ There are a bar next to the pool.", accept:["there is a bar next to the pool"], model:"There is a bar next to the pool.", hint:"a bar — один бар.", why:"a bar → There is"},
+   {q:"✗ There aren't a gym in the hotel.", accept:["there isn't a gym in the hotel","there is no gym in the hotel","there aren't any gyms in the hotel"], model:"There isn't a gym in the hotel.", hint:"a gym — один. isn't или aren't?", why:"a gym → There isn't"},
+   {q:"✗ Is there any towels in the room?", accept:["are there any towels in the room","are there towels in the room"], model:"Are there any towels in the room?", hint:"towels — много. С какого слова начать вопрос?", why:"towels → Are there"},
+   {q:"✗ In my room is a balcony.", accept:["there is a balcony in my room","in my room there is a balcony"], model:"There is a balcony in my room.", hint:"Начни с There is…, а место поставь в конец.", why:"По-русски начинаем с места («В номере есть…»), по-английски — с There is."},
+  ]},
+ {id:"m3", todo:"Write the sentences in English.", step:"mix", type:"translate", en:"14. Translate into English", ru:"Переведи на английский",
+  items:[
+   {ru:"В отеле есть бассейн.", accept:["there is a pool in the hotel","there is a pool at the hotel","there is a swimming pool in the hotel","there is a swimming pool at the hotel","in the hotel there is a pool","at the hotel there is a pool"], model:"There is a pool in the hotel.", why:"один бассейн → There is a…"},
+   {ru:"В ванной есть два полотенца.", accept:["there are two towels in the bathroom","in the bathroom there are two towels","there are 2 towels in the bathroom"], model:"There are two towels in the bathroom.", why:"два → There are"},
+   {ru:"В отеле нет спортзала.", accept:["there isn't a gym in the hotel","there isn't a gym at the hotel","there is no gym in the hotel","there is no gym at the hotel","there isn't any gym in the hotel","there isn't a fitness centre in the hotel","there isn't a fitness centre at the hotel","there is no fitness centre in the hotel","there isn't a fitness center in the hotel","in the hotel there isn't a gym"], model:"There isn't a gym in the hotel.", why:"нет одного предмета → There isn't a…"},
+   {ru:"В номере есть балкон?", accept:["is there a balcony in the room","is there a balcony in my room","is there a balcony in our room"], model:"Is there a balcony in the room?", why:"Вопрос начинается с Is: Is there a…?"},
+   {ru:"В отеле есть лифты?", accept:["are there any lifts in the hotel","are there lifts in the hotel","are there any lifts at the hotel","are there lifts at the hotel","are there any elevators in the hotel","are there elevators in the hotel"], model:"Are there any lifts in the hotel?", why:"лифты — много → Are there any…?"},
+  ]},
+
+ /* ---------- 6 · YOUR TURN ---------- */
+ {id:"w1", todo:"Your teacher will read these answers.", step:"write", type:"write", en:"15. Write about hotels", ru:"Эти ответы не проверяются автоматически, их прочитает учитель",
+  items:[
+   {q:"My dream hotel. Write 5 sentences: What is there? What isn't there?", ru:"Отель моей мечты. Напиши 5 предложений: что там есть и чего нет.", help:"There is a… · There are two… · There isn't a… · There aren't any…", min:25},
+   {q:"You are a guest. Write 3 questions to the receptionist.", ru:"Ты гость отеля. Напиши 3 вопроса администратору.", help:"Is there a…? · Is there free…? · Are there any…?", min:12},
+   {q:"Hotel Sun or Hotel Pine? Which hotel do you prefer? Why?", ru:"Какой отель тебе нравится больше и почему? Посмотри на два отеля выше.", help:"I prefer Hotel … because there is… / because there are…", min:10},
+  ]},
+];
+
+/* the hotel machine: singular, plural, countable? */
+const MACH = [
+ {ic:"pool", s:"pool", p:"pools", c:true},{ic:"lift", s:"lift", p:"lifts", c:true},{ic:"towels", s:"towel", p:"towels", c:true},
+ {ic:"balcony", s:"balcony", p:"balconies", c:true},{ic:"bar", s:"bar", p:"bars", c:true},{ic:"wifi", s:"free Wi-Fi", p:"", c:false},
+];
+
+/* ===================== STATE ===================== */
+let mem = {};
+try{ const s = localStorage.getItem(KEY); if(s) mem = JSON.parse(s)||{}; }catch(e){}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(mem)); }catch(e){} }
+mem.items = mem.items||{}; mem.known = mem.known||{}; mem.write = mem.write||{};
+const nameEl = document.getElementById("sname");
+if(mem.name) nameEl.value = mem.name;
+nameEl.addEventListener("input", e=>{ mem.name=e.target.value; save(); });
+
+/* ===================== HELPERS ===================== */
+const $ = (s,el=document)=>el.querySelector(s);
+function esc(s){ return String(s).replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+function norm(s){
+  let t = String(s).toLowerCase().replace(/[‘’`´]/g,"'").replace(/[“”]/g,'"').replace(/[–—]/g," ").replace(/…/g," ").replace(/\bwi[- ]?fi\b/g,"wifi");
+  t = t.replace(/\bwon't\b/g,"will not").replace(/\bcan't\b/g,"cannot").replace(/\bshan't\b/g,"shall not").replace(/n't\b/g," not").replace(/'ll\b/g," will")
+       .replace(/\bi'm\b/g,"i am").replace(/'re\b/g," are").replace(/\b(he|she|it|that|there|what|who)'s\b/g,"$1 is").replace(/'ve\b/g," have").replace(/'d\b/g," would");
+  return t.replace(/[.,!?;:"\/]/g," ").replace(/\s+/g," ").trim();
+}
+const matches = (a, acc)=> acc.some(x=>norm(x)===norm(a));
+let voice=null;
+function pickVoice(){ if(!("speechSynthesis" in window)) return; const v=speechSynthesis.getVoices(); voice = v.find(x=>/en-GB/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null; }
+if("speechSynthesis" in window){ pickVoice(); speechSynthesis.onvoiceschanged=pickVoice; }
+function say(t){ if(!("speechSynthesis" in window)) return; try{ speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(String(t).replace(/_+/g," ").replace(/\((sb|sth)\)/g,"").replace(/[“”]/g,"")); u.lang="en-GB"; if(voice) u.voice=voice; u.rate=.88; speechSynthesis.speak(u);}catch(e){} }
+const sayBtn = t=>`<button class="say" type="button" aria-label="Listen" data-say="${esc(t)}">🔊</button>`;
+const PRAISE=["Correct! · Верно!","Well done! · Отлично!","Great! · Супер!","Perfect! · Идеально!","Yes! · Да!"];
+const OOPS=["Not quite. · Не совсем.","Almost! · Почти!"];
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+function shuffle(a, seed){ let h=0; for(const c of String(seed)) h=(h*31+c.charCodeAt(0))>>>0; a=a.slice(); for(let i=a.length-1;i>0;i--){ h=(h*1103515245+12345)>>>0; const j=h%(i+1); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+
+/* ===================== SCORING ===================== */
+const ik=(ex,i)=>ex.id+"-"+i;
+function exItems(ex){ return ex.type==="match"? ex.pairs : ex.type==="text"? ex.parts.filter(p=>p&&p.accept) : ex.items; }
+const scored = ex=>ex.type!=="write";
+const exTotal = ex=>scored(ex)? exItems(ex).length : 0;
+function exScore(ex){ let s=0,d=0; if(!scored(ex)) return {s,d}; exItems(ex).forEach((_,i)=>{ const st=mem.items[ik(ex,i)]; if(st&&st.done){ d++; s+=st.pts||0; } }); return {s,d}; }
+function totals(){ let s=0,t=0,d=0; EX.forEach(ex=>{ const r=exScore(ex); s+=r.s; d+=r.d; t+=exTotal(ex); }); return {s,t,d}; }
+const fmt=n=>Number.isInteger(n)?String(n):n.toFixed(1);
+const knownCount=()=>Object.values(mem.known).filter(Boolean).length;
+function refresh(){
+  const {s,t,d}=totals();
+  $("#fill").style.width=(t?d/t*100:0)+"%";
+  $("#ptext").textContent=`Done ${d}/${t} · Score ${fmt(s)}`;
+  EX.forEach(ex=>{ const b=document.getElementById("sc-"+ex.id); if(b){ const r=exScore(ex); b.textContent=`${fmt(r.s)} / ${exTotal(ex)}`; } });
+  TABS.forEach(tb=>{ const el=document.getElementById("tsc-"+tb.id); if(!el) return;
+    if(tb.id==="cards"){ const k=knownCount(); el.textContent = k? `${k}/${DECK.length}`:""; return; }
+    const exs=EX.filter(e=>e.step===tb.id && scored(e)); if(!exs.length) return; let s=0,t=0,d=0; exs.forEach(e=>{const r=exScore(e); s+=r.s; d+=r.d; t+=exTotal(e);}); el.textContent = (d===t&&t)? `✓ ${fmt(s)}/${t}`:""; });
+}
+
+/* ===================== RULES AND INTROS ===================== */
+const L = (t,ru)=>`<span class="ex-line">${sayBtn(t)}<b>${esc(t).replace(/^(There isn't|There aren't|There is|There are|Is there|Are there|Yes, there is|Yes, there are|No, there isn't|No, there aren't)/,'<span class="k">$1</span>')}</b> <span class="ru">${ru}</span></span>`;
+const pic = w=> w.ic? IC[w.ic] : `<span class="emj">${w.em}</span>`;
+const board = b=>`<div class="board"><div class="bname">${b.name}</div><div class="brow">${b.rows.map(r=>`<div class="bcell ${/^(0|✗)$/.test(r[2])?"no":""}">${IC[r[0]]}<span class="bl">${r[1]}</span><span class="bn">${r[2]}</span></div>`).join("")}</div></div>`;
+const INTRO = {
+ words:()=>`
+  <div class="card"><span class="tag">Hello, Margo! · Привет, Марго!</span><h2>Hotel words <span class="rub">Слова из урока</span></h2>
+   <p>Listen 🔊, read the translation and the example.<span class="rub">Послушай слово, повтори вслух, прочитай перевод и пример.</span></p>
+   ${WORDS.map(w=>w.g?`<h3 class="grp">${w.g}</h3>`:`<div class="word"><div class="em">${pic(w)}</div><div class="wd"><div><span class="w">${esc(w.w)}</span> <span class="pos">${w.ipa}</span></div><div class="r">${esc(w.ru)}</div><div class="e">${esc(w.e)}</div></div>${sayBtn(w.w.replace(/ [=\/] /g,", ")+". "+w.e)}</div>`).join("")}
+  </div>
+  <div class="careful"><span class="tag">Careful with these · Будь внимательна</span><h2>Traps <span class="rub">Ловушки</span></h2><ul>
+   <li><span class="v">stay at a hotel</span>, а не <span class="x">live at a hotel</span>. В отеле мы останавливаемся: stay.</li>
+   <li><span class="v">on the fourth floor</span> = на четвёртом этаже. Предлог <b>on</b>.</li>
+   <li><b>free Wi-Fi</b>, <b>free breakfast</b>: здесь <b>a</b> не нужно.</li>
+   <li><b>room</b> = комната и номер в отеле. <b>number</b> = только цифра. <span class="v">My room is big.</span> <span class="x">My number is big.</span></li>
+   <li><b>partner</b> = чаще всего муж, жена, парень или девушка, а не деловой партнёр.</li>
+   <li>balcon<b>y</b> → balcon<b>ies</b>: один балкон → много балконов.</li>
+  </ul></div>`,
+ vocab:`<div class="card"><span class="tag">Part 1 · Часть 1</span><h2>Word practice <span class="rub">Тренируем слова</span></h2><p>In choice questions, your first answer counts.<span class="rub">В заданиях с выбором считается первый ответ. После ответа появится подсказка 💡.</span></p></div>`,
+ rule:()=>`
+  <div class="card"><span class="tag">Rule · Правило</span><h2>There is / There are <span class="rub">Как сказать, что где-то что-то есть</span></h2>
+   <p>We use <b>there is / there are</b> to say what is in a place.<span class="rub">Говорим <b>there is / there are</b>, когда рассказываем, что есть (или чего нет) в каком-то месте: в отеле, в номере, в городе.</span></p>
+   <div class="cmp"><div><small>По-русски сначала место</small><b>В номере</b> есть балкон.</div><div><small>По-английски сначала There is</small><b class="k">There is</b> a balcony <b>in the room</b>.</div></div>
+   <div class="note">Слово <b>there</b> здесь не переводим. <b>There is a pool</b> = «есть бассейн», а не «там есть бассейн».</div>
+  </div>
+  <div class="card"><h2>One or many? <span class="rub">Один или много?</span></h2>
+   <div class="scroll"><table class="form"><thead><tr><th></th><th>1 · один</th><th>2, 3, 10… · много</th></tr></thead><tbody>
+    <tr><td>+ есть</td><td><span class="k">There is</span> a pool.</td><td><span class="k">There are</span> two pools.</td></tr>
+    <tr><td>− нет</td><td><span class="k">There isn't</span> a pool.</td><td><span class="k">There aren't</span> any pools.</td></tr>
+    <tr><td>? есть ли</td><td><span class="k">Is there</span> a pool?</td><td><span class="k">Are there</span> any pools?</td></tr>
+    <tr><td>Да</td><td>Yes, <span class="k">there is</span>.</td><td>Yes, <span class="k">there are</span>.</td></tr>
+    <tr><td>Нет</td><td>No, <span class="k">there isn't</span>.</td><td>No, <span class="k">there aren't</span>.</td></tr>
+   </tbody></table></div>
+   <ul class="tips"><li><b>There's</b> = There is. <b>isn't</b> = is not. <b>aren't</b> = are not.</li>
+   <li><b>any</b> ставим перед словом во множественном числе, когда говорим «нет» или спрашиваем: There aren't <b>any</b> towels. Are there <b>any</b> towels?</li>
+   <li><b>Wi-Fi</b> и <b>breakfast</b> здесь не считаем, поэтому всегда <b>is</b>: There <b>is</b> free Wi-Fi.</li></ul>
+  </div>
+  <div class="machine"><span class="tag">Hotel machine · Отель-конструктор</span>
+   <div>Choose a thing and a number. Read the sentences.<span class="rub">Выбери предмет и количество. Смотри, как меняются предложения.</span></div>
+   <div class="sit" id="msit"></div><div class="sit" id="mnum"></div><div class="screen" id="mscr" aria-live="polite"></div></div>
+  <div class="card"><h2>Common mistakes <span class="rub">Частые ошибки</span></h2>
+   <div class="pair"><span class="x">In the hotel is a pool.</span><span class="v">There is a pool in the hotel.</span><span class="ru">Начинаем с There is, место в конце.</span></div>
+   <div class="pair"><span class="x">There is two beds.</span><span class="v">There are two beds.</span><span class="ru">Две кровати → are.</span></div>
+   <div class="pair"><span class="x">There is pool.</span><span class="v">There is a pool.</span><span class="ru">Один предмет → не забудь a.</span></div>
+   <div class="pair"><span class="x">There is a gym? – Yes, it is.</span><span class="v">Is there a gym? – Yes, there is.</span><span class="ru">В вопросе Is впереди, в ответе there.</span></div>
+  </div>`,
+ plus:()=>`<div class="card"><span class="tag">Part 2 · Часть 2</span><h2>There is / There are <span class="rub">Есть</span></h2>
+   <p>One → <b class="k">is</b>. Two, three, many → <b class="k">are</b>.<span class="rub">Один предмет → is. Два и больше → are. Подсказка: ищи a или s на конце слова.</span></p>
+   ${L("There is a lift in the hotel.","В отеле есть лифт.")}${L("There are two lifts in the hotel.","В отеле есть два лифта.")}${L("There is free Wi-Fi in the bar.","В баре есть бесплатный вайфай.")}</div>`,
+ minus:()=>`<div class="card"><span class="tag">Part 3 · Часть 3</span><h2>There isn't / There aren't <span class="rub">Нет</span></h2>
+   <p>One → <b class="k">isn't a</b>. Many → <b class="k">aren't any</b>.<span class="rub">Нет одного предмета → isn't a. Нет предметов (много) → aren't any.</span></p>
+   ${L("There isn't a pool in the hotel.","В отеле нет бассейна.")}${L("There aren't any towels in the bathroom.","В ванной нет полотенец.")}${L("There isn't free Wi-Fi in the room.","В номере нет бесплатного вайфая.")}</div>`,
+ quest:()=>`<div class="card"><span class="tag">Part 4 · Часть 4</span><h2>Is there…? Are there…? <span class="rub">Есть ли…?</span></h2>
+   <p><b>There is</b> → <b class="k">Is there</b>? <b>There are</b> → <b class="k">Are there</b>?<span class="rub">Чтобы задать вопрос, меняем слова местами: is или are выходит вперёд.</span></p>
+   ${L("Is there a bar in the hotel?","В отеле есть бар?")}${L("Yes, there is.","Да, есть.")}${L("No, there isn't.","Нет.")}${L("Are there any single beds?","Есть односпальные кровати?")}${L("Yes, there are.","Да, есть.")}${L("No, there aren't.","Нет.")}</div>`,
+ mix:`<div class="card"><span class="tag">Part 5 · Часть 5</span><h2>All together <span class="rub">Всё вместе</span></h2><p>Here you write the answers. You have two tries in exercises 12 and 13.<span class="rub">Здесь ответы нужно писать. В заданиях 12 и 13 есть две попытки, после первой ошибки будет подсказка.</span></p></div>`,
+ write:()=>`<div class="card"><span class="tag">Part 6 · Часть 6</span><h2>Your turn ✍️ <span class="rub">Твоя очередь</span></h2><p>Look at the two hotels. Then write.<span class="rub">Посмотри на два отеля, потом напиши ответы ниже. Не бойся ошибок!</span></p>${board(SUN)}${board(PINE)}</div>`,
+};
+
+/* ===================== FLASHCARDS ===================== */
+let fc = {order: DECK.map((_,i)=>i), pos:0, dir:"en", onlyL:false};
+const fcList = ()=> fc.onlyL ? fc.order.filter(i=>!mem.known[i]) : fc.order;
+function cardsHTML(){
+  return `<div class="card"><span class="tag">Flashcards · Карточки</span><h2>Learn the words</h2><p class="ru">Tap the card to flip it. Mark each word.<span class="rub">Нажми на карточку, чтобы перевернуть. Отмечай слова: «знаю» или «ещё учу».</span></p>
+   <div class="fc-wrap">
+    <div class="fc-top">
+     <button class="btn ghost" type="button" id="fcdir">EN → RU</button>
+     <button class="btn ghost" type="button" id="fcshuf">🔀 Shuffle · Перемешать</button>
+     <button class="btn ghost" type="button" id="fconly">Only words I'm learning · Только невыученные</button>
+    </div>
+    <div class="flip" id="flip" role="button" tabindex="0" aria-label="Flashcard, press to flip"><div class="flip-in"><div class="face front" id="ffront"></div><div class="face back" id="fback"></div></div></div>
+    <div class="fc-nav"><button class="btn ghost" type="button" id="fcprev" aria-label="Previous">←</button><span class="fc-count" id="fccount"></span><button class="btn ghost" type="button" id="fcnext" aria-label="Next">→</button></div>
+    <div class="fc-nav"><button class="btn green" type="button" id="fcknow">✓ I know it · Знаю</button><button class="btn gold" type="button" id="fclearn">↺ Still learning · Учу</button></div>
+    <div class="known"><div class="prog" style="padding:0"><div class="track"><div class="fill" id="kfill"></div></div><span id="ktext"></span></div></div>
+   </div></div>`;
+}
+function drawCard(){
+  const list=fcList(), F=$("#ffront"), B=$("#fback");
+  $("#flip").classList.remove("flipped");
+  const k=knownCount(); $("#kfill").style.width=(k/DECK.length*100)+"%"; $("#ktext").textContent=`Known · Знаю: ${k}/${DECK.length}`;
+  if(!list.length){ F.innerHTML=`<div class="big-em">🎉</div><div class="fw">You know them all!</div><div class="fd">Ты знаешь все слова!</div>`; B.innerHTML=""; $("#fccount").textContent="0/0"; return; }
+  if(fc.pos>=list.length) fc.pos=0;
+  const w=DECK[list[fc.pos]], kn = mem.known[list[fc.pos]] ? `<div class="hint">✓ known · знаю</div>` : `<div class="hint">tap to flip · нажми</div>`;
+  if(fc.dir==="en"){
+    F.innerHTML=`${sayBtn(w.w.replace(/ [=\/] /g,", "))}<div class="big-em">${pic(w)}</div><div class="fw">${esc(w.w)}</div><div class="fd" style="color:var(--muted)">${w.ipa}</div>${kn}`;
+    B.innerHTML=`${sayBtn(w.e)}<div class="fw">${esc(w.ru)}</div><div class="fe">${esc(w.e)}</div><div class="hint">tap to flip back</div>`;
+  } else {
+    F.innerHTML=`<div class="big-em">${pic(w)}</div><div class="fw">${esc(w.ru)}</div>${kn}`;
+    B.innerHTML=`${sayBtn(w.w.replace(/ [=\/] /g,", "))}<div class="fw">${esc(w.w)}</div><div class="fe">${esc(w.e)}</div><div class="hint">tap to flip back</div>`;
+  }
+  $("#fccount").textContent=`${fc.pos+1}/${list.length}`;
+}
+function bindCards(){
+  const flip=$("#flip");
+  const toggle=e=>{ if(e && e.target.closest(".say")) return; flip.classList.toggle("flipped"); };
+  flip.addEventListener("click",toggle);
+  flip.addEventListener("keydown",e=>{ if(e.key===" "||e.key==="Enter"){ e.preventDefault(); toggle(); } });
+  $("#fcprev").addEventListener("click",()=>{ const n=fcList().length; if(n){ fc.pos=(fc.pos-1+n)%n; drawCard(); } });
+  $("#fcnext").addEventListener("click",()=>{ const n=fcList().length; if(n){ fc.pos=(fc.pos+1)%n; drawCard(); } });
+  $("#fcshuf").addEventListener("click",()=>{ fc.order=shuffle(fc.order, Date.now()); fc.pos=0; drawCard(); });
+  $("#fcdir").addEventListener("click",e=>{ fc.dir = fc.dir==="en"?"ru":"en"; e.target.textContent = fc.dir==="en"?"EN → RU":"RU → EN"; drawCard(); });
+  $("#fconly").addEventListener("click",e=>{ fc.onlyL=!fc.onlyL; e.target.classList.toggle("on",fc.onlyL); fc.pos=0; drawCard(); });
+  const mark=v=>{ const list=fcList(); if(!list.length) return; mem.known[list[fc.pos]]=v; save(); if(!(fc.onlyL&&v)) fc.pos=(fc.pos+1)%Math.max(1,fcList().length); drawCard(); refresh(); };
+  $("#fcknow").addEventListener("click",()=>mark(true));
+  $("#fclearn").addEventListener("click",()=>mark(false));
+  drawCard();
+}
+
+/* ===================== EXERCISES ===================== */
+function head(ex){ return `<div class="ex-head"><div><h3>${ex.en}</h3><div class="instr">${ex.todo}<span class="rub">${ex.ru}</span></div></div>${scored(ex)?`<span class="ex-score" id="sc-${ex.id}"></span>`:""}</div>${ex.board?board(ex.board):""}${ex.bank&&ex.type!=="text"?`<div class="bank">${ex.bank.map(b=>`<span>${esc(b)}</span>`).join("")}</div>`:""}`; }
+function renderEx(ex){
+  const box=document.getElementById("ex-"+ex.id);
+  if(ex.type==="match") return renderMatch(ex,box);
+  if(ex.type==="text") return renderText(ex,box);
+  box.innerHTML = head(ex) + ex.items.map((_,i)=>`<div class="item" id="it-${ex.id}-${i}"></div>`).join("");
+  ex.items.forEach((_,i)=>renderItem(ex,i));
+}
+function renderItem(ex,i){
+  const it=ex.items[i], k=ik(ex,i), st=mem.items[k]||{}, el=document.getElementById(`it-${ex.id}-${i}`), num=`<span class="qn">${i+1}</span>`;
+  if(ex.type==="choice"){
+    el.innerHTML=`<div class="qrow">${num}<div class="q ${it.ic?"emq":""}">${it.ic?IC[it.ic]:esc(it.q)} ${it.say?sayBtn(it.say):""}</div></div><div class="opts">${it.opts.map((o,j)=>`<button type="button" class="opt" data-j="${j}">${esc(o)}</button>`).join("")}</div><div class="fb"></div>`;
+    const btns=el.querySelectorAll(".opt");
+    const finish=(c,silent)=>{ btns.forEach((b,j)=>{ b.disabled=true; if(j===it.a) b.classList.add("right"); if(j===c&&j!==it.a) b.classList.add("wrong"); });
+      const ok=c===it.a, fb=el.querySelector(".fb"); fb.className="fb show "+(ok?"good":"bad");
+      fb.innerHTML=`<b>${ok?rnd(PRAISE):rnd(OOPS)+" → "+esc(it.opts[it.a])}</b><span class="why">💡 ${esc(it.why)}</span>`;
+      if(ok&&!silent){ if(it.say) say(it.say); else if(it.ic) say(it.opts[it.a]); else if(it.q.includes("___")) say(it.q.replace("___", it.opts[it.a])); else say(it.q+" "+it.opts[it.a]); } };
+    if(st.done) finish(st.choice,true);
+    btns.forEach(b=>b.addEventListener("click",()=>{ if(mem.items[k]&&mem.items[k].done) return; const j=+b.dataset.j;
+      mem.items[k]={done:true,choice:j,pts:j===it.a?1:0,answer:it.opts[j],correct:it.opts[it.a],q:it.ic?`Picture ${i+1} · Картинка ${i+1}`:it.say?`Listening ${i+1} · Аудио ${i+1}`:it.q}; save(); finish(j,false); refresh(); }));
+    return;
+  }
+  if(ex.type==="order") return renderOrder(ex,i,el,num,st);
+  if(ex.type==="write"){
+    const val=mem.write[k]||"";
+    el.innerHTML=`<div class="qrow">${num}<div><div class="q">${esc(it.q)}</div><div class="ru">${esc(it.ru)}</div></div></div><div class="helpline">${esc(it.help)}</div><textarea aria-label="Writing ${i+1}" placeholder="Write here · Пиши здесь…">${esc(val)}</textarea><div class="wc"></div>`;
+    const ta=el.querySelector("textarea"), wc=el.querySelector(".wc");
+    const upd=()=>{ const n=(ta.value.trim().match(/\S+/g)||[]).length; wc.textContent=`${n} words · слов (aim for ${it.min}+ · постарайся ${it.min}+)`; };
+    upd(); ta.addEventListener("input",()=>{ mem.write[k]=ta.value; save(); upd(); });
+    return;
+  }
+  // type / translate
+  const tr = ex.type==="translate";
+  el.innerHTML=`<div class="qrow">${num}<div class="q">${tr?"🇷🇺 ":""}${esc(tr?it.ru:it.q)}</div></div><div class="inrow"><input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Answer ${i+1}"><button class="btn" type="button">Check · Проверить</button></div><div class="fb"></div>`;
+  const inp=el.querySelector("input"), btn=el.querySelector(".inrow .btn"), fb=el.querySelector(".fb");
+  const lock=s=>{ inp.value=s.answer||""; inp.disabled=true; btn.style.display="none"; inp.classList.add(s.pts>0?"ok":"bad");
+    const why = it.why? `<span class="why">💡 ${esc(it.why)}</span>`:"";
+    if(s.self){ fb.className="fb show good"; fb.innerHTML=`<b>Marked as correct · Отмечено как верное ✓</b><span class="why">Model · Образец: ${esc(it.model)}</span>`; }
+    else if(s.pts===1){ fb.className="fb show good"; fb.innerHTML=`<b>${rnd(PRAISE)}</b> ${sayBtn(it.model.replace("…",""))} ${esc(it.model)}${why}`; }
+    else if(s.pts===0.5){ fb.className="fb show good"; fb.innerHTML=`<b>Correct on the 2nd try · Верно со второй попытки</b> ${esc(it.model)}${why}`; }
+    else { fb.className="fb show bad"; fb.innerHTML=`<b>Correct answer · Правильный ответ:</b> ${sayBtn(it.model.replace("…",""))} ${esc(it.model)}${why}`; } };
+  const offerSelf=()=>{ const b=document.createElement("button"); b.type="button"; b.className="btn green"; b.style.marginTop="8px"; b.textContent="My answer is also correct ✓ · Мой ответ тоже верный";
+    b.addEventListener("click",()=>{ const s=mem.items[k]; s.pts=1; s.self=true; save(); lock(s); refresh(); }); fb.appendChild(document.createElement("br")); fb.appendChild(b); };
+  if(st.done){ lock(st); if(tr&&st.pts===0&&!st.self) offerSelf(); return; }
+  if(st.tries===1){ inp.value=st.last||""; fb.className="fb show hint"; fb.innerHTML=`<b>${rnd(OOPS)}</b> ${esc(it.hint||"")} <span class="why">Try again · Попробуй ещё раз.</span>`; }
+  const check=()=>{
+    const v=inp.value.trim(); if(!v){ inp.focus(); return; }
+    const cur=mem.items[k]||{tries:0}, q = tr? it.ru : it.q;
+    let note="";
+    if(matches(v,it.accept)){
+      if(/\?\s*$/.test(it.model) && !/\?\s*$/.test(v) && tr) note=`<span class="why">Don't forget “?” · Не забудь знак вопроса.</span>`;
+      mem.items[k]={done:true,pts:(cur.tries&&!tr)?0.5:1,answer:v,correct:it.model,q}; save(); lock(mem.items[k]); if(note) fb.innerHTML+=note; say(it.model.replace("…","")); refresh(); return; }
+    if(tr){ mem.items[k]={done:true,pts:0,answer:v,correct:it.model,q}; save(); lock(mem.items[k]); offerSelf(); refresh(); return; }
+    if(!cur.tries){ mem.items[k]={tries:1,last:v}; save(); inp.classList.add("bad"); setTimeout(()=>inp.classList.remove("bad"),700); fb.className="fb show hint"; fb.innerHTML=`<b>${rnd(OOPS)}</b> ${esc(it.hint||"")} <span class="why">Try again · Попробуй ещё раз.</span>`; }
+    else { mem.items[k]={done:true,pts:0,answer:v,correct:it.model,q}; save(); lock(mem.items[k]); refresh(); }
+  };
+  btn.addEventListener("click",check); inp.addEventListener("keydown",e=>{ if(e.key==="Enter") check(); });
+}
+function renderOrder(ex,i,el,num,st){
+  const it=ex.items[i], k=ik(ex,i);
+  el.innerHTML=`<div class="qrow">${num}<div class="q ru">Tap the words in order · Нажимай на слова по порядку</div></div><div class="built"></div><div class="tiles"></div><div class="inrow"><button class="btn ghost" type="button" data-r>↺ Clear · Сбросить</button><button class="btn" type="button" data-c>Check · Проверить</button></div><div class="fb"></div>`;
+  const built=el.querySelector(".built"), tiles=el.querySelector(".tiles"), fb=el.querySelector(".fb");
+  let order=shuffle(it.words, ex.id+i); if(order.join(" ")===it.words.join(" ")) order=[order[1],order[0],...order.slice(2)];
+  let picked=[];
+  const draw=()=>{ tiles.innerHTML=order.map((w,j)=>`<button class="tile ${picked.includes(j)?"used":""}" type="button" data-j="${j}" ${picked.includes(j)?"disabled":""}>${esc(w)}</button>`).join("");
+    built.innerHTML=picked.map((j,n)=>`<button class="tile" type="button" data-n="${n}">${esc(order[j])}</button>`).join(""); };
+  const lock=s=>{ tiles.innerHTML=""; built.innerHTML=`<span style="padding:6px 8px;font-weight:800">${esc(s.answer)}</span>`; el.querySelector("[data-r]").style.display="none"; el.querySelector("[data-c]").style.display="none";
+    fb.className="fb show "+(s.pts>0?"good":"bad"); fb.innerHTML=(s.pts>0?`<b>${s.pts===1?rnd(PRAISE):"Correct on the 2nd try · Верно со второй попытки"}</b> `:`<b>Correct answer · Правильный ответ:</b> `)+`${sayBtn(it.model)} ${esc(it.model)}<span class="why">💡 ${esc(it.why)}</span>`; };
+  if(st.done){ lock(st); return; }
+  draw();
+  tiles.addEventListener("click",e=>{ const b=e.target.closest(".tile"); if(!b) return; picked.push(+b.dataset.j); draw(); });
+  built.addEventListener("click",e=>{ const b=e.target.closest(".tile"); if(!b) return; picked.splice(+b.dataset.n,1); draw(); });
+  el.querySelector("[data-r]").addEventListener("click",()=>{ picked=[]; draw(); });
+  el.querySelector("[data-c]").addEventListener("click",()=>{
+    if(picked.length<order.length){ fb.className="fb show hint"; fb.textContent="Use all the words · Используй все слова."; return; }
+    const v=picked.map(j=>order[j]).join(" "), cur=mem.items[k]||{tries:0}, q=it.words.join(" / ");
+    if(matches(v,it.accept)){ mem.items[k]={done:true,pts:cur.tries?0.5:1,answer:v,correct:it.model,q}; save(); lock(mem.items[k]); say(it.model); refresh(); return; }
+    if(!cur.tries){ mem.items[k]={tries:1}; save(); fb.className="fb show hint"; fb.innerHTML=`<b>${rnd(OOPS)}</b> 💡 ${esc(it.why)} <span class="why">Try again · Попробуй ещё раз.</span>`; picked=[]; draw(); }
+    else { mem.items[k]={done:true,pts:0,answer:v,correct:it.model,q}; save(); lock(mem.items[k]); refresh(); }
+  });
+}
+function renderMatch(ex,box){
+  const L=ex.pairs.map((p,i)=>i), R=shuffle(ex.pairs.map((p,i)=>i), ex.id);
+  box.innerHTML = head(ex) + `<div class="match"><div class="mcol" id="ml-${ex.id}"></div><div class="mcol" id="mr-${ex.id}"></div></div><div class="fb" id="mfb-${ex.id}"></div>`;
+  let sel=null;
+  const draw=()=>{
+    $(`#ml-${ex.id}`).innerHTML = L.map(i=>{ const st=mem.items[ik(ex,i)]||{}; return `<button type="button" class="mbtn ${st.done?"done":""} ${sel===i?"sel":""}" data-l="${i}" ${st.done?"disabled":""}>${esc(ex.pairs[i][0])}${st.done&&st.pts===0?" ✗":""}</button>`; }).join("");
+    $(`#mr-${ex.id}`).innerHTML = R.map(i=>{ const st=mem.items[ik(ex,i)]||{}; return `<button type="button" class="mbtn ${st.done?"done":""}" data-r="${i}" ${st.done?"disabled":""}>${esc(ex.pairs[i][1])}</button>`; }).join("");
+    if(ex.pairs.every((_,i)=>(mem.items[ik(ex,i)]||{}).done)){ const r=exScore(ex), fb=$(`#mfb-${ex.id}`); fb.className="fb show good"; fb.innerHTML=`<b>All matched! · Всё совпало!</b> ${fmt(r.s)}/${exTotal(ex)}. ✗ = wrong the first time · ошибка с первой попытки.`; }
+  };
+  box.addEventListener("click",e=>{
+    const l=e.target.closest("[data-l]"), r=e.target.closest("[data-r]");
+    if(l){ sel=+l.dataset.l; draw(); say(ex.pairs[sel][0]); return; }
+    if(r && sel!==null){
+      const ri=+r.dataset.r, k=ik(ex,sel), st=mem.items[k]||{};
+      if(ri===sel){ mem.items[k]={done:true,pts:st.missed?0:1,answer:st.missed||ex.pairs[sel][1],correct:ex.pairs[sel][1],q:ex.pairs[sel][0]}; sel=null; save(); draw(); refresh(); }
+      else { if(!st.missed){ mem.items[k]={missed:ex.pairs[ri][1]}; save(); } r.classList.add("miss"); const fb=$(`#mfb-${ex.id}`); fb.className="fb show hint"; fb.innerHTML=`<b>${rnd(OOPS)}</b>`; setTimeout(()=>r.classList.remove("miss"),600); }
+    } else if(r){ const fb=$(`#mfb-${ex.id}`); fb.className="fb show hint"; fb.textContent="First tap on the left · Сначала нажми слева."; }
+  });
+  draw();
+}
+function renderText(ex,box){
+  let g=0, html=head(ex)+(ex.bank?`<div class="bank">${ex.bank.map(w=>`<span>${esc(w)}</span>`).join("")}</div>`:"")+`<div class="gaptext">`;
+  ex.parts.forEach(p=>{ if(typeof p==="string") html+=esc(p); else if(p.br) html+="<br>"; else if(p.who) html+=`<span class="who ${p.who}">${p.who==="g"?"Guest":"Receptionist"}</span>`; else { html+=`<span class="gnum">${g+1}</span><input class="gap" data-g="${g}" aria-label="Gap ${g+1}" autocomplete="off" autocapitalize="off" spellcheck="false">${p.base?` <span class="gh">(${esc(p.base)})</span>`:""}`; g++; } });
+  html+=`</div><div class="inrow"><button class="btn" type="button" data-tc>Check · Проверить</button></div><div class="fb"></div>`;
+  box.innerHTML=html;
+  const gaps=exItems(ex), inputs=box.querySelectorAll(".gap"), fb=box.querySelector(".fb");
+  const paint=()=>{ let all=true; inputs.forEach((inp,i)=>{ const st=mem.items[ik(ex,i)]||{};
+      if(st.done){ inp.value=st.pts>0?st.answer:gaps[i].accept[0]; inp.disabled=true; inp.classList.add(st.pts>0?"ok":"bad"); }
+      else { all=false; if(st.last!=null&&!inp.value) inp.value=st.last; } });
+    if(all){ box.querySelector("[data-tc]").style.display="none"; fb.className="fb show good"; fb.innerHTML="<b>Done! · Готово!</b> Red gaps show the correct answer. · В красных пропусках — правильный ответ."; } };
+  paint();
+  box.querySelector("[data-tc]").addEventListener("click",()=>{
+    let wrong=0, empty=0;
+    inputs.forEach((inp,i)=>{ const k=ik(ex,i), st=mem.items[k]||{tries:0}; if(st.done) return; const v=inp.value.trim(); if(!v){ empty++; return; }
+      const q=`Phone call, gap ${i+1} · Пропуск ${i+1}`+(gaps[i].base?` (${gaps[i].base})`:"");
+      if(matches(v,gaps[i].accept)) mem.items[k]={done:true,pts:st.tries?0.5:1,answer:v,correct:gaps[i].accept[0],q};
+      else if(!st.tries){ mem.items[k]={tries:1,last:v}; wrong++; inp.classList.add("bad"); }
+      else mem.items[k]={done:true,pts:0,answer:v,correct:gaps[i].accept[0],q}; });
+    save(); paint(); refresh();
+    if(empty&&!wrong){ fb.className="fb show hint"; fb.textContent="Fill in all the gaps · Заполни все пропуски."; }
+    else if(wrong){ fb.className="fb show hint"; fb.innerHTML=`<b>${wrong} gap(s) to fix · Исправь пропуски, отмеченные красным.</b> Read the sentence again and look at the word list. · Перечитай предложение и посмотри на список слов.`; }
+  });
+}
+
+/* ===================== BUILD ===================== */
+function build(){
+  $("#tabs").innerHTML = TABS.map(t=>`<button class="tab" type="button" id="tab-${t.id}" data-tab="${t.id}">${t.en}<span class="ru"> · ${t.ru}</span><span class="sc" id="tsc-${t.id}"></span></button>`).join("");
+  $("#main").innerHTML = TABS.map(t=>`<section class="panel" id="p-${t.id}" aria-labelledby="tab-${t.id}"></section>`).join("");
+  TABS.forEach((t,n)=>{
+    if(t.id==="results") return;
+    const p=$("#p-"+t.id); let h="";
+    if(t.id==="cards") h=cardsHTML();
+    else h = typeof INTRO[t.id]==="function" ? INTRO[t.id]() : (INTRO[t.id]||"");
+    EX.filter(e=>e.step===t.id).forEach(e=>h+=`<div class="ex" id="ex-${e.id}"></div>`);
+    h+=`<div class="next"><button class="btn gold" type="button" data-go="${TABS[n+1].id}">Next · Дальше →</button></div>`;
+    p.innerHTML=h;
+  });
+  EX.forEach(renderEx); bindCards(); initMachine();
+  document.querySelectorAll(".gl").forEach(b=>b.addEventListener("click",()=>b.classList.toggle("open")));
+}
+function initMachine(){
+  const sit=$("#msit"), num=$("#mnum"), scr=$("#mscr"); let cur=0, n=1;
+  const NUM=["0","1","3"];
+  const row=(l,t)=>`<div class="l">${l}</div>${t.map(x=>`<div class="s">${sayBtn(x)} <span>${esc(x)}</span></div>`).join("")}`;
+  const draw=()=>{ const m=MACH[cur]; if(!m.c&&n===2) n=1;
+    sit.innerHTML=MACH.map((x,i)=>`<button type="button" class="${i===cur?"on":""}" aria-pressed="${i===cur}" data-mi="${i}">${IC[x.ic]}${x.s}</button>`).join("");
+    num.innerHTML=(m.c?[0,1,2]:[0,1]).map(i=>`<button type="button" class="${i===n?"on":""}" aria-pressed="${i===n}" data-mn="${i}">${m.c?NUM[i]:(i?"✓ yes · есть":"✗ no · нет")}</button>`).join("");
+    const one=m.c?"a "+m.s:m.s;
+    let h;
+    if(n===1) h=row("+ есть",[`There is ${one}.`])+row("? вопрос и ответ",[`Is there ${one}?`,"Yes, there is."]);
+    else if(n===2) h=row("+ есть",[`There are three ${m.p}.`])+row("? вопрос и ответ",[`Are there any ${m.p}?`,"Yes, there are."]);
+    else h=row(m.c?"− нет (можно сказать двумя способами)":"− нет",[`There isn't ${one}.`].concat(m.c?[`There aren't any ${m.p}.`]:[]))+row("? вопрос и ответ",[`Is there ${one}?`,"No, there isn't."]);
+    scr.innerHTML=h; };
+  sit.addEventListener("click",e=>{ const b=e.target.closest("[data-mi]"); if(!b) return; cur=+b.dataset.mi; draw(); });
+  num.addEventListener("click",e=>{ const b=e.target.closest("[data-mn]"); if(!b) return; n=+b.dataset.mn; draw(); });
+  draw();
+}
+function show(id, noScroll){
+  document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.tab===id));
+  document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("active",p.id==="p-"+id));
+  if(id==="results") renderResults();
+  mem.tab=id; save();
+  if(!noScroll) window.scrollTo({top:$("header.hero").offsetHeight,behavior:"auto"});
+  const b=document.getElementById("tab-"+id); if(b&&b.scrollIntoView) b.scrollIntoView({inline:"center",block:"nearest"});
+}
+
+/* ===================== RESULTS ===================== */
+const sname=()=>(nameEl.value||"Margo").trim();
+function band(p){
+  if(p>=90) return ["⭐⭐⭐⭐⭐ Five-star result!","Пятизвёздочный результат! Отлично, Марго!"];
+  if(p>=75) return ["⭐⭐⭐⭐ Very good – just a few small mistakes.","Очень хорошо — всего несколько небольших ошибок."];
+  if(p>=50) return ["⭐⭐⭐ Good work! Look at your mistakes and the words again.","Хорошая работа! Посмотри ещё раз на ошибки и слова."];
+  return ["🛎️ Keep going! Review the flashcards and try again.","Продолжай! Повтори карточки и попробуй ещё раз."];
+}
+function mistakes(){ const out=[]; EX.forEach(ex=>{ if(!scored(ex)) return; exItems(ex).forEach((_,i)=>{ const st=mem.items[ik(ex,i)]; if(st&&st.done&&st.pts<1&&!st.self) out.push({q:st.q,a:st.answer,c:st.correct,half:st.pts===0.5}); }); }); return out; }
+function report(){
+  const {s,t,d}=totals(), pct=t?Math.round(s/t*100):0, L=[];
+  L.push(`HOMEWORK: ${TITLE}`,`Student: ${sname()}`,`Date: ${new Date().toLocaleString("en-GB")}`,`Score: ${fmt(s)} / ${t} (${pct}%) · answered ${d}/${t}`,`Flashcards known: ${knownCount()}/${DECK.length}`,"","BY EXERCISE:");
+  EX.forEach(ex=>{ if(!scored(ex)) return; const r=exScore(ex); L.push(`- ${ex.en}: ${fmt(r.s)}/${exTotal(ex)}${r.d<exTotal(ex)?` (not finished: ${r.d}/${exTotal(ex)})`:""}`); });
+  const m=mistakes(); L.push("",`MISTAKES (${m.length}):`); m.forEach(x=>L.push(`• ${x.q}\n   answer: ${x.a}${x.half?" (2nd try)":""}\n   correct: ${x.c}`));
+  const selfs=[]; EX.forEach(ex=>{ if(!scored(ex)) return; exItems(ex).forEach((_,i)=>{ const st=mem.items[ik(ex,i)]; if(st&&st.self) selfs.push(`• ${st.q}\n   answer: ${st.answer}\n   model: ${st.correct}`); }); });
+  if(selfs.length) L.push("","SELF-MARKED AS CORRECT (please check):",...selfs);
+  L.push("","WRITING:"); EX.filter(e=>e.type==="write").forEach(ex=>ex.items.forEach((it,i)=>{ L.push(`${i+1}. ${it.q}`, (mem.write[ik(ex,i)]||"(empty)").trim(), ""); }));
+  L.push("ALL ANSWERS:"); EX.forEach(ex=>{ if(!scored(ex)) return; L.push(ex.en); exItems(ex).forEach((_,i)=>{ const st=mem.items[ik(ex,i)]; L.push(`  ${i+1}. ${st&&st.done? st.answer+(st.self?" (self-marked)":st.pts===1?" ✓":st.pts===0.5?" ½":" ✗") : "—"}`); }); });
+  return L.join("\n");
+}
+function renderResults(){
+  const p=$("#p-results"), {s,t,d}=totals(), pct=t?Math.round(s/t*100):0, [en,ru]=band(pct), m=mistakes();
+  const subj=`At a hotel: there is / there are — ${sname()} — ${fmt(s)}/${t}`, full=report();
+  const short = full.length>1500? full.slice(0,1500)+"\n…\n(Full report: use “Copy text” · Полный отчёт — кнопка «Скопировать»)" : full;
+  const enc=encodeURIComponent;
+  p.innerHTML=`
+   <div class="card"><span class="tag">Results · Результаты</span><div class="big">${fmt(s)} / ${t} <span style="font-size:1.2rem">· ${pct}%</span></div>
+    <p><b>${en}</b><span class="rub">${ru}</span></p>
+    <p class="ru">Answered · Отвечено: ${d}/${t}${d<t?" — some exercises are not finished · некоторые упражнения не закончены":""} · Flashcards known · Карточки: ${knownCount()}/${DECK.length}</p>
+    <ul class="rlist">${EX.filter(scored).map(ex=>{const r=exScore(ex); return `<li><span>${ex.en}</span><b>${fmt(r.s)}/${exTotal(ex)}</b></li>`;}).join("")}</ul></div>
+   <div class="card"><h2 style="font-size:1.15rem">Mistakes to review · Ошибки (${m.length})</h2>
+    ${m.length? m.map(x=>`<div class="mist"><b>${esc(x.q)}</b><br>✗ ${esc(x.a)}${x.half?" <span class='ru'>(2nd try · со 2-й попытки)</span>":""}<br>✓ <b style="color:var(--green)">${esc(x.c)}</b></div>`).join("") : "<p>No mistakes! · Ошибок нет! 🎉</p>"}</div>
+   <div class="card"><h2 id="send" style="font-size:1.15rem">Send to your teacher · Отправь учителю</h2>
+    <p class="ru">Choose one way · Выбери один способ. Teacher's email: <span class="email">${TEACHER}</span></p>
+    <div class="send">
+     ${navigator.share?`<button class="btn gold" type="button" id="bshare">📤 Share · Поделиться</button>`:""}
+     <a class="btn" target="_blank" rel="noopener" href="https://mail.google.com/mail/?view=cm&fs=1&to=${enc(TEACHER)}&su=${enc(subj)}&body=${enc(short)}">Gmail</a>
+     <a class="btn" target="_blank" rel="noopener" href="https://t.me/share/url?url=${enc(subj)}&text=${enc(short)}">Telegram</a>
+     <a class="btn" target="_blank" rel="noopener" href="https://wa.me/?text=${enc(subj+"\n\n"+short)}">WhatsApp</a>
+     <a class="btn" href="mailto:${TEACHER}?subject=${enc(subj)}&body=${enc(short)}">Email app · Почта</a>
+     <button class="btn ghost" type="button" id="bcopy">📋 Copy text · Скопировать</button>
+    </div><div class="fb" id="copyfb"></div></div>
+   <div class="card"><h2 style="font-size:1.15rem">Start again · Начать заново</h2>
+    <button class="btn ghost" type="button" id="breset">🗑 Delete all answers · Удалить все ответы</button>
+    <div class="confirm" id="confirm"><span>Delete all answers? · Удалить все ответы?</span><button class="btn" type="button" id="ryes" style="background:var(--red)">Yes · Да</button><button class="btn ghost" type="button" id="rno">No · Нет</button></div></div>`;
+  const sb=$("#bshare"); if(sb) sb.addEventListener("click",()=>navigator.share({title:subj,text:full}).catch(()=>{}));
+  $("#bcopy").addEventListener("click",()=>copyText(full));
+  $("#breset").addEventListener("click",()=>$("#confirm").classList.add("show"));
+  $("#rno").addEventListener("click",()=>$("#confirm").classList.remove("show"));
+  $("#ryes").addEventListener("click",()=>{ const nm=mem.name; mem={items:{},known:{},write:{},name:nm}; save(); fc={order:DECK.map((_,i)=>i),pos:0,dir:"en",onlyL:false}; build(); refresh(); show("words"); });
+}
+function copyText(t){
+  const fb=$("#copyfb"), ok=()=>{ fb.className="fb show good"; fb.textContent="Copied! Paste it into a message to your teacher. · Скопировано! Вставь в сообщение учителю."; };
+  const fallback=()=>{ const ta=document.createElement("textarea"); ta.value=t; ta.style.position="fixed"; ta.style.opacity="0"; document.body.appendChild(ta); ta.select(); try{ document.execCommand("copy"); ok(); }catch(e){ fb.className="fb show hint"; fb.textContent="Select and copy the text manually. · Выдели и скопируй текст вручную."; } ta.remove(); };
+  if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok,fallback); else fallback();
+}
+
+document.addEventListener("click",e=>{
+  const t=e.target.closest("[data-tab]"); if(t){ show(t.dataset.tab); return; }
+  const g=e.target.closest("[data-go]"); if(g){ show(g.dataset.go); return; }
+  const s=e.target.closest("[data-say]"); if(s){ e.stopPropagation(); say(s.dataset.say); }
+}, true);
+build(); refresh();
+show(mem.tab&&TABS.some(t=>t.id===mem.tab)?mem.tab:"words", true);
+</script>
+</body>
+</html>
