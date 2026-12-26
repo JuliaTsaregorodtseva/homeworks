@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Kind, the Cosy &amp; the Swiss · Christmas lesson: adjectives as nouns &amp; adjective order</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--space:#0E2A1F;--space2:#16392B;--card:#1F5039;--card2:#2B6A4C;--star:#FFD447;--pink:#D9443C;--mint:#3EE0B5;--sky:#6FC3FF;--violet:#9B8CFF;--white:#fff;--soft:#C9E3D3;--bad:#FF8A80;--radius:22px}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:Nunito,system-ui,sans-serif;color:var(--white);background:var(--space);min-height:100vh;
+ background-image:radial-gradient(2px 2px at 8% 12%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 22% 64%,var(--star) 50%,transparent 51%),radial-gradient(2px 2px at 41% 30%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 63% 82%,#fff 50%,transparent 51%),radial-gradient(2px 2px at 78% 18%,var(--star) 50%,transparent 51%),radial-gradient(1.5px 1.5px at 91% 56%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 52% 95%,var(--violet) 50%,transparent 51%),radial-gradient(2px 2px at 5% 88%,var(--violet) 50%,transparent 51%);
+ background-attachment:fixed}
+.wrap{max-width:900px;margin:0 auto;padding:16px 16px 40px}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.logo{display:flex;align-items:center;gap:10px}
+.logo .rk{font-size:2.2rem;animation:float 3s ease-in-out infinite}
+.logo h1{margin:0;font-size:1.55rem;font-weight:900;line-height:1.1}
+.logo h1 small{display:block;font-size:.8rem;font-weight:700;color:var(--soft);letter-spacing:.06em}
+.stars{background:var(--card);border:2px solid var(--star);border-radius:999px;padding:8px 14px;font-weight:900;font-size:1.1rem;white-space:nowrap}
+.stars span{color:var(--star)}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-6px) rotate(8deg)}}
+.ru{display:block;color:var(--soft);font-weight:600;font-size:.88em}
+button{font-family:inherit;cursor:pointer}
+button:focus-visible,.tile:focus-visible{outline:3px solid var(--star);outline-offset:3px}
+.btn{border:0;border-radius:16px;padding:12px 18px;min-height:48px;font-weight:900;font-size:1rem;background:var(--star);color:var(--space)}
+.btn.ghost{background:transparent;color:var(--white);border:2px solid var(--soft)}
+.btn.small{min-height:42px;padding:8px 14px;font-size:.92rem}
+/* home */
+.intro{background:linear-gradient(135deg,var(--space2),var(--card));border-radius:var(--radius);padding:16px 18px;margin-bottom:14px}
+.intro b{color:var(--star)}
+.planets{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.planet{border:0;border-radius:var(--radius);padding:16px 14px;min-height:150px;color:var(--white);text-align:left;position:relative;overflow:hidden;background:var(--card);box-shadow:0 6px 0 rgba(0,0,0,.25);transition:transform .15s}
+.planet:hover{transform:translateY(-3px)}
+.planet .ic{font-size:2.4rem;display:block}
+.planet .t{font-weight:900;font-size:1.15rem;display:block;margin-top:6px}
+.planet .d{font-size:.86rem;color:var(--soft);display:block;margin-top:2px}
+.planet .done{position:absolute;top:10px;right:12px;font-size:.85rem;font-weight:900;color:var(--star)}
+.planet::after{content:"";position:absolute;right:-30px;bottom:-30px;width:110px;height:110px;border-radius:50%;opacity:.25;background:var(--c,var(--pink))}
+/* game screen */
+.screen{display:none}
+.screen.on{display:block}
+.gtop{display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.gtop h2{margin:0;font-size:1.35rem;font-weight:900;flex:1;min-width:180px}
+.panel{background:var(--space2);border-radius:var(--radius);padding:16px}
+.dots{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 12px}
+.dots i{width:14px;height:14px;border-radius:50%;background:var(--card2);display:block}
+.dots i.ok{background:var(--mint)}.dots i.no{background:var(--bad)}.dots i.cur{outline:2px solid var(--star)}
+.big{font-size:5rem;text-align:center;line-height:1.1;margin:6px 0}
+.prompt{text-align:center;font-size:1.5rem;font-weight:900;margin:6px 0 14px}
+.gap{display:inline-block;min-width:90px;border-bottom:4px dashed var(--star);color:var(--star)}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.opt{border:0;border-radius:18px;padding:14px;min-height:60px;font-weight:900;font-size:1.12rem;background:var(--card2);color:var(--white);box-shadow:0 4px 0 rgba(0,0,0,.25)}
+.opt.ok{background:var(--mint);color:var(--space)}
+.opt.no{background:var(--bad);animation:shake .35s}
+.opt:disabled{cursor:default}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.fb{text-align:center;font-weight:900;font-size:1.15rem;min-height:1.6em;margin-top:12px}
+.fb.good{color:var(--mint)}.fb.bad{color:var(--bad)}
+.next{display:flex;justify-content:center;margin-top:12px}
+/* meet cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.flip{perspective:800px;border:0;background:none;padding:0;min-height:150px;color:var(--white)}
+.flip .in{position:relative;width:100%;height:150px;transition:transform .5s;transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.flip .f,.flip .b{position:absolute;inset:0;border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;backface-visibility:hidden;padding:10px;text-align:center}
+.flip .f{background:var(--card);font-size:3.6rem;box-shadow:0 4px 0 rgba(0,0,0,.25)}
+.flip .f small{font-size:.75rem;color:var(--soft);font-weight:800;margin-top:4px}
+.flip .b{background:var(--card2);transform:rotateY(180deg);font-weight:900;font-size:1.15rem;border:2px solid var(--star)}
+.flip .b .ru{font-size:.82rem;margin-top:4px}
+.toggle{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+/* memory */
+.mem{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.mc{border:0;border-radius:16px;min-height:92px;font-weight:900;font-size:1rem;background:var(--card);color:var(--white);padding:6px;box-shadow:0 4px 0 rgba(0,0,0,.25);line-height:1.15}
+.mc.back{background:repeating-linear-gradient(45deg,var(--card) 0 10px,var(--card2) 10px 20px);font-size:1.6rem}
+.mc.emo{font-size:2.6rem}
+.mc.up{background:var(--card2);outline:3px solid var(--star)}
+.mc.got{background:var(--mint);color:var(--space);outline:0}
+.mc.got.emo{background:#B8F5E4}
+@media(max-width:480px){.mem{grid-template-columns:repeat(3,1fr)}.mc{font-size:.9rem}}
+/* spell */
+.built{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;min-height:64px;margin:6px 0 10px}
+.slot{width:48px;height:58px;border-radius:12px;border:3px dashed var(--soft);display:grid;place-items:center;font-size:1.6rem;font-weight:900}
+.slot.fill{border-style:solid;border-color:var(--star);color:var(--star)}
+.tiles{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.tile{width:52px;height:58px;border:0;border-radius:14px;background:var(--pink);color:var(--white);font-size:1.6rem;font-weight:900;box-shadow:0 4px 0 rgba(0,0,0,.25)}
+.tile:disabled{opacity:.25}
+.built.ok .slot{border-color:var(--mint);color:var(--mint)}
+.built.no{animation:shake .35s}
+/* spin */
+.slotm{background:var(--card);border:4px solid var(--star);border-radius:26px;padding:14px;text-align:center;max-width:420px;margin:0 auto}
+.slotm .big{font-size:5.5rem}
+.slotm .ph{font-size:1.5rem;font-weight:900;min-height:1.6em}
+.qcard{margin:14px auto 0;max-width:520px;background:var(--pink);color:var(--white);border-radius:20px;padding:14px 16px;text-align:center;font-weight:900;font-size:1.25rem;min-height:70px;display:flex;flex-direction:column;justify-content:center}
+.qcard .ru{color:#FFE3EF}
+/* finish */
+.finish{text-align:center;padding:16px 8px}
+.finish .big{font-size:4.5rem}
+.finish h3{font-size:1.6rem;margin:6px 0;font-weight:900}
+.conf{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:20}
+.conf i{position:absolute;top:-20px;width:10px;height:14px;border-radius:3px;animation:fall 1.6s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+footer{text-align:center;color:var(--soft);font-size:.85rem;margin-top:22px}
+.confirm{display:none;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center;margin-top:8px}
+.confirm.on{display:flex}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:600px){.two{grid-template-columns:1fr}}
+.pl{border-radius:20px;padding:14px}
+.pl.ps{background:linear-gradient(160deg,#1F3488,#2C46B0);border:3px solid var(--sky)}
+.pl.pc{background:linear-gradient(160deg,#3A1F7A,#5B2FA8);border:3px solid var(--pink)}
+.ph2{font-weight:900;font-size:1.2rem}
+.pl .ex{background:rgba(255,255,255,.1);border-radius:12px;padding:8px 10px;margin-top:8px;font-size:1.08rem;font-weight:700}
+.pl .ex b{color:var(--star)}
+.pl .sw{margin-top:10px;font-size:.9rem;color:var(--soft);font-weight:800}
+.pl .tip{margin-top:8px;font-size:.95rem;background:rgba(0,0,0,.2);border-radius:10px;padding:6px 10px}
+.sent{text-align:center;font-size:1.45rem;font-weight:900;margin:14px 0 16px;line-height:1.35}
+.factory{display:flex;align-items:center;justify-content:center;gap:14px;margin:16px 0}
+.factory .in1{background:var(--card2);border-radius:16px;padding:12px 18px;font-size:1.6rem;font-weight:900}
+.factory .q{color:var(--star)}
+.factory .arrow{font-size:2.6rem}
+.bline{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;min-height:64px;border:3px dashed var(--soft);border-radius:16px;padding:8px;margin-bottom:12px;align-items:center}
+.bline.ok{border-color:var(--mint);border-style:solid}
+.bline.no{border-color:var(--bad);animation:shake .35s}
+.ph3{color:var(--soft)}
+.wt{border:0;border-radius:14px;padding:10px 14px;min-height:48px;font-weight:900;font-size:1.1rem;background:var(--pink);color:#fff;box-shadow:0 4px 0 rgba(0,0,0,.25)}
+.wt.in{background:var(--star);color:var(--space)}
+.btn:disabled{opacity:.45;cursor:default}
+.reels{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:560px;margin:0 auto}
+.reel{background:var(--card);border:3px solid var(--star);border-radius:20px;padding:10px 6px;text-align:center;min-height:130px}
+.reel .re{font-size:3rem;line-height:1.2}
+.reel .rt{font-weight:900;font-size:1rem;margin-top:4px;word-break:break-word}
+.fb .ru{display:block;font-size:.85rem}
+.flip .f{gap:4px}
+.tipbox{margin-top:14px;background:rgba(255,212,71,.12);border:2px solid var(--star);border-radius:16px;padding:12px 14px;line-height:1.5}
+.tipbox b{color:var(--star)}
+.mc.rusc{font-size:.85rem}
+.deck{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:520px;margin:0 auto}
+.dc{border:0;border-radius:16px;min-height:72px;font-size:1.8rem;background:repeating-linear-gradient(45deg,var(--card) 0 10px,var(--card2) 10px 20px);color:#fff;box-shadow:0 4px 0 rgba(0,0,0,.25)}
+.dc.used{background:var(--space2);font-size:1.2rem;color:var(--mint);box-shadow:none}
+
+.lead{margin:0 0 10px;text-align:center;color:var(--soft);font-weight:700}
+.rule{background:linear-gradient(160deg,var(--card),var(--space2));border:3px solid var(--star);border-radius:20px;padding:16px}
+.rh{font-weight:900;font-size:1.3rem;color:var(--star);margin-bottom:8px}
+.rx{background:rgba(255,255,255,.08);border-radius:12px;padding:9px 12px;margin-top:8px;font-size:1.05rem;font-weight:700;line-height:1.45}
+.rx b,.rgrid b{color:var(--star)}
+.soft{color:var(--soft);font-weight:700}
+.bad{color:var(--bad);font-weight:800}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chips span{background:var(--pink);border-radius:999px;padding:5px 11px;font-weight:800;font-size:.95rem}
+.rgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.rgrid>div{background:rgba(0,0,0,.2);border-radius:12px;padding:10px 12px;line-height:1.5;font-weight:600}
+@media(max-width:600px){.rgrid{grid-template-columns:1fr}}
+.otab{display:grid;grid-template-columns:repeat(9,1fr);gap:4px;margin-top:10px}
+.oc{border-radius:10px;padding:8px 4px;text-align:center;background:hsl(calc(var(--h)*1deg + 0deg) 45% 32%);font-size:.85rem;line-height:1.25}
+.oc b{display:block;color:#fff;font-size:.72rem;text-transform:uppercase;letter-spacing:.03em;word-break:break-word}
+.oc span{color:var(--star);font-weight:800}
+@media(max-width:600px){.otab{grid-template-columns:repeat(3,1fr)}}
+.paper{background:#FFF9EE;color:#2B2320;border-radius:18px;padding:16px 18px;line-height:1.65;font-size:1.05rem;box-shadow:0 6px 0 rgba(0,0,0,.25);border-top:10px solid var(--pink)}
+.paper h3{margin:0 0 6px;color:#9E2A24;font-size:1.3rem}
+.paper p{margin:8px 0}
+.hl{border:0;background:#FFE58A;color:#2B2320;font:inherit;font-weight:800;border-radius:6px;padding:1px 5px;cursor:pointer;box-shadow:inset 0 -3px 0 #E6B800}
+.hl.on{background:var(--pink);color:#fff;box-shadow:none}
+.hlx{background:#FFE58A;color:#2B2320;border-radius:5px;padding:0 5px;font-weight:800}
+.gloss{margin-top:12px;background:var(--card);border:2px dashed var(--star);border-radius:14px;padding:12px;text-align:center;font-weight:700;min-height:52px}
+.gloss b{color:var(--star)}
+.inrow{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.inrow input{flex:1;min-width:0;max-width:600px;font:inherit;font-size:1.1rem;font-weight:700;padding:12px 14px;border-radius:14px;border:3px solid var(--soft);background:#fff;color:#1A2A22;min-height:52px}
+.inrow input:focus{outline:3px solid var(--star);outline-offset:2px}
+.inrow input.ok{border-color:var(--mint);background:#E4FBF3}
+.inrow input.no{border-color:var(--bad);animation:shake .35s}
+.planet .t{font-size:1.05rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <header>
+  <div class="logo"><span class="rk" aria-hidden="true">🎁</span><h1>The Kind, the Cosy &amp; the Swiss<small>CHRISTMAS LESSON · ADJECTIVES AS NOUNS · ADJECTIVE ORDER</small></h1></div>
+  <div class="stars" aria-live="polite">⭐ <span id="stars">0</span></div>
+ </header>
+ <section class="screen on" id="home">
+  <div class="intro">Who needs help at Christmas, what do <b>the Dutch</b> and <b>the Japanese</b> do on 25 December, and how do you describe a <b>gorgeous red velvet</b> dress? Go through the lesson in order, 1 → 10, and collect <b>stars ⭐</b>.</div>
+  <div class="planets" id="planets"></div>
+  <div style="text-align:center;margin-top:16px">
+   <button class="btn ghost small" id="resetBtn">↺ Start again</button>
+   <div class="confirm" id="confirm"><span>Delete all stars?</span><button class="btn small" id="yes">Yes</button><button class="btn ghost small" id="no">No</button></div>
+  </div>
+ </section>
+ <section class="screen" id="game">
+  <div class="gtop"><button class="btn ghost small" id="back">← Lesson map</button><h2 id="gtitle"></h2></div>
+  <div class="panel" id="gbody"></div>
+ </section>
+ <footer>Merry Christmas! 🎄 · the young, the old and everybody in between</footer>
+</div>
+<div class="conf" id="conf" aria-hidden="true"></div>
+<script>
+/* ===================== DATA ===================== */
+const KEY = "christmas-adjectives-lesson-v1";
+
+const WARM = [
+ "How do people in your country celebrate – Christmas, New Year or both?",
+ "What's on your wish list this year? 🎁",
+ "Do you prefer giving presents or getting them? Why?",
+ "Which country would you like to spend Christmas in? Why?",
+ "Guess! What do many people in Japan eat on Christmas Day? 🍗",
+ "Is the holiday season happy for everybody? Who might find it difficult?",
+ "What's the most unusual Christmas tradition you've ever heard of?",
+ "Describe your perfect Christmas morning in three sentences.",
+];
+
+/* [[phrase|gloss]] = tap to see what it means */
+const READ_TITLE = "🎄 The Big Christmas Appeal";
+const READ = [
+ "Christmas is the happiest time of the year for many of us – but not for everyone. This winter, our volunteers will cook hot dinners for [[the homeless|people who have no home – all of them, as a group]], who often have nowhere warm to go. We will also visit [[the elderly|old people (a polite word) – plural: the elderly are…]] who live alone, because for many of them December is the loneliest month.",
+ "Last year, local schoolchildren knitted two hundred [[cosy red woollen jumpers|opinion → colour → material]] and made [[beautiful little wooden angels|opinion → size → material]] for [[the sick|people who are ill]] in our city hospital.",
+ "We believe that [[the young and the old|young people and old people]] can learn a lot from each other, so this year teenagers will help to serve the dinners. A generous Swiss family has already donated forty [[large wooden boxes|size → material]] of chocolate – [[the Swiss|people from Switzerland (no -s!)]] really do know how to make it! – and [[a Japanese student|ONE person: a Japanese student / woman / man – NOT a Japanese]] is teaching the children to fold paper stars.",
+ "[[The rich are|the rich = rich people → plural verb]] not the only ones who can help. Even one hour of your time can change somebody's Christmas.",
+];
+const NOTICE = [
+ {q:"In the text, “the elderly” means…", o:["old people in general","one old person","an old building"], a:0, after:"the + adjective = a whole group of people."},
+ {q:"Which verb follows “the rich” in the text?", o:["are","is"], a:0, after:"The rich ARE… – the meaning is plural (= rich people)."},
+ {q:"How do we talk about ONE person without a home?", o:["a homeless person","a homeless","one homeless"], a:0, after:"For one person: a homeless person / man / woman."},
+ {q:"“The Swiss” in the text means…", o:["people from Switzerland","Swiss chocolate","one Swiss person"], a:0, after:"Nationalities ending in -ch, -sh, -ese, -ss: the French, the Irish, the Chinese, the Swiss."},
+ {q:"Which order does the text use?", o:["cosy red woollen jumpers","woollen red cosy jumpers","red cosy woollen jumpers"], a:0, after:"Opinion (cosy) → colour (red) → material (woollen)."},
+];
+
+const RULE1 = `<div class="rule"><div class="rh">📌 the + adjective = a group of people</div>
+ <div class="rx">The government should do more for <b>the poor</b>. <span class="soft">= poor people</span></div>
+ <div class="rx"><b>The homeless</b> <u>are</u> in danger when it's freezing. <span class="soft">plural verb!</span></div>
+ <div class="chips"><span>the young</span><span>the old / the elderly</span><span>the rich</span><span>the poor</span><span>the sick</span><span>the blind</span><span>the deaf</span><span>the homeless</span><span>the unemployed</span><span>the dead</span></div>
+ <div class="rgrid"><div><b>✓ same meaning</b><br>the poor = poor people<br>the elderly = elderly people</div><div><b>✓ one person</b><br>a rich man · a homeless woman · a blind person</div></div>
+ <div class="rx bad">✗ a rich · ✗ the riches · ✗ the elderlies · ✗ the homeless is</div></div>`;
+const TF1 = [
+ {q:"“The homeless” means all the people who have no home.", a:"True", after:"Yes – it's the whole group."},
+ {q:"We say: “The elderly is often lonely at Christmas.”", a:"False", after:"Plural verb: The elderly ARE often lonely."},
+ {q:"“The blind” means people who can't see.", a:"True", after:"Yes. (And “blinds” are something on a window! 😉)"},
+ {q:"We can say “a poor” about one person.", a:"False", after:"One person: a poor man / woman / person."},
+ {q:"“The poor” and “poor people” mean the same.", a:"True", after:"Yes – both talk about the group."},
+ {q:"We can add -s: “the riches”, “the elderlies”.", a:"False", after:"Never add -s: the rich, the elderly."},
+ {q:"“The sick” means people who are ill.", a:"True", after:"Yes: the sick = ill people."},
+];
+const P1 = [
+ {q:"Christmas can be a very lonely time for ___.", o:["the elderly","the elderlies","elderly"], a:0, after:"the + adjective, no -s: the elderly."},
+ {q:"A ___ asked me for some change outside the station.", o:["homeless man","homeless","the homeless"], a:0, after:"ONE person → a homeless man."},
+ {q:"The homeless ___ extra help when it's freezing.", o:["need","needs"], a:0, after:"the homeless = homeless people → plural: need."},
+ {q:"The charity buys presents for ___ children every year.", o:["poor","the poor"], a:0, after:"Before a noun it's a normal adjective: poor children."},
+ {q:"The hospital organises a Christmas party for ___.", o:["the sick","the sicks","sick"], a:0, after:"the sick = people who are ill."},
+ {q:"Do you think ___ should pay more tax?", o:["the rich","the riches","rich"], a:0, after:"the rich = rich people. (Riches = a lot of money/treasure.)"},
+ {q:"My grandad is ___ now – he can't hear the carols any more.", o:["deaf","the deaf","a deaf"], a:0, after:"Describing one person: he is deaf."},
+ {q:"This app reads Christmas cards aloud for ___.", o:["the blind","the blinds","blinds"], a:0, after:"the blind = people who can't see."},
+];
+
+const RULE2 = `<div class="rule"><div class="rh">🌍 Nationalities as groups</div>
+ <div class="rgrid"><div><b>-ch, -sh, -ese, -ss → the + adjective</b><br>the French · the Dutch · the British · the Irish · the Welsh · the Spanish · the Japanese · the Chinese · the Swiss<br><span class="soft">no -s, plural verb: The Dutch <u>are</u>…</span></div>
+ <div><b>most others → the + plural noun</b><br>the Poles · the Swedes · the Danes · the Germans · the Italians · the Brazilians · the Turks · the Icelanders · the Argentinians</div></div>
+ <div class="rx">Or: adjective + <b>people</b>: <i>French people, Polish people, Japanese people</i></div>
+ <div class="rx">ONE person: <b>a Japanese woman</b>, <b>a Swiss man</b>, <b>a Frenchman</b> · <span class="bad">✗ a Japanese, ✗ a Swiss</span></div></div>`;
+const NAT = [
+ {q:"On Christmas Eve, millions of ___ watch Donald Duck cartoons on TV at 3 p.m. 🦆", o:["Swedes","Swedishes","Swedens"], a:0, after:"Sweden → the Swedes. It's been a tradition since 1960!"},
+ {q:"In Japan, ___ often order fried chicken from KFC for Christmas. 🍗", o:["the Japanese","the Japaneses","the Japans"], a:0, after:"-ese → the Japanese (no -s)."},
+ {q:"___ leave an empty place at the Christmas Eve table for an unexpected guest. 🪑", o:["The Poles","The Polands","The Polishes"], a:0, after:"Poland → the Poles (or Polish people)."},
+ {q:"___ give presents on 5 December, when Sinterklaas arrives. 🎁", o:["The Dutch","The Dutches","The Hollands"], a:0, after:"-ch → the Dutch."},
+ {q:"___ give each other books on Christmas Eve and read all night. 📚", o:["The Icelanders","The Icelandics","The Icelands"], a:0, after:"Iceland → the Icelanders."},
+ {q:"On 22 December, ___ watch the results of El Gordo, a huge Christmas lottery. 🎟️", o:["the Spanish","the Spanishes","the Spains"], a:0, after:"-sh → the Spanish (you can also say the Spaniards)."},
+ {q:"On 6 January, ___ wait for La Befana, a kind old witch who brings sweets. 🧹", o:["the Italians","the Italian","the Italies"], a:0, after:"Italy → the Italians (plural noun)."},
+ {q:"Christmas is in summer there, so many ___ have a barbecue on the beach. 🏖️", o:["Australians","Australian","Australias"], a:0, after:"Plural noun: Australians."},
+ {q:"Some ___ hide their brooms on Christmas Eve so witches can't steal them! 🧙", o:["Norwegians","Norwegian","Norways"], a:0, after:"Norway → Norwegians."},
+ {q:"___ traditionally put a candle in the window on Christmas Eve to welcome travellers. 🕯️", o:["The Irish","The Irishes","The Irelands"], a:0, after:"-sh → the Irish."},
+ {q:"___ decorate their Christmas trees with spider webs for good luck. 🕸️", o:["Ukrainians","Ukrainian","Ukraines"], a:0, after:"Plural noun: Ukrainians."},
+ {q:"___ start their Christmas season in September – the longest in the world! 🎄", o:["The Filipinos","The Philippinese","The Filipinoes"], a:0, after:"The Philippines → the Filipinos."},
+];
+const NATW = [
+ {q:"People from France → the ___", acc:["french"], model:"the French", hint:"ends in -ch: no -s"},
+ {q:"People from Switzerland → the ___", acc:["swiss"], model:"the Swiss", hint:"ends in -ss: no -s"},
+ {q:"People from Brazil → the ___", acc:["brazilians"], model:"the Brazilians", hint:"a plural noun with -s"},
+ {q:"People from China → the ___", acc:["chinese"], model:"the Chinese", hint:"-ese: no -s"},
+ {q:"People from Turkey → the ___", acc:["turks"], model:"the Turks", hint:"a short plural noun: T _ _ _ s"},
+ {q:"People from the Netherlands → the ___", acc:["dutch"], model:"the Dutch", hint:"D _ _ _ h"},
+ {q:"People from Wales → the ___", acc:["welsh"], model:"the Welsh", hint:"-sh: no -s"},
+ {q:"People from Denmark → the ___", acc:["danes"], model:"the Danes", hint:"a short plural noun: D _ _ _ s"},
+ {q:"People from Germany → the ___", acc:["germans"], model:"the Germans", hint:"a plural noun with -s"},
+ {q:"People from Hungary → the ___", acc:["hungarians"], model:"the Hungarians", hint:"Hungar… + -ians"},
+ {q:"ONE person from Japan → a Japanese ___", acc:["woman","man","person","girl","boy","lady","guy","student"], model:"a Japanese woman / man / person", hint:"NOT “a Japanese” – add a noun"},
+ {q:"ONE person from Switzerland → a Swiss ___", acc:["woman","man","person","girl","boy","lady","guy","student"], model:"a Swiss man / woman / person", hint:"NOT “a Swiss” – add a noun"},
+];
+
+const RULE3 = `<div class="rule"><div class="rh">📏 Adjective order</div>
+ <div class="rx"><b>Opinion</b> comes <u>before</u> fact: a <b>lovely</b> old cottage · <span class="bad">✗ an old lovely cottage</span></div>
+ <div class="otab">${["opinion","size","age","shape","colour","pattern","origin","material","NOUN"].map((c,i)=>`<div class="oc" style="--h:${i*38}"><b>${c}</b><span>${["lovely","tiny","antique","round","red","striped","Swiss","wooden","box"][i]}</span></div>`).join("")}</div>
+ <div class="rx">Usually <b>two</b> adjectives, sometimes <b>three</b>: <i>a gorgeous little Belgian chocolate shop</i></div>
+ <div class="rx soft">Remember the chain: opinion → size → age → shape → colour → pattern → origin → material → NOUN</div></div>`;
+const CATS = ["opinion","size","age","shape","colour","pattern","origin","material"];
+const CAT = [["gorgeous","opinion"],["tiny","size"],["antique","age"],["oval","shape"],["crimson","colour"],["tartan","pattern"],["Scandinavian","origin"],["velvet","material"],["brand-new","age"],["enormous","size"],["delicious","opinion"],["striped","pattern"],["woollen","material"],["Belgian","origin"],["square","shape"]];
+
+const SHOP = [
+ ["🧣",["a","soft","white","cashmere","scarf"],"opinion · colour · material"],
+ ["🎄",["a","tall","green","plastic","Christmas tree"],"size · colour · material"],
+ ["🧸",["a","cute","little","brown","teddy bear"],"opinion · size · colour"],
+ ["👗",["a","gorgeous","red","velvet","dress"],"opinion · colour · material"],
+ ["🧶",["a","cosy","striped","woollen","jumper"],"opinion · pattern · material"],
+ ["🔔",["a","tiny","antique","silver","bell"],"size · age · material"],
+ ["👛",["a","stylish","Italian","leather","wallet"],"opinion · origin · material"],
+ ["🛷",["a","big","old","wooden","sledge"],"size · age · material"],
+ ["🍪",["some","delicious","little","German","biscuits"],"opinion · size · origin"],
+ ["🔮",["a","pretty","round","glass","bauble"],"opinion · shape · material"],
+ ["📷",["an","expensive","new","Japanese","camera"],"opinion · age · origin"],
+ ["🎅",["an","ugly","green","Christmas jumper"],"opinion · colour + Christmas jumper"],
+];
+
+const FIX = [
+ {q:"The rich doesn't always give the most at Christmas.", acc:["the rich do not always give the most at christmas","rich people do not always give the most at christmas"], model:"The rich don't always give the most at Christmas.", hint:"the rich = rich people → plural verb"},
+ {q:"My neighbour is a Japanese and she makes amazing Christmas cake.", acc:["my neighbour is japanese and she makes amazing christmas cake","my neighbour is a japanese woman and she makes amazing christmas cake","my neighbour is a japanese lady and she makes amazing christmas cake","my neighbour is a japanese person and she makes amazing christmas cake"], model:"My neighbour is Japanese (or: a Japanese woman) and she makes amazing Christmas cake.", hint:"NOT “a Japanese”"},
+ {q:"We bought a wooden lovely table for Christmas dinner.", acc:["we bought a lovely wooden table for christmas dinner"], model:"We bought a lovely wooden table for Christmas dinner.", hint:"Opinion comes first."},
+ {q:"The elderlies often feel lonely at Christmas.", acc:["the elderly often feel lonely at christmas","elderly people often feel lonely at christmas","old people often feel lonely at christmas","the old often feel lonely at christmas"], model:"The elderly often feel lonely at Christmas.", hint:"No -s after the + adjective."},
+ {q:"She was wearing a silk red beautiful scarf.", acc:["she was wearing a beautiful red silk scarf"], model:"She was wearing a beautiful red silk scarf.", hint:"opinion → colour → material"},
+ {q:"The government should help the poors in winter.", acc:["the government should help the poor in winter","the government should help poor people in winter"], model:"The government should help the poor in winter.", hint:"No -s: the poor."},
+ {q:"I'd love a leather black new jacket.", acc:["i would love a new black leather jacket"], model:"I'd love a new black leather jacket.", hint:"age → colour → material"},
+ {q:"A Swiss gave me this box of chocolates.", acc:["a swiss man gave me this box of chocolates","a swiss woman gave me this box of chocolates","a swiss person gave me this box of chocolates","a swiss girl gave me this box of chocolates","a swiss boy gave me this box of chocolates","a swiss lady gave me this box of chocolates","a swiss guy gave me this box of chocolates","a swiss friend gave me this box of chocolates"], model:"A Swiss man (woman / person) gave me this box of chocolates.", hint:"ONE person needs a noun."},
+ {q:"The homeless is sleeping outside even in December.", acc:["the homeless are sleeping outside even in december","homeless people are sleeping outside even in december"], model:"The homeless are sleeping outside even in December.", hint:"Plural verb."},
+ {q:"We had lunch in a little lovely Italian restaurant.", acc:["we had lunch in a lovely little italian restaurant"], model:"We had lunch in a lovely little Italian restaurant.", hint:"opinion → size → origin"},
+];
+
+const TALK = [
+ "Describe the best present you've ever got. Use 2–3 adjectives: “a beautiful little silver…” 🎁",
+ "Guess the gift! Describe a present with three adjectives – your teacher guesses what it is. 🕵️",
+ "Who enjoys Christmas more – the young or the old? Why?",
+ "What should charities or governments do for the homeless in winter?",
+ "Is Christmas difficult for the elderly who live alone? How can neighbours help?",
+ "Which Christmas tradition from today would you like to try – the Icelanders' books, the Swedes' Donald Duck or the Japanese KFC dinner? Why?",
+ "Describe your ideal Christmas jumper. Be creative! 🧶",
+ "Describe a delicious dish your family eats at New Year – size, colour, origin…",
+ "Should the rich give more to charity at Christmas, or is it a personal choice?",
+ "Describe a Christmas market or a shop window you remember. What could you see?",
+ "Which nationality do you think celebrates New Year best? Why?",
+ "What's the most useless present you've ever received? Describe it in detail! 😅",
+];
+
+const GAMES = [
+ {id:"warm", ic:"🎄", t:"1 · Warm up", d:"Christmas chat", c:"#FFD447"},
+ {id:"read", ic:"📰", t:"2 · Read & notice", d:"A Christmas appeal", c:"#FF6FA8"},
+ {id:"rule1", ic:"🔍", t:"3 · The rule", d:"the poor, the elderly…", c:"#3EE0B5"},
+ {id:"p1", ic:"🤝", t:"4 · Who needs help?", d:"the + adjective in context", c:"#6FC3FF"},
+ {id:"nat", ic:"🌍", t:"5 · Christmas traditions", d:"the Dutch, the Poles…", c:"#9B8CFF"},
+ {id:"natw", ic:"✍️", t:"6 · Name the nation", d:"type the group", c:"#FFD447"},
+ {id:"cat", ic:"📏", t:"7 · Adjective order", d:"opinion, size, age…", c:"#FF6FA8"},
+ {id:"shop", ic:"🛍️", t:"8 · Gift shop", d:"build the present", c:"#3EE0B5"},
+ {id:"fix", ic:"🛠️", t:"9 · Fix the card", d:"correct the mistakes", c:"#6FC3FF"},
+ {id:"talk", ic:"💬", t:"10 · Let's talk", d:"use it all", c:"#9B8CFF"},
+];
+const PRAISE = ["Spot on! ⭐","Great job! 🙌","Exactly! 🌟","Brilliant! 🎉","Nailed it! 👏","Ho ho ho – correct! 🎅"];
+
+/* ===================== STATE ===================== */
+let mem = {stars:0, done:{}};
+const store = {get(){try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return null}}, set(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}, del(){try{localStorage.removeItem(KEY)}catch(e){}}};
+const saved = store.get(); if(saved && typeof saved==="object") mem = Object.assign(mem, saved);
+const save = ()=>store.set(mem);
+const $ = s=>document.querySelector(s);
+const esc = s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const shuf = a=>{a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]];} return a;};
+const pick = a=>a[Math.floor(Math.random()*a.length)];
+const addStar = (n=1)=>{ mem.stars+=n; $("#stars").textContent=mem.stars; save(); };
+const reduced = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+function confetti(){ if(reduced) return; const c=$("#conf"); const cols=["#FFD447","#E0473F","#3EE0B5","#FFFFFF","#7FD27F"];
+  for(let i=0;i<40;i++){ const e=document.createElement("i"); e.style.left=Math.random()*100+"vw"; e.style.background=cols[i%5]; e.style.animationDelay=(Math.random()*.5)+"s"; c.appendChild(e); }
+  setTimeout(()=>c.innerHTML="",2300); }
+const band = (ok,n)=> ok===n?"Perfect score!":ok>=n*0.7?"Great job!":"Good try – play again!";
+const nextOf = id=>{ const i=GAMES.findIndex(g=>g.id===id); return GAMES[i+1]; };
+function finish(body, emoji, title, sub, gameId, again){
+  mem.done[gameId]=true; save(); confetti(); const nx=nextOf(gameId);
+  body.innerHTML=`<div class="finish"><div class="big">${emoji}</div><h3>${esc(title)}</h3><div class="ru" style="font-size:1rem">${esc(sub)}</div>
+   <div class="next" style="gap:10px;flex-wrap:wrap">${nx?`<button class="btn" id="nxt">Next: ${esc(nx.t)} →</button>`:""}<button class="btn ghost" id="again">Play again</button><button class="btn ghost" id="home2">Lesson map</button></div></div>`;
+  $("#again").onclick=again; $("#home2").onclick=goHome; if(nx) $("#nxt").onclick=()=>openGame(nx.id);
+}
+const norm = s=>String(s).toLowerCase().replace(/[’‘`]/g,"'").replace(/[.!?,;:]+$/g,"").replace(/[.!?]/g,"").replace(/\s+/g," ").trim()
+  .replace(/\bdoesn't\b/g,"does not").replace(/\bdon't\b/g,"do not").replace(/\bi'd\b/g,"i would").replace(/\bisn't\b/g,"is not").replace(/\baren't\b/g,"are not").replace(/\bit's\b/g,"it is");
+
+/* ===================== HOME ===================== */
+function drawHome(){
+  $("#stars").textContent=mem.stars;
+  $("#planets").innerHTML=GAMES.map(g=>`<button class="planet" style="--c:${g.c}" data-g="${g.id}"><span class="ic">${g.ic}</span><span class="t">${esc(g.t)}</span><span class="d">${esc(g.d)}</span>${mem.done[g.id]?'<span class="done">✓ done</span>':""}</button>`).join("");
+}
+$("#planets").addEventListener("click",e=>{ const b=e.target.closest("[data-g]"); if(b) openGame(b.dataset.g); });
+function goHome(){ $("#game").classList.remove("on"); $("#home").classList.add("on"); drawHome(); scrollTo(0,0); }
+$("#back").onclick=goHome;
+$("#resetBtn").onclick=()=>$("#confirm").classList.add("on");
+$("#no").onclick=()=>$("#confirm").classList.remove("on");
+$("#yes").onclick=()=>{ mem={stars:0,done:{}}; store.del(); $("#confirm").classList.remove("on"); drawHome(); };
+function openGame(id){
+  const g=GAMES.find(x=>x.id===id); $("#gtitle").innerHTML=`${g.ic} ${esc(g.t)}`;
+  $("#home").classList.remove("on"); $("#game").classList.add("on"); scrollTo(0,0);
+  ({warm:gWarm, read:gRead, rule1:gRule1, p1:gP1, nat:gNat, natw:gNatW, cat:gCat, shop:gShop, fix:gFix, talk:gTalk})[id]();
+}
+function withRule(html, start){ const body=$("#gbody");
+  body.innerHTML=html+`<div class="next"><button class="btn" id="start">Got it – let's practise →</button></div>`; $("#start").onclick=start; $("#start").focus(); }
+
+/* ===================== ENGINES ===================== */
+function quiz(body, rounds, render, gameId, endEmoji, again){
+  let r=0, res=[];
+  const step=()=>{
+    if(r>=rounds.length){ const ok=res.filter(Boolean).length; finish(body,endEmoji,`${ok} / ${rounds.length}`, band(ok,rounds.length), gameId, again); return; }
+    const dots=`<div class="dots">${rounds.map((_,i)=>`<i class="${i<r?(res[i]?"ok":"no"):i===r?"cur":""}"></i>`).join("")}</div>`;
+    const {html, opts, answer, after} = render(rounds[r]);
+    body.innerHTML = dots + html + `<div class="opts">${opts.map(o=>`<button class="opt" data-v="${esc(o)}">${esc(o)}</button>`).join("")}</div><div class="fb" id="fb" aria-live="polite"></div><div class="next" id="nx"></div>`;
+    let first=true;
+    body.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+      if(b.dataset.v===answer){ b.classList.add("ok"); body.querySelectorAll(".opt").forEach(x=>x.disabled=true);
+        if(first) addStar(1); res[r]=first; $("#fb").className="fb good"; $("#fb").innerHTML=esc(pick(PRAISE))+(after?`<span class="ru">${esc(after)}</span>`:"");
+        $("#nx").innerHTML=`<button class="btn" id="go">${r===rounds.length-1?"Finish":"Next"} →</button>`; $("#go").onclick=()=>{ r++; step(); }; $("#go").focus(); }
+      else { b.classList.add("no"); b.disabled=true; first=false; $("#fb").className="fb bad"; $("#fb").innerHTML="Not quite – try again!"; }
+    });
+  };
+  step();
+}
+const gapHtml = q=>`<div class="sent">${esc(q).replace("___",'<span class="gap">&nbsp;?&nbsp;</span>')}</div>`;
+function choiceRounds(list, lead){ return it=>({ html:(lead?`<p class="lead">${lead}</p>`:"")+gapHtml(it.q), opts:shuf(it.o), answer:it.o[it.a], after:it.after }); }
+
+function typeQuiz(body, rounds, gameId, endEmoji, again, opt){
+  let r=0, res=[];
+  const step=()=>{
+    if(r>=rounds.length){ const ok=res.filter(Boolean).length; finish(body,endEmoji,`${ok} / ${rounds.length}`, band(ok,rounds.length), gameId, again); return; }
+    const it=rounds[r]; let tries=0, done=false;
+    body.innerHTML=`<div class="dots">${rounds.map((_,i)=>`<i class="${i<r?(res[i]?"ok":"no"):i===r?"cur":""}"></i>`).join("")}</div>
+     <p class="lead">${opt.lead}</p><div class="sent">${esc(it.q)}</div>
+     <div class="inrow"><input type="text" id="tin" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Your answer"><button class="btn" id="chk">Check</button></div>
+     <div class="fb" id="fb" aria-live="polite"></div><div class="next" id="nx"></div>`;
+    const inp=$("#tin"); if(opt.prefill) inp.value=it.q; inp.focus();
+    const check=()=>{ if(done) return; const v=opt.clean(norm(inp.value)); if(!v) return;
+      if(opt.ok(v,it)){ done=true; if(tries===0) addStar(1); res[r]=tries===0; inp.classList.add("ok"); inp.disabled=true;
+        $("#fb").className="fb good"; $("#fb").innerHTML=esc(pick(PRAISE))+`<span class="ru">${esc(it.model)}</span>`; }
+      else { tries++; res[r]=false; if(tries<2){ $("#fb").className="fb bad"; $("#fb").innerHTML=`Not quite – try again!<span class="ru">💡 ${esc(it.hint)}</span>`; inp.classList.add("no"); setTimeout(()=>inp.classList.remove("no"),400); return; }
+        done=true; inp.disabled=true; $("#fb").className="fb bad"; $("#fb").innerHTML=`Answer: <span style="color:var(--star)">${esc(it.model)}</span>`; }
+      $("#chk").disabled=true; $("#nx").innerHTML=`<button class="btn" id="go">${r===rounds.length-1?"Finish":"Next"} →</button>`; $("#go").onclick=()=>{ r++; step(); }; $("#go").focus(); };
+    $("#chk").onclick=check; inp.addEventListener("keydown",e=>{ if(e.key==="Enter") check(); });
+  };
+  step();
+}
+
+function talkDeck(list, gameId, lead){
+  const body=$("#gbody"); let left=shuf(list.map((_,i)=>i)), asked=0;
+  body.innerHTML=`<p class="lead">${lead}</p>
+   <div class="deck" id="deck"></div>
+   <div class="qcard" id="qc">Tap a card!</div>
+   <div class="next" style="gap:8px;flex-wrap:wrap"><button class="btn ghost small" id="starBtn">⭐ +1 star for a great answer</button>${nextOf(gameId)?`<button class="btn small" id="nxt">Next: ${esc(nextOf(gameId).t)} →</button>`:""}</div>`;
+  const drawDeck=()=>{ $("#deck").innerHTML=list.map((q,i)=>`<button class="dc ${left.includes(i)?"":"used"}" data-i="${i}" ${left.includes(i)?"":"disabled"} aria-label="Card ${i+1}">${left.includes(i)?"🎁":"✓"}</button>`).join(""); };
+  drawDeck();
+  $("#deck").addEventListener("click",e=>{ const b=e.target.closest("[data-i]"); if(!b) return; const i=+b.dataset.i; left=left.filter(x=>x!==i); asked++;
+    $("#qc").innerHTML=esc(list[i]); drawDeck(); if(asked>=3){ mem.done[gameId]=true; save(); }
+    if(!left.length) $("#qc").innerHTML+=`<span class="ru" style="margin-top:6px">🎉 All cards done!</span>`; });
+  $("#starBtn").onclick=()=>{ addStar(1); confetti(); };
+  const n=$("#nxt"); if(n) n.onclick=()=>{ mem.done[gameId]=true; save(); openGame(nextOf(gameId).id); };
+}
+
+/* ===================== STAGES ===================== */
+function gWarm(){ talkDeck(WARM,"warm","Open a present and answer the question. Then ask your teacher the same question!"); }
+
+function gRead(){
+  const body=$("#gbody");
+  const para=p=>esc(p).replace(/\[\[([^|\]]+)\|([^\]]+)\]\]/g,(m,a,b)=>`<button class="hl" data-gl="${b}">${a}</button>`);
+  body.innerHTML=`<p class="lead">Read the appeal from a local charity. Tap the <span class="hlx">highlighted</span> phrases – what do they mean?</p>
+   <div class="paper"><h3>${esc(READ_TITLE)}</h3>${READ.map(p=>`<p>${para(p)}</p>`).join("")}</div>
+   <div class="gloss" id="gloss" aria-live="polite">👆 Tap a highlighted phrase</div>
+   <div class="tipbox"><b>Talk:</b> Would you volunteer for an appeal like this? Which group would you like to help – and how?</div>
+   <div class="next"><button class="btn" id="rd">I've read it – what did you notice? →</button></div>`;
+  body.querySelectorAll(".hl").forEach(b=>b.onclick=()=>{ body.querySelectorAll(".hl").forEach(x=>x.classList.remove("on")); b.classList.add("on"); $("#gloss").innerHTML=`<b>${esc(b.textContent)}</b> = ${esc(b.dataset.gl)}`; });
+  $("#rd").onclick=()=>quiz(body, NOTICE, it=>({html:`<p class="lead">What did you notice?</p><div class="sent" style="font-size:1.25rem">${esc(it.q)}</div>`, opts:shuf(it.o), answer:it.o[it.a], after:it.after}), "read", "📰", gRead);
+}
+function gRule1(){ withRule(RULE1, ()=>quiz($("#gbody"), shuf(TF1), it=>({html:`<p class="lead">True or false?</p><div class="sent" style="font-size:1.3rem">${esc(it.q)}</div>`, opts:["True","False"], answer:it.a, after:it.after}), "rule1", "🔍", gRule1)); }
+function gP1(){ quiz($("#gbody"), shuf(P1), choiceRounds(P1,"Choose the correct option."), "p1", "🤝", gP1); }
+function gNat(){ withRule(RULE2, ()=>quiz($("#gbody"), shuf(NAT).slice(0,10), choiceRounds(NAT,"Christmas around the world – choose the correct group."), "nat", "🌍", gNat)); }
+function gNatW(){
+  const pool=shuf(NATW.filter(x=>!/^ONE/.test(x.q))).slice(0,6).concat(NATW.filter(x=>/^ONE/.test(x.q)));
+  typeQuiz($("#gbody"), pool, "natw", "✍️", gNatW, {lead:"Type the missing word(s).", clean:v=>v.replace(/^(the|a|an) /,"").replace(/^(japanese|swiss) /,""), ok:(v,it)=>it.acc.includes(v)});
+}
+function gCat(){ withRule(RULE3, ()=>quiz($("#gbody"), shuf(CAT).slice(0,10), it=>{ const others=shuf(CATS.filter(c=>c!==it[1])).slice(0,2);
+  return {html:`<p class="lead">Which group is this adjective in?</p><div class="sent" style="font-size:2rem">${esc(it[0])}</div>`, opts:shuf([it[1],...others]), answer:it[1], after:`${it[0]} → ${it[1]}`}; }, "cat", "📏", gCat)); }
+function gShop(){
+  const body=$("#gbody"); const rounds=shuf(SHOP).slice(0,8); let r=0, res=[];
+  const step=()=>{
+    if(r>=rounds.length){ const ok=res.filter(Boolean).length; finish(body,"🛍️",`${ok} / ${rounds.length}`,band(ok,rounds.length),"shop",gShop); return; }
+    const [em,words,lab]=rounds[r]; let pool=shuf(words.map((w,i)=>i)); if(pool.every((v,i)=>v===i)) pool.reverse();
+    let built=[], tries=0, state="";
+    const draw=()=>{ body.innerHTML=`<div class="dots">${rounds.map((_,i)=>`<i class="${i<r?(res[i]?"ok":"no"):i===r?"cur":""}"></i>`).join("")}</div>
+      <p class="lead">A customer wants this present. Tap the words in the right order to describe it.</p>
+      <div class="big" aria-hidden="true">${em}</div>
+      <div class="bline ${state}">${built.map((j,k)=>`<button class="wt in" data-k="${k}" ${state==="ok"?"disabled":""}>${esc(words[j])}</button>`).join("")||'<span class="ph3">…</span>'}</div>
+      <div class="tiles">${pool.filter(j=>!built.includes(j)).map(j=>`<button class="wt" data-j="${j}" ${state==="ok"?"disabled":""}>${esc(words[j])}</button>`).join("")}</div>
+      <div class="fb ${state==="ok"?"good":state==="no"?"bad":""}" aria-live="polite">${state==="ok"?esc(pick(PRAISE))+`<span class="ru">${esc(lab)}</span>`:state==="no"?(tries>=2?"Answer: "+esc(words.join(" "))+`<span class="ru">${esc(lab)}</span>`:"Not quite – try again!"):""}</div>
+      <div class="next" style="gap:8px">${state==="ok"||tries>=2?`<button class="btn" id="go">${r===rounds.length-1?"Finish":"Next"} →</button>`:`<button class="btn small" id="chk" ${built.length===words.length?"":"disabled"}>Check</button><button class="btn ghost small" id="clr">Clear</button>`}</div>`;
+      body.querySelectorAll("[data-j]").forEach(b=>b.onclick=()=>{ if(state==="no") state=""; built.push(+b.dataset.j); draw(); });
+      body.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{ if(state==="no") state=""; built.splice(+b.dataset.k,1); draw(); });
+      const c=$("#chk"); if(c) c.onclick=()=>{
+        if(built.every((j,k)=>j===k)){ state="ok"; if(tries===0) addStar(1); res[r]=tries===0; }
+        else { tries++; res[r]=false; state="no"; if(tries>=2) built=words.map((_,i)=>i); }
+        draw(); };
+      const cl=$("#clr"); if(cl) cl.onclick=()=>{ built=[]; state=""; draw(); };
+      const g=$("#go"); if(g){ g.onclick=()=>{ r++; step(); }; g.focus(); }
+    };
+    draw();
+  };
+  step();
+}
+function gFix(){
+  typeQuiz($("#gbody"), shuf(FIX).slice(0,8), "fix", "🛠️", gFix, {lead:"Each Christmas card has ONE mistake. Correct the sentence.", prefill:true, clean:v=>v, ok:(v,it)=>it.acc.includes(v)});
+}
+function gTalk(){ talkDeck(TALK,"talk","Final round! Open a present and answer – use the + adjective, nationalities and 2–3 adjectives in the right order. 🎄"); }
+
+drawHome();
+
+</script>
+</body>
+</html>
