@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From derelict to dream home · buildings vocabulary warm-up</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Fraunces:opsz,wght@9..144,600;9..144,800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#22262C;--deep:#33393F;--deep2:#1C2025;--coral:#B5523B;--sun:#F2C14E;--mint:#9DBFA3;--paper:#F5F3EF;--card:#fff;--muted:#66696E;--line:#E2DED6;--good:#3E7D52;--bad:#C0392B;}
+*{box-sizing:border-box}html,body{margin:0}
+body{font-family:Manrope,system-ui,sans-serif;color:var(--ink);background:var(--paper);font-size:17px;line-height:1.5}
+button{font-family:inherit;font-size:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.wrap{max-width:940px;margin:0 auto;padding:0 16px}
+header.hero{background:radial-gradient(900px 380px at 85% -20%,#6B4A3A 0,var(--deep) 50%,var(--deep2) 100%);color:#fff;padding:28px 0 24px;position:relative;overflow:hidden}
+.hero .scale{position:absolute;right:4%;top:14px;font-size:5.5rem;opacity:.18;transform:rotate(-8deg)}
+.kicker{font-weight:800;letter-spacing:.14em;font-size:.74rem;text-transform:uppercase;color:var(--sun)}
+h1{font-family:Fraunces,serif;font-weight:800;font-size:clamp(1.7rem,5.5vw,2.7rem);margin:.15em 0 .25em;line-height:1.1}
+h1 em{color:var(--sun);font-style:italic}
+.hero p{margin:.2em 0;opacity:.92;max-width:640px}
+nav.stages{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--line)}
+nav .row{display:flex;gap:8px;overflow-x:auto;padding:10px 16px;max-width:940px;margin:0 auto}
+nav button{flex:0 0 auto;border:2px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font-weight:800;color:var(--ink);min-height:44px}
+nav button.on{background:var(--deep);border-color:var(--deep);color:#fff}
+nav button .n{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--sun);color:var(--ink);font-size:.78rem;margin-right:6px}
+main{padding:18px 0 40px}
+.stage{display:none}.stage.on{display:block;animation:in .35s ease-out}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.card{background:var(--card);border-radius:22px;padding:20px;box-shadow:0 6px 24px rgba(15,61,62,.08);margin-bottom:16px}
+.tag{display:inline-block;background:var(--deep);color:#fff;font-weight:800;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;border-radius:999px;padding:5px 11px}
+h2{font-family:Fraunces,serif;font-weight:800;font-size:1.5rem;margin:.45em 0 .25em}
+.muted{color:var(--muted)}
+.btn{border:0;border-radius:14px;padding:12px 18px;font-weight:800;min-height:48px;background:var(--deep);color:#fff}
+.btn.coral{background:var(--coral)}.btn.sun{background:var(--sun);color:var(--ink)}.btn.ghost{background:#fff;color:var(--deep);border:2px solid var(--line)}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.next{display:flex;justify-content:flex-end}
+/* phrase strip */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{background:#EFEAE3;border:1px solid #DDD5CA;border-radius:999px;padding:6px 12px;font-weight:800;font-size:.95rem;color:var(--deep)}
+/* chat */
+.qcard{min-height:190px;border-radius:24px;padding:24px;color:#fff;background:linear-gradient(135deg,var(--deep),#7A4A38 60%,#B5523B);display:flex;flex-direction:column;justify-content:center;gap:10px}
+.qcard .big{font-family:Fraunces,serif;font-weight:600;font-size:clamp(1.2rem,4.2vw,1.65rem);line-height:1.3}
+.qcard .use{display:inline-block;background:rgba(255,255,255,.16);border-radius:999px;padding:4px 12px;font-weight:800;font-size:.9rem;align-self:flex-start}
+.dots{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}.dots span{width:12px;height:12px;border-radius:50%;background:var(--line)}.dots span.on{background:var(--coral)}
+/* match */
+.match{display:grid;grid-template-columns:1fr 1.4fr;gap:10px;margin-top:12px}
+.sets{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.sets button{border:2px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font-weight:800;min-height:44px}.sets button.on{background:var(--deep);border-color:var(--deep);color:#fff}
+.mcol{display:flex;flex-direction:column;gap:8px}
+.mbtn{border:2px solid var(--line);background:#fff;border-radius:14px;padding:10px 12px;text-align:left;font-weight:700;min-height:52px;line-height:1.3}
+.mbtn.l{font-weight:800;color:var(--deep)}
+.mbtn.sel{border-color:var(--deep);box-shadow:0 0 0 3px rgba(15,61,62,.18)}
+.mbtn.done{background:#E7F1E9;border-color:var(--good);color:var(--good)}
+.mbtn.wrong{animation:shake .35s;border-color:var(--bad)}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.status{margin-top:10px;font-weight:800;min-height:1.5em}.status.good{color:var(--good)}.status.bad{color:var(--bad)}
+/* quiz */
+.qi{border-top:1px solid var(--line);padding-top:12px;margin-top:14px}
+.qi .q{font-size:1.12rem;font-weight:700;margin-bottom:10px}
+.qi .q b{color:var(--deep)}
+.opts{display:flex;gap:8px;flex-wrap:wrap}
+.opt{border:2px solid var(--line);background:#fff;border-radius:14px;padding:10px 16px;font-weight:800;min-height:50px}
+.opt.right{background:#E6F6EF;border-color:var(--good);color:var(--good)}.opt.wrong{background:#FCE9E7;border-color:var(--bad);color:var(--bad)}
+.why{margin-top:8px;min-height:1.4em;font-weight:700}.why.good{color:var(--good)}.why.bad{color:var(--bad)}
+.meter{display:flex;justify-content:space-between;font-weight:800;color:var(--muted);margin-bottom:6px}
+.bar{height:10px;border-radius:999px;background:var(--line);overflow:hidden}.bar span{display:block;height:100%;background:linear-gradient(90deg,var(--coral),var(--sun));transition:width .3s}
+.done{text-align:center;padding:20px}.done .big{font-size:3rem}
+/* say it differently */
+.flip{border-radius:22px;padding:22px;background:#FFF4E5;border:2px solid #F7DDB4}
+.flip .plain{font-size:1.25rem;font-weight:700}
+.flip .hint{margin-top:8px;color:var(--muted);font-weight:700}
+.flip .ans{display:none;margin-top:14px;background:#fff;border-radius:14px;padding:12px 14px;font-size:1.15rem;font-weight:800;color:var(--deep)}
+.flip .ans.show{display:block;animation:in .3s}
+/* debate */
+.deb{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:10px}
+.dcard{border-radius:20px;padding:16px;border:2px solid var(--line);background:#fff;display:flex;flex-direction:column;gap:10px}
+.dcard .s{font-weight:800;font-size:1.05rem}
+.vote{display:flex;gap:8px}.vote button{flex:1;border:2px solid var(--line);background:#fff;border-radius:12px;padding:8px;font-weight:800;min-height:44px}
+.vote button.on.a{background:#E6F6EF;border-color:var(--good);color:var(--good)}.vote button.on.d{background:#FCE9E7;border-color:var(--bad);color:var(--bad)}.vote button.on.m{background:#FFF4E5;border-color:var(--sun)}
+.starter{font-size:.92rem;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (max-width:520px){.match{grid-template-columns:1fr 1fr}.mbtn{font-size:.92rem;padding:9px}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="scale" aria-hidden="true">🏚️</div>
+ <div class="wrap">
+  <div class="kicker">Upper-Intermediate / Advanced · Class warm-up · Vocabulary review</div>
+  <h1>From <em>derelict</em> to dream home</h1>
+  <p>How buildings look, how they fall apart and how they’re rescued – 27 words and phrases to bring back.</p>
+ </div>
+</header>
+<nav class="stages"><div class="row" id="nav"></div></nav>
+<main class="wrap" id="main"></main>
+<script>
+/* ===================== DATA ===================== */
+const PHRASES = ["hulking","brutalist","stark","windswept","an edifice","generous proportions","debris","roost in the rafters","open to the elements","water-tight","reconfigure","commission","fall upon","lure sb into","dotted across","the backbone of","lean into","juxtaposition","run a mile from","derelict","decommission","stand empty","fall into disrepair","demolish","retain","soaring","(not) be daunted"];
+const STAGES = [{id:"chat",t:"Chat"},{id:"match",t:"Match"},{id:"gap",t:"Missing word"},{id:"fit",t:"Which word?"},{id:"say",t:"Say it differently"},{id:"debate",t:"Agree or disagree?"}];
+const CHAT = [
+ {q:"Is there a building in your city that has stood empty for years? What should happen to it?", u:"stand empty"},
+ {q:"Brutalist architecture: a hulking eyesore or honest, bold design?", u:"brutalist · hulking"},
+ {q:"Which old building in your city would you hate to see demolished? Why?", u:"demolish"},
+ {q:"Would you be daunted by renovating a derelict house – or excited?", u:"be daunted · derelict"},
+ {q:"What would make you run a mile from a flat, even a cheap one?", u:"run a mile from"},
+ {q:"Have you ever fallen upon a great place completely by chance?", u:"fall upon"},
+ {q:"What is the backbone of your city’s economy today? And 50 years ago?", u:"the backbone of"},
+ {q:"What lures tourists to your country? What lures you to a new city?", u:"lure sb to / into"},
+ {q:"Old features and modern furniture: do you like that juxtaposition at home?", u:"juxtaposition"},
+ {q:"When a home has a big flaw – dark, tiny, noisy – do you fight it or lean into it?", u:"lean into"},
+];
+const MATCH_SETS = [
+ {t:"A · How buildings look", pairs:[
+  ["hulking","very large, heavy and slightly threatening"],
+  ["brutalist","a raw-concrete style with huge, blocky shapes"],
+  ["stark","bare, plain and severe"],
+  ["windswept","open and exposed to strong winds"],
+  ["an edifice","a large, impressive building"],
+  ["generous proportions","large, well-balanced spaces"],
+  ["soaring","very high"],
+  ["derelict","empty and in very bad condition"],
+  ["water-tight","not letting any water in"],
+ ]},
+ {t:"B · What happens to them", pairs:[
+  ["debris","broken pieces left after destruction"],
+  ["roost in the rafters","(of birds or bats) rest among the roof beams"],
+  ["open to the elements","not protected from rain, wind and cold"],
+  ["reconfigure","change the way the parts are arranged"],
+  ["commission","formally ask someone to make something"],
+  ["decommission","officially stop using"],
+  ["stand empty","not be used or lived in"],
+  ["fall into disrepair","gradually get into bad condition"],
+  ["demolish","knock down completely"],
+ ]},
+ {t:"C · Phrases to steal", pairs:[
+  ["fall upon","find by chance"],
+  ["lure sb into","attract someone with something tempting"],
+  ["dotted across","spread over an area in small numbers"],
+  ["the backbone of","the most important, supporting part"],
+  ["lean into","accept and embrace instead of fighting"],
+  ["juxtaposition","very different things placed side by side"],
+  ["run a mile from","do anything to avoid"],
+  ["retain","keep"],
+  ["(not) be daunted","(not) feel discouraged by a difficult task"],
+ ]},
+];
+const GAP = [
+ ["The flat is old, but the rooms have generous ___.",["proportions","portions","measures"],0,"generous proportions – large, well-balanced rooms."],
+ ["For years, pigeons had been roosting in the ___.",["rafters","basements","floorboards"],0,"roost in the rafters – among the wooden roof beams."],
+ ["With half the roof gone, the hall was open to the ___.",["elements","climates","forces"],0,"open to the elements – unprotected from rain, wind and cold."],
+ ["Left without an owner, the old mill fell into ___.",["disrepair","despair","repairs"],0,"fall into disrepair – gradually get into bad condition."],
+ ["Tourism is now the ___ of the island’s economy.",["backbone","backyard","skeleton"],0,"the backbone of sth – its most important part."],
+ ["I’d run a ___ from a house with damp walls.",["mile","marathon","kilometre"],0,"run a mile from sth – a fixed idiom."],
+ ["I fell ___ this tiny café while I was lost in the old town.",["upon","onto","into"],0,"fall upon / stumble upon – find by chance."],
+ ["Hundreds of tiny chapels are dotted ___ the island.",["across","between","beyond"],0,"dotted across / around – spread out in small numbers."],
+ ["Low prices lured them ___ buying a house that needed everything.",["into","for","at"],0,"lure sb into doing sth."],
+ ["Before you paint the ceiling, make sure the roof is water-___.",["tight","close","firm"],0,"water-tight – also a water-tight alibi / argument."],
+ ["The hall has ___ ceilings and enormous windows.",["soaring","flying","climbing"],0,"soaring ceilings – very high."],
+ ["The cinema has ___ empty since 2009.",["stood","lain","held"],0,"stand empty → has stood empty."],
+];
+const FIT = [
+ ["After the storm, volunteers cleared the ___ from the streets.",["debris","edifice","rafters"],0],
+ ["Instead of fighting the tiny kitchen, they ___ it: open shelves, one pan, no clutter.",["leaned into","ran a mile from","commissioned"],0],
+ ["The navy ___ the old warship in 1995 and turned it into a museum.",["decommissioned","commissioned","reconfigured"],0],
+ ["The hotel ___ a local artist to paint a huge mural in the lobby.",["commissioned","decommissioned","retained"],0],
+ ["They knocked down two walls to ___ the flat as one big open space.",["reconfigure","retain","demolish"],0],
+ ["The architects ___ the original 1930s staircase but replaced everything else.",["retained","demolished","lured"],0],
+ ["A ___ concrete car park dominates the skyline – ugly, but impossible to ignore.",["hulking","water-tight","generous"],0],
+ ["I love the ___ of a glass extension against the old stone walls.",["juxtaposition","backbone","debris"],0],
+ ["Nothing grows on these ___ cliffs except grass and a few brave sheep.",["windswept","soaring","derelict"],0],
+ ["The renovation was enormous, but she wasn’t ___ – she finished it in a year.",["daunted","derelict","dotted"],0],
+ ["Against the grey December sky, the empty factory looked ___ and cold.",["stark","generous","water-tight"],0],
+ ["The old Town Hall is a grand ___ of marble and stone.",["edifice","debris","juxtaposition"],0],
+];
+const SAY = [
+ ["Nobody has lived in the house since 2015.","empty","The house has stood empty since 2015."],
+ ["The council wants to knock down the old cinema completely.","demolish","The council wants to demolish the old cinema."],
+ ["I found this amazing flat completely by chance.","upon","I fell upon this amazing flat."],
+ ["I’d do anything to avoid a house without heating.","mile","I’d run a mile from a house without heating."],
+ ["Fishing is the most important part of the local economy.","backbone","Fishing is the backbone of the local economy."],
+ ["Most people would find a project like that discouraging.","daunted","Most people would be daunted by a project like that."],
+ ["Low rents attracted young artists to the area.","lured","Low rents lured young artists to the area."],
+ ["Over the years, the castle slowly got into very bad condition.","disrepair","Over the years, the castle fell into disrepair."],
+ ["Rain and wind came straight into the barn.","elements","The barn was open to the elements."],
+ ["They kept the original windows.","retained","They retained the original windows."],
+];
+const DEBATE = [
+ ["Derelict buildings should be demolished, not rescued.","It boils down to… · Most people would run a mile from…"],
+ ["Brutalist buildings deserve to be protected.","They may look hulking and stark, but…"],
+ ["Turning old power stations into luxury flats is a brilliant idea.","It retains… · but it could lure…"],
+ ["I’d buy a house that was open to the elements if it were cheap enough.","I wouldn’t be daunted by… · I’d run a mile…"],
+ ["A juxtaposition of old and new is better than a perfect copy of the past.","I love the juxtaposition of…"],
+ ["If your home has a big flaw, you should lean into it, not fight it.","For example, if a flat is dark, you could…"],
+];
+
+/* ===================== ENGINE ===================== */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let cur="chat";
+function nav(){ $("#nav").innerHTML=STAGES.map((s,i)=>`<button type="button" data-s="${s.id}" class="${s.id===cur?"on":""}"><span class="n">${i+1}</span>${esc(s.t)}</button>`).join(""); }
+$("#nav").addEventListener("click",e=>{ const b=e.target.closest("[data-s]"); if(b) go(b.dataset.s); });
+function go(id){ cur=id; nav(); document.querySelectorAll(".stage").forEach(s=>s.classList.toggle("on",s.id==="st-"+id)); const b=$(`#nav [data-s="${id}"]`); if(b) b.scrollIntoView({inline:"center",block:"nearest"}); window.scrollTo({top:0}); }
+document.addEventListener("click",e=>{ const b=e.target.closest("[data-go]"); if(b) go(b.dataset.go); });
+const nextBtn=(id,l)=>`<div class="next"><button class="btn sun" type="button" data-go="${id}">${l} →</button></div>`;
+const seeded=(arr,seed)=>{ const a=arr.slice(); let s=seed; for(let i=a.length-1;i>0;i--){ s=(s*9301+49297)%233280; const j=Math.floor(s/233280*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
+function build(){
+ $("#main").innerHTML=STAGES.map(s=>`<section class="stage" id="st-${s.id}"></section>`).join("");
+
+ /* 1 chat */
+ let ci=0;
+ const chat=()=>{ const c=CHAT[ci];
+  $("#st-chat").innerHTML=`<div class="card"><span class="tag">Stage 1 · Warm-up chat</span><h2>Let's talk 💬</h2>
+   <p class="muted">Answer the question – and use the word in the bubble. Then turn it back on your teacher!</p>
+   <div class="qcard"><span class="use">🎯 ${esc(c.u)}</span><div class="big">${esc(c.q)}</div></div>
+   <div class="dots">${CHAT.map((_,i)=>`<span class="${i===ci?"on":""}"></span>`).join("")}</div>
+   <div class="btns"><button class="btn ghost" type="button" id="cprev">← Back</button><button class="btn coral" type="button" id="cnext">Next question</button><button class="btn ghost" type="button" id="crand">🎲 Random</button></div>
+   <p class="muted" style="margin-top:14px;margin-bottom:0">Today's words:</p><div class="chips">${PHRASES.map(p=>`<span class="chip">${esc(p)}</span>`).join("")}</div></div>${nextBtn("match","Next stage")}`;
+  $("#cprev").onclick=()=>{ ci=(ci+CHAT.length-1)%CHAT.length; chat(); };
+  $("#cnext").onclick=()=>{ ci=(ci+1)%CHAT.length; chat(); };
+  $("#crand").onclick=()=>{ let n; do{ n=Math.floor(Math.random()*CHAT.length);}while(n===ci); ci=n; chat(); };
+ }; chat();
+
+ /* 2 match */
+ let ms=0; const done={}; let sel=null, msg="", cls="";
+ const match=()=>{ const set=MATCH_SETS[ms], P=set.pairs, Rr=seeded(P.map((_,i)=>i),11+ms*5), all=P.every((_,i)=>done[ms+"-"+i]);
+  const setsDone=MATCH_SETS.map((s,k)=>s.pairs.every((_,i)=>done[k+"-"+i]));
+  $("#st-match").innerHTML=`<div class="card"><span class="tag">Stage 2 · Match</span><h2>Word ↔ meaning 🔗</h2>
+   <p class="muted">Three sets of nine. Tap a word on the left, then its meaning on the right.</p>
+   <div class="sets">${MATCH_SETS.map((s,k)=>`<button type="button" data-set="${k}" class="${k===ms?"on":""}">${setsDone[k]?"✅ ":""}${esc(s.t)}</button>`).join("")}</div>
+   <div class="match"><div class="mcol">${P.map((m,i)=>`<button type="button" class="mbtn l ${done[ms+"-"+i]?"done":""} ${sel===i?"sel":""}" data-l="${i}" ${done[ms+"-"+i]?"disabled":""}>${esc(m[0])}</button>`).join("")}</div>
+   <div class="mcol">${Rr.map(i=>`<button type="button" class="mbtn ${done[ms+"-"+i]?"done":""}" data-r="${i}" ${done[ms+"-"+i]?"disabled":""}>${esc(P[i][1])}</button>`).join("")}</div></div>
+   <div class="status ${all?"good":cls}">${setsDone.every(Boolean)?"🏆 All 27 matched!":all?"🎉 Set done! Try the next one.":msg}</div>
+   <div class="btns"><button class="btn ghost" type="button" id="mreset">↺ Start this set again</button></div></div>${nextBtn("gap","Next stage")}`;
+  $("#st-match .sets").onclick=e=>{ const b=e.target.closest("[data-set]"); if(!b) return; ms=+b.dataset.set; sel=null; msg=""; cls=""; match(); };
+  $("#st-match .match").onclick=e=>{ const l=e.target.closest("[data-l]"), r=e.target.closest("[data-r]");
+   if(l&&!l.disabled){ sel=+l.dataset.l; msg="Now choose the meaning →"; cls=""; match(); }
+   else if(r&&!r.disabled){ if(sel===null){ msg="First tap a word on the left 👈"; cls="bad"; match(); return; }
+    const k=+r.dataset.r; if(k===sel){ done[ms+"-"+k]=1; msg="✅ "+P[k][0]+" = "+P[k][1]; cls="good"; sel=null; match(); }
+    else { msg="❌ Not quite – try again"; cls="bad"; match(); const el=$(`#st-match [data-r="${k}"]`); el.classList.add("wrong"); } } };
+  $("#mreset").onclick=()=>{ P.forEach((_,i)=>delete done[ms+"-"+i]); sel=null; msg=""; match(); };
+ }; match();
+
+ /* 3 gap  +  4 fit : shared quiz renderer */
+ const mkQuiz=(id,data,render,tag,title,instr,next,nl)=>{
+  const ans={}, pick={};
+  const draw=()=>{ const n=Object.keys(ans).length, sc=Object.values(ans).filter(Boolean).length;
+   $("#st-"+id).innerHTML=`<div class="card"><span class="tag">${tag}</span><h2>${title}</h2><p class="muted">${instr}</p>
+    <div class="meter"><span>${n}/${data.length} answered</span><span>⭐ ${sc}</span></div><div class="bar"><span style="width:${n/data.length*100}%"></span></div>
+    ${data.map((d,i)=>{ const order=seeded(d[1].map((_,k)=>k),i*7+3+id.length); return `<div class="qi"><div class="q">${i+1}. ${render(d)}</div><div class="opts">${order.map(k=>{ let c=""; if(i in ans){ if(k===d[2]) c="right"; else if(pick[i]===k) c="wrong"; } return `<button type="button" class="opt ${c}" data-i="${i}" data-k="${k}" ${i in ans?"disabled":""}>${esc(d[1][k])}</button>`; }).join("")}</div>
+      <div class="why ${i in ans?(ans[i]?"good":"bad"):""}">${i in ans?(ans[i]?"✅ "+esc(d[3]||d[1][d[2]]):"❌ Answer: "+esc(d[1][d[2]])+(d[3]?" – "+esc(d[3]):"")):""}</div></div>`; }).join("")}
+    ${n===data.length?`<div class="done"><div class="big">${sc>=data.length-1?"🏆":sc>=data.length-3?"🎉":"💪"}</div><b>${sc} / ${data.length}</b></div>`:""}
+    <div class="btns"><button class="btn ghost" type="button" data-reset>↺ Start again</button></div></div>${nextBtn(next,nl)}`; };
+  $("#st-"+id).addEventListener("click",e=>{ const b=e.target.closest("[data-k]"); if(b&&!b.disabled){ const i=+b.dataset.i,k=+b.dataset.k; ans[i]=k===data[i][2]; pick[i]=k; const y=scrollY; draw(); scrollTo({top:y}); }
+   if(e.target.closest("[data-reset]")){ Object.keys(ans).forEach(k=>{ delete ans[k]; delete pick[k]; }); draw(); } });
+  draw(); };
+ mkQuiz("gap",GAP,d=>esc(d[0]).replace("___","<b>_____</b>"),"Stage 3 · Missing word","Complete the collocation 🧩","Only one word completes the fixed phrase.","fit","Next stage");
+ mkQuiz("fit",FIT,d=>esc(d[0]).replace("___","<b>_____</b>"),"Stage 4 · Which word?","Which word fits? 🎯","New contexts – choose the word or phrase that fits best.","say","Next stage");
+
+ /* 5 say it differently */
+ let si=0, shown=false;
+ const say=()=>{ const s=SAY[si];
+  $("#st-say").innerHTML=`<div class="card"><span class="tag">Stage 5 · Say it differently</span><h2>Upgrade the sentence ✨</h2>
+   <p class="muted">Say the sentence again using the key word (you may change its form). Then reveal a model answer.</p>
+   <div class="flip"><div class="muted" style="font-weight:800">Card ${si+1} of ${SAY.length}</div><div class="plain">“${esc(s[0])}”</div><div class="hint">🔑 Key word: <b>${esc(s[1])}</b></div>
+    <div class="ans ${shown?"show":""}">💬 ${esc(s[2])}</div></div>
+   <div class="btns"><button class="btn coral" type="button" id="sshow">Show a model answer</button><button class="btn ghost" type="button" id="snext">Next card →</button></div></div>${nextBtn("debate","Last stage")}`;
+  $("#sshow").onclick=()=>{ shown=true; say(); };
+  $("#snext").onclick=()=>{ si=(si+1)%SAY.length; shown=false; say(); };
+ }; say();
+
+ /* 6 debate */
+ const votes={};
+ const deb=()=>{
+  $("#st-debate").innerHTML=`<div class="card"><span class="tag">Stage 6 · Agree or disagree?</span><h2>What's your take? 🗣️</h2>
+   <p class="muted">Vote, then give at least two reasons – and use at least one of today's words in each answer.</p>
+   <div class="deb">${DEBATE.map((d,i)=>`<div class="dcard"><div class="s">“${esc(d[0])}”</div><div class="vote">${[["a","👍 Agree"],["m","🤔 It depends"],["d","👎 Disagree"]].map(v=>`<button type="button" class="${v[0]} ${votes[i]===v[0]?"on":""}" data-v="${i}" data-c="${v[0]}">${v[1]}</button>`).join("")}</div><div class="starter">💡 ${esc(d[1])}</div></div>`).join("")}</div>
+   <div class="done"><div class="big">🏗️</div><b>Warm-up done – the building is rescued!</b></div></div>`;
+  $("#st-debate .deb").onclick=e=>{ const b=e.target.closest("[data-v]"); if(!b) return; votes[+b.dataset.v]=b.dataset.c; deb(); };
+ }; deb();
+}
+nav(); build(); go("chat");
+</script>
+</body>
+</html>
