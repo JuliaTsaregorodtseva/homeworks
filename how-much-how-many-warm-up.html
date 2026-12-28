@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The New Year Party Shop · how much, how many, a lot of — warm-up</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&family=Unbounded:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1E1B3A; --night:#22195A; --night2:#140F3A; --gold:#F5C04A; --pink:#FF6FA0; --mint:#3CC9A0; --sky:#5BB6FF;
+  --paper:#FFF9F0; --card:#FFFFFF; --muted:#6C6886; --line:#EDE6F7; --good:#1F9D6C; --bad:#D9415B;
+  --count:#5BB6FF; --mass:#FF8A3D;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:Nunito,system-ui,sans-serif;color:var(--ink);background:var(--paper);font-size:17px;line-height:1.45}
+button{font-family:inherit;font-size:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.wrap{max-width:940px;margin:0 auto;padding:0 16px}
+header.hero{background:radial-gradient(1200px 400px at 70% -10%,#3B2C93 0,var(--night) 45%,var(--night2) 100%);color:#fff;position:relative;overflow:hidden;padding:26px 0 22px}
+.hero .conf{position:absolute;inset:0;pointer-events:none;background-image:
+ radial-gradient(4px 4px at 10% 20%,var(--gold) 50%,transparent 52%),radial-gradient(3px 3px at 30% 70%,var(--pink) 50%,transparent 52%),
+ radial-gradient(4px 4px at 55% 30%,var(--mint) 50%,transparent 52%),radial-gradient(3px 3px at 80% 60%,var(--sky) 50%,transparent 52%),
+ radial-gradient(3px 3px at 90% 15%,#fff 50%,transparent 52%),radial-gradient(4px 4px at 70% 85%,var(--gold) 50%,transparent 52%);opacity:.8}
+.kicker{font-weight:900;letter-spacing:.14em;font-size:.74rem;text-transform:uppercase;color:var(--gold)}
+h1{font-family:Unbounded,sans-serif;font-weight:800;font-size:clamp(1.5rem,5vw,2.4rem);margin:.2em 0 .25em;line-height:1.15}
+h1 em{font-style:normal;color:var(--gold)}
+.hero p{margin:.2em 0;opacity:.92}
+.hero .ru{color:#D9D3FF}
+nav.stages{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--line)}
+nav .row{display:flex;gap:8px;overflow-x:auto;padding:10px 16px;max-width:940px;margin:0 auto;scrollbar-width:thin}
+nav button{flex:0 0 auto;border:2px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font-weight:800;color:var(--ink);min-height:44px}
+nav button.on{background:var(--night);border-color:var(--night);color:#fff}
+nav button .n{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--gold);color:var(--ink);font-size:.78rem;margin-right:6px}
+main{padding:18px 0 40px}
+.stage{display:none}.stage.on{display:block;animation:in .35s ease-out}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.card{background:var(--card);border-radius:22px;padding:20px;box-shadow:0 6px 24px rgba(34,25,90,.08);margin-bottom:16px}
+.tag{display:inline-block;background:var(--night);color:#fff;font-weight:900;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;border-radius:999px;padding:5px 11px}
+h2{font-family:Unbounded,sans-serif;font-weight:800;font-size:1.35rem;margin:.5em 0 .3em}
+.muted{color:var(--muted)}
+.ru{color:var(--muted);font-size:.92em}
+.btn{border:0;border-radius:14px;padding:12px 18px;font-weight:900;min-height:48px;background:var(--night);color:#fff}
+.btn.gold{background:var(--gold);color:var(--ink)}.btn.pink{background:var(--pink);color:#fff}.btn.ghost{background:#fff;color:var(--night);border:2px solid var(--line)}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.next{display:flex;justify-content:flex-end;margin-top:6px}
+
+/* stage 1: chat cards */
+.qcard{min-height:170px;border-radius:24px;padding:24px;color:#fff;background:linear-gradient(135deg,#5B3FD1,#FF6FA0);display:flex;flex-direction:column;justify-content:center;gap:8px}
+.qcard .big{font-family:Unbounded,sans-serif;font-weight:800;font-size:clamp(1.15rem,4.2vw,1.6rem);line-height:1.3}
+.qcard .hint{opacity:.9;font-size:.95rem}
+.dots{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.dots span{width:12px;height:12px;border-radius:50%;background:var(--line)}.dots span.on{background:var(--pink)}
+
+/* stage 2: sort */
+.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin-top:12px}
+.item{background:#fff;border:2px solid var(--line);border-radius:18px;padding:10px;text-align:center;font-weight:800;min-height:96px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.item .e{font-size:2rem;line-height:1}
+.item.sel{border-color:var(--night);box-shadow:0 0 0 3px rgba(91,63,209,.25)}
+.item.c{background:#E8F4FF;border-color:var(--count)}.item.u{background:#FFF0E6;border-color:var(--mass)}
+.item.wrong{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.bins{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;position:sticky;bottom:10px}
+.bin{border:0;border-radius:18px;padding:14px;font-weight:900;color:#fff;min-height:64px}
+.bin.c{background:var(--count)}.bin.u{background:var(--mass)}
+.bin small{display:block;font-weight:700;opacity:.95}
+.status{margin-top:10px;font-weight:800;min-height:1.5em}
+
+/* stage 3: rule */
+.rule{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:10px}
+.rbox{border-radius:20px;padding:16px;color:#fff}
+.rbox.c{background:linear-gradient(135deg,#3C8DE0,#5BB6FF)}.rbox.u{background:linear-gradient(135deg,#F06A1F,#FF9A4D)}.rbox.l{background:linear-gradient(135deg,#1F9D6C,#3CC9A0);grid-column:1/-1}
+.rbox h3{margin:0 0 6px;font-family:Unbounded,sans-serif;font-size:1.05rem}
+.rbox .f{font-size:1.15rem;font-weight:900;background:rgba(255,255,255,.18);border-radius:12px;padding:8px 10px;margin:6px 0}
+.rbox ul{margin:6px 0 0;padding-left:18px}
+.tip{background:#F4F0FF;border-radius:16px;padding:12px 14px;margin-top:12px}
+.x{text-decoration:line-through;color:var(--bad)}.v{color:var(--good);font-weight:900}
+
+/* quiz */
+.quiz .q{font-size:1.2rem;font-weight:800;margin:8px 0 10px}
+.opts{display:flex;gap:10px;flex-wrap:wrap}
+.opt{border:2px solid var(--line);background:#fff;border-radius:14px;padding:12px 18px;font-weight:900;min-height:52px;min-width:120px}
+.opt.right{background:#E3F7EE;border-color:var(--good);color:var(--good)}
+.opt.wrong{background:#FDE8EC;border-color:var(--bad);color:var(--bad)}
+.why{margin-top:10px;min-height:1.5em;font-weight:700}
+.why.good{color:var(--good)}.why.bad{color:var(--bad)}
+.meter{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-weight:800;color:var(--muted)}
+.bar{height:10px;border-radius:999px;background:var(--line);overflow:hidden}.bar span{display:block;height:100%;background:linear-gradient(90deg,var(--pink),var(--gold));transition:width .3s}
+
+/* shopping list */
+.list{background:#FFFDF6;border:2px dashed #E6D9B8;border-radius:20px;padding:16px;font-size:1.05rem}
+.list h3{margin:0 0 8px;font-family:Unbounded,sans-serif}
+.lrow{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px dashed #EEE3C8}
+.lrow:last-child{border-bottom:0}
+.lrow .e{font-size:1.6rem;width:36px;text-align:center}
+.lrow .w{flex:1;font-weight:800}
+.lrow .qty{font-weight:900;background:var(--night);color:#fff;border-radius:999px;padding:4px 12px;filter:blur(6px);transition:filter .3s;user-select:none}
+.lrow .qty.show{filter:none}
+.ask{margin-top:14px;background:#fff;border-radius:18px;padding:14px;border:2px solid var(--line)}
+.ask .prompt{font-weight:900;font-size:1.15rem}
+.ask .ans{margin-top:8px;font-weight:800;color:var(--night);display:none}
+.ask .ans.show{display:block}
+
+/* final speaking */
+.speak{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.scard{border-radius:20px;padding:16px;background:#fff;border:2px solid var(--line)}
+.scard .e{font-size:2rem}
+.scard b{display:block;font-size:1.05rem;margin:4px 0}
+.scard .use{color:var(--muted);font-size:.95rem}
+.done{text-align:center;padding:26px}
+.done .big{font-size:3rem}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (max-width:420px){.bins{grid-template-columns:1fr 1fr}.bin{padding:10px;font-size:.95rem}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="conf" aria-hidden="true"></div>
+ <div class="wrap">
+  <div class="kicker">Pre-Intermediate · Class warm-up · 🎉</div>
+  <h1>The New Year <em>Party Shop</em></h1>
+  <p>How much? How many? A lot of! Let's plan a party and remember the rules.</p>
+  <p class="ru">Вспоминаем how much / how many / a lot of на примере покупок к празднику.</p>
+ </div>
+</header>
+<nav class="stages"><div class="row" id="nav"></div></nav>
+<main class="wrap" id="main"></main>
+
+<script>
+/* ===================== DATA ===================== */
+const STAGES = [
+ {id:"chat", t:"Chat"},
+ {id:"sort", t:"Count it?"},
+ {id:"rule", t:"Rule"},
+ {id:"quiz", t:"Much or many?"},
+ {id:"shop", t:"Shopping list"},
+ {id:"alot", t:"A lot of / much / many"},
+ {id:"talk", t:"Your party"},
+];
+const CHAT = [
+ {q:"How many people usually come to your New Year party?", h:"Ten? Twenty? Just your family?"},
+ {q:"How much food do you usually cook for New Year?", h:"A lot of food? Not much?"},
+ {q:"How many presents did you buy this year?", h:"For whom?"},
+ {q:"How much money do you usually spend on presents?", h:"A lot? Not much?"},
+ {q:"How many tangerines can you eat in one day? 🍊", h:"Be honest!"},
+ {q:"How much sleep do you get on New Year's Eve? 😴", h:"Not much?"},
+ {q:"How many salads are on your table on the 31st?", h:"Olivier? Herring under a fur coat?"},
+ {q:"How much time do you spend in the shops in December?", h:"Hours? Days?"},
+];
+/* c = countable, u = uncountable */
+const ITEMS = [
+ ["🍊","tangerines","c"],["🧀","cheese","u"],["🎁","presents","c"],["💰","money","u"],["🥂","glasses","c"],["🍾","champagne","u"],
+ ["🍞","bread","u"],["🎈","balloons","c"],["⏰","time","u"],["🍬","sweets","c"],["❄️","snow","u"],["🥗","salads","c"],
+ ["🎶","music","u"],["🧑‍🤝‍🧑","guests","c"],["🍚","rice","u"],["🕯️","candles","c"],
+];
+const QUIZ = [
+ ["___ guests are coming?","many","guests – можно посчитать → How many"],
+ ["___ juice do we need?","much","juice – нельзя посчитать → How much"],
+ ["___ is this cake? – £15.","much","цена: How much is it?"],
+ ["___ balloons should I buy?","many","balloons – считаемое, мн. ч."],
+ ["___ cheese is in the fridge?","much","cheese – неисчисляемое"],
+ ["___ time have we got before midnight?","much","time – неисчисляемое"],
+ ["___ salads are you making?","many","salads – считаемое"],
+ ["___ money did you spend?","much","money – неисчисляемое (даже если много купюр!)"],
+ ["___ bottles of water do we need?","many","bottles – считаемое (water – нет, а бутылки – да!)"],
+ ["___ are these candles? – £3 each.","much","цена: How much are…?"],
+];
+const SHOP = [
+ ["🍊","tangerines","3 kilos","How many tangerines do we need?","We need a lot of tangerines – three kilos!"],
+ ["🥂","glasses","12","How many glasses do we need?","Twelve glasses."],
+ ["🍾","champagne","2 bottles","How much champagne do we need?","Two bottles of champagne."],
+ ["🧀","cheese","500 g","How much cheese do we need?","Not much – 500 grams."],
+ ["🎈","balloons","30","How many balloons do we need?","A lot of balloons – thirty!"],
+ ["🍞","bread","1 loaf","How much bread do we need?","Not much – one loaf."],
+ ["🍬","sweets","a lot!","How many sweets do we need?","A lot of sweets! 😄"],
+ ["🧃","juice","3 litres","How much juice do we need?","Three litres."],
+];
+const ALOT = [
+ ["We've got ___ tangerines. 🍊🍊🍊🍊🍊",["a lot of","much"],0,"В утвердительных предложениях → a lot of."],
+ ["We haven't got ___ time! Hurry!",["many","much"],1,"time – неисчисляемое, отрицание → not much."],
+ ["There aren't ___ guests this year – just five.",["much","many"],1,"guests – считаемое, отрицание → not many."],
+ ["Did you buy ___ presents?",["many","much"],0,"presents – считаемое, вопрос → many (или a lot of)."],
+ ["I drink ___ coffee in December. ☕☕☕",["a lot of","many"],0,"Утверждение → a lot of (и с coffee, и с presents)."],
+ ["There isn't ___ snow this year. 😢",["many","much"],1,"snow – неисчисляемое → not much."],
+ ["She has ___ friends – her parties are huge!",["much","a lot of"],1,"Утверждение → a lot of friends. (✗ She has much friends.)"],
+ ["Have we got ___ cheese?",["much","many"],0,"cheese – неисчисляемое → much."],
+];
+const TALK = [
+ ["🍽️","Food","What do you eat a lot of? What don't you eat much of?","a lot of / not much / not many"],
+ ["🧑‍🤝‍🧑","Guests","How many people come? Are there a lot of children?","How many…? / a lot of"],
+ ["🎁","Presents","How many presents do you give? How much do you spend?","How many / How much"],
+ ["😴","Sleep & time","How much sleep do you get? Have you got much free time in January?","not much / a lot of"],
+];
+
+/* ===================== ENGINE ===================== */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let cur="chat";
+function nav(){ $("#nav").innerHTML=STAGES.map((s,i)=>`<button type="button" data-s="${s.id}" class="${s.id===cur?"on":""}"><span class="n">${i+1}</span>${esc(s.t)}</button>`).join(""); }
+$("#nav").addEventListener("click",e=>{ const b=e.target.closest("[data-s]"); if(b) go(b.dataset.s); });
+function go(id){ cur=id; nav(); document.querySelectorAll(".stage").forEach(s=>s.classList.toggle("on",s.id==="st-"+id)); const b=$(`#nav [data-s="${id}"]`); if(b) b.scrollIntoView({inline:"center",block:"nearest"}); window.scrollTo({top:0}); }
+const nextBtn=(id,label)=>`<div class="next"><button class="btn gold" type="button" data-go="${id}">${label} →</button></div>`;
+document.addEventListener("click",e=>{ const b=e.target.closest("[data-go]"); if(b) go(b.dataset.go); });
+
+function build(){
+ $("#main").innerHTML = STAGES.map(s=>`<section class="stage" id="st-${s.id}"></section>`).join("");
+
+ /* 1 chat */
+ let ci=0;
+ const chatDraw=()=>{ const c=CHAT[ci];
+  $("#st-chat").innerHTML=`<div class="card"><span class="tag">Stage 1 · Warm-up chat</span><h2>Let's talk! 🎉</h2>
+   <p class="muted">Answer the question. Then ask your teacher the same question!</p>
+   <div class="qcard"><div class="big">${esc(c.q)}</div><div class="hint">${esc(c.h)}</div></div>
+   <div class="dots">${CHAT.map((_,i)=>`<span class="${i===ci?"on":""}"></span>`).join("")}</div>
+   <div class="btns"><button class="btn ghost" type="button" id="cprev">← Back</button><button class="btn pink" type="button" id="cnext">Next question</button><button class="btn ghost" type="button" id="crand">🎲 Random</button></div></div>${nextBtn("sort","Next stage")}`;
+  $("#cprev").onclick=()=>{ ci=(ci+CHAT.length-1)%CHAT.length; chatDraw(); };
+  $("#cnext").onclick=()=>{ ci=(ci+1)%CHAT.length; chatDraw(); };
+  $("#crand").onclick=()=>{ let n; do{ n=Math.floor(Math.random()*CHAT.length);}while(n===ci&&CHAT.length>1); ci=n; chatDraw(); };
+ };
+ chatDraw();
+
+ /* 2 sort */
+ const sorted={}; let sel=null;
+ const sortDraw=(msg,cls)=>{
+  const left=ITEMS.filter((_,i)=>!sorted[i]).length;
+  $("#st-sort").innerHTML=`<div class="card"><span class="tag">Stage 2 · Count it?</span><h2>Can you count it? 🔢</h2>
+   <p class="muted">Tap an item, then choose a box. Can we say <b>one, two, three…</b>?</p><p class="ru">Можно посчитать (one tangerine, two tangerines) — или нет (cheese)?</p>
+   <div class="shelf">${ITEMS.map((it,i)=>`<button type="button" class="item ${sorted[i]?(it[2]):""} ${sel===i?"sel":""}" data-i="${i}" ${sorted[i]?"disabled":""}><span class="e">${it[0]}</span>${esc(it[1])}</button>`).join("")}</div>
+   <div class="status ${cls||""}" id="sstat">${msg||(left?`${left} items left`:"🎉 All sorted! Blue = How many? · Orange = How much?")}</div>
+   <div class="bins"><button class="bin c" type="button" data-b="c">🔢 I can count it<small>→ How many?</small></button><button class="bin u" type="button" data-b="u">💧 I can't count it<small>→ How much?</small></button></div>
+   <div class="btns"><button class="btn ghost" type="button" id="sreset">↺ Start again</button></div></div>${nextBtn("rule","Next stage")}`;
+  $("#st-sort .shelf").onclick=e=>{ const b=e.target.closest("[data-i]"); if(!b||b.disabled) return; sel=+b.dataset.i; sortDraw(`Selected: ${ITEMS[sel][0]} ${ITEMS[sel][1]} – now choose a box`); };
+  $("#st-sort .bins").onclick=e=>{ const b=e.target.closest("[data-b]"); if(!b) return; if(sel===null){ sortDraw("First tap an item! 👆"); return; }
+   const it=ITEMS[sel];
+   if(b.dataset.b===it[2]){ sorted[sel]=1; sel=null; const all=ITEMS.every((_,i)=>sorted[i]); sortDraw(all?"🎉 All sorted! Blue = How many? · Orange = How much?":`✅ Yes! ${it[1]} → ${it[2]==="c"?"How many "+it[1]+"?":"How much "+it[1]+"?"}`,"good"); }
+   else { sortDraw(`❌ Try again! Can you say “two ${it[1]}”?`); const el=$(`#st-sort [data-i="${sel}"]`); el.classList.add("wrong"); }
+  };
+  $("#sreset").onclick=()=>{ Object.keys(sorted).forEach(k=>delete sorted[k]); sel=null; sortDraw(); };
+ };
+ sortDraw();
+
+ /* 3 rule */
+ $("#st-rule").innerHTML=`<div class="card"><span class="tag">Stage 3 · Remember the rule</span><h2>How much? How many? A lot of!</h2>
+  <div class="rule">
+   <div class="rbox c"><h3>🔢 HOW MANY + plural</h3><div class="f">How many guests are coming?</div><ul><li>things we can count</li><li>tangerines, presents, glasses, people</li></ul></div>
+   <div class="rbox u"><h3>💧 HOW MUCH + uncountable</h3><div class="f">How much cheese do we need?</div><ul><li>things we can't count</li><li>money, time, food, snow, juice, music</li><li>prices: <b>How much is it?</b></li></ul></div>
+   <div class="rbox l"><h3>✅ A LOT OF + both</h3><div class="f">We need a lot of tangerines and a lot of cheese!</div><ul><li><b>+</b> a lot of (in positive sentences)</li><li><b>–</b> not much / not many: <i>There isn't much time. There aren't many guests.</i></li><li><b>?</b> much / many (or a lot of): <i>Have you got many presents?</i></li></ul></div>
+  </div>
+  <div class="tip">⚠️ <span class="x">How much people?</span> → <span class="v">How many people?</span> · <span class="x">I have much friends.</span> → <span class="v">I have a lot of friends.</span><br><span class="ru">По-русски всегда «сколько», а по-английски выбираем: much или many!</span></div>
+  </div>${nextBtn("quiz","Practise")}`;
+
+ /* 4 quiz */
+ const qa={};
+ const quizDraw=()=>{
+  const n=Object.keys(qa).length, sc=Object.values(qa).filter(x=>x).length;
+  $("#st-quiz").innerHTML=`<div class="card quiz"><span class="tag">Stage 4 · Quick fire</span><h2>How much or how many? ⚡</h2>
+   <div class="meter"><span>${n}/${QUIZ.length} answered</span><span>⭐ ${sc}</span></div><div class="bar"><span style="width:${n/QUIZ.length*100}%"></span></div>
+   ${QUIZ.map((q,i)=>`<div style="border-top:1px solid var(--line);padding-top:10px;margin-top:12px"><div class="q">${i+1}. ${esc(q[0])}</div>
+     <div class="opts">${["much","many"].map(o=>{ let c=""; if(i in qa){ if(o===q[1]) c="right"; else if(!qa[i]) c="wrong"; } return `<button type="button" class="opt ${c}" data-q="${i}" data-o="${o}" ${i in qa?"disabled":""}>How ${o}</button>`; }).join("")}</div>
+     <div class="why ${i in qa?(qa[i]?"good":"bad"):""}">${i in qa?(qa[i]?"✅ ":"❌ ")+esc(q[2]):""}</div></div>`).join("")}
+   ${n===QUIZ.length?`<div class="done"><div class="big">${sc>=9?"🏆":sc>=7?"🎉":"💪"}</div><b>${sc} / ${QUIZ.length}</b></div>`:""}
+   <div class="btns"><button class="btn ghost" type="button" id="qreset">↺ Start again</button></div></div>${nextBtn("shop","Next stage")}`;
+  $("#st-quiz").onclick=e=>{ const b=e.target.closest("[data-q]"); if(b){ const i=+b.dataset.q; qa[i]=b.dataset.o===QUIZ[i][1]; const y=window.scrollY; quizDraw(); window.scrollTo({top:y}); }
+   if(e.target.id==="qreset"){ Object.keys(qa).forEach(k=>delete qa[k]); quizDraw(); } };
+ };
+ quizDraw();
+
+ /* 5 shopping list */
+ let si=0; const shown={};
+ const shopDraw=()=>{ const s=SHOP[si];
+  $("#st-shop").innerHTML=`<div class="card"><span class="tag">Stage 5 · Shopping list</span><h2>What do we need for the party? 🛒</h2>
+   <p class="muted">Student: ask the question about the item. Teacher: answer, then reveal the amount.</p>
+   <div class="list"><h3>🛒 Party shopping list</h3>${SHOP.map((x,i)=>`<div class="lrow"><span class="e">${x[0]}</span><span class="w">${esc(x[1])}</span><span class="qty ${shown[i]?"show":""}">${esc(x[2])}</span></div>`).join("")}</div>
+   <div class="ask"><div class="muted">Item ${si+1} of ${SHOP.length}</div><div class="prompt">${s[0]} Ask about <u>${esc(s[1])}</u>…</div>
+    <div class="ans ${shown[si]?"show":""}">💬 ${esc(s[3])}<br>🗣️ ${esc(s[4])}</div>
+    <div class="btns"><button class="btn pink" type="button" id="sshow">Show the answer</button><button class="btn ghost" type="button" id="snext">Next item →</button></div></div>
+   </div>${nextBtn("alot","Next stage")}`;
+  $("#sshow").onclick=()=>{ shown[si]=1; shopDraw(); };
+  $("#snext").onclick=()=>{ si=(si+1)%SHOP.length; shopDraw(); };
+ };
+ shopDraw();
+
+ /* 6 a lot of / much / many */
+ const aa={};
+ const alotDraw=()=>{
+  const n=Object.keys(aa).length, sc=Object.values(aa).filter(x=>x).length;
+  $("#st-alot").innerHTML=`<div class="card quiz"><span class="tag">Stage 6 · + – ?</span><h2>A lot of, much or many? 🤔</h2>
+   <p class="muted"><b>+</b> a lot of · <b>–</b> not much / not many · <b>?</b> much / many</p>
+   <div class="meter"><span>${n}/${ALOT.length} answered</span><span>⭐ ${sc}</span></div><div class="bar"><span style="width:${n/ALOT.length*100}%"></span></div>
+   ${ALOT.map((q,i)=>`<div style="border-top:1px solid var(--line);padding-top:10px;margin-top:12px"><div class="q">${i+1}. ${esc(q[0])}</div>
+     <div class="opts">${q[1].map((o,j)=>{ let c=""; if(i in aa){ if(j===q[2]) c="right"; else if(!aa[i]) c="wrong"; } return `<button type="button" class="opt ${c}" data-a="${i}" data-j="${j}" ${i in aa?"disabled":""}>${esc(o)}</button>`; }).join("")}</div>
+     <div class="why ${i in aa?(aa[i]?"good":"bad"):""}">${i in aa?(aa[i]?"✅ ":"❌ ")+esc(q[3]):""}</div></div>`).join("")}
+   ${n===ALOT.length?`<div class="done"><div class="big">${sc>=7?"🏆":sc>=5?"🎉":"💪"}</div><b>${sc} / ${ALOT.length}</b></div>`:""}
+   <div class="btns"><button class="btn ghost" type="button" id="areset">↺ Start again</button></div></div>${nextBtn("talk","Last stage")}`;
+  $("#st-alot").onclick=e=>{ const b=e.target.closest("[data-a]"); if(b){ const i=+b.dataset.a; aa[i]=+b.dataset.j===ALOT[i][2]; const y=window.scrollY; alotDraw(); window.scrollTo({top:y}); }
+   if(e.target.id==="areset"){ Object.keys(aa).forEach(k=>delete aa[k]); alotDraw(); } };
+ };
+ alotDraw();
+
+ /* 7 talk */
+ $("#st-talk").innerHTML=`<div class="card"><span class="tag">Stage 7 · Speaking</span><h2>Your New Year party 🥳</h2>
+  <p class="muted">Talk about your party. Use <b>a lot of</b>, <b>not much</b>, <b>not many</b> – and ask your teacher <b>How much…? How many…?</b></p>
+  <div class="speak">${TALK.map(t=>`<div class="scard"><div class="e">${t[0]}</div><b>${esc(t[1])}</b><div>${esc(t[2])}</div><div class="use">Use: ${esc(t[3])}</div></div>`).join("")}</div>
+  <div class="done"><div class="big">🎆</div><b>Great job! Happy New Year!</b></div></div>`;
+}
+nav(); build(); go("chat");
+</script>
+</body>
+</html>
